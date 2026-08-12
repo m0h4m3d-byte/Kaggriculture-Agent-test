@@ -1,0 +1,63 @@
+﻿# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pyw
+*.pyz
+*.pyzw
+*.whl
+*.egg
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Kaggriculture specific
+__pycache__/
+*.pyc
+*.json
+!requirements.txt
+!constants.py
+*.csv
+*.log
+*.pkl
+*.pkl.gz
+benchmark_*.json
+benchmark_*.csv
+replays/*.json
+*.jsonl
+
+# Test outputs
+test_benchmark.pyc
+analysis.pyc
+
+# Large data files
+*.h5
+*.hdf5
+*.parquet
+*.feather
+
+# Credentials
+.kaggle/
+*.token
+*.key
