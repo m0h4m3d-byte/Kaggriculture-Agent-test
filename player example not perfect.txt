@@ -1,0 +1,791 @@
+15/16 Strict-Future | v25 Meta Reset
+The public v23 opening now appears in 22/30 current Top-30 teams. This update moves to a different sheep-first basin, then keeps only the market feedback that survived chronological tests.
+
+Frozen gate	Wins	Seat 0	Seat 1	v23-opening family
+development	48/50	25/26	23/24	35/35
+untouched outer	40/44	19/21	21/23	30/30
+captured after freeze	15/16	9/9	6/7	11/11
+frozen holdouts combined	55/60	—	—	41/41
+The title is a local strict-future counterfactual result, not a Public-LB score. Recorded opponents do not react to changed actions.
+
+fit-only fresh route
+    + observed WEED repair
+    + current inventory / price / Town demand
+    + reorder existing SELL slots only
+Machine-readable attribution and contribution card
+observable_route_source:
+  team: THUNDER THUNDER
+  submission: 55365756
+  episode: 91249452
+  seat: 0
+  action_sha256: f36673adfe851695e95d2be7669a4a121736ca1920aa0ff9110b97b5c7de0de9
+  fit_trajectories: 2
+controller_lineage:
+  upstream: this Notebook's public v23 SELL-slot controller
+  current_change: fresh 2026-08-09 route and meta audit
+runtime_identity_fields: []
+runtime_opponent_private_fields: []
+ordinary_sell_create_delete_resize: false
+
+The 719-action backbone is reconstructed from THUNDER THUNDER's public official replay behavior. It is not claimed as hidden-source recovery or as a newly invented production schedule. New work here is the chronological meta audit, family-aware panel, negative ablations, conservative controller selection, and exact artifact.
+
+1. Why does one win seem to add less rating now?
+The official Evaluation page says matchmaking pairs similarly rated bots, newer bots play more, and rating change depends on both ratings. Coin margin does not matter; only win/loss/tie does. The episode API does not expose each game's pre/post rating delta.
+
+We therefore found no evidence of an explicit clock-based decay. The stronger explanation is convergence: this Top-30 snapshot spans only 215.5 rating points (3213.3 to 2997.8), so expected wins against nearby or lower-rated opponents add less surprise, while a peer loss can cancel several expected wins.
+
+Live results show that the strategic edge itself also decayed:
+
+Submission	first quartile	last quartile	latest 20
+v23	80.0%	40.0%	8/20
+v24 market maker	97.4%	47.5%	9/20
+86.0% of v23 losses and 81.1% of v24 losses were within 4,000 coins. They are still full rating losses, so mean coin margin is a secondary metric after win coverage.
+
+2. The public meta is now a low-entropy v23 field
+Public 2026-08-09 traces show the exact v23 Day-0 signature in:
+
+3/5 Top-5 teams;
+6/10 Top-10 teams;
+22/30 Top-30 teams.
+The modal queue is five hires, two cows, two sheep, seven wheat seeds, twelve melon seeds, and five purchased wheat. This does not prove who copied whom; it proves observable behavioral convergence.
+
+Independent public context agrees:
+
+Two Private Bots Beating Kaggriculture Meta identifies a v23-fork cluster and two structurally different top families.
+What the Top Farms Do — a Live Meta documents hard-coded traces, current farm composition, and the daily meta clock.
+The response is not a more aggressive v23 overlay. It is a move to the strongest fit-only alternative basin found on the current panel.
+
+3. Fresh route screen under the actual 1.32.6 configuration
+Every replay case carried its recorded configuration, including townCenterSellInterval=24. The prior local 1.32.4 default was detected and corrected before selection.
+
+Candidate	Development wins
+THUNDER route only	46/50
+THUNDER + sparse SELL ordering	48/50
+Eric + sparse SELL ordering	47/50
+previous v23 exact artifact	6/50
+v24 residual-capital market maker	8/50
+A warning from the same screen: freezing Seb's observed adaptive trace scored 0/50. A top replay is observable behavior under one state path, not automatically a portable policy.
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+results = pd.DataFrame([
+    ["previous v23", 6, 50],
+    ["v24 market maker", 8, 50],
+    ["v25 development", 48, 50],
+    ["v25 outer", 40, 44],
+    ["v25 strict future", 15, 16],
+], columns=["policy / split", "wins", "games"])
+results["win rate"] = results.wins / results.games
+display(results)
+ax = results.plot.barh(
+    x="policy / split", y="win rate", legend=False,
+    figsize=(8.8, 3.4), color=["#94a3b8", "#f59e0b", "#0f766e", "#14b8a6", "#22c55e"],
+)
+ax.axvline(0.5, color="#64748b", linestyle="--", linewidth=1)
+ax.set(xlabel="Counterfactual win rate", ylabel="", xlim=(0, 1))
+ax.grid(axis="x", alpha=0.25)
+plt.tight_layout()
+policy / split	wins	games	win rate
+0	previous v23	6	50	0.120000
+1	v24 market maker	8	50	0.160000
+2	v25 development	48	50	0.960000
+3	v25 outer	40	44	0.909091
+4	v25 strict future	15	16	0.937500
+
+4. Closed-loop branches were tested, not assumed useful
+THUNDER and Eric share 161 exact opening actions. That made an identity-free step-1 family router possible with zero farm-state switching cost. After fixing and retesting its independent planner initialization, the router remained 40/44, exactly equal to the fixed route, while mean margin fell from 10,365 to 10,283. It is not in main.py.
+
+The v24 market-maker expert was reserve-safe, but its latest live record fell to 9/20 and its current panel result was 8/50. It is also removed.
+
+These negative results support a narrower architecture:
+
+strong fresh backbone
+    ↓
+observed WEED only → bounded actor repair
+    ↓
+2+ route-existing SELLs → current price-impact ranking
+    ↓
+otherwise → exact route action
+
+Closed-loop is valuable only where an observed event changes a validated action. More state and more experts are not themselves alpha.
+
+5. Production safety invariants
+ordinary turns create, delete, or resize no SELL;
+SELLs are permuted only inside existing SELL slots;
+BUY, HIRE, land, seed, and animal orders stay in their original slots;
+farmer and hands follow one complete route except for an observed actor-local WEED transaction;
+no opponent name, team ID, submission ID, score, Notebook identity, episode ID, or private opponent inventory enters runtime;
+the runtime uses only the Python standard library;
+the generated file is checked against the research planner for 4,320 exact actions before publication.
+6. Community context and citation boundary
+This update cites and distinguishes:
+
+Kaito v23 Sparse Closed Loop: previous route, controller, and Notebook history being updated here.
+V14 Clone Preemption: public near-clone shift/repay work and explicit attribution practice.
+Beating Your Own Best Agent Is The Wrong Test: the non-transitive-panel reason not to promote on one head-to-head.
+Kaggriculture Rank Your Agent: paired-seat panel testing and Bradley-Terry framing.
+If you fork this artifact, retain THUNDER THUNDER's observable-route provenance, cite this Notebook for the SELL-slot controller and validation protocol, and state your own changed mechanism separately.
+
+import base64
+import hashlib
+from pathlib import Path
+import tarfile
+import zlib
+
+encoded = "".join((
+    'c-pnRX_und5-9q;ennai7qskyC=SO7RGbF{6t!22D1!(B0-`wm_KRbhRn^_+uD4!(NP)d$*b%W~+T!=`-',
+    'yInF5KX~aM%RMPeOLx(TEfSgGZn%9Sm>H<>Z&T3AEIu4v^YsJ<;7ODx2EvNw{P@P@TRN{Rj`E*ku%pHb8ex`bxrt?tq<-',
+    ')l<lalsqTldovZTVgRT#{6`Xv1+9tOW7PfA>-z-',
+    '7(t_1!=*E~R#vptfFt!WCHeP_(zG(r92gWPJiy!NOG0)HiTCBzG=JQqw4Ms>fb@>;&)vGot`iaM(53r_uDaJ=$i3Jcv4O!tG+JVG',
+    'Wfn6f5)nEKWhqQYLb?CULsx7#0<s@vALx%**zOVmYCUdSF2&0CDD37q+1cw+Dtxi&l+ABMWMKIZyX<2||$rax$Xr+J*MJyL&s>*`',
+    'l>vc`F|Z}>f~7pCBG%>VGXT6<i17oLPYMaT!igZTda`!^50ZrYwqEg_kB-Ys;)eO|9DU3*@yIeYoMK6vu@_U#+n#%ox4%wlD_(d$',
+    'wl`5V9=s?PBiaGmo9FI?5<5w(Cjl|SZb<ob{ofNvk(-',
+    '~IppSw#QO{lZjoL1w8FNQmUc5rdYRN;|UV8oM$oK|cQM!am2u6OsdLeFimG4k~Gcd2HiAZd{n^bS=@`get`yVxm1onQeMU`Z%K^+',
+    '+mNxvv6oNk%aMs)H)0|qXKOmO}{-k&Z;IZoW?<akZz%BuAM?n0pGXXA`m!t*a$htcG&~QqW<IxXD4lR;solOQ6W$wV#j_wIjU-EZ',
+    'fQsMon_-(jxUe-',
+    '%$}m3tI8MI5J8Uo!l7^`MXYW%>NEM=JP?CH(nssLV>eCslGFas$|pk2GY~dIDTyo3=&W%jvguGeeOYY}veD#?2A&S~*Md(7=1@>i',
+    'a7DtPQ*>_-e2{|KI@_<R3}~lzdo&QdG*{<-FF7mvkqBCeadJS<I{SqQ9x#HdKm|hCgU!u^Pv-',
+    '+&a+xkn*M&>boRv1kY`qoaunb&Ev@?}Nl;1(m<?ON9Am`A0ODk6E$7tJVII%nsF?u^BFe;hbv#zokv=tL3>cBku#V#A|WK)Zod8x',
+    'y`Qgw_JIe!p-Vk1BZ(*Sx8&$wf7?hM38HzTW6*$$Pv!vIj(`Nq&mh(p7q2=;9`UdR>GS&pr`$B-}&!%MBbn8ap9n#{}UE@^@-',
+    '?O31kT%gJ@WVQ%SvV{`$Ak}J2E?~g)MFX8!P<02x&gGy~XUHLr4D-',
+    'PuNn`B18g=<nwQTpo4eMOT`Pr^fIA7G=sa#1%N*DLgN2<p`n9%s=0s>nL?4owl^wR|{%w*Uw=EB`x9rI63J#36uNVz^wJA3w^Imr',
+    '}eqGQxIUHajq+8!9y^0bw6!{UG?Vrpdr)49~7oMh8a<cAVaKo2nAme8qT^&tZ84lCroL(;`uuH^LA+e5gIo+BwFHH+76zl&QS6zy',
+    '$*tTwFnrw&cR?L^p_AU)CtadvVMi>K0qUI2?YPZEG{zP6o{vkZy7$!WGehLQO3SPziT3D$Zsivv?Ljc>yTC|B2<n8XEZ(}V-',
+    '}1Jgiqu)J)c;dYob$z8ZQX>y?f+DF(HX>b$0kg60@SUn?Jb9ptdhJ!I;xpaAWyS7TJ#&IJLW0PZ}^&l10DzWvMpEyEQTCFrt6o-',
+    'qZer#Qov_A;U=rV1LkrEU4;S?EJYik8Pl}A**H;5E3aM4OD1+|Ca{ZL75h4!eBk&b%VT<sS`GY#3XB)?5#?1R)<p;NnTdoxh#S?8',
+    'qX##3n?h^63$MJ%`~7!+pv132fF{I=MtGN`I;dPcRnV3xUcUR)<9yJXXEN~3jbwOh!g94F@v?d(NW1H8^8h@HQgw3!DfbOyA8z3u',
+    '8LP+xf#0|%8=#iTcoE(H8>l^v>1x^xV4$(nKy@j{4S=l1$EUpoxD)~4xNGkKOjCKKu?o0!$)3PLvHGR$mqCW@RCb?T$BQ?iF;BC+',
+    'O^3LjC-ZXS(8jcqSBnj&)YIa1+k0`FIYLVaCX0jWf|(ydi<mg(#Q@ZwSi+;FT=M%PXUs(4YlIv7^svPkTU2`V*76h|kBmW%OR5*0',
+    'g##8A{xt}SfxtLbRCsxB5S|1Pl|mY+;C%iJOb$9&sbgZ0IITpPfG$Ob{i#FC}Du;1PGOKpA33$cNNxt*nY9{4EV<;m*I$!d9gPoa',
+    '@DLR9Tgrm2pdOo9<h!Il)B&oi_?DdY<=lWqA@Zup{2y3KGR1B=a4WC9oo^pp-hae)kc%;$_mJno<xca$80m{$~Q(v2Nb70zl*yWy',
+    '6v3}bM)p*S6Sb{3Y|=*GXb``jsu%{!NNqFQge>sbw0ADN@y$?a(~7{Exf+!~W`WW0*@AEYqOsULQMP=|_4y?CA7B8OeSt)eVH%XR',
+    'T5LqeLJX_B~@!3bAQcWPh(i*0w=)~eo)?akr}XOdYgD@vzsSjEkd70;v~RGyzULPC(MeqXN|EP?)5ph+i5Fwb2Ul9jpmR}EB$?Ch',
+    'bnZC#Fy=h`J?4evKSr-}u%I@hnIjRD@M<R=o@N4E#`P?{Do-Jb-jx-',
+    '{>PSuGHrm(HTfFKfx%#3y6NDjjya;Zthdo27=Pj;nHYpfxH1UrL{JyNgBl8G?#>uSg`Tn&MkTx4Ii>g8pc@Jw$TQ-',
+    'f>j|PK?}Ml9iLiF|4Eeco-',
+    '`RLL6h{Ne|KEN>ki4vm3>L!`!+XRWrQ|`V<#Jqv@?#H3n9S%Z!o6I+BTJSX+>zUEUeZ9h@1%yUd_SwvW|ZS9<xcdVQm1GAl=xz*=',
+    'n9JnXT|G(ft!V{_CBX5GPd<R6r}$u)`6j!Wh<wNNlv03+!dMn*GxeJ!h6y39u_4gV1E6;|M=RK85I1BTk@8&e&dGdXWPUFDM|lv(',
+    'Gt1L36R8Hm#N_M%;ity;N!Gq*=#TZUkg#AE?h-EMx~Ty-v!P&<-',
+    'LcT>Y&qHLs?%E3%>g~^TwYiw{5j?gVIX)M9a;c}331~S=<I{}P-(j0b2Y6_@?)1io&8%-',
+    'O+yxkFi17cS)wbQf;P!aJko0);aOmvsNhO}g2b^a8I!=;5D87F{?Fw{bk6z6x<MrqK~4JA!eD|zc2u|6gHC;21!T$Q=E>XjtrLWL',
+    '??a(QocTFRO3J9%+AJSm4BHqQkkDNHY80pt}Q;pQbKmh4hO32Vc86NB`s=qQ*`=r%I?sgrh<^JrTnlkJEa!}B6GTo=IHo&j~^#Ex',
+    '^bN)uOocykFAt*LfOq%-?XTP_3*4dLXmKC{m~U-ChUIUST(u8`Vqx<sg-p5&xTk*bXgn^Sjim~g2%or+%IjHJlLBjirk-ORYNi#0',
+    'd;P7X4B$#7EBn3OtYpRD&T$4Fa@q%%ECUZhyQJf!X9)IzsXUyPRM6w}HCN@{o)4vm(fZghl5!AiP5<Ss;hW?y8AF)4UqNUi8G9%Q',
+    'M!{=~cEsa(dFl1FoWkS`MnsxN5;tG0q2<x~?hg))3xha&oFi)sz98G<_;3k|Cy81q|A16C3|Dus+=fF`)Ov&8t&Xx5-',
+    'AH9NRkaGKl3pnXCm9;EtZD1I&#liViL$*_8Z#9w(_1EYqzfrPWm9#ARjrBR|(sZqXNI<2m%fm+!IlT%U{*~efZ8$T3VYFrR75y`c',
+    ')&LU3?zynpCucaokoJAVMGJ=`8oKuM^L^~25TOhWOkR9+KMNiAew0{~le8RRAGx{z%(u=IWSc1b!11Y6?;wb1;v$*dRAK~#c8t7Y',
+    'Ot`5;`hog{exD+8~^v;h}>{jCx$tJ}{3mxulGUtQQYA4a#9|gkyASEf9+oM-',
+    'S=iDC=Hd9hAiuhb{HGUjvg9~mQa%+XjmxsPxZW#3CPm&Rq!?O+|F1MK!I9p0hbF`IYB<EK*bxaF)@ZmU7?Fr#F3mlRr6U1F8(duW',
+    'q^KE3m)(-UGyzLDy3=@_fq(}$j_k1AToW)bI0|7&;y+~%nMpy}_aV?e<fMB|B@{Jm2pg}kKvN(8OId$fvy$JXDW-',
+    'v^3H_cX$bY=&3#H{d(5E(2SDV;}rqp=M*33kYxhqa2JM0ZL^+m`wxjVv><(5yGVj3@=~waSO&bhqU9$;s+e3XdDL-',
+    'h))8LuZ3HHTE4Uk;p)tM%=?-',
+    '+Q%kzy4`XBF<#CT+F7|aS{=rjZn9*E#F#Gg;|8<n^aULlIhlG^S)da#62r6Z8iHvNDz6c_!j!C#5+KHV%y^JWw>Js~H~8eNSr7B+',
+    ')gV1+i@ipjE{2n**^xGS)KdVM7!F0Y<<oXdm}d)95_IL%7#63IX8)XM?ocRO>@x~P4#rHiS)I9sajw@yiP~mlU>77EqPrbpiu(Gz',
+    '7_t0wp&=g!!xEpDR#Ch=n9YdgBJ@l)SMf+V9o3{@iQV<fYo$|OTv9F1u_qc%jc<ml`6@6Tl@KgGRG5iu@%u12@n4wzJS)z+Mq=ux',
+    'gu|`}A&X!P2V2h-',
+    '3=h3nt(xc1rtD@q$Plf?Yn3r99R<_@>62!K2&~d<0<<4JFj*CRRf%h!GXkSRmBnIZWf&q$ddtc1wxOMIP!bd1rdXI|1p;x26Ci83',
+    'bxfVtC&@Y=@+J4FT&59Yi)1R@?p4Dpf7UYBbo$tuO(zJ}muF$25FGi6Pb<@a+BBEr;YDJwEJ2krU#_HT0V2c1s1!GfEV>6D(Vf@>',
+    '|0>fxC9Si}(ix}~22xouqW5$d6f7?nXR1K{GzUb#8?Fg6+w}`m%!xMePSOO@Pya&&t88Vw7gHKENW+6+NN!c@xB~c0cgBE=P|9i1',
+    'dMyyLCb^0jHd=vWMzaIU>LzK8^QM_dPqM9U7;Iq5wEN2BN_>!aGnoq4DNAI!DdbPfPOPt`q{AU&Bzi;kvM}36%HKiARkC@mwoEfw',
+    '?e6A-',
+    '`uUXgJnxpR9JG0sJnZ37*l%Y_<6yhqTUF|uDu!Y<SJ{Q0`?x%SSSL5YU8mz}Y)jfiEABkA%?=i|MR??o6gwp11j2#kwng@p_RgT>',
+    '^s35DL19oQ@(sX&XFhnM2Br8xYczO{Z(zo1Q(d<DHGj7vJNzN{AeD?tYAra?+^#a$*#tJg;C<0jx5J5Xex>e|k0+_K(QN~A_oAN8',
+    'HOxI0=xvR~S5mlb?()l1a{x3No&Ah7*wWcuv!j!`iy$q6Fj6i{K?Z*j(=nyd)`3c=y{NRIox&a035toa$>5TFR?CT5cUCTERmePT',
+    'cbnF+K#avpnvq$)NF3CT*g74A3D7JQ`$oCaq!*@;bGtb#*lh95f^Nu02kO0S`=si2c4w6W5+7`}m1L{!E9Yj+Y}Degq~56Fd9{kz',
+    'tx)_BS_aW#F2l}d$vB>Ac##^fX2}e^*SZ97U>(9&HW9lwX40fTMYHOY#IZRW$sq&)>Xr4iKHrk*v_<E$wfP(wr5DvYT%Jz~Rym$H',
+    'qNRPii?wzGtDRl<Xl`_wXPNcTI&;#+q_XO%m+$b+7?<2CuOw!LR~bWr$xUirN@#=rU?&uj0E#vv{K(qiI+xEfrO}vI7<`&l@ra4`',
+    'jH1W#Y^oMFhPAO1E3lDvf)-WYRIyMv?-!`Vq=1EtrhSS}V=j7lkUI5zF2C^|M@qn&`fWHl4N$-',
+    'cB%yHKrN;Cz$`r{(LGSW;q=m}Hf~eAo)tp+9y5r;yr{x?>DM=$)c(T5RE(o|b_X&JZLGv2K#5r@B2X~iBRl?S#Fg`FRssX_c4s50',
+    'RR2$T0P?4;3XpL(hV_}Y-FgvUQVdGU8M%5PPFk&c@@A2W#9GFuFH=lE#`B!+yn2VDn@uB0o-',
+    'JgdTX&hAN3ogY}gZ|~*7HfoowosrKD>}T?POQ$X+8ouS)HXxdrO<?MRiwzOomF$zZl(p&$@zyJAy}^<<(5B31x6_ld64S*_xV-',
+    'q5F)B;dDZr}WN8$(hMm=Hf(*Jk6!5{V9<t5S6qp^*uq;KoeYy;xxl%V4NoSd0!T{I#vr)mLi){+tC;BRqK@+QBYn<8@WD-QsZtOu',
+    'yq4rYrT#+l45LG|Smu9)2uY)-',
+    's7{&2&XkteJn65~*AlS$r4$E$SX>KY@v;c1h1B%S2!N^k+c9jXE{tCYjatcgs%mo1X5NQa82f<um>UJ%`XB3w1jOK8}DNieL*0f7',
+    'iulDsPbG{1NuSTiesw1`AyRFk*<u7KRiZ#ZjZ<nwl#by0C0+OYtCZvK&#gDlLlr?IDCg`bJ*%yJ_d`Zp+P(;YLRo?ISVVvz!!jr#',
+    'TC&$+91Kxlr?y|AB3GC8vFLBYHK>mZ184_VEge>(wPo)NHU$)UyFy)dSUb3gU`fA}KT4jjgO(-',
+    '}m1+Bf6kD%;ne@6S6^lpHJ)!KYW*<x>>k8ng@jI;2pTUF>&tlEa_$prA)a3Q;npE^0ZZee_Z?J2c7XnHl;+yv(SBqj<~zSQz^4c5',
+    'zP%l$eR7G}k%0IAI$KMVW7Mt~oNoh>{}gsVU*&!QowFwqf7$V=m`7BP*Q6LI6u>|{JOB*IE<!VC|{{w)e?ZL}3@5c&dd3<+Gv`^7',
+    'q8CXqHp6FQXwNU=sS?cRDeW&L8QBv|dzZghtGP}aA_W*`(v*Ii9X$Bg1uo&+lE&f#gbLuq%|QA84`9%kN_T<inB+?kOn@se5-',
+    'dxlnLX}K_3Y4xq@6&?Yx&B=jq&FEWpGB@i91G;UP1FR*4k#*^q?soP~Uprh8SR6KG0XKqyV6XE`q>_-',
+    'BKnvx$xyghk`@JAQTiQv&0ntf}Gi+CHB0bTcclyF;6F%q5B9J%swC8*CWZ4a-eQew*wtRs_O0C5QFXi?-lOxmG*ywayv^Sgj-',
+    'a4Tb4z+>tMk@~c@mJ#}GHLc|8`E#qIazP4@uT8u23M_>U{(#GCQ4u>f5GI*eb@&LhKWQjvP$W`ODrd^Yw5B;w7P4kpDhmJa~^G2E',
+    '3Q+W2z9A-',
+    '^utI0aUWmy%Yos8R1I7gl$e?$v+L#p6X&5B(hi*5nk4h4|JZZeo4~TZmg!Zd?W9Q0)CQ`yC#xFO@1}qhwlZr8Xv?(Y%X8aUNAaZy',
+    'HM~qcYHW_$=E$wu<MXQpL2MIxNK%L8ECi)W<TwCYJ?N-KYFO>GgmaxqJ=8p|c~-sv$95b})L(gR>D18e?P?8d4acp-',
+    'H{(z|d4yKmajjZ0w~2MmoyE=bpti|ws4y7{%v0m^ITqeYrE=IXhh1NCNGUUM7Ua!&umQ7Jc@T(n>8@qrwE*9Aj;G4A2~iy~30zoL',
+    'P60i$U8@1nCycUWcoj;zGZyHbx`FZukDyRw+DSdxn=AhAUKrs4vre(Y3TW(O$kB;`b+s&pJA_ChM==wLz=?gGitp-',
+    '2rE<>A{D73<i$G7wL^^;fHZ^|<CS|L(JPX0p!P&I?L|v2P=Bv0#wUFL1A-',
+    'm;bWv7jXm&5{(6aKIgKh%;(DzpUWZQ+oMbcQ=bZcnVnBG|F}<LcZ<toQb!>st~HCb;P`%U3Jao=v8`ebC#5=~NBLTxRi6d85@Yhq',
+    'cxl%nzzpDGu6GTxeR+T6(7WHt61jYi-sUI(SSfE=yS-0FR`UD-By_m&!P*%_LqyzZ3}qhr}s@`iRpZTkL3wO*Xc1(3yaSspcxVnH',
+    'VbuVWQ}Wa&^BPU;AuDC(LMbVepxG<_sKn@_6h5RyhzY9XbE@6sfT@gbtm<^Gu5tmrqKk8fHOK%RC%**;qw(BQVaYoLaTG72Pm}F6',
+    '8U*v_p-?sN2akt;4H@*iDY(ak85y>-}6$?Kk290?s5@Seh44JFC1iml}Z@mVTH}gRI-',
+    '#Nl07qqe9MH@8roCY~tC18bRyHt(fXRak{CbP$7otgb{(!c&J)xB`+}w+)waUDk3PVSCb`ccs8Ccb~xxXi^cfFX?(ysW|9hxMWz>',
+    '`gJj^K8GC*@SYwxoGj+&W*_D7g6IqF_$ZECjgA_NJ8$CCfa^qgjXoHLF*q=hnaF19*=}wtC1-#lB9;X(xvR*}uEE#H|yn8-',
+    '32K)p$_;Tw~eDB9o!&oNW%vdGX3>7<sDn@W8)!GE+=X#;SZ62gNy!|aLPmaT5e$>_BQ35|A!*#9^=_NWu^iWzS((%=Z24>>4m@h0',
+    'WB+^Ya4h-',
+    'g{7HDNnd1ZcyZtAQI7ljd1+moD*PS6<X<O#AW#s<65G4aft!Qr+t!^h;r=_Ct%!<SZfdVp^5`(Y8^ju_b(lSWP<@x59AAUZFCosh',
+    'H3%=cs=78@x_CuYS-gA0{*PJR;Kr!P4rUI<Pp#NJ0O!!4O&7<-Uf3XPq7tk<+ku3QF-',
+    '7oh7T1}8k)EB7q6k7CR)b$IG^+|qU>T+2m}g0_*$twztEUF%eGlT4Rlrz~1hi~a2J;01PTIR)^Vkl?v_DpEYqupJ1r$38Bc<m*s`',
+    'SBQ=>lZeAK*ltCK9elT`20CJ(U2V7zQhuyCo%YwFPiD8>@{wKZ{BW-nj*&W;ABBP;tel^ww>6T3St4!+RC-',
+    '#F)>Ky}28`nC1JfN+;0COM1WXC39dxR2;qpO6?rz!j7<0BEy*7W=vc3!n_R{opr)BGKPn*g{QHop$w_ohd;9+PU3@$VyZ?+M<QZE',
+    '!cxFgN@6Hy@Y<3uSHj6@LglB(vBPJGgVN)V6v+G_^zA1uDrBLV|DA&Aa1se+Ozb2K=QoiJ0ugAg9CHiarBHEljgan)X}6CLvNF3<',
+    '`K@yy<AfHoqF`D1vFCy@)3ucwN;j@|VNKX!x<&tTFI*rrbwnk_G1HWrc>P|r61JU77x98#&_5Yp=yj(?<MfkyV!x6kED17ZCqqzh',
+    '(yL;alfGF<d14qi>Y6kb*Os<m1W@c^*F+IfY?QH5E+`E+R%Qj?aDYnv#R%tsF6M5osFO4P+UAF0P&(%;Eypq2OM5@;1W&3ArrLGQ',
+    'WHtTpZ%$-',
+    'YxLFk3&`?oXeM=guaPH7tqEEUJMxQV*g1d~Mw2q;Pu9*CSQmpe%+;3=eK+jWYmiyXIO7Npx_xse@50l1f?q@wBpl35M^;4l|O-',
+    ')XY-',
+    '3#h~y?0^>r_RMO*`p|{NXx;2}Km6o$Jvb}Mugr*bjLMTTL=q2Yb5qX)JL*q;d5Nq?(%uxpjv&U;02<sw|4P2<87Xr_z8_}&n$w10',
+    '%s||J?9xcJAdsrTO7kD&2nxGx$g8Oc_1T)g1+U_^qSi)>-',
+    '`DShaEt~u0a5rw0`ekX+0Wu@<09_nrTuL>3aVwCSiZ$NQ){R+laHy4|O=CQe>ieveorauhrTrkKs(4Oeraghv2qHdAhtsm{Ll1bZ',
+    'sVh-',
+    '0lW#?a3S%LsN<=1*up#i1xmY_oM9Vj<AUgBvGo7^{(~X>&dfQ1K$L+SdU5}>6MW$8dm~yAz4D1wL?%4jd4^U^7g{ia;Nn?~Wrqnr',
+    ')UU**s8|4T*(e_o#p;YSVOn3Y9THA0+GvtCzrRV3KtpHL{MDfswM<c!_m!;>IJn8mlPNr_Qf@iCq%DCcQki$yZ%{HFwQH&ZGkom#',
+    '1*to1+PT5W+Y#>06AeaU`31XKbpWGGVq}1E(#5{J)JMB0=t~;{;nO7N8IqxuGN3NCyg~w|B5tAzd1ZUEfES1~JJphy`w*Da1bgNL',
+    'XR8>NRRE9$~<rk?&(9gJPsC1qV=#$B8c(*0T=P^{xY!}KJs1ra+-',
+    '`5XEUoOdB25O^`56`N53@#!3Yznp2WE@K6=BdhbRGeuS26(yvl~SqBBn|<Bt43o91sqQI_BnR;#mk0dja4e`?=J#|ykB|Q5;>2&Y',
+    'Ci@&p6avnmcw?zGs+gIl&sQdUsbxMh#gBp$QP7{!B7aDod%g9oH}6Tm|-DEPJ&=F(c2t+PFly6B0_azbZ-',
+    'X1X*#qdDy2pv)!IXm5f=<qo}{+n{Ft?x>9#n=&X66?r<A%XP{UTeuWoyQ7-Y$lUz*meLmJ-',
+    '2r<q~jE?oLuyi|=3l@SUf(sDJG1+S8;!$gv+i)1Uq;`v>5cV?+bwLQ$s&n*9-',
+    '#)pT{hScdjk!50Rm8LZgGOUV}MljuBh=h{PVkHMj#Tk?X;@x9dt|aJ2L(CNV9Vg2$`P?x<uB-LjCZ>bfsSxu+-',
+    'GqTC?F9rOD<Sl(XQ&-',
+    '?801&Q09$OuB50qgEZpgWM@vRU9xWL{>qd4hfVf}=Q^sY3UAB;*NHn(8u=3J@G?{Q?CNLfG3I8zeCgCZChb#Gp(&?@2);XeZ0ns0',
+    'Uw55z)h6g!Wk0Bwa3zT+|?JJ3u$BivoNK$lcozH_Km?2tqAEC(6Lt^Mf7)@~Oa|HB~=6Tvr`cPM)E0avxmoXxvq1s!y!TQb#;!P3',
+    ';vWeyxqkQOYA6*GYe#}$`UR7>omrv<#={PtM0V|be`mrf6p4zh@G+VA@pPSt*w{%9rj7m1;uXX5_d-mly$6jDvu(#|RhnAN&v|{~',
+    'gd`m&Wxqck(#L7v`_=~GVLeDT0pnEP)Wc67?g(Hzfv~ntUtFgtnxTi8$rZo23S!>xlpS)z0vHFr4l}a={+Dp6mFxhtlWq-',
+    '%vW7M|Fo6D@es~qA98JD_ah_lR@LTu`dKx8OQ^Tsl;oxS>W>vG^!m{9(>lNpauOESh7ckZ9UZE`vXo6O1Q+N-',
+    '?4gDb>AlYOHg`GE;i2K&uOr$x2J0#m1#rL?cxgvY9XISpjx^^_6YiVy7gW2@FNp`4xpYO}&Z4RDZ4O6;}|D#JrEo-',
+    'D+J>vBow@p31#C=!<edLbw2agP|(2FX4c!v|vcAW#itQ-+FYXr9Yc%3v^QFmR{E^;5xFa0L3>g5nbZ-',
+    '`=<co~@IzgO&&yiTc`kwU&@$;cXQ;t<DDun>%!*4IkLl#s=7vSWYFwkyXnL61(MYo=E!&@oF(@#ftsTs>@TIO1fMixK>f-',
+    'O2Lk=%QQ0Mr|6oe%La{rJw4XO+ZndrNrEAQO6_2kA9kg_4f5L7QIalLPV#UxsVoBF)$*K`UWxq@FKcu$KWvy<sefV0Kxkrb=uK}5',
+    'rI@{POitQ!%Gzj5-=vLmO@YS3-d!){0BuE2{k1#|7iY64GQVTPXg^n(N}X~w5K<TvUQfId!FTb>S%e$M8p~4Lq?;qn4R8BWyA-',
+    'bkQ##kMP=Jjb5{nq94J$L*P^`H*DY-hBP0BFjw@M^jlSN*P)b(duF_9I6X(|t{y}CrNVdpATJ=L4bT$`EI*6sMj*+aaFM(2glBA;',
+    'uzgW=f<#QGH~G|xs~UwT<FYEPb$xZUXZj7!V6j^)!mco+#33Rrb9X(ZXTV$0>T)N54pkm{tc=?1kNE~wh)BG~}wRhoSjhJ_{V=Db',
+    '8=J{mDxIBkHtP+98em)f8i+}Ng_T*1>#=)n5&w0nUI6k~>iLnDT8p*XUscm%jfA)n1#q!9_I7D3@~FEsR5>2RQq?>Yx#I^-',
+    'UtaCp|B&eMv|cgiEHT%(Un*`2PeUwwt6HM5iGVMf#iD^8WxqBQh3>awP)Ig;A7!%SZ29&z0D1Ks%IMD49Wp%cu2X>ht2wbTXb#}_',
+    'jlPxKL}gGY!J9w3A=N-;Ar7FY~?u{oK4hS}*$_aRw=4>)kPBww-',
+    '1!y|_+ZSiCEk}ik)W&C2w>)0h*juVO1rW?nJ^mMmNSCU{OaPHFXO1!wZlPt&$a>b_t*|gAg4-2f%#F0`{P=ot%NzM00ucPv#-',
+    'aKsLw5zIx0rolwDNS&G1W%3aVTgh`Fs7+GJXj=%;Vd<gd(BMDs2*yot+w`X)0;&Y^Vhotam#Tk&{BzN*W2ogU`D<8cd1LeTk3XdD',
+    '=7f)=<}?_!JeU}7HR!ioEy$%8Us22Kb|1+idv7!z;PY)2S)~ARgQ81ZU-',
+    'f8FID7nzBp*lLcF{pcVdil27N1}C0esU%kz%m?YsaM$E$RMQOuk<Q&UWA<(`*wVN<L=NQtP;?j4Zmc`4eWbO8tHRjZs~*))?B^h~',
+    '{h2QzSL>;Q7MU&-^wm<lr|Bae2@jZn+(#aDqndI(JS!3McZ*qul!y_Z8PLTh3DM75mbeG5i?eod#mQLqu{<vSO-',
+    '5E?UOvNN5<=vN&<t7K5xFY}G^DW1{AM#f)~#Xz>4ITt4Wh_UQI8>mLHIdeUY700q!L(1p+!6%fvK3?1?d>sTCwz8^FoKsM7dKXzG',
+    '%6_E+Lx&Nq#<@;%)p~wC4sUTihqo^1S>3GRp@Pu->OKU11HnHY-xvPAwZ&-',
+    'qI|zPbNxX!$v2GcE`|9yeUq=4M5@f@hP;K{mq&FP<##ZnS)~&Euo2X;n6X*{Z`NnoIvW3$ufst6}ispEu`<<!d82$af9{`N}_=rK',
+    '?-;a;P_1|}EW7^+;c+hF@M%AU;H4Of^!<8|T?A-w4Z-5B&KKC6-',
+    '>Iq2qIvCx%0w$psAbg{E|4R66dg2{6`Glot5@Sj@Nsh1ZG58Zf>?_NucWkjw1RcEH>)u!U2^)ug<=VT9e}dt)+7;*>CJz6~@GnB@',
+    'G}^5jr*BJ*!C&N({2NZ0Uax&)6nbAI@_R;K1gkhnH`<K}PTt5u|03b{TMxzg8%x!DglAB_%AicYSxE_N;di0mWbxx^H&41mV=}>R',
+    'z_&TKb^mzj`j_b?a?mZ;S&Fz@&{v#4zUcW0GRDX*OVK?Nzd_u@^W!;qwf{1SW1UYH-cbDbcro-',
+    '7*WP|8W7Rvxhe5w^Qk`Cp_WaO4qI}66BRe=rJvP~$!{=h2h~LHWb%CDTuWwa&%fo2=Ds<?-',
+    'AIGz&y6eYtki>~LHumP=#8olrZ{NQ0g80Eof(<yFx)pwWD1!Ur!+XeWRXg9+H39tZjXhcXkS$rWY))GU&&j;Jupi^sKU1)`ruK0g',
+    '{NsxA9T|9=<~_Z>Op?D|aJFqeF@5*$y+z#!KIttuRpsWY0NjCoC3JuO8!DgU?=-',
+    '&7do0})BzY|W3tbasX=`$}tZUCDYaVtF*5lT@1a4CLGS6e%)^}Q2xK5-5Rc$;VuG<g>udk4JAMYG}H-',
+    '$N;UPbu*CebH_LjD6zd<d!~cpFNPxP|-u$>8-B6P8<C=>hkT2YdG$kGbm%&+iMy_2Mz-O8a>JLi_j<-}md=L4xU-',
+    'm?~TL1LCHz=g5usKfe<gMScJ4VW2n2C8zP02l(d=^7huwm#McmlkSgY?c)pTJLnzrU*KPFNbm1AeZ~4um>%<gLUn#h%n~>c$=rI#',
+    '>9PFSL*REkdc&Uf43%?*oA0{e^8V+&;CI&p^h9?R$$kD6@dN4gq2<Z`#_$`)+j9@0$JT?pcOGt|e_ql2b>-',
+    '%I@sayb1r4~3fOpEr*Gf25mNfPzxQ76Ke0(nKWdOgkk=qPmZ`|MG%HN3G_<UQ>r=-',
+    '9iPu2dy`t9*^rGKx_=cc{Vxs8C{%AWK;ckXTI4`FW$8V~&WG@F~Q*{hySPLl-',
+    'S#dq`#ANU}0=i$!>{l7fc{x@U1&HwYiPuzd~^{$ya(x=>QSru4MG*?mm_%L)!e%p7p>3*(f|Kr1b_=o4TKOt|&e0>sou>MByu8cc',
+    '@?^k+XMgOP!*Pr{p9!gvYhW!CFG+x-',
+    '_rm34hK4{kv9+$(bbGu#t>L9<jd*v2hdHE9C<Q4*ZdlT=gxm=Cg7K|VFxAa~M^=5mEdrbLrEo;D<+XL67U1x*Wee>g{p~n=^Q&<f',
+    'A>+XD>7I8y)-',
+    'B>TT^D~<__1&obgA@8<jBk^FG23rHW4<f?#>QWt4CUTU^|tRmNj=2169nE15C$i|#C6*@&#m}HcE4=OzuUaGX}7JPf7^lg=*X?F0',
+    ')LC-cW3bw<(1A=lF)Ufx0~Dz<}L}9vuyVI)RRUu_GS$aw8ys@|9$BD`;{|C_<qk4o&diva1GcVk{6SIzM;AfUN2sL@w$SaoaSxpx',
+    'gD+w{PW%XpZfms5&rb2kFj69(p?%`O|~COx#9aw5c}~K!5*0ZAs)T7=LnD0{`nNnU*GO)^Jd;`=f~ClH0z;iS^M;jj_`+U3u_Ai-',
+    '^4FpH}18D`t5GG+un6g-S^%{#4EpEpyC6%aQEQvtA3;K$@(9LZU7G^Ka;8F-}Mb*S=$P)hnyrlwCC;Iw?+N=-',
+    'AnYm>f*0=PHvOE`1qCXJ4=7wnEmS+ExsVU<~rARa=*X%LP7P=!XLT(4R`Judm|sermFu7!GHB_SJ(9PZ*L4(!v7}5mj&D?{`hz~_',
+    'nWJ~tqi=Hf}m~Jx3`~xgKWGec|3ek-J9+n2JvYRFP+~u`olV|_tCG0aR-',
+    '#Or_p*hnr^>m=}*Rf+|&WSW;`DM_n&R!k)K{?dLiur=@liVL8Dz^y^Tc=yh6&`qMo9<UP1IP=&mvDrl;S>)_1Z$E#nIDs5P!jxZd',
+    '7(u;R(Z+rU0gcvqYG{x2Nd<@5{$SATdn@|Q1sndl=ieku0TGydNA{`_8P)ShnQY48tyUdO*cLAN0E#eaPXKYx?te8Ca>@0T$5_p#',
+    '=g5-&MJ05s33{kWHB4{hD9J>=K04*lU(_oAwEk6I9X<#gIDe&k=Z{_iWkUuIjIznS?F{#%HvI(~+^zD)neb?Cv@uWaek-',
+    '#~dIG2<V=V$eSTLO|>f$a6?<;3g+~n)*z+ZX$h2`CgZ>x1S>bu5sY%8yv4X)J^vx@av2HKR$%bR#xS?DQ~?gmRIL`&*p-',
+    'v?^toGEuPn&ae8L%`K-',
+    'C_2#=Bb^?k(C8}J#jzx3w*yi)(`(G`4c<_9a+#Qc+iH&3)SRN3D0SA%%xz*E<i?T`OF?dYA=8~2~P_x@81`8z=54Q2Ruz;A4L-',
+    'tALX-+uMY@63G>!q3dTOY5JQi~f$eci>NXMc*0yQqW!Z&3o_kp7)#AU!MSO)IjiM9kS(Rd#d^<Z@<*0pK5$_d$)OBpt-stFXPx6>',
+    'T^rp<e~AmjNnl$d-*~9%h>Jt)z@4t{rW2x-',
+    '+wb4`|Ik`znad&Xr4^pepG|C7P=|i^SO8SAHMpxOM5SSZ%*ZVRMy1r4|DX)^Oks+z>^d3*Wzlk<vbT|yH5vom+l<^{tE=Zlt=$#N',
+    '#uFC+oQ*Cs^mZ3iuXrf;m5Ue@?OKd4B;{RKJOMV9wWcN+>~$q0&su)%k0O`l(6rVUagAP!yg}apK|NQJ{lHZz&BgnzS{R)-',
+    'k+}FiserEiQ;#z>K7)!JB>Fla{DEipUC`As61EjR3`YfBXYy>8uNDID-',
+    '?ZQRrH<s%RKKt>B1V`0MEI1HU8A1yK?j_Xs^El^F`y=C%<UJTI$Bv-',
+    'p+NJH+!q8`a<z)!rP2rTP4>OSx;vEv1@ppNC;+yyIKyMxMA@=UgX)g-',
+    's4puFI~od{Btjo@_>KpMBcGKkl+8`#dbT^fnJI2mG0FY+!puWH>aud+l76z<u9H6TMl-e?D;70Oa6A--5#bV=-',
+    '0gLK|JC`udf38&)212jRE)qdHsW*O{ORE_nuws%k-zAT^qbt?tk0r{r1lDHIsZl{&=BV+*-',
+    'Wsqj~&s>(+WePu%%0jomvd@Xx@1r_#GxzuaC`{L9M!-}=vAIR<~h<|+K^l&_-',
+    'u<mVIgC!@aaApT~;KRtXjAzoe8|NQ4^<j^O&wMSI;BJk}v;3si>mB!x)`pcx7(1Dv)u6$k_>W|_HetQ;sJd1(9Ti@Rs=1(fT`KcH',
+    'C@BZwL<LRDmq3S(&{-',
+    'nP5czK(3HPgQfxlc>|y&d0d_ss~e8~TPZ_h=XWFM;|7@y`MJe~QWfKL^+UkKyv={qCXWdT9MW2a?a6!?ND%rhkff*TVhA!@Y6kWv',
+    '$xcCO=ubRv4c9eBk@fgEeo%co2U;Un1pQo1RO&7bRa0=)+I6pXXYfrrdPR-hMspYvb~Fr(OSkn()%<FRiqn4rK0Z>$_WH?qy@Z|F',
+    '|7~d_*5TmbcTO&t3Y~gL$>~KbtOhPQFB=pN#%C^w;}w#g)_RX$Abtet4V;JeTu_rF%uFDL8^@33=N5tO_;dcE}=Mk0ZUA-',
+    'cGpj>0RCqHLe7{l=TmR-FgR_u=kMOP=LST_wKOnOZ{@5amVrZrx=`P5cY56{C=wYCEfn)rhfItzkY+{XZQR!F6rOg_0Qiz`PC)g8',
+    '{Qw!lLzSEBF*oPBYs-n)xv+%*#E-',
+    'a{dDZtePI20rFU&7e`ziLhVkDuX8vFH<l9lfqrky$AKuuf!hUVGzn$p)%*yf03O|p4pKYhF8OY~B@2_Wc|JI-X3Df84?%T-',
+    'gh*RMtNflUYJ73F|<t>l(tk!f5UH(_&eH#7W*tzEl|1Zj+>+S',
+))
+agent_source = zlib.decompress(base64.b85decode(encoded))
+expected_bytes = 21330
+expected_sha256 = "9bdfbafb6755067182d88ce594fd46fb1d712713ffd6931e83d5d50e84bc6fb2"
+actual_sha256 = hashlib.sha256(agent_source).hexdigest()
+assert len(agent_source) == expected_bytes
+assert actual_sha256 == expected_sha256
+compile(agent_source, "main.py", "exec")
+Path("main.py").write_bytes(agent_source)
+
+with tarfile.open("submission.tar.gz", "w:gz") as archive:
+    archive.add("main.py", arcname="main.py")
+
+namespace = {}
+exec(compile(agent_source, "main.py", "exec"), namespace)
+smoke_obs = {
+    "player": 0, "step": 0, "day": 0,
+    "farms": [
+        {"farmer": [0, 0], "hands": [], "tiles": [], "money": 3000},
+        {"farmer": [0, 0], "hands": [], "tiles": [], "money": 3000},
+    ],
+    "private": {"shed": {}, "seeds": {}, "inventories": []},
+    "market": {"inventory": {}, "prices": {}},
+    "town": {"unlocked_shops": []},
+}
+action = namespace["agent"](
+    smoke_obs, {"townCenterSellInterval": 24, "turnsPerDay": 24}
+)
+assert set(action) == {"farmer", "hands", "market"}
+
+print({
+    "main.py bytes": len(agent_source),
+    "sha256": actual_sha256,
+    "compile": "ok",
+    "schema smoke": "ok",
+    "archive": "submission.tar.gz",
+})
+{'main.py bytes': 21330, 'sha256': '9bdfbafb6755067182d88ce594fd46fb1d712713ffd6931e83d5d50e84bc6fb2', 'compile': 'ok', 'schema smoke': 'ok', 'archive': 'submission.tar.gz'}
+# Full public source: this is the exact submitted artifact.
+print(agent_source.decode("utf-8"))
+"""v25 fresh-meta sparse market controller for Kaggriculture.
+
+The complete farm backbone is a fit-only public THUNDER THUNDER trajectory
+selected on a later current-meta panel. Runtime feedback is deliberately
+limited to actor-local WEED recovery and ordering route-existing SELL slots
+by the official nonlinear price impact plus bounded current Town demand.
+No ordinary SELL is created, removed, or resized.
+"""
+import base64
+import copy
+import json
+import math
+import zlib
+
+
+_LEGACY_ACTIONS = json.loads(zlib.decompress(base64.b85decode(
+    (
+    'c-'
+    'rk<%WhoP5&RdfXW@BJkL+maIwC@g0!d}y2!vrE4gv(u!pSbkzlRp*dAqv0y3e^oTG4Jq&D?w5r@Okk`qO{T{`S+azx@2`*&jZgeY'
+    'm*2J-eTs{r#tZ{`FrEe|Y%#%TK@l<L7@reExLy?($}M_+RbAw;zA_@#6jE_ZL@Zv$HqX>$BP1{Q36XFnl<ht+xMhI}C3h{=9xST-'
+    '=?_&PRX#ez>}RfAHrIH`i}JzPUU6!To<{N8P!6^QVs=4&J}(*r&7gaC`T;p}P;8&L8~juzipJdpIE8%Qme!e%<@)o4a?PpT7TOU%'
+    '2_H_QFlW)t7wx@$%~Jj}QO6`?#5+@D1ai$o;vxcr)zAPaD0>Pkx)JqZd8=$NRh8>^m>~?r`Bq?;HK%aA92B4L9D4-dw0-'
+    'xA`U<vTdKn?FH{-LpIv1=(+pOw5$XBru}ol_9@K1eZlUr{#fN_-M;7c`r~H2!BFY5?a#%2-'
+    'P)0An(Tx2`a{%bvUf+N9ilFit&CNV$(Dw!Y0|e30V6f)Qti3><?8;a_Fy{&eb*2hnLcZ1`?TR=ilw6r)Kn{H^da$FWWR;?)Z;>BS'
+    'KIZ~)$r!-$M1%lyUVM~zkF`5z35V=%VRTA_bF-ydBFCtO*Is}HEd`wI>}~lw|CD8+B~yzQ5F{U*Pnd-'
+    '$us)N@tJr#T>a*W9_*Ay2NOHA#^ro*pYj5CHb8vx_znv67Ar@Y@!^h#26lLUpFC^K<y*fU_P1lDq2T<7ZC6_8-'
+    'zB(>@z2dLg@^psQ0P2NVDRxMRT?<<BvOmuz*Q@}+757`3Ht#yEs)0-Oq(;nVFQ^vTR2L4*vZ5OR!0at6c1378UO$A+v-'
+    '(!bmtv|vh&fOZ|`m{*53{{H$R-'
+    'smc`3(^r8Eu*z0<Hnv1ga%G^4v2Q$^$6Uh~u0VuV6rRw*FZJa&U@Q5_KRpaZo>7D?7AH9fsbijbF*%1Phhyd2umsBjI{qiV1Z{IK'
+    '%nD1m}dZveFgjjn)ffVcJo{K~k8#%(`TCTpY5BW3!ESR+mnmk@|CXS=OU+?~2?s8k>lOAEQ&BlK&x@e9g{oCrjxcPJ80t16du8A_'
+    '}kT7w;LqUkH;v|n<Y^gb$172IsPcaF)%e`xz)bahdu?KFW@lnqOpFFcWh<m=fm6Zw6J#rgXm1jwciB<ai<zL;~ll$doW4Pw#J6tW'
+    '@`(L%Ouj-'
+    '!C`1)UDjDrTq0oe$#3l_Vlv8B{*a6GkzfE>&dm<xo^=GzVNsqJys`i`={64lX;4`GiD5RJ3i2Wu<r@5|kl^!TA|6OA9+1J-'
+    'd+krN=@30IuO1X^5i6-'
+    'DdGed#l%eHmDj(74*DNGF<srvw$2c~C(y*1>C@mvM0DketFUVD3ifPx?4S7Z4?X|0Ti?3<6@fMz4Vfo@aLeq=j^XVjFccK#w4uVC'
+    'dJCac721!uGI_!3!aL(A%5q55YPh_SN2#yuQBLoYde1UvAyMhl}U!S!~-'
+    '`v;n=ExS@+m5PFt&9JlYv94WfB%Kg*bb9T#6e=>1r_K!7y*~nZNJ*492fJB+Z(p4@|8%-'
+    ')W2{=<p433v@na{gvPPbDksZN1z7DasI^N*K!C2A2CIkvMT`}eh;-q#utQa|;AbM~L4FHLym`G(m{W{#v<xTr%$ARRCKYR2+Yj-Q'
+    'AavHzw$&MS+^rre;u5zwQLl@_d`<NE-'
+    'e8_`ngfc`25aC8MG)>A1uw;KjHL1xr?jEW6;A;fg|N*lEr&s3970@ib|qe4eiF#!OF%B)#1$JT6R)=a~cgs9~#jI@o0t;zKuK~{I'
+    ')g5m2xqOvFA$nHaQG8pUEID=ZgRQ@uz@zB^?Ao#6)FogbQY_n$*bB}fldhG6<Z!iA{FT*yN*|7YO`7VroEliFUnID$!7oZNNccN%'
+    '?oO?P6Fnk!c-uoy$J)#-*LV5<0xvylP24XyO6_i6?Y2o@x3*A?ee3AWiZO5o3kJfqJ;qkp2*amN-l9O9@-'
+    '5T@8urFpUs7a9Y5Im+939_tei-NdvXbvEWY2w9U?RL{F<NgR-'
+    'HHqn99jvig)G1`JzxA9^$Ry<{JXK%;yUuX#UBN6mR@TvyR=9G&%%>)+8GAR-9xomiln8Cd-DI#V(!>j)XBC~Z;UWSqoqrlYr`i=s'
+    's-'
+    '09m<uUe|l=W0SoxtcLB1jK<=J<x51uWPW6PZc)FyN=bJjM~Z&L+68N7VO4Cp7WDzr6a>Zwd)G_%Z*+TK)6ph)9z~zi<p5ZqYM$AT'
+    'sVNXl7(D*8&+r<X^IebLMe(z5tD9G|^F(S+fz``r$>`fyh!IghW1Hd|+32Bco+Y4(~eVn&+7a#ylIBUOopk8TSjiuv{AQSi#Z={R'
+    '0rxsHD6Sy0>F@Bydl=Wn7v^xM=fhV|kzOAb<%+7AoCA$5-'
+    '$2J~1fBtB4k*nVHJA0oFfvkAp>NI9o|M8yk}Xu?R6L+l1E=fAVm>)<xW)op|_Y<`DJEl!EJh0?s^n|489xqLi>%pn5aiYo`t}O!6'
+    'W|zk1<>7xqNP&Q8Z<gD?SGY>q|NUzZa7bT7-~29gki?{0y^mN9YMw1Jqowi%WdBpv7^1g7|;-'
+    'O~{+Lf+89OAic7_dCVTt6^s@ugQf-BT7WK9$Bl*w*&Xh&N-X5g%D8HVa~P=`t~iSWrS2cpgK-{3%_S=o-'
+    'wdS<9!7iXboU=CP4SQgn>sGj2vk|Gf9>C2{m&+oju@nI)J&2Ma_0VFX2A#sJp2k4d@g&p{$TPa3vhAd&X`ISDGt%jcanyLA0x4lP'
+    'QC03}B?6aq9M9_oIRE0-'
+    'IASVop5*;hO(D?oBX4BDGS!w88ljF$GC!2R^ReXt{%>;3z?Kl3eeAf5<L;vc=PU)zSFbmgJ5h`+IPh+Ar<<vD-kPL+*Ys)Acg5w('
+    'T^C{8#^*p!euB1pQy@Xo?_#?B2*kI5B7OfX%vF;E!|3XE3}@$QsR<H0T_MaS5;*B+P`Tw#ADtKI|+;6fIK@VxtR<!2@FM4Ox{eP#'
+    'gknyOTj?v}QXPtWBk~kf-'
+    'F3{XnU~Esz<mkW=CV!w<V%!=|gp*i*`M5fhu97)`hgJrXugi5<#lqHAn*MEVY4FOe*L_(z6rW%Ey04KQ9Nbu+xmnzTU}uOV~WW*g'
+    'RvAdxd$8J`371zP20jxfR9fI*k*8En16e(%8QrdIGap@%y--'
+    'O2xD|MbXxf2QdJ%*SNqJKORv`z_XWjE~e+Ucvg8=5!XYt(v4_Va}VGDek-wk&nuBQXnRCW1&`Ob~XSkEOKCz6^whdx6Zj|B*YIGO'
+    '9MT;%ESY!zD++Uf^+yzU^QAZT8LKv(f3C9>L;iGXjzY9N6BpfPYTCdYIWcMQeo(Xv9H;kc@ZR+1E;ym02Tf0Cm5iDWBs&k$PYxAp'
+    '8LqkA2Id6`JH*d8jU8ULfOIHT?*6|`{TpOS-'
+    'Af*&+uC|uYPr}sAk4TD|IV?^+JQ}4Jw@0;?QWk0RUYWFJF`y>Y<OJ@PGqXpA~58&TNMP^@!Qdf+s#beIi{UVBd=gj-ENU``Phc&K'
+    'j3+*8-ng%B_wQCmkMCc~7K;UW4IvGdJ*F=F(YXB5A3VkWZisdx*RZ#~Wxb;f`Np4^#SezwO05c%1E)K-'
+    'VzO1GF=a@Jiy9M5V@G3GDY2g{e@v)T|ns&PADJJ(T#@zW;l)-'
+    '=mdap$X>F_A1CkV&RBoKv9dtpn}E)gf4)q?>`;eP5yP|(in<m1lbHZ6Hd&!6x7<9I1_?R78LOF*j#;srmT8{K`^Z5AQi`*e>%X!?'
+    'On(G^<<d2c4UhB0DCdCD7G$P9W1S7aX+cNz!PNZtU#j9N|6s}i_T90K*(7;f+oOo2)esTCTWF(=|b(f#y*Ge`ty#e^Av-IEM6r(8'
+    'QS%F_DYxf7n0U82UV&iKFHEk(!ry`W)c&7vKToG$&sZ<Df*pK${9nt$hFq6sY=rr48Z;KN*)IAk^N-'
+    ')Bd%dy99DaMCgR8Je=|hM1Qn7gzz9p4OV_~crL{S#M5Rj6J}FKrr6FNwbUH}|;9!7u_Dznb;Rzx2X*#t9BY%LHOjDHalf&1taDw&'
+    'RCU0_v<UEyvMyn_Kgq-Dyb9u;UcGc*X#+?MR5v$*$huKRQkLwpSi8jFa^)eUHP=I(v2`!2Zl%g3znIIdadIApjqFhKQG#NDivdz<'
+    '6-glG%ZnyNkbo_4AUA2x?sluVZp}-'
+    'DS!dRS}pNL(iN~l|}GAy{>TuG_Ejg*Lrw=h|JU(IIMx`Rp_B}ym_X|lw+5KPPp7y_S0pd~f81kILo(DMLcDL0wka{m4SW1_6%hRS'
+    '4`N`CC;l0r|uwqK{>PYf~8Wi_d?PzlMfK|zeZ(J>?QpCDJTcre<yN<A%JKdJ>opipM0O-'
+    '=|lot;wsB$gd%KLk6KL!C<`W`XKaA6oIFE=lF5tK&3z&h%@?<9_``63E9Ii?{EF;R92xnNP(z_vP!Cr5tOYW8R#7T_l-'
+    '{J`Xi&5((HDmU*PnuR88sT=;Gbb5X8cFH2CbZ>sC34{@BxLNAKwUsL;mOTaX~b;WmVs}ag~rS;l|O=MdJ1a6uk-'
+    '$jEFWpk2Rq7bB4nUQUwe?5$@@J+dXsqEoa=;WBXYdkWE^;lE+r@Op?nNP`^l?qpsqt4j)I8v%sSCqFA&*=#eS4Z>A&pJt|3^1y@z'
+    '|O!ydq!{Xk$s^#t26^$S(X)R0*HySYT{-W?Rc>oNd=5K@ipcPFT4jbSjRovv<z|hb)7k6p6>-'
+    'm0~5)mrx4EUD@=n0W3arh=)w~DFgAmB*EUrZlp02vE(ugH^nUG`0?RDMTnaL{1*aTZWwAD0AYj*2@lKAvWf&+=Od*&b(bSzy=<y6'
+    '*wWrc|ggd&{mLQb&WgY%lbca7WF%#hbtfGPp@K@(O1?vdgL4j}_lJXGg7u9PtB&ZPyl5?_lMjJ`LJ8eRv<#VMe%HD5CK#<S$X7)5'
+    'N#x=j1z&PFmijL#KigX*sVMj`Z5UNo0$!2KO5u;TS);UT2ig+NQTC0@<BN1+8;W%4p)m=}pDE-cu72x4Ql59@4j%KY7w>iR)5@N1'
+    'kSxg-}DiDD&SHzbhrCQ=H)<!)-EEC&Zt-(2TDgG%)I;zzhN=hrqDh@>2uUUSR=8)+-'
+    'tFW*@#Ddx%ak2Sqrc(0!5gV)*U%<$^yNse!p>hy`TaE5vC^D3_rtBFS@+#6<!D@QF-SwjMgLLwuvNj=~rQS1IYr!w4s+?hH{X(6B'
+    '*g>lS3{<I0;pGUJ)FgAkx?(<bhRbU0+e=Lld##!AatySe-'
+    '<M<_HtzEI0Sa~qtu4A~Iy~3ftZ0#zv9VP*A&5hoQdS7Um!;IJkAk~8V~;|Hlc-'
+    '5nDVAEJ0%^B%sxs=+@_|x}@Q98wU5*lGbVStfOx=+aP=f3_2`NFkT|1FL2H64(k-'
+    '&tHE|M<THsAd>_OkGH)rN6mbr(b#6AfeFdBK5iD_9_oCQHa*e`?^e0lJOd`*!)I$dV*vu2V4*F(7=_@&W>Zo5ge=gYun+rpGv+y3'
+    '8Y^pgPs7q*Wd(i#u@2nL@K1IPocEIVPEoEQ?HPr65LSTPoS7(RfGSWLOm`^_#fBBesLBwX}2Q0;!uA`)0+8Hynk81p?uiZ$DmMz5'
+    'VgwzwSP6(Fz`mrxcx$!<}WiSf~7mPxWTl`8i>XjnHul+Lf$fLai$*GpQst6<`OeUTLprUAKe*5mB{8NMxJ!L*De_E2rieEp%$%OM'
+    'A60f4@>Cbrq9&Zxxee0uTv62$fv4Y9_NoJ5Of#=vQeXq*}=Cf(=pxT%@?=RCy%8!_3v?K!$c7lG3U-'
+    '5QMZ{WKqt@^u?tqqHxs|@Da@t(Yqn?VQ3~-'
+    '+ZJOGqr#sHaioImE{kynpaFGB2_l&@r@PAB#>rdRx*!0UV44<+j7o!~1<imG8CePKNm0Q;?U3bd@IsjaMFZeHgK{#2{#{x3hQC$V'
+    'G)m>k1l<R;mJcAfb&`5L$|yGgidr#{OyLq$hHmiTj9Lv7R|1FUlnxRFnSQN7(7AjrG40uWL3h}Lpm-Ehf0IR9f-pq{nq{ajLY}@-'
+    'Pu4o&glVC;007BRY$)sO0{n+GAG|h2<MZH&J{md_i~({L324HS-'
+    'B|Iotujm(upvyD3qY&36{0juYGFDru4m<y`3r}UGq;qS*R&$b7Y8}1*wgBC*prVN!6VSk`f`%drb%I2_ACU$+NTNssEG$dJv{|Ds'
+    'FVW4EemD|$o9uml$f!eX;R*j&6y`_(O|N$C|E+@0+^M7-'
+    'bk#NxeXE$rHS_VD)px15{v1)HlCf*MPfT5{f9++24xHS3wH{kD}<`#(g9d?(Ok9+M(lfJn#B2RisGh}e%7zvqLQPHni3r-'
+    'O7K5O{4iyC?DwnXV~4cE3P#*k3zG6{S&h)bLez<+MVw5iLZsIc%MtQYFbp4mxtcN!hPIW%qNWhj-'
+    't`Z^Ox%fBB87G59~`3XCqnH~zmnOUbzlfIKUL^EeJs-G8`n!q@xr2GL_vVvE1g?hB;!(2Xg7ygVKrNS9vltW4-'
+    '$B+%(z4|+@!P|z;?Mn4q;1qv@`e@*SJj6qZpjW5W-@XSyo#i3m!tkoPr-Jcpd9b9}({wiYYy(sC$-B{a#u|+G_`5T&}*b9KTfh-'
+    '|GAs0gKrzzw;1Diy+2E_lalFsajTIreN0!MdTvSXY@yM<JszE-'
+    'N6Y33RN=RHQ<OlQI3$P294_2gb?|wsCwrhnP@psozZSU;yNwg5Lk#@e<rmwiZY)JE;>l+@H6uf7Q-'
+    'y76eDPV84p+2@3&FBK6~1S)xZEK7+eklk4T6GE;38?Ma0|`11d4|YzAMr6S&YfWO&T%R$znpxd^UmA~Zv^vR`Cyg(HW+jfyf_nGN'
+    'aZbpOy67y3Bs&t)c;Y#7@C2OPh08MCS|$71z2Y7cTkmj+p;R&J@dy}}IUdZ5z!<mB3x#E7V198J9sB_r&?MPlf+Ev7Kq$b}H>Daq'
+    '7@CQuTiZ{V{=XNo2X4E{5Vm<I+O4MP-zBm483jXT(`f^?=>cs5+N7IzWAKig@DmSxmnBTJo_i2?eXWGxRao@Z@1Rv=PRFf1UwX{4'
+    '4)VuD`EYRZvM6>Qp!8lwo$TIdxV?EuXWipYRp<kRExl>(0T=f)M&vw9bxR>11XkkM1s3Rpa&Bwv=Z3x8~<k3>%^S5tx-spyBrf*A'
+    'heIwi{HGnD<CC)?~(Nv4U|E-OCOs_Q@AWV7z-'
+    'YKnwBEn<+5>nqgCKIO#;moS6q68B1|;@Bl?Q;{z!;Ish^(EGe4dab7+?zT2t$$LY!a*6dH0+dkPMk`gPz^%LK-VMEwqF$Mf$LFIy'
+    '#AJ^^Qmf!i_uNC{_modVxk>{+H)=X&%&AC=^8uGRa2_P3t$lT^>gmSNiPUWk!Q(^w5>aU_k5$rg5GzoS>~a=%kiNu_mYAvu&oGb?'
+    '!9R)O8T^wn;H2On^ip?g+~PyQ?O`2V&b%%cnp=rL5EDH>?MEvg`d|P>P=Y4B7%++5r~7F=5M3ZM0B0dA!LmW(#zsdKOP$UT4efvB'
+    '067rXU}Yv*WDE%0E3FJeFSgJtd6SaFOGM-VdbN(K*e39xrI)t5if={*bE65~0=H7?wMtNhKQ_XEV})6#(tr!ieJKgd&pcgu?t}td'
+    'dAUa5DGE05OMpv#XoA$I;|Qt}CDI5_#|5N);OVo};;TS@{fU0-'
+    '7EFkQlsjcP3$(qAL=kdE@kWc2=8BX&l6se<Lr@A6=+zY4MGLP=Ic}=+H1yR#M;n)s=#<4@FA|bw#fcTxa&`KYQp6QvDzWu#@LQ^T'
+    'Mq4;psg_9cF$35H&@Q=GYNag*8bdH+F!UCf&BWd)u`I}(2nwJmg&gT%wqH)-A+77sQY^Dc2PWdMivWXgR7`slacU>k-'
+    '3e?rk8YGpoKrHmK`ZfDKvwp;OYKB@84yceC+z@~<#BP=iWb0Y9B(fGb|`vlU5WxEG90AN5+q2>D@~PE<lqfyG06$7rLlI_m*Xh)q'
+    'h{O~2XY{r)t3a%xNNB2WgzFLQJy14rJn=J<U0hJxhVwYIBQCgcM(9XRz0~vWYB7I!3s$9^fGdpnmI`?UzGC-JpYUgHx;g;^&vFDL'
+    'llE<kW^OeanPP3V8*8it!@zEGJok-s+?K+VkWs5|D+iP5*pedZbfG{vPK!VD5oW-'
+    'V}n%WN+}WHLv8{YLLlumX^{c9KFaWCMQJ$wkoiMt#m!(l`DcrkLz6pX6p^S}=@~d!$AX<PE4L!FC&77{v^wx}mnqakJ&y)JkO#aS'
+    'RkkffzI3-+!Ja;Tb~=RyQ`v9HrK%}sH79yfxei*kCy;I-'
+    'SWl$UR=U^?I~myaku^gAUe0veerp2Z%A~?d6w>3RgOwwf=A{=vL3EYHv`$R=lWrk}wAewRjh>kdAGQXW<?(ParTD;S<uiO()iS_H'
+    'JyF0%BFk&PgC2&tS#fSI%#Wyl&B}^UT|rWqdyKi3b1@l9uckm(HP(7oxHz{!<6_~UlII=*`FxA2B5d`^0Ll6307<b7D^X?`n~W(B'
+    'lSlSMZ30(eyl-14k)V^xt}1}!3CpgsYlS8#Qc$pixj9++Rb++-'
+    'W@{|H`}uaAw%}@_>S7ilT@QlkNrfA{Be&!%iV%&&@`|U9V27zAC1ps55<g02r4Oqz!v8oEk?5SN1TO`028T&hPDBII7Kx0+Xa%&D'
+    'Wu*=Y_sJ8LfYA}0t3=7kHleSVKHQluO(f%_R|#g^Gsz82w3^9VQt>~QNEBF3VkX@25ghj^ie5nDH2P6aHfRK9_E=wFw}_S+FLV=i'
+    '+zl3Vz&qRoTxP;W1_FTTna0psDg85AovWP4k8;ABv573W@a(3N{*iD4TIIf9>QMv;WW=<{4RmFH<q1o)A|>1#0N4p5kLc005je&M'
+    'Sw0zU=j?$_?K1+@QSDcy^cd@BpDiXhWPnN+wK(P~ApWCEip_hK5%fPIuSVD-'
+    'WgZZaYW$^Xd4#V3y62^SE*D=IkMOjtK}+ka$f#+0nhiA~Vzi6H15&vN(Bw+ur-'
+    'iYIu@>6ST1m==)X2WPKH!Pki-z4VDH>nevt}+)f*Mb8#R!@ykTDZ98!9p+XVlOjy%Hwv%EJR2(;4JYAS!@wx-je{dYWDULlds;hi'
+    'uT3)Zf(s78WQ1^(Y^t`%0`hji!y;qhuT9gApD;7#GMTKy}!=avtcAN)OhQpzK3x8K1QF3uS0%bo{VwfD|f9#?j44o9WZ(N}CZilV'
+    '*++4-D|CNF1cY?xS9A9BY#t;shO}|2E_WsQgl-gBTTXxgw3V6Qy$C#Mvd1SuFdrh;owDz34iEgNY0asr`kPqHI$+Vg^=ph$u`l-'
+    'mC$|>ZS#3v9YY@sgpYAa}Q|*LR^b)JW|!ytj=ed)j5v@6Qp>g#(Z5C)QJ+MKSLf>WHThB8!NJ2Yl#h^$;im^WfLk!)M#1jK{4k|T'
+    'qjA&I)U<6g_uQ)kVz636>3%mCBodECM9c?P~U@~RZ8YOPUGU6Q)1EUf*zeSI5qC0?@&b<=SkUUZIW2MKaQ7%`%X)#Lek!e(!xp~$'
+    '<Cv@BPT5-!L=lG4i1*uF5|j}zSAbvT+L2z_7qt(_|fC76*+jKy%Pwhwb48!>3F?-s1?QMjNdSMD8C>PaK?iaB%M!NWI9Y-'
+    'J|~q@+)Oo1LEL9_HM6)&PS7w2ldVNgQt)dnuvk6y)C6d2-6kc$*jh};g-'
+    'yhECnT?=VIrnBQ~WC(&ZtqTqO^07Wxk{6ZLbSsqnWQrTp}Gk0Yexymhi$Ts-|Qmi^*?``-'
+    '#vt2@Q<D^gMCF$&kW@2mZZEK!~ru45aY1IhB3rTJXny*uQgLB3D%7oaIs@(_+z4c1)nVD`ipksbrZByo);6i20#sBR2Gifdf+Ho6'
+    '4;f%8S=)m6eDoGA}F0F|HJh<LW`GmL3Zvx0dl@-b>&c=<JyUV}s$1QDS&b;-6-'
+    'jWlOi^REtIM!p~K!m1=8O2V+$>>AFcZI6_mktiC}gOIF=0lv7A^q@sva%lt}?RI(Tj8_-'
+    '$>hTy<06$bXXWa*8p)w&CgMo~GUJ%qtrt6j2^q&z_!=Ty~2>SWr*%Vp15a&35qDIF=aZ>=;=sRp+$lsPSE2O&V#FT*$HEwMzp^Va'
+    'E2`IS}^D!!|=5j<IQ5^_wokm-'
+    'B{s`t6@z`PHes3SBmfgV#IHinll<RSwL*W=eN{EEy#(N3c|Sxs$>M%9)8)^cXKlc@#Ec`oE4Q50ME+PjE$PeC@SW`f1$cU!1bR=H'
+    '^`-'
+    '&ig2zE(}sg!?Nd2Xv_BuE{F~8C*QCE~rim1~;C3P4jqN3EP8^ww8D6)I$}NTyjf~yEv6>iIRjd7$;8eNyzcAQW35BJel%xYBl=OX'
+    'wd{oJzq3Tyll>UA}-'
+    'BZEdX2^puzV@)<)1nlo2Uc4PV`7ZiOJ91pFzGjunmyzcTqc*A#HN>fuaal(KlPFNQ)1c%9l~#w7~LNBNMGjg$2wT}`Ka2%7o7c8o'
+    '|pv~^1(M(dYZ5ijSmYR${m%#%Xp(sD{i$2L%gnxgDiC=?UL`&dijRwf1avUQs&n4K`$KwDz*ub>)?Yj8IWkr<r`l7W1jy}hbeq?F'
+    'f@t_xv)POS}=cB~)U8jKC9__8W6eo9HIE%927Yv(i;QD=d{1l2W|p=@M}I&KtO3j$x@z$^x%IRh4tM+78xi&jPnKAQ4FC<d!cWl%'
+    'CqkAX)B5d~i>&YWCRM^`1T0-'
+    'TlR%gxh=IC|39ofI9#Bif$;C9}>Z#+phM0q0GS_<rm^1?YirG5C}Hz!eCN!dfqkdH))W_DjDSav>lETw+j4C#kD20zXTl3aM6jKW'
+    'EKaOvds~@}lqm2Vk5Tdj'
+    )
+)).decode("utf-8"))
+_REBALANCE_ACTIONS = _LEGACY_ACTIONS
+_PRICE_FLOOR = 1
+_DEMAND_ALPHA = 0.25
+_MARKET_PARAMS = {
+    "WHEAT": (25, 10000, 400, "sqrt", 0.8, "log", 0.2),
+    "CARROT": (35, 10000, 450, "log", 0.2, "sqrt", 0.7),
+    "TOMATO": (60, 10000, 200, "linear", 0.4, "sqrt", 0.6),
+    "STRAWBERRY": (120, 10000, 100, "sqrt", 0.7, "linear", 1.6),
+    "MELON": (250, 10000, 300, "log", 0.2, "sq", 3.6),
+    "EGG": (50, 10000, 332, "linear", 0.4, "log", 0.2),
+    "MILK": (160, 10000, 122, "sqrt", 0.6, "linear", 1.6),
+    "WOOL": (200, 10000, 105, "log", 0.2, "sq", 3.2),
+    "FERTILIZER": (100, 10000, 200, "linear", 0.4, "linear", 0.4),
+}
+_SHOP_PRODUCTS = {
+    "BAKERY": ("EGG", "WHEAT"),
+    "PIZZA_SHOP": ("MILK", "TOMATO", "WHEAT"),
+    "BRUNCH_SPOT": ("EGG", "WHEAT", "STRAWBERRY"),
+    "YARN_STORE": ("WOOL",),
+    "ICE_CREAM_SHOP": ("STRAWBERRY", "MILK", "WHEAT"),
+    "PET_CAFE": ("CARROT",),
+    "SMOOTHIE_SHOP": ("STRAWBERRY", "MILK"),
+    "FARMERS_MARKET": ("WHEAT", "CARROT", "TOMATO", "STRAWBERRY"),
+}
+_WEED_STATE = {0: {}, 1: {}}
+_WEED_REPLAY_STEPS = 8
+
+
+def _get(value, key, default=None):
+    if isinstance(value, dict):
+        return value.get(key, default)
+    getter = getattr(value, "get", None)
+    if callable(getter):
+        return getter(key, default)
+    return getattr(value, key, default)
+
+
+def _regime(configuration):
+    interval = int(_get(configuration, "townCenterSellInterval", 12) or 12)
+    return "rebalance" if interval >= 24 else "legacy"
+
+
+def _copy_action(action):
+    action = copy.deepcopy(action or {})
+    return {
+        "farmer": list(action.get("farmer") or ["PASS"]),
+        "hands": [list(order or ["PASS"]) for order in (action.get("hands") or [])],
+        "market": [list(order) for order in (action.get("market") or [])],
+    }
+
+
+def _seat(obs):
+    return 1 if int(_get(obs, "player", 0) or 0) == 1 else 0
+
+
+def _farm(obs, seat):
+    farms = list(_get(obs, "farms", []) or [])
+    return farms[seat] if seat < len(farms) else {}
+
+
+def _align_hands(action, obs):
+    action = _copy_action(action)
+    expected = len(_get(_farm(obs, _seat(obs)), "hands", []) or [])
+    hands = list(action.get("hands") or [])
+    if len(hands) < expected:
+        hands.extend([["PASS"] for _ in range(expected - len(hands))])
+    action["hands"] = [list(order or ["PASS"]) for order in hands[:expected]]
+    return action
+
+
+def _tile_at(farm, position):
+    try:
+        x, y = int(position[0]), int(position[1])
+        return (_get(farm, "tiles", []) or [])[y][x]
+    except (IndexError, TypeError, ValueError):
+        return "LOCKED"
+
+
+def _trace_actor_action(actions, step, actor):
+    trace = actions[min(max(int(step), 0), len(actions) - 1)] or {}
+    if actor == "farmer":
+        return list(trace.get("farmer") or ["PASS"])
+    hands = trace.get("hands", []) or []
+    return list(hands[actor] if actor < len(hands) else ["PASS"])
+
+
+def _weed_repair_action(obs, action, actions, step):
+    action = _align_hands(action, obs)
+    seat = _seat(obs)
+    game = _WEED_STATE[seat]
+    if step == 0 or step < game.get("last_step", -1):
+        game = {"last_step": step, "active": {}}
+        _WEED_STATE[seat] = game
+    game["last_step"] = step
+    farm = _farm(obs, seat)
+    positions = [_get(farm, "farmer"), *list(_get(farm, "hands", []) or [])]
+    unit_actions = [action.get("farmer", ["PASS"]), *list(action.get("hands") or [])]
+    active = game["active"]
+
+    for actor, transaction in list(active.items()):
+        index = 0 if actor == "farmer" else int(actor) + 1
+        if index >= len(unit_actions):
+            active.pop(actor, None)
+            continue
+        age = step - transaction["start"]
+        if age == 1:
+            unit_actions[index] = list(transaction["intended"])
+        elif 2 <= age <= 1 + _WEED_REPLAY_STEPS:
+            unit_actions[index] = _trace_actor_action(actions, step - 1, actor)
+        else:
+            active.pop(actor, None)
+
+    for index, (position, intended) in enumerate(zip(positions, unit_actions)):
+        actor = "farmer" if index == 0 else index - 1
+        if actor in active or not isinstance(intended, list) or not intended:
+            continue
+        if intended[0] not in ("BUILD_PASTURE", "PLANT"):
+            continue
+        tile = _tile_at(farm, position)
+        if not isinstance(tile, dict) or tile.get("kind") != "WEED":
+            continue
+        active[actor] = {"start": step, "intended": list(intended)}
+        unit_actions[index] = ["DIG"]
+
+    action["farmer"] = unit_actions[0] if unit_actions else ["PASS"]
+    action["hands"] = unit_actions[1:]
+    return _align_hands(action, obs)
+
+
+def _shape(name, value):
+    value = max(0.0, float(value))
+    if name == "linear":
+        return value
+    if name == "sq":
+        return value * value
+    if name == "sqrt":
+        return math.sqrt(value)
+    if name == "log":
+        return math.log1p(value)
+    if name == "log10":
+        return math.log10(1.0 + value)
+    raise ValueError(name)
+
+
+def _market_price(item, inventory):
+    base, equilibrium, scale, below_func, below_target, above_func, above_target = (
+        _MARKET_PARAMS[item]
+    )
+    if inventory < equilibrium:
+        amplitude = below_target * base / _shape(below_func, scale)
+        price = base + amplitude * _shape(below_func, equilibrium - inventory)
+    else:
+        amplitude = above_target * base / _shape(above_func, scale)
+        price = base - amplitude * _shape(above_func, inventory - equilibrium)
+    return max(_PRICE_FLOOR, int(round(price)))
+
+
+def _is_sell(order):
+    return (
+        isinstance(order, (list, tuple))
+        and len(order) >= 3
+        and order[0] == "SELL"
+        and order[1] in _MARKET_PARAMS
+    )
+
+
+def _impact_score(obs, order):
+    if not _is_sell(order):
+        return float("-inf")
+    item = str(order[1])
+    try:
+        quantity = max(0, int(order[2]))
+    except (TypeError, ValueError):
+        return 0.0
+    market = _get(obs, "market", {}) or {}
+    inventory = _get(market, "inventory", {}) or {}
+    prices = _get(market, "prices", {}) or {}
+    current_inventory = int(_get(inventory, item, 10000) or 0)
+    current_quote = float(
+        _get(prices, item, _market_price(item, current_inventory)) or 0
+    )
+    later_quote = float(_market_price(item, current_inventory + quantity))
+    return float(quantity) * max(0.0, current_quote - later_quote)
+
+
+def _demand_per_day(obs, configuration, item):
+    town = _get(obs, "town", {}) or {}
+    shops = list(_get(town, "unlocked_shops", []) or [])
+    turns_per_day = int(_get(configuration, "turnsPerDay", 24) or 24)
+    shop_interval = max(
+        1, int(_get(configuration, "townShopSellInterval", 4) or 4)
+    )
+    demand = 0.0
+    for shop in shops:
+        products = _SHOP_PRODUCTS.get(shop, ())
+        if item in products:
+            demand += (turns_per_day / shop_interval) * (
+                2 if len(products) == 1 else 1
+            )
+    regime = _regime(configuration)
+    if item != "FERTILIZER":
+        center_default = 24 if regime == "rebalance" else 12
+        center_interval = max(
+            1,
+            int(
+                _get(configuration, "townCenterSellInterval", center_default)
+                or center_default
+            ),
+        )
+        day = int(_get(obs, "day", int(_get(obs, "step", 0) or 0) // 24) or 0)
+        multiplier = (
+            1
+            if regime == "rebalance"
+            else (4 if day >= 20 else 2 if day >= 10 else 1)
+        )
+        demand += (turns_per_day / center_interval) * multiplier
+    return demand
+
+
+def _order_score(obs, configuration, order):
+    score = _impact_score(obs, order)
+    if _regime(configuration) != "rebalance" or score <= 0 or not _is_sell(order):
+        return score
+    item = str(order[1])
+    quantity = max(0, int(order[2]))
+    market = _get(obs, "market", {}) or {}
+    inventory = _get(market, "inventory", {}) or {}
+    current_inventory = int(_get(inventory, item, 10000) or 0)
+    demand = max(0.25, _demand_per_day(obs, configuration, item))
+    excess = max(0.0, current_inventory + quantity - 10000)
+    urgency = min(1.0, (excess / demand) / 10.0)
+    return score * (1.0 + _DEMAND_ALPHA * urgency)
+
+
+def _rank_sell_slots(obs, action, configuration):
+    action = _copy_action(action)
+    market = list(action.get("market") or [])
+    rows = [
+        (_order_score(obs, configuration, order), -index, list(order))
+        for index, order in enumerate(market)
+        if _is_sell(order)
+    ]
+    if len(rows) < 2:
+        return action
+    rows.sort(reverse=True)
+    ranked = iter(row[2] for row in rows)
+    action["market"] = [next(ranked) if _is_sell(order) else order for order in market]
+    return action
+
+
+def agent(obs, configuration=None):
+    try:
+        actions = (
+            _REBALANCE_ACTIONS
+            if _regime(configuration) == "rebalance"
+            else _LEGACY_ACTIONS
+        )
+        step = min(max(0, int(_get(obs, "step", 0) or 0)), len(actions) - 1)
+        action = _weed_repair_action(
+            obs, _copy_action(actions[step]), actions, step
+        )
+        return _align_hands(_rank_sell_slots(obs, action, configuration), obs)
+    except Exception:
+        farm = _farm(obs, _seat(obs))
+        return {
+            "farmer": ["PASS"],
+            "hands": [["PASS"] for _ in (_get(farm, "hands", []) or [])],
+            "market": [],
+        }
+
+
+def _kaggle_submission_entrypoint(obs, configuration=None):
+    return agent(obs, configuration)
+
+
+7. Limits and next test
+Frozen replay opponents do not adapt. Publishing the exact route can compress this edge again, and identical deterministic copies cannot be beaten systematically from both seats. The strict-future sample is 16 games, not a final guarantee. The remaining weakness is the sheep-first family.
+
+The next useful experiment is an executable, paired-seat sheep-first panel and direct incremental action value. It is not a larger generic planner and not a classifier trained merely to recognise copies.
