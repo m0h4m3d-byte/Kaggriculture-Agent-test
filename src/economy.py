@@ -1,122 +1,309 @@
 """
-economy.py - Economic calculation engine for the Kaggriculture agent.
+economy.py - Economic engine for the Kaggriculture agent.
+Contains the market order logic ported verbatim from main.py (v11 monolith).
+
+Parity guarantee: tests/test_market_parity.py replays the monolith agent and
+asserts this engine produces IDENTICAL market orders at every step. Any
+change to the numbers below must be reflected there or the test fails.
 """
 
-from typing import Dict, Optional
-from src.gamestate import GameState
-from src.constants import (
-    WHEAT, CARROT, TOMATO, STRAWBERRY, MELON,
-    CROP_CONFIG, FERTILIZER
-)
+from typing import Dict, List
+
+# ============================================================
+# Economy tunables (ported verbatim from src/main.py v11)
+# ============================================================
+PLAN = {"COW": 6, "SHEEP": 12, "GOOSE": 0, "MELON": 12, "STRAWBERRY": 45, "WHEAT": 140}
+FEED_RESERVE = 4
+FERT_RESERVE = 0
+HIRE_TARGET = 12
+HIRE_RAMP = 3
+RESERVE = 15
+
+ANIMALS = {
+    "COW": {"cost": 400, "struct": "PASTURE", "product": "MILK"},
+    "SHEEP": {"cost": 500, "struct": "PASTURE", "product": "WOOL"},
+    "GOOSE": {"cost": 300, "struct": "COOP", "product": "EGG"},
+}
+
+# Seed cost per crop (matches src/constants.CROP_CONFIG[..]["seed_cost"]).
+SEED_COST = {"WHEAT": 10, "CARROT": 20, "TOMATO": 50, "STRAWBERRY": 100, "MELON": 80}
+
+# Base (reference) sale price per product.
+BASE = {"WHEAT": 25, "CARROT": 35, "TOMATO": 60, "STRAWBERRY": 120, "MELON": 250,
+        "EGG": 50, "MILK": 160, "WOOL": 200, "FERTILIZER": 100}
+
+LAND_COSTS = [1000, 2000, 4000]
+LAND_DAYS = [6, 9, 12]
+
+
+def _fib(n: int) -> int:
+    """Fibonacci with _fib(0)=1, _fib(1)=1, _fib(2)=2..."""
+    a, b = 1, 1
+    for _ in range(n):
+        a, b = b, a + b
+    return a
+
+
+class MarketEngine:
+    """
+    Builds the market orders (sell / hire / land / feed / seeds / animals).
+
+    Ported verbatim from Agent._market_orders + Agent._sell in src/main.py (v11).
+    Accepts the same raw observation slices the monolith passes around,
+    so the port is a line-for-line move with no number changes.
+
+    State kept here mirrors the monolith's Agent attributes:
+        ordered_today: per-day BUY dedupe (reset on day change / new game)
+        sold_today:    per-day SELL dedupe (reset on day change / new game)
+        animals_ordered: cumulative animal purchases (reset only per game)
+    """
+
+    def __init__(self):
+        self.reset()
+
+    def reset(self):
+        self.day = -1
+        self.ordered_today = {}
+        self.sold_today = {}
+        self.animals_ordered = {"COW": 0, "SHEEP": 0, "GOOSE": 0}
+
+    def _on_day(self, day: int):
+        """Roll over day-trackers; a fresh game looks like a day reset."""
+        if day == self.day:
+            return
+        if day == 0 or day < self.day:
+            self.reset()
+            self.day = 0
+        else:
+            self.day = day
+            self.ordered_today = {}
+            self.sold_today = {}
+
+    @staticmethod
+    def _animal_counts(me):
+        animal_tiles = []
+        for row in me["tiles"]:
+            for t in row:
+                if isinstance(t, dict) and "animal" in t:
+                    animal_tiles.append(t)
+        cows = sum(1 for t in animal_tiles if t["animal"] == "COW")
+        sheep = sum(1 for t in animal_tiles if t["animal"] == "SHEEP")
+        geese = sum(1 for t in animal_tiles if t["animal"] == "GOOSE")
+        return len(animal_tiles), cows, sheep, geese
+
+    @staticmethod
+    def _unplaced_animal(invs, shed, animal):
+        total = shed.get(animal, 0)
+        for inv in invs:
+            total += inv.get(animal, 0)
+        return total
+
+    def build_orders(self, day: int, hour: int, me, shed, seeds, prices, money, invs) -> List[list]:
+        """Return the market orders list. Mirrors Agent._market_orders exactly."""
+        self._on_day(day)
+        orders = []
+        pending = 0
+        animals_now, cows, sheep, geese = self._animal_counts(me)
+
+        def can(cost):
+            return money - pending - cost >= RESERVE
+
+        def buy(key, cap, cost, order, floor=RESERVE, units=1):
+            nonlocal pending
+            if self.ordered_today.get(key, 0) + units > cap:
+                return False
+            if money - pending - cost < floor:
+                return False
+            if len(orders) >= 10:
+                return False
+            self.ordered_today[key] = self.ordered_today.get(key, 0) + units
+            orders.append(order)
+            pending += cost
+            return True
+
+        self._sell(orders, shed, prices, day, animals_now)
+
+        if day < 30:
+            hired = me.get("hires_today", 0)
+            target = min(HIRE_TARGET, HIRE_RAMP + day)
+            if hired < target:
+                # Pace hiring across the day (a few per turn) so the 10-order
+                # market cap is not exhausted on the first hour.
+                step = min(2, 10 - len(orders), 24 - hour)
+                planned = 0
+                while hired + planned < target and planned < step:
+                    cost = _fib(hired + planned)
+                    if money - pending - cost < 5:
+                        break
+                    orders.append(["HIRE"])
+                    pending += cost
+                    planned += 1
+
+        # Land is the highest-ROI investment; finance it before feed/seeds.
+        unlocked = len(me.get("unlocked_quadrants", []))
+        if 0 < unlocked < len(LAND_COSTS) + 1 and day >= LAND_DAYS[unlocked - 1]:
+            buy("land", 1, LAND_COSTS[unlocked - 1], ["BUY_LAND"])
+
+        wheat_price = prices.get("WHEAT", 25)
+        need_reserve = 4 if wheat_price <= 35 else 0
+        feed_need = animals_now + need_reserve
+        if shed.get("WHEAT", 0) < feed_need and wheat_price <= 70:
+            q = min(feed_need - shed.get("WHEAT", 0), 6)
+            if q > 0 and q * wheat_price <= money - pending:
+                feed_cap = 4 if animals_now <= 2 else 2 if animals_now < 8 else 3
+                buy("feed", feed_cap, q * wheat_price, ["BUY_PRODUCT", "WHEAT", q], floor=0)
+
+        seed_plan = {"WHEAT": (PLAN["WHEAT"], 28, 8, 0), "MELON": (PLAN["MELON"], 13, 12 if day == 0 else 6, 0),
+                     "STRAWBERRY": (PLAN["STRAWBERRY"], 22, 10, 3)}
+        for crop, (target, last_day, cap, start_day) in seed_plan.items():
+            if day > last_day or day < start_day:
+                continue
+            have = seeds.get(crop, 0)
+            if have < target:
+                q = min(target - have, cap)
+                if q > 0:
+                    buy("seed_" + crop, cap, q * SEED_COST[crop], ["BUY_SEED", crop, q], units=q, floor=0)
+
+        if day <= 24:
+            day0_n = {"SHEEP": 2, "COW": 2}
+            for animal, target in (("SHEEP", PLAN["SHEEP"]), ("COW", PLAN["COW"])):
+                have = (cows if animal == "COW" else sheep if animal == "SHEEP" else geese) \
+                    + self._unplaced_animal(invs, shed, animal)
+                missing = target - have
+                if missing <= 0:
+                    continue
+                n = min(missing, day0_n.get(animal, 1) if day == 0 else 1)
+                if self._unplaced_animal(invs, shed, animal) >= 10:
+                    n = 0
+                cost = ANIMALS[animal]["cost"]
+                if n > 0 and buy("animal_" + animal, n, n * cost, ["BUY_ANIMAL", animal, n], units=n, floor=0):
+                    self.animals_ordered[animal] = self.animals_ordered.get(animal, 0) + n
+
+        return orders
+
+    def _sell(self, orders, shed, prices, day, animals_now):
+        sold = self.sold_today
+
+        def sell_capped(item, amount, cap):
+            amount = min(amount, cap - sold.get(item, 0))
+            if amount > 0 and len(orders) < 10:
+                sold[item] = sold.get(item, 0) + amount
+                orders.append(["SELL", item, amount])
+
+        for p in ("MILK", "WOOL", "EGG"):
+            if shed.get(p, 0) > 0:
+                sell_capped(p, shed[p], 80)
+
+        fert = shed.get("FERTILIZER", 0)
+        if fert > 2 and prices.get("FERTILIZER", 100) >= 40:
+            sell_capped("FERTILIZER", fert - 2, 80)
+
+        melon = shed.get("MELON", 0)
+        if melon > 0 and (prices.get("MELON", 250) >= 30 or day >= 12):
+            sell_capped("MELON", melon, 80)
+
+        strawberry = shed.get("STRAWBERRY", 0)
+        if strawberry > 0 and (prices.get("STRAWBERRY", 120) >= 30 or day >= 14):
+            sell_capped("STRAWBERRY", strawberry, 80)
+
+        wheat = shed.get("WHEAT", 0)
+        sell_wheat_min = animals_now + FEED_RESERVE
+        if wheat > sell_wheat_min and prices.get("WHEAT", 25) >= 25:
+            sell_capped("WHEAT", wheat - sell_wheat_min, 150)
+
+        for p in ("CARROT", "TOMATO"):
+            if shed.get(p, 0) > 0:
+                sell_capped(p, shed[p], 40)
+
+        if day >= 27:
+            for p, q in list(shed.items()):
+                if p not in ("COW", "SHEEP", "GOOSE") and q > 0:
+                    sell_capped(p, q, 999)
 
 
 class EconomyEngine:
     """
-    Calculates economic values for all possible actions.
+    Legacy heuristic value estimates (kept for the planner migration).
+    These are NOT used by MarketEngine and will be wired or removed
+    when the planner port lands.
     """
-    
+
     def __init__(self):
         self.day = 0
         self.hour = 0
         self.money = 3000
         self.season_days = 30
         self.turns_per_day = 24
-    
-    def update_state(self, state: GameState):
-        """Update internal state from GameState."""
+
+    def update_state(self, state):
         self.day = state.day
         self.hour = state.hour
         self.money = state.money
-    
+
     def get_remaining_days(self) -> int:
-        """Calculate remaining days in the episode."""
         return self.season_days - self.day
-    
+
     def get_remaining_turns(self) -> int:
-        """Calculate remaining turns in the episode."""
         remaining_hours = self.turns_per_day - self.hour
         remaining_days = self.season_days - self.day - 1
         return remaining_days * self.turns_per_day + remaining_hours
-    
-    def crop_profit_estimate(self, crop: str, state: GameState) -> float:
-        """Estimate the profit from planting a specific crop now."""
+
+    def crop_profit_estimate(self, crop: str, state) -> float:
+        from src.constants import CROP_CONFIG
+
         config = CROP_CONFIG.get(crop)
         if not config:
             return -9999
-        
         remaining_days = self.get_remaining_days()
         growth_time = config.get("first_yield_day", 10)
-        
         if remaining_days < growth_time:
             return -9999
-        
         seed_cost = config.get("seed_cost", 10)
         price = state.prices.get(crop, config.get("base_price", 25))
         max_yield = config.get("max_yield", 4)
-        
         expected_revenue = max_yield * price
         profit = expected_revenue - seed_cost
-        
         return profit
-    
-    def harvest_value(self, tile, state: GameState) -> float:
-        """Calculate the value of harvesting a plant immediately."""
+
+    def harvest_value(self, tile, state) -> float:
         if not tile.yield_units:
             return 0
-        
         crop = tile.crop
         price = state.prices.get(crop, 25)
         return tile.yield_units * price
-    
-    def fertilizer_value(self, state: GameState) -> float:
-        """
-        Calculate the expected value of using fertilizer.
-        Returns positive if worth it, negative if not.
-        """
+
+    def fertilizer_value(self, state) -> float:
         remaining_days = self.get_remaining_days()
-        
         if remaining_days < 8:
             return -100
-        
         if state.money < 200:
             return -50
-        
-        # Check if we have young plants
         for _, _, tile in state.iter_plants():
             if tile.is_plant:
                 age = state.day - tile.planted_day
                 if age <= 2 and tile.crop in ["CARROT", "WHEAT"]:
                     return 60
-        
         return -20
-    
-    def land_value(self, state: GameState) -> float:
-        """Calculate the expected value of buying more land."""
+
+    def land_value(self, state) -> float:
         unlocked = len(state.unlocked_quadrants)
         if unlocked >= 4:
             return -9999
-        
         remaining_days = self.get_remaining_days()
         if remaining_days < 10:
             return -9999
-        
-        costs = [1000, 2000, 4000]
-        cost = costs[unlocked] if unlocked < len(costs) else 4000
-        
+        cost = LAND_COSTS[unlocked] if unlocked < len(LAND_COSTS) else 4000
         return 2000 - cost
-    
-    def worker_value(self, state: GameState) -> float:
-        """Calculate the expected value of hiring a worker."""
+
+    def worker_value(self, state) -> float:
         remaining_days = self.get_remaining_days()
-        
         if remaining_days < 5:
             return -9999
-        
         if state.get_plant_count() < 3:
             return -100
-        
         return 200
 
 
-# Global instance
+# Global instances
 economy = EconomyEngine()
+market = MarketEngine()
