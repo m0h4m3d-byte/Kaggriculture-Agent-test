@@ -13,6 +13,13 @@ from typing import Dict, List
 # Economy tunables (ported verbatim from src/main.py v11)
 # ============================================================
 PLAN = {"COW": 6, "SHEEP": 12, "GOOSE": 0, "MELON": 12, "STRAWBERRY": 45, "WHEAT": 140}
+# Phase 6.2 verdict: CARROT burst (days 0..5, PLAN 12) was benchmarked and
+# REVERTED. The seed loop re-buys whenever seeds < target, and carrot's 3-day
+# cycle made that recycle 3x faster than melon's - 92 plantings against a 12
+# seed budget. The field locked into melon/carrot (land buys starved while
+# money floated ~$0 until day 12), strawberry plantings fell 183 -> 102 and
+# shed clogging blocked deposits (day-15 cash $7,340 -> $994). Avg collapsed
+# $81,607 -> $70,053. Carrot flavor stays OUT: v11 wheat/melon/strawberry.
 FEED_RESERVE = 4
 FERT_RESERVE = 0
 # Phase 5 verdict: strict just-in-time pastures (build ONLY for unplaced
@@ -30,11 +37,12 @@ PASTURE_BUFFER = 2
 # (vs v11's $71k). Worker specialization (planner) stays; hiring is v11.
 HIRE_TARGET = 12  # v11 baseline
 HIRE_RAMP = 3
-# Phase 6.1 verdict: surge to 14 on days 18..22 was benchmarked and REVERTED
-# - hire cost +$3.1k against +$2.8k of score (avg $78,808 vs $81,607,
-# median $79.3k vs $83.3k, worst $39.7k vs $47.2k). Peak plants rose to
-# 61.2 but the tail-day hands never paid back. Keep v11's 12. Interesting
-# follow-up: a single extra hand (13) on the same window costs $144/day x5.
+# Phase 6/6.1/6.2 verdicts (all benchmarked and REVERTED to v11's 12):
+#   - flat 14     : hire cost doubled ($7.8k -> $19.5k), avg $74,000
+#   - surge 14 d18-22: cost +$3.1k for score -$2.8k, avg $78,808
+#   - surge 13 d18-22: bundled with CARROT 6.2 - reverted together after
+#     the carrot crash ($70,053); the 13-hand surge itself was never
+#     measured alone and remains an open experiment.
 RESERVE = 15
 
 # ============================================================

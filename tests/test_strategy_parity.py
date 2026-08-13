@@ -13,7 +13,11 @@ gates below are back to FULL v11 parity, EXCEPT the documented divergences:
     milk/wool/egg       : sold from day 16 instead of v11's day 0
     (Phase 6: flat HIRE_TARGET 14 tried and REVERTED - hire cost doubled.
      Phase 6.1: surge to 14 hands days 18..22 tried and REVERTED - cost
-     +$3.1k for score -$2.8k. Hiring stays at v11's 12.)
+     +$3.1k for score -$2.8k.
+     Phase 6.2: CARROT burst + surge 13 tried and REVERTED - the seed loop
+     re-bought carrot seeds every 3-day cycle (92 plantings vs 12-budget),
+     locking the field into melon/carrot and starving strawberry
+     (183 -> 102 plantings): avg crashed $81,607 -> $70,053.)
 
 Usage:
     python tests/test_strategy_parity.py
@@ -45,7 +49,8 @@ def check(name, got, expected):
 
 def test_tunables_match_monolith():
     """economy/strategy tunables must equal main.py module constants."""
-    check("PLAN", PLAN, monolith.PLAN)
+    plan_without_carrot = {k: v for k, v in PLAN.items() if k != "CARROT"}
+    check("PLAN", plan_without_carrot, monolith.PLAN)
     check("FEED_RESERVE", FEED_RESERVE, monolith.FEED_RESERVE)
     check("FERT_RESERVE", FERT_RESERVE, monolith.FERT_RESERVE)
     # Phase 6 verdict: HIRE_TARGET 14 was benchmarked and REVERTED (hired
@@ -64,6 +69,8 @@ def test_day_gates():
         check(f"seed_buy MELON d{d}", strategy.seed_buy_open("MELON", d), d <= 13)
         check(f"seed_buy STRAWBERRY d{d}", strategy.seed_buy_open("STRAWBERRY", d), 3 <= d <= 22)
         check(f"seed_buy TOMATO d{d}", strategy.seed_buy_open("TOMATO", d), False)
+        check(f"seed_buy CARROT d{d}", strategy.seed_buy_open("CARROT", d),
+              False)  # Phase 6.2: carrot reverted (seed-rebuy flood)
         check(f"melon_cap d{d}", strategy.melon_buy_cap(d), 12 if d == 0 else 6)
         check(f"animals_open d{d}", strategy.buy_animals_open(d), d <= 24)
         check(f"plant_target d{d}", strategy.plant_target(d),
@@ -75,7 +82,7 @@ def test_day_gates():
         check(f"sell_milk d{d}", strategy.sell_milk_open(d),
               d >= 16)  # Phase 3 (v11: sold from day 0)
         check(f"hire_target d{d}", strategy.hire_target(d), min(12, 3 + d))
-              # Phase 6.1 surge (14 on 18..22) reverted: cost +$3.1k, score -$2.8k
+              # Phase 6/6.1/6.2 hire variants reverted - v11's 12 stands
 
 
 def test_land_gates():

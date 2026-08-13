@@ -85,7 +85,7 @@ class Strategy:
             return d <= MELON_LAST_DAY
         if crop == "STRAWBERRY":
             return STRAWBERRY_START_DAY <= d <= STRAWBERRY_LAST_DAY
-        return False
+        return False  # CARROT (Phase 6.2) reverted: seed-rebuy flood crashed
 
     def melon_buy_cap(self, day=None) -> int:
         """main.py:156 12 if day == 0 else 6."""
@@ -121,8 +121,7 @@ class Strategy:
     def hire_target(self, day=None) -> int:
         """main.py:126 min(HIRE_TARGET, HIRE_RAMP + day). v11 kept: the game
         resets hired hands to zero every day, so the daily ramp is required.
-        (Phase 6.1 surge-window 14 was benchmarked and reverted: +$3.1k
-        hire cost for -$2.8k score.)"""
+        (Phase 6/6.1/6.2 hire experiments all benchmarked and reverted.)"""
         return min(HIRE_TARGET, HIRE_RAMP + self._d(day))
 
     def land_due(self, unlocked: int, day=None) -> bool:
