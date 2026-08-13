@@ -46,6 +46,10 @@ benchmark_*.csv
 replays/*.json
 *.jsonl
 
+# Kaggle submission archives (built before upload, never committed)
+submissions/*.zip
+*.zip
+
 # Benchmark outputs (tests/ writes to repo root)
 tests/benchmark_*
 tests/detailed_*
