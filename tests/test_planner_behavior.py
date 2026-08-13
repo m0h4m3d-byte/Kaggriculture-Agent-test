@@ -16,6 +16,14 @@ These tests pin the restored v11 deterministic rules:
     (weed removal is a side effect of planting; DIG stays prio 3)
   * plant jobs            -> capped at the day's plant target (75)
 
+Phase 3/4 additions pinned here (benchmark-gated, see src/planner.py):
+  * maturity tracker      : no planting whose first yield lands after day 29
+  * pasture build cap     : animals_ordered + PASTURE_BUFFER (2) - the v11
+    cap never incremented while emitting, so all 28 pasture positions were
+    built, burning ~10 tiles of permanent crop capacity
+  * center-outward emission was tried in Phase 4 and REVERTED (melons
+    flooded the field, peak plants 59.0 -> 53.8); row-major stays
+
 Usage:
     python tests/test_planner_behavior.py
 """
@@ -127,20 +135,21 @@ def test_dig_then_plant_same_tile():
     PLANT job - the sequence of a unit digging then planting in place."""
     p = planner_on(day=5)
     tiles = [[None for _ in range(10)] for _ in range(10)]
-    tiles[0][0] = {"kind": "WEED"}
+    # inside the 75-tile plant emission window (row-major)
+    tiles[6][6] = {"kind": "WEED"}
     animals = {"COW": 0, "SHEEP": 0, "GOOSE": 0}
 
     # 1) the weed tile has a DIG job
     jobs = p.collect_jobs(5, tiles, {}, {"WHEAT": 100}, [{}], animals)
     digs = [(j[0], j[1], j[2]) for j in jobs if j[1] == "DIG"]
-    check("weed tile has DIG job (prio 3)", digs, [((0, 0), "DIG", 3)])
+    check("weed tile has DIG job (prio 3)", digs, [((6, 6), "DIG", 3)])
 
     # 2) after the dig, the same tile is planted in place
-    tiles[0][0] = None
+    tiles[6][6] = None
     jobs = p.collect_jobs(5, tiles, {}, {"WHEAT": 100}, [{}], animals)
     plants_at_weed = [(j[0], j[1]) for j in jobs
-                      if j[1] == "PLANT" and j[0] == (0, 0)]
-    check("dug weed tile replanted (0,0)", plants_at_weed, [((0, 0), "PLANT")])
+                      if j[1] == "PLANT" and j[0] == (6, 6)]
+    check("dug weed tile replanted (6,6)", plants_at_weed, [((6, 6), "PLANT")])
 
 
 # ---------------- structural smoke ----------------
@@ -191,6 +200,29 @@ def test_plant_jobs_respect_plant_target():
     check("plant jobs <= 75 target", len(plants) <= 75, True)
 
 
+def test_pasture_build_capped_by_ordered_plus_buffer():
+    """Phase 4 pasture reduction: build jobs are capped at animals_ordered +
+    PASTURE_BUFFER (2), not v11's +4 - early games must not waste 4 tiles on
+    empty pastures while the field is still sparse."""
+    from src.economy import PASTURE_BUFFER
+    p = planner_on(day=0)
+    tiles = [[None for _ in range(10)] for _ in range(10)]
+    jobs = p.collect_jobs(0, tiles, {}, {"WHEAT": 100}, [{}],
+                          {"COW": 0, "SHEEP": 0, "GOOSE": 0})
+    builds = [j for j in jobs if j[1] == "BUILD_PASTURE"]
+    check("no animals ordered -> builds == PASTURE_BUFFER",
+          len(builds), PASTURE_BUFFER)
+    jobs = p.collect_jobs(0, tiles, {}, {"WHEAT": 100}, [{}],
+                          {"COW": 3, "SHEEP": 2, "GOOSE": 0})
+    builds = [j for j in jobs if j[1] == "BUILD_PASTURE"]
+    check("5 animals ordered -> builds == 5 + PASTURE_BUFFER",
+          len(builds), 5 + PASTURE_BUFFER)
+    jobs = p.collect_jobs(0, tiles, {}, {"WHEAT": 100}, [{}],
+                          {"COW": 6, "SHEEP": 12, "GOOSE": 0})
+    builds = [j for j in jobs if j[1] == "BUILD_PASTURE"]
+    check("plan cap 18 animals -> builds == 18", len(builds), 18)
+
+
 def test_dig_priority_v11_parity():
     """DIG stays at v11's prio 3 (weed-war experiments reverted)."""
     p = planner_on(day=10)
@@ -214,6 +246,7 @@ def main():
     test_plant_jobs_respect_plant_target()
     test_dig_priority_v11_parity()
     test_maturity_tracker_gates_late_planting()
+    test_pasture_build_capped_by_ordered_plus_buffer()
 
     if FAILURES:
         print(f"FAIL: {len(FAILURES)} mismatches")
