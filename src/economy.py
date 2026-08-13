@@ -50,8 +50,17 @@ HIRE_RAMP = 3
 RESERVE = 15
 
 # ============================================================
-# Phase 3: storage / sales optimization (measured on real games)
+# Phase 6.5 verdict: hold-wheat / later-strawberry REVERTED
 # ============================================================
+# Probe showed wheat $25->$49 and strawberry $120->$307 rising all season,
+# but the 83-game run collapsed: avg $70,824 vs $81,607. Deferring ALL
+# wheat sales until price >= 42 starved the mid-game cashflow (day-15 cash
+# $3,051 vs $7,340) - the expansion ramp (strawberry seeds $100, land,
+# animals) stalled: strawberry plantings 183 -> 121, peak animals 13.1 ->
+# 11.1, feed purchases 295 vs ~80. Lesson: sell-timing must NEVER gate the
+# early cash flow; only the SURPLUS after expenses can be held. Any retry
+# needs a day>=12-ish floor so expansion capital keeps flowing.
+SHED_CAPACITY = 100
 # Market prices RISE as the season drains the shared market inventory
 # (strawberry 128->256, milk 143->204, wool 206->246 over a game), so
 # holding premium products until SELL_HOLD_DAY captures +30-40% vs v11's

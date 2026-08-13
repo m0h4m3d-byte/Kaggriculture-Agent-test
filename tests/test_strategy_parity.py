@@ -11,6 +11,9 @@ NOTE: after all Phase 1/2 experiments were benchmarked and reverted, the
 gates below are back to FULL v11 parity, EXCEPT the documented divergences:
     strawberry sell day : 20 instead of v11's 14 (hold for rising prices)
     milk/wool/egg       : sold from day 16 instead of v11's day 0
+    (Phase 6.5 sell-timing bundle - wheat hold + strawberry 22 - was
+     benchmarked and REVERTED: deferring wheat sales starved mid-game
+     cashflow, avg $70,824 vs $81,607; gates are back at Phase 3 values)
     (Phase 6: flat HIRE_TARGET 14 tried and REVERTED - hire cost doubled.
      Phase 6.1: surge to 14 hands days 18..22 tried and REVERTED - cost
      +$3.1k for score -$2.8k.

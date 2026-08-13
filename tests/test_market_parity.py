@@ -32,7 +32,9 @@ class Phase3Agent(monolith.Agent):
     """Frozen v11 monolith + Phase-3 _sell. Mirrors MarketEngine._sell:
     milk/wool/egg sold from SELL_HOLD_DAY (16), strawberry from day 20,
     and a force-dump of all sellable items once inventory reaches 80% of
-    shed capacity (overflow at end-of-day is discarded)."""
+    shed capacity (overflow at end-of-day is discarded).
+    (Phase 6.5 wheat-hold/strawberry-22 bundle was benchmarked and
+    REVERTED - see the docstring in src/economy.py.)"""
 
     def _sell(self, orders, shed, prices, day, animals_now):
         sold = self.sold_today

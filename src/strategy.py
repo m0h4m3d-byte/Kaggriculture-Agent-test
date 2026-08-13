@@ -110,7 +110,8 @@ class Strategy:
 
     def sell_strawberry_open(self, day=None) -> bool:
         """Phase 3: strawberry sells from day >= 20 (was 14) - prices rise
-        as the season drains, so holding captures +30-40%."""
+        as the season drains, so holding captures +30-40%. (Phase 6.5 tried
+        22 and the whole sell-timing bundle was reverted - see economy.py.)"""
         return self._d(day) >= STRAWBERRY_SELL_DAY
 
     def sell_milk_open(self, day=None) -> bool:
