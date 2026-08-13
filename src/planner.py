@@ -24,6 +24,14 @@ from src.constants import (
 from src.economy import PLAN, MarketEngine
 from src.strategy import strategy
 
+# ============================================================
+# Phase 1 optimization: Row-by-Row planting (default ON)
+# ============================================================
+# Units plant in row-major order (0,0) -> (9,9) instead of hopping to the
+# nearest empty tile. This yields systematic field coverage, minimal
+# backtracking, and natural harvest -> replant-in-place sync.
+ROW_BY_ROW = True
+
 
 class FarmPlanner:
     """
@@ -168,8 +176,7 @@ class FarmPlanner:
                 prio -= 100
             if j[1] == task_op:
                 prio -= 30
-            if pick is None or prio < pick_prio or (prio == pick_prio and
-               abs(j[0][0] - pos[0]) + abs(j[0][1] - pos[1]) < abs(pick[0][0] - pos[0]) + abs(pick[0][1] - pos[1])):
+            if pick is None or prio < pick_prio or (prio == pick_prio and self._prefer_tie(j, pick, pos)):
                 pick = j
                 pick_prio = prio
         if pick is None:
@@ -212,6 +219,23 @@ class FarmPlanner:
         if op == "PLANT":
             return ["PLANT", pick[3]]
         return [op]
+
+    @staticmethod
+    def _row_major(pos) -> int:
+        """Row-major index of a tile: (0,0) -> 0, (9,9) -> 99."""
+        x, y = pos
+        return y * 10 + x
+
+    def _prefer_tie(self, j, pick, pos) -> bool:
+        """Tie-break between two equal-priority jobs.
+
+        Row-by-row: PLANT vs PLANT is resolved in row-major order so units
+        fill the field systematically; every other tie keeps the v11
+        nearest-distance rule unchanged."""
+        if ROW_BY_ROW and j[1] == "PLANT" and pick[1] == "PLANT":
+            return self._row_major(j[0]) < self._row_major(pick[0])
+        return (abs(j[0][0] - pos[0]) + abs(j[0][1] - pos[1]) <
+                abs(pick[0][0] - pos[0]) + abs(pick[0][1] - pos[1]))
 
     def _go_to_shed_and_pickup(self, pos, item: str, n: int) -> List[str]:
         near = min(SHED_TILES, key=lambda s: abs(s[0] - pos[0]) + abs(s[1] - pos[1]))

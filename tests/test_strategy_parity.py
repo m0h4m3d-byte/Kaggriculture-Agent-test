@@ -55,7 +55,8 @@ def test_day_gates():
         check(f"seed_buy TOMATO d{d}", strategy.seed_buy_open("TOMATO", d), False)
         check(f"melon_cap d{d}", strategy.melon_buy_cap(d), 12 if d == 0 else 6)
         check(f"animals_open d{d}", strategy.buy_animals_open(d), d <= 24)
-        check(f"plant_target d{d}", strategy.plant_target(d), 75 if d <= 22 else 30)
+        check(f"plant_target d{d}", strategy.plant_target(d),
+              88 if d <= 22 else 30)  # 75 in v11; Phase 1 raised to 88
         check(f"liquidate d{d}", strategy.is_liquidating(d), d >= 27)
         check(f"sell_melon d{d}", strategy.sell_melon_open(d), d >= 12)
         check(f"sell_strawberry d{d}", strategy.sell_strawberry_open(d), d >= 14)
