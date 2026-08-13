@@ -41,7 +41,7 @@ from src.navigation import (
     find_nearest_empty, find_nearest_weed, find_nearest_plant_with_yield,
     find_nearest_animal, get_direction,
 )
-import src.main as monolith
+import tests.monolith_ref as monolith
 
 FAILURES = []
 

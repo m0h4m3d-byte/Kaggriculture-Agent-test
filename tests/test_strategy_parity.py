@@ -16,7 +16,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-import src.main as monolith
+import tests.monolith_ref as monolith
 from src.economy import (
     PLAN, FEED_RESERVE, FERT_RESERVE, HIRE_TARGET, HIRE_RAMP, RESERVE, LAND_DAYS,
 )

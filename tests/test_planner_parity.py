@@ -22,7 +22,7 @@ import argparse
 
 from kaggle_environments import make
 
-from src.main import Agent
+from tests.monolith_ref import Agent
 from src.economy import MarketEngine
 from src.planner import FarmPlanner
 
