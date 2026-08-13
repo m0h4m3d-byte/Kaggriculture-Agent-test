@@ -15,6 +15,11 @@ from typing import Dict, List
 PLAN = {"COW": 6, "SHEEP": 12, "GOOSE": 0, "MELON": 12, "STRAWBERRY": 45, "WHEAT": 140}
 FEED_RESERVE = 4
 FERT_RESERVE = 0
+# NOTE: the Phase-2 hire law (workers = 2 + day//3) was tried and REVERTED:
+# the game RESETS hired hands to zero every day, so v11's aggressive daily
+# ramp (min(HIRE_TARGET, HIRE_RAMP + day)) is required - the slow law left
+# the farm with ~37% fewer worker-days and crashed the score to $25.5k
+# (vs v11's $71k). Worker specialization (planner) stays; hiring is v11.
 HIRE_TARGET = 12
 HIRE_RAMP = 3
 RESERVE = 15
@@ -125,7 +130,7 @@ class MarketEngine:
 
         if day < 30:
             hired = me.get("hires_today", 0)
-            target = min(HIRE_TARGET, HIRE_RAMP + day)
+            target = min(HIRE_TARGET, HIRE_RAMP + day)  # v11: hands reset daily
             if hired < target:
                 # Pace hiring across the day (a few per turn) so the 10-order
                 # market cap is not exhausted on the first hour.

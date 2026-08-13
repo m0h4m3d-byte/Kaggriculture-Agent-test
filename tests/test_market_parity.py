@@ -6,6 +6,10 @@ Every game step: feed the monolith agent's exact inputs into
 economy.MarketEngine.build_orders() and assert the output is identical to
 the monolith's market orders. Any number change / logic drift fails loudly.
 
+Note: the Phase-2 hire law (2 + day//3) was tried and reverted - the game
+resets hired hands daily, so hiring is back to v11's min(12, 3 + day) and
+full strict parity (including HIRE) holds again.
+
 Usage:
     python tests/test_market_parity.py --games 5 --opponent starter
 """

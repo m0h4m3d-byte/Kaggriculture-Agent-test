@@ -1,19 +1,20 @@
 """
-test_planner_behavior.py - Targeted tests for the Phase 1 row-by-row
-movement optimization in src/planner.py.
+test_planner_behavior.py - Targeted tests pinning the v11 planner rules in
+src/planner.py after all Phase 1/2 experiments were benchmarked and reverted.
 
-After Phase 1 the full-pipeline v11 parity comparison (old
-test_planner_parity.py) intentionally no longer applies: planting diverges
-from v11 by design (row-major order + plant_target 88). The 83-game
-benchmark is the statistical gate; these tests pin the new deterministic
-rules:
+Experiment history (all measured on the 83-game benchmark, ALL REVERTED):
+  * row-by-row planting      : peak plants 49 vs 60 -> reverted
+  * DIG priority 1           : -$14k               -> reverted
+  * early weed containment   : -$14k               -> reverted
+  * hire law (2 + day/3)     : -$45k (hands reset daily) -> reverted
+  * worker specialization x2 : -$11k..-$20k        -> reverted
 
-  * PLANT vs PLANT ties  -> row-major order (0,0) .. (9,9)
-  * every other tie      -> nearest distance (v11 rule preserved)
-  * harvest -> plant sync: a harvested tile is immediately replanted
-
-Note: unit_action returns MOVEMENT actions (e.g. ["WEST"]) while the unit
-is off-target; the returned direction reveals which tile was picked.
+These tests pin the restored v11 deterministic rules:
+  * all job ties          -> nearest distance
+  * harvest -> plant sync : a harvested tile is immediately replanted
+  * dig -> plant sync     : a dug weed tile is replanted in place
+    (weed removal is a side effect of planting; DIG stays prio 3)
+  * plant jobs            -> capped at the day's plant target (75)
 
 Usage:
     python tests/test_planner_behavior.py
@@ -24,7 +25,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from src.planner import FarmPlanner, ROW_BY_ROW
+from src.planner import FarmPlanner
 from src.constants import PASTURE_POS
 
 FAILURES = []
@@ -41,22 +42,24 @@ def planner_on(day=0):
     return p
 
 
-def plant_job(x, y, crop="WHEAT"):
-    return ((x, y), "PLANT", 2, crop)
+# ---------------- v11 nearest tie-break ----------------
 
-
-# ---------------- tie-break rules ----------------
-
-def test_plant_tie_prefers_row_major():
-    """Unit at (5,5): nearest plant is (5,4) [NORTH], but row-major earliest
-    is (4,3) [WEST]. Row-by-row must choose (4,3) -> movement WEST."""
-    if not ROW_BY_ROW:
-        return
+def test_plant_tie_prefers_nearest():
+    """Unit at (5,5): plant at (5,4) is closer than plant at (4,3)."""
     p = planner_on()
-    jobs = [plant_job(5, 4),   # dist 1, row index 45
-            plant_job(4, 3)]   # dist 2, row index 34 <- earliest
+    jobs = [((4, 3), "PLANT", 2, "WHEAT"),  # dist 2
+            ((5, 4), "PLANT", 2, "WHEAT")]  # dist 1 <- nearest
     act = p.unit_action([5, 5], 0, jobs, set(), {}, {})
-    check("PLANT tie -> row-major (moves WEST toward (4,3))", act, ["WEST"])
+    check("PLANT tie -> nearest (moves NORTH toward (5,4))", act, ["NORTH"])
+
+
+def test_plant_tie_falls_back_when_equal():
+    """Equal-distance plants keep list order (first in queue wins)."""
+    p = planner_on()
+    jobs = [((4, 5), "PLANT", 2, "WHEAT"),  # dist 1
+            ((5, 4), "PLANT", 2, "WHEAT")]  # dist 1, later in list
+    act = p.unit_action([5, 5], 0, jobs, set(), {}, {})
+    check("equal-distance tie -> first in queue (moves WEST)", act, ["WEST"])
 
 
 def test_non_plant_tie_keeps_nearest():
@@ -68,44 +71,33 @@ def test_non_plant_tie_keeps_nearest():
 
 
 def test_mixed_tie_keeps_nearest():
-    """WATER vs PLANT tie must keep the v11 nearest rule (not row-major)."""
+    """WATER vs PLANT tie must keep the v11 nearest rule."""
     p = planner_on()
     jobs = [((5, 4), "WATER", 2),     # dist 1 from (5,5)
-            plant_job(0, 0)]          # row index 0 but dist 10
+            ((0, 0), "PLANT", 2, "WHEAT")]  # dist 10
     act = p.unit_action([5, 5], 0, jobs, set(), {}, {})
     check("WATER(nearest) beats far PLANT (moves NORTH)", act, ["NORTH"])
 
 
-def test_sequential_fill_order():
-    """Field fills strictly in row-major order: each planted tile reveals
-    itself via its distinct crop."""
+def test_feed_highest_priority():
+    """FEED (prio 0) beats any prio-2 job regardless of distance."""
     p = planner_on()
-    jobs = [plant_job(0, 0, "W0"), plant_job(1, 0, "W1"),
-            plant_job(0, 1, "W2"), plant_job(1, 1, "W3")]
-    used = set()
-    actions = []
-    pos = [0, 0]  # start at the earliest tile
-    for _ in range(4):
-        act = p.unit_action(pos, 0, jobs, used, {}, {})
-        actions.append(act)
-        tile = tuple(pos)
-        used.add(tile)
-        remaining = [j for j in jobs if j[0] not in used]
-        if remaining:
-            pos = list(min(remaining, key=lambda j: p._row_major(j[0]))[0])
-    check("fill actions row-major", actions,
-          [["PLANT", "W0"], ["PLANT", "W1"], ["PLANT", "W2"], ["PLANT", "W3"]])
+    jobs = [((0, 0), "PLANT", 2, "WHEAT"),   # dist 0, farm
+            ((3, 3), "FEED", 0)]             # dist 6, but prio 0
+    act = p.unit_action([0, 0], 0, jobs, set(), {"WHEAT": 3}, {})
+    check("FEED beats PLANT (moves EAST toward feed)", act, ["EAST"])
 
 
-# ---------------- harvest -> plant sync ----------------
+# ---------------- harvest / dig -> plant sync ----------------
 
-def build_board():
+def build_board(ready_at):
     """10x10 board: 18 pre-built pastures (satisfies build_target), a READY
-    wheat plant at (0,0), everything else empty."""
+    wheat plant at `ready_at`, everything else empty."""
     tiles = [[None for _ in range(10)] for _ in range(10)]
     for x, y in PASTURE_POS[:18]:
         tiles[y][x] = {"kind": "PASTURE"}
-    tiles[0][0] = {"kind": "PLANT", "crop": "WHEAT", "planted_day": 0,
+    x, y = ready_at
+    tiles[y][x] = {"kind": "PLANT", "crop": "WHEAT", "planted_day": 0,
                    "yield_units": 1, "watered_today": True,
                    "fertilized_until_day": -1}
     return tiles
@@ -113,7 +105,7 @@ def build_board():
 
 def test_harvest_then_replant_same_tile():
     p = planner_on(day=2)
-    tiles = build_board()
+    tiles = build_board((0, 0))
     shed = {}
     animals = {"COW": 0, "SHEEP": 0, "GOOSE": 0}
 
@@ -122,11 +114,33 @@ def test_harvest_then_replant_same_tile():
     act = p.unit_action([0, 0], 0, jobs, set(), {}, shed)
     check("ready plant -> HARVEST", act, ["HARVEST"])
 
-    # 2) harvested tile is the earliest empty -> replanted in place
+    # 2) harvested tile is replanted in place
     tiles[0][0] = None
     jobs = p.collect_jobs(2, tiles, shed, {"WHEAT": 10}, [{}], animals)
     act = p.unit_action([0, 0], 0, jobs, set(), {}, shed)
     check("harvested tile replanted (0,0)", act, ["PLANT", "WHEAT"])
+
+
+def test_dig_then_plant_same_tile():
+    """Weed removal is a planting side effect: the weed tile gets a DIG job
+    (prio 3, v11); once dug (tile becomes empty) the SAME tile gets the
+    PLANT job - the sequence of a unit digging then planting in place."""
+    p = planner_on(day=5)
+    tiles = [[None for _ in range(10)] for _ in range(10)]
+    tiles[0][0] = {"kind": "WEED"}
+    animals = {"COW": 0, "SHEEP": 0, "GOOSE": 0}
+
+    # 1) the weed tile has a DIG job
+    jobs = p.collect_jobs(5, tiles, {}, {"WHEAT": 100}, [{}], animals)
+    digs = [(j[0], j[1], j[2]) for j in jobs if j[1] == "DIG"]
+    check("weed tile has DIG job (prio 3)", digs, [((0, 0), "DIG", 3)])
+
+    # 2) after the dig, the same tile is planted in place
+    tiles[0][0] = None
+    jobs = p.collect_jobs(5, tiles, {}, {"WHEAT": 100}, [{}], animals)
+    plants_at_weed = [(j[0], j[1]) for j in jobs
+                      if j[1] == "PLANT" and j[0] == (0, 0)]
+    check("dug weed tile replanted (0,0)", plants_at_weed, [((0, 0), "PLANT")])
 
 
 # ---------------- structural smoke ----------------
@@ -138,13 +152,11 @@ def test_plant_jobs_respect_plant_target():
     jobs = p.collect_jobs(5, tiles, {}, {"WHEAT": 100}, [{}],
                           {"COW": 0, "SHEEP": 0, "GOOSE": 0})
     plants = [j for j in jobs if j[1] == "PLANT"]
-    check("plant jobs <= 88 target", len(plants) <= 88, True)
+    check("plant jobs <= 75 target", len(plants) <= 75, True)
 
 
 def test_dig_priority_v11_parity():
-    """Phase 1 weed-war experiments (DIG@1, early containment) crashed the
-    score ($57k vs $71k) - chasing weeds starves watering/planting. v11's
-    prio 3 (ignore weeds) is restored."""
+    """DIG stays at v11's prio 3 (weed-war experiments reverted)."""
     p = planner_on(day=10)
     tiles = [[None for _ in range(10)] for _ in range(10)]
     tiles[0][0] = {"kind": "WEED"}
@@ -156,11 +168,13 @@ def test_dig_priority_v11_parity():
 
 
 def main():
-    test_plant_tie_prefers_row_major()
+    test_plant_tie_prefers_nearest()
+    test_plant_tie_falls_back_when_equal()
     test_non_plant_tie_keeps_nearest()
     test_mixed_tie_keeps_nearest()
-    test_sequential_fill_order()
+    test_feed_highest_priority()
     test_harvest_then_replant_same_tile()
+    test_dig_then_plant_same_tile()
     test_plant_jobs_respect_plant_target()
     test_dig_priority_v11_parity()
 
@@ -169,7 +183,7 @@ def main():
         for f in FAILURES[:20]:
             print(" ", f)
         sys.exit(1)
-    print("PLANNER BEHAVIOR OK - row-by-row rules verified.")
+    print("PLANNER BEHAVIOR OK - v11 rules restored after Phase 1/2 reverts.")
 
 
 if __name__ == "__main__":

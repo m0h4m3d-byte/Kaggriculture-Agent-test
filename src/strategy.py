@@ -31,7 +31,7 @@ ANIMAL_LAST_BUY_DAY = 24     # main.py:168
 MELON_SELL_DAY = 12          # main.py:202
 STRAWBERRY_SELL_DAY = 14     # main.py:206
 LIQUIDATE_DAY = 27           # main.py:218
-PLANT_TARGET_FULL = 88       # main.py:284 was 75; Phase 1 raised to 88 (land utilization)
+PLANT_TARGET_FULL = 75       # main.py:284 (Phase 1 raised to 88, reverted: never binding)
 PLANT_TARGET_LATE = 30       # main.py:284
 
 
@@ -109,7 +109,8 @@ class Strategy:
         return self._d(day) >= STRAWBERRY_SELL_DAY
 
     def hire_target(self, day=None) -> int:
-        """main.py:126 min(HIRE_TARGET, HIRE_RAMP + day)."""
+        """main.py:126 min(HIRE_TARGET, HIRE_RAMP + day). v11 kept: the game
+        resets hired hands to zero every day, so the daily ramp is required."""
         return min(HIRE_TARGET, HIRE_RAMP + self._d(day))
 
     def land_due(self, unlocked: int, day=None) -> bool:

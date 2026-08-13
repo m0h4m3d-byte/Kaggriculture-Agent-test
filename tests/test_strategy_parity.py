@@ -7,6 +7,13 @@ Expected values are taken from src/main.py (lines cited in the comments):
     _sell:           202, 206 (melon/strawberry), 218 (liquidation)
     _collect_jobs:   281 (seasons), 284 (plant target)
 
+Intentional Phase-2 divergence (benchmark-gated, not parity-gated):
+    plant_target full : 88 instead of v11's 75 was also reverted. The Phase-2 hire law (2 + day//3) was tried and reverted: hands reset
+    daily, so v11's ramp min(12, 3+day) is kept.
+
+NOTE: after all Phase 1/2 experiments were benchmarked and reverted, the
+gates below are back to FULL v11 parity (plant_target 75 included).
+
 Usage:
     python tests/test_strategy_parity.py
 """
@@ -56,7 +63,7 @@ def test_day_gates():
         check(f"melon_cap d{d}", strategy.melon_buy_cap(d), 12 if d == 0 else 6)
         check(f"animals_open d{d}", strategy.buy_animals_open(d), d <= 24)
         check(f"plant_target d{d}", strategy.plant_target(d),
-              88 if d <= 22 else 30)  # 75 in v11; Phase 1 raised to 88
+              75 if d <= 22 else 30)
         check(f"liquidate d{d}", strategy.is_liquidating(d), d >= 27)
         check(f"sell_melon d{d}", strategy.sell_melon_open(d), d >= 12)
         check(f"sell_strawberry d{d}", strategy.sell_strawberry_open(d), d >= 14)
@@ -112,7 +119,7 @@ def main():
         for f in FAILURES[:20]:
             print(" ", f)
         sys.exit(1)
-    print("STRATEGY PARITY OK - all gates match monolith for days 0..29, land 0..4.")
+    print("STRATEGY PARITY OK - all gates match monolith (full v11) for days 0..29, land 0..4.")
 
 
 if __name__ == "__main__":

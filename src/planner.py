@@ -14,6 +14,14 @@ Design notes:
     navigation.get_direction (axis-dominant) is intentionally NOT used here.
   * Crop readiness uses CROP_CONFIG (constants.py) whose "first_yield_day" /
     "is_ongoing" match the monolith's CROPS["fy"] / ["ongoing"] exactly.
+
+Phase 1 & 2 experiments (all benchmarked, ALL reverted to v11):
+  * Row-by-row planting          : peak plants 49 vs 60, no score gain  -> REVERTED
+  * DIG priority 1 / containment : -$14k (chasing weeds starves watering) -> REVERTED
+  * Hire law 2+day/3             : hands reset daily -> -$45k           -> REVERTED
+  * Worker specialization (x2)   : -$11k..-$20k (locked-in animal units,
+                                   half the planting/watering)          -> REVERTED
+v11's global priority pool is the empirically best allocator.
 """
 
 from typing import Dict, List, Optional, Set, Tuple
@@ -23,14 +31,6 @@ from src.constants import (
 )
 from src.economy import PLAN, MarketEngine
 from src.strategy import strategy
-
-# ============================================================
-# Phase 1 optimization: Row-by-Row planting (default ON)
-# ============================================================
-# Units plant in row-major order (0,0) -> (9,9) instead of hopping to the
-# nearest empty tile. This yields systematic field coverage, minimal
-# backtracking, and natural harvest -> replant-in-place sync.
-ROW_BY_ROW = True
 
 
 class FarmPlanner:
@@ -224,20 +224,8 @@ class FarmPlanner:
             return ["PLANT", pick[3]]
         return [op]
 
-    @staticmethod
-    def _row_major(pos) -> int:
-        """Row-major index of a tile: (0,0) -> 0, (9,9) -> 99."""
-        x, y = pos
-        return y * 10 + x
-
     def _prefer_tie(self, j, pick, pos) -> bool:
-        """Tie-break between two equal-priority jobs.
-
-        Row-by-row: PLANT vs PLANT is resolved in row-major order so units
-        fill the field systematically; every other tie keeps the v11
-        nearest-distance rule unchanged."""
-        if ROW_BY_ROW and j[1] == "PLANT" and pick[1] == "PLANT":
-            return self._row_major(j[0]) < self._row_major(pick[0])
+        """v11 tie-break between two equal-priority jobs: nearest distance."""
         return (abs(j[0][0] - pos[0]) + abs(j[0][1] - pos[1]) <
                 abs(pick[0][0] - pos[0]) + abs(pick[0][1] - pos[1]))
 
