@@ -28,7 +28,10 @@ PASTURE_BUFFER = 2
 # ramp (min(HIRE_TARGET, HIRE_RAMP + day)) is required - the slow law left
 # the farm with ~37% fewer worker-days and crashed the score to $25.5k
 # (vs v11's $71k). Worker specialization (planner) stays; hiring is v11.
-HIRE_TARGET = 12
+HIRE_TARGET = 12  # Phase 6 verdict: 14 was benchmarked and REVERTED -
+                  # the extra hands added peak plants (59.7 -> 63.2) but
+                  # hire cost doubled ($7.8k -> $19.5k = 27% of profit) and
+                  # avg fell $81,607 -> $74,000 (criterion: $80k+).
 HIRE_RAMP = 3
 RESERVE = 15
 
