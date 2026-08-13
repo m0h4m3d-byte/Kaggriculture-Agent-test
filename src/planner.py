@@ -1,378 +1,233 @@
 """
-planner.py - Strategic planner for the Kaggriculture agent.
-✅ UPDATED: Added MELON support and animal care
-✅ CHANGE 2: MELON fertilization priority (most valuable crop)
-✅ FIXED: Harvest only when fully mature (max_yield_day)
+planner.py - Farm planner ported VERBATIM from src/main.py (v11 monolith).
+
+Ports Agent._collect_jobs + Agent._unit_action + Agent._go_to_shed_and_pickup
++ Agent._step + Agent._count_structs. tests/test_planner_parity.py replays
+the FULL pipeline (market engine + jobs + per-unit actions) against the
+monolith on identical inputs and asserts identical action dicts every step,
+so any logic/number drift fails loudly.
+
+Design notes:
+  * Jobs and actions keep the monolith's RAW formats (job tuples, action
+    lists) - no Task wrapper - to keep the port line-for-line.
+  * _step is the monolith's x-first stepper (main.py:388-395). The separate
+    navigation.get_direction (axis-dominant) is intentionally NOT used here.
+  * Crop readiness uses CROP_CONFIG (constants.py) whose "first_yield_day" /
+    "is_ongoing" match the monolith's CROPS["fy"] / ["ongoing"] exactly.
 """
 
-from typing import Optional
-from src.gamestate import GameState
-from src.task import Task, TaskBuilder
-from src.navigation import (
-    find_nearest_empty, find_nearest_weed,
-    find_nearest_plant_with_yield, find_nearest_animal
-)
-from src.economy import economy
-from src.strategy import strategy
+from typing import Dict, List, Optional, Set, Tuple
+
 from src.constants import (
-    WHEAT, CARROT, MELON, FERTILIZER, CROP_CONFIG,
-    GOOSE, COW, SHEEP
+    CROP_CONFIG, SHED_TILES, PASTURE_POS, COOP_POS,
 )
+from src.economy import PLAN, MarketEngine
+from src.strategy import strategy
 
 
-class Planner:
+class FarmPlanner:
     """
-    Strategic planner that uses economic analysis for decision making.
-    ✅ UPDATED: Added MELON support and animal care
-    ✅ CHANGE 2: MELON fertilization priority
-    ✅ FIXED: Harvest only when fully mature
+    Builds the farm job queue and resolves each unit's next action.
+
+    State kept here mirrors the monolith's Agent attributes:
+        unit_task: per-unit in-flight task (pos + op), reset each day.
     """
-    
-    def __init__(self, debug: bool = True):
-        self.debug = debug
+
+    def __init__(self):
+        self.reset()
+
+    def reset(self):
         self.day = 0
-        self.plant_counter = 0
-    
-    def plan(self, state: GameState) -> Task:
-        """
-        Plan the next action using economic analysis.
-        
-        Returns:
-            Task to execute
-        """
-        self.day = state.day
-        
-        # Update strategy and economy
-        strategy.update(state)
-        economy.update_state(state)
-        
-        # Debug logging
-        if self.debug:
-            print(f"[DEBUG] Day {state.day}, Hour {state.hour}")
-            print(f"[DEBUG] Phase: {strategy.phase}")
-            print(f"[DEBUG] Money: ${state.money:.0f}")
-        
-        # --- LIQUIDATION PHASE ---
-        if strategy.is_liquidating():
-            return self._plan_liquidation(state)
-        
-        # --- LATE GAME ---
-        if strategy.is_late():
-            if not self._can_plant_mature(state):
-                return self._plan_harvest_or_sell(state)
-        
-        # --- NORMAL PLANNING ---
-        
-        # 1. ANIMAL CARE (NEW - highest priority if we have animals)
-        animal_task = self._plan_animal_care(state)
-        if animal_task:
-            return animal_task
-        
-        # 2. WATER
-        water_task = self._plan_water(state)
-        if water_task:
-            return water_task
-        
-        # 3. HARVEST (only fully mature plants)
-        harvest_task = self._plan_harvest(state)
-        if harvest_task:
-            return harvest_task
-        
-        # 4. REMOVE WEEDS
-        weed_task = self._plan_remove_weed(state)
-        if weed_task:
-            return weed_task
-        
-        # 5. FERTILIZE (strategic)
-        fertilize_task = self._plan_fertilize(state)
-        if fertilize_task:
-            return fertilize_task
-        
-        # 6. PLANT (with MELON priority)
-        plant_task = self._plan_plant(state)
-        if plant_task:
-            return plant_task
-        
-        # 7. MOVE
-        move_task = self._plan_move(state)
-        if move_task:
-            return move_task
-        
-        # 8. PASS
-        if self.debug:
-            print("[DEBUG] → PASS")
-        return TaskBuilder.pass_action()
-    
-    def _plan_liquidation(self, state: GameState) -> Task:
-        """Special plan for liquidation phase."""
-        if self.debug:
-            print("[DEBUG] 🔥 LIQUIDATION PHASE")
-        
-        current_tile = state.get_current_tile()
-        if current_tile and current_tile.is_plant:
-            if current_tile.yield_units > 0:
-                if self.debug:
-                    print("[DEBUG] → HARVEST (liquidation)")
-                return TaskBuilder.harvest()
-        
-        for x, y, tile in state.iter_plants():
-            if tile.yield_units > 0:
-                if self.debug:
-                    print(f"[DEBUG] → MOVE to harvest at ({x},{y})")
-                return TaskBuilder.move_to(x, y)
-        
-        return TaskBuilder.pass_action()
-    
-    def _plan_water(self, state: GameState) -> Optional[Task]:
-        """Plan watering if needed."""
-        current_tile = state.get_current_tile()
-        
-        if current_tile and current_tile.is_plant:
-            if not current_tile.watered_today:
-                if self.debug:
-                    print("[DEBUG] → WATER")
-                return TaskBuilder.water()
-        
-        return None
-    
-    def _plan_harvest(self, state: GameState) -> Optional[Task]:
-        """
-        Plan harvesting ONLY when plant is fully mature.
-        FIXED: Harvest only when age >= max_yield_day (full maturity).
-        """
-        current_tile = state.get_current_tile()
-        
-        if current_tile and current_tile.is_plant:
-            if current_tile.yield_units > 0:
-                age = state.day - current_tile.planted_day
-                config = CROP_CONFIG.get(current_tile.crop, {})
-                max_yield_day = config.get("max_yield_day", 10)
-                
-                # ✅ Only harvest when fully mature
-                if age >= max_yield_day:
-                    if self.debug:
-                        print(f"[DEBUG] → HARVEST {current_tile.crop} (age {age} >= {max_yield_day})")
-                    return TaskBuilder.harvest()
-                else:
-                    if self.debug:
-                        print(f"[DEBUG] → {current_tile.crop} too young (age {age} < {max_yield_day})")
-        
-        # Search for mature plants with yield
-        for x, y, tile in state.iter_plants():
-            if tile.yield_units > 0:
-                age = state.day - tile.planted_day
-                config = CROP_CONFIG.get(tile.crop, {})
-                max_yield_day = config.get("max_yield_day", 10)
-                
-                if age >= max_yield_day:
-                    if self.debug:
-                        print(f"[DEBUG] → MOVE to harvest mature {tile.crop} at ({x},{y})")
-                    return TaskBuilder.move_to(x, y)
-        
-        return None
-    
-    def _plan_remove_weed(self, state: GameState) -> Optional[Task]:
-        """Plan to remove weeds."""
-        current_tile = state.get_current_tile()
-        if current_tile and current_tile.is_weed:
-            if self.debug:
-                print("[DEBUG] → DIG (remove weed)")
-            return TaskBuilder.dig()
-        
-        target = find_nearest_weed(state)
-        if target:
-            x, y = target
-            if self.debug:
-                print(f"[DEBUG] → MOVE to remove weed at ({x},{y})")
-            return TaskBuilder.move_to(x, y)
-        
-        return None
-    
-    def _plan_fertilize(self, state: GameState) -> Optional[Task]:
-        """
-        Plan fertilization ONLY when profitable.
-        ✅ CHANGE 2: MELON priority (most valuable crop)
-        """
-        if state.shed.get(FERTILIZER, 0) <= 0:
-            return None
-        
-        if state.money < 200:
-            return None
-        
-        if not strategy.should_use_fertilizer(state):
-            return None
-        
-        current_tile = state.get_current_tile()
-        if not (current_tile and current_tile.is_plant):
-            return None
-        
-        # Don't re-fertilize
-        if current_tile.fertilized_until_day >= state.day:
-            return None
-        
-        age = state.day - current_tile.planted_day
-        if age > 2:
-            return None
-        
-        crop = current_tile.crop
-        
-        # ✅ CHANGE 2: Fertilize MELON (priority 1 - most valuable)
-        if crop == "MELON":
-            if self.debug:
-                print("[DEBUG] → FERTILIZE MELON")
-            return TaskBuilder.fertilize()
-        
-        # Fertilize CARROT (priority 2)
-        if crop == "CARROT":
-            if self.debug:
-                print("[DEBUG] → FERTILIZE CARROT")
-            return TaskBuilder.fertilize()
-        
-        return None
-    
-    def _plan_plant(self, state: GameState) -> Optional[Task]:
-        """
-        Plant crops with priority: MELON > CARROT > WHEAT
-        ✅ UPDATED: Added MELON support
-        """
-        current_tile = state.get_current_tile()
-        
-        if not (current_tile and current_tile.is_empty):
-            return None
-        
-        remaining_days = 30 - state.day
-        
-        # MELON priority (only if enough time)
-        if remaining_days >= 10 and state.seeds.get(MELON, 0) > 0:
-            if self.debug:
-                print("[DEBUG] → PLANT MELON")
-            return TaskBuilder.plant(MELON)
-        
-        # Carrot priority (60% of the time)
-        self.plant_counter += 1
-        prefer_carrot = (self.plant_counter % 5) < 3
-        
-        crops = ["CARROT", "WHEAT"] if prefer_carrot else ["WHEAT", "CARROT"]
-        
-        for crop in crops:
-            if state.seeds.get(crop, 0) > 0:
-                config = CROP_CONFIG.get(crop, {})
-                growth_time = config.get("first_yield_day", 10)
-                
-                if remaining_days >= growth_time:
-                    if self.debug:
-                        print(f"[DEBUG] → PLANT {crop}")
-                    return TaskBuilder.plant(crop)
-        
-        # Emergency: plant wheat
-        if state.seeds.get("WHEAT", 0) > 0:
-            if self.debug:
-                print("[DEBUG] → PLANT WHEAT (emergency)")
-            return TaskBuilder.plant("WHEAT")
-        
-        return None
-    
-    def _plan_move(self, state: GameState) -> Optional[Task]:
-        """Plan movement to a valuable target."""
-        has_seeds = any(state.seeds.get(crop, 0) > 0 for crop in ["WHEAT", "CARROT", "MELON"])
-        if not has_seeds:
-            return None
-        
-        target = find_nearest_empty(state)
-        if target:
-            if self.debug:
-                print(f"[DEBUG] → MOVE to {target}")
-            return TaskBuilder.move_to(target[0], target[1])
-        
-        return None
-    
-    # ============================================================
-    # ANIMAL CARE
-    # ============================================================
-    
-    def _plan_animal_care(self, state: GameState) -> Optional[Task]:
-        """
-        Plan daily animal care.
-        Priority: FEED > CARE > HARVEST > COLLECT_FERTILIZER
-        """
-        current_tile = state.get_current_tile()
-        
-        # Check current tile first
-        if current_tile and current_tile.is_animal:
-            
-            # 1. FEED (highest priority - prevents escape)
-            if not current_tile.fed_today:
-                if state.shed.get(WHEAT, 0) > 0:
-                    if self.debug:
-                        print(f"[DEBUG] → FEED {current_tile.animal}")
-                    return TaskBuilder.feed()
-                else:
-                    # No wheat available, will buy in market
-                    pass
-            
-            # 2. CARE (second priority - increases production)
-            if current_tile.fed_today and not current_tile.cared_today:
-                if self.debug:
-                    print(f"[DEBUG] → CARE {current_tile.animal}")
-                return TaskBuilder.care()
-            
-            # 3. HARVEST (collect products)
-            if current_tile.fed_today and current_tile.yield_units > 0:
-                if self.debug:
-                    print(f"[DEBUG] → HARVEST {current_tile.animal}")
-                return TaskBuilder.harvest()
-            
-            # 4. COLLECT_FERTILIZER
-            if current_tile.fertilizer_available:
-                if self.debug:
-                    print("[DEBUG] → COLLECT_FERTILIZER")
-                return TaskBuilder.collect_fertilizer()
-        
-        # Find nearest animal that needs attention
-        target = find_nearest_animal(state)
-        if target:
-            x, y = target
-            tile = state.get_tile(x, y)
-            if tile and tile.is_animal:
-                if not tile.fed_today:
-                    if self.debug:
-                        print(f"[DEBUG] → MOVE to feed at ({x},{y})")
-                    return TaskBuilder.move_to(x, y)
-                elif tile.fed_today and not tile.cared_today:
-                    if self.debug:
-                        print(f"[DEBUG] → MOVE to care at ({x},{y})")
-                    return TaskBuilder.move_to(x, y)
-                elif tile.fed_today and tile.yield_units > 0:
-                    if self.debug:
-                        print(f"[DEBUG] → MOVE to harvest at ({x},{y})")
-                    return TaskBuilder.move_to(x, y)
-                elif tile.fertilizer_available:
-                    if self.debug:
-                        print(f"[DEBUG] → MOVE to collect fertilizer at ({x},{y})")
-                    return TaskBuilder.move_to(x, y)
-        
-        return None
-    
-    def _can_plant_mature(self, state: GameState) -> bool:
-        """Check if any crop can mature before game ends."""
-        remaining_days = 30 - state.day
-        
-        for crop in ["WHEAT", "CARROT", "MELON"]:
-            if state.seeds.get(crop, 0) > 0:
-                config = CROP_CONFIG.get(crop, {})
-                growth_time = config.get("first_yield_day", 10)
-                if remaining_days >= growth_time:
-                    return True
-        return False
-    
-    def _plan_harvest_or_sell(self, state: GameState) -> Task:
-        """In late game, harvest or sell."""
-        harvest_task = self._plan_harvest(state)
-        if harvest_task:
-            return harvest_task
-        
-        return TaskBuilder.pass_action()
+        self.unit_task = {}
+
+    def on_day(self, day: int):
+        """Roll over the day; a fresh game (day 0) resets everything."""
+        if day != self.day:
+            self.day = day
+            self.unit_task = {}
+
+    @staticmethod
+    def _count_structs(tiles, kind: str) -> int:
+        return sum(1 for row in tiles for t in row
+                   if isinstance(t, dict) and t.get("kind") == kind)
+
+    def collect_jobs(self, day: int, tiles, shed, seeds, invs,
+                     animals_ordered: Dict[str, int]) -> List[tuple]:
+        """Build the priority-sorted job queue. Mirrors Agent._collect_jobs."""
+        jobs = []
+        melon_cap = 28
+        melon_on_field = sum(1 for row in tiles for t in row
+                             if isinstance(t, dict) and t.get("kind") == "PLANT"
+                             and t.get("crop") == "MELON")
+        wheat_available = shed.get("WHEAT", 0) > 0 or any(i.get("WHEAT", 0) > 0 for i in invs)
+        for y in range(10):
+            for x in range(10):
+                t = tiles[y][x]
+                if isinstance(t, dict) and "animal" in t:
+                    pos = (x, y)
+                    if not t.get("fed_today") and wheat_available:
+                        jobs.append((pos, "FEED", 0))
+                    if not t.get("cared_today"):
+                        jobs.append((pos, "CARE", 1))
+                    if t.get("fertilizer_available"):
+                        jobs.append((pos, "COLLECT_FERTILIZER", 1))
+                    if t.get("yield_units", 0) > 0:
+                        jobs.append((pos, "HARVEST", 2))
+                elif isinstance(t, dict) and t.get("kind") == "PLANT":
+                    pos = (x, y)
+                    cd = CROP_CONFIG[t["crop"]]
+                    age = day - t["planted_day"]
+                    ready = t.get("yield_units", 0) > 0 and (cd["is_ongoing"] or age >= cd["first_yield_day"])
+                    if ready:
+                        jobs.append((pos, "HARVEST", 2))
+                    elif not t.get("watered_today"):
+                        jobs.append((pos, "WATER", 2))
+                    if t.get("fertilized_until_day", -1) < day:
+                        if cd["is_ongoing"] and age >= cd["first_yield_day"]:
+                            jobs.append((pos, "FERTILIZE", 5))
+                elif isinstance(t, dict) and t.get("kind") == "WEED":
+                    jobs.append(((x, y), "DIG", 3))
+
+        build_target = min(PLAN["COW"] + PLAN["SHEEP"],
+                           sum(animals_ordered.get(k, 0) for k in ("COW", "SHEEP")) + 4)
+        total_pastures = self._count_structs(tiles, "PASTURE")
+        for p in PASTURE_POS:
+            t = tiles[p[1]][p[0]]
+            if t is None and total_pastures < build_target:
+                jobs.append((p, "BUILD_PASTURE", 2))
+            elif isinstance(t, dict) and t.get("kind") == "PASTURE" and "animal" not in t:
+                for a in ("COW", "SHEEP"):
+                    if MarketEngine._unplaced_animal(invs, shed, a) > 0:
+                        jobs.append((p, "PLACE", 2, a))
+                        break
+
+        coop_target = 1 if animals_ordered.get("GOOSE", 0) > 0 else 0
+        if self._count_structs(tiles, "COOP") < coop_target:
+            for p in COOP_POS:
+                if tiles[p[1]][p[0]] is None:
+                    jobs.append((p, "BUILD_COOP", 2))
+        for p in COOP_POS:
+            t = tiles[p[1]][p[0]]
+            if isinstance(t, dict) and t.get("kind") == "COOP" and "animal" not in t:
+                if MarketEngine._unplaced_animal(invs, shed, "GOOSE") > 0:
+                    jobs.append((p, "PLACE", 2, "GOOSE"))
+
+        active = {"WHEAT": True, "MELON": strategy.is_melon_season(day),
+                  "STRAWBERRY": strategy.is_strawberry_season(day)}
+        shed_tiles = set(SHED_TILES)
+        plant_count = sum(1 for row in tiles for t in row
+                          if isinstance(t, dict) and t.get("kind") == "PLANT")
+        plant_target = strategy.plant_target(day)
+        for y in range(10):
+            for x in range(10):
+                if (x, y) in shed_tiles or tiles[y][x] == "LOCKED":
+                    continue
+                if tiles[y][x] is None:
+                    if plant_count >= plant_target:
+                        break
+                    # Strawberry is the premium ongoing crop; let melon only fill
+                    # an early cash-burst quota so it does not starve strawberry.
+                    for crop in ("STRAWBERRY", "MELON", "WHEAT"):
+                        if not active.get(crop) or seeds.get(crop, 0) <= 0:
+                            continue
+                        if crop == "MELON" and melon_on_field >= melon_cap:
+                            continue
+                        jobs.append(((x, y), "PLANT", 2, crop))
+                        plant_count += 1
+                        if crop == "MELON":
+                            melon_on_field += 1
+                        break
+
+        for u_idx, inv in enumerate(invs):
+            depositable = [k for k, v in inv.items() if v > 0 and k not in ("WHEAT", "COW", "SHEEP", "GOOSE")]
+            if inv.get("WHEAT", 0) > 6:
+                depositable.append("WHEAT")
+            if depositable:
+                near = min(SHED_TILES, key=lambda s: abs(s[0]) + abs(s[1]))
+                jobs.append((near, "DEPOSIT", 2, depositable[0], u_idx))
+        jobs.sort(key=lambda j: j[2])
+        return jobs
+
+    def unit_action(self, pos, u_idx: int, jobs, used_jobs: Set, inv, shed) -> List[str]:
+        """Pick a job for one unit and return its action list. Mirrors
+        Agent._unit_action, including unit_task bookkeeping."""
+        task = self.unit_task.get(u_idx)
+        task_tile = (task[0], task[1]) if task else None
+        task_op = task[2] if task else None
+        pick = None
+        pick_prio = None
+        for j in jobs:
+            if j[1] == "DEPOSIT" and len(j) > 4 and j[4] != u_idx:
+                continue
+            if j[0] in used_jobs:
+                continue
+            if j[1] == "FEED" and inv.get("WHEAT", 0) <= 0 and shed.get("WHEAT", 0) <= 0:
+                continue
+            prio = j[2]
+            if j[0] == task_tile:
+                prio -= 100
+            if j[1] == task_op:
+                prio -= 30
+            if pick is None or prio < pick_prio or (prio == pick_prio and
+               abs(j[0][0] - pos[0]) + abs(j[0][1] - pos[1]) < abs(pick[0][0] - pos[0]) + abs(pick[0][1] - pos[1])):
+                pick = j
+                pick_prio = prio
+        if pick is None:
+            return ["PASS"]
+        target, op = pick[0], pick[1]
+        if op == "DEPOSIT":
+            if pos == list(target) and inv.get(pick[3], 0) > 0:
+                self.unit_task.pop(u_idx, None)
+                return ["PLACE", pick[3], inv[pick[3]]]
+            if inv.get(pick[3], 0) <= 0:
+                return ["PASS"]
+            self.unit_task.pop(u_idx, None)
+            return self._step(pos, target)
+        if op == "FEED" and inv.get("WHEAT", 0) <= 0:
+            if shed.get("WHEAT", 0) > 0:
+                return self._go_to_shed_and_pickup(pos, "WHEAT", min(6, shed.get("WHEAT", 0)))
+            return ["PASS"]
+        if op == "FERTILIZE" and inv.get("FERTILIZER", 0) <= 0:
+            if shed.get("FERTILIZER", 0) > 0:
+                return self._go_to_shed_and_pickup(pos, "FERTILIZER", min(6, shed.get("FERTILIZER", 0)))
+            return ["PASS"]
+        if op == "PLACE" and inv.get(pick[3], 0) <= 0:
+            if shed.get(pick[3], 0) > 0:
+                return self._go_to_shed_and_pickup(pos, pick[3], 1)
+            return ["PASS"]
+        if pos != list(target):
+            if op in ("FEED", "CARE", "COLLECT_FERTILIZER", "HARVEST"):
+                self.unit_task[u_idx] = tuple(target) + (op,)
+            else:
+                self.unit_task.pop(u_idx, None)
+            used_jobs.add(pick[0])
+            return self._step(pos, target)
+        if op in ("FEED", "CARE", "COLLECT_FERTILIZER", "HARVEST"):
+            self.unit_task[u_idx] = tuple(target) + (op,)
+        else:
+            self.unit_task.pop(u_idx, None)
+        used_jobs.add(pick[0])
+        if op == "PLACE":
+            return ["PLACE", pick[3]]
+        if op == "PLANT":
+            return ["PLANT", pick[3]]
+        return [op]
+
+    def _go_to_shed_and_pickup(self, pos, item: str, n: int) -> List[str]:
+        near = min(SHED_TILES, key=lambda s: abs(s[0] - pos[0]) + abs(s[1] - pos[1]))
+        if pos == list(near):
+            return ["PICKUP", item, n]
+        return self._step(pos, near)
+
+    def _step(self, pos, target) -> List[str]:
+        tx, ty = target
+        fx, fy = pos
+        if fx != tx:
+            return ["EAST" if tx > fx else "WEST"]
+        if fy != ty:
+            return ["SOUTH" if ty > fy else "NORTH"]
+        return ["PASS"]
 
 
 # Global instance
-planner = Planner(debug=True)
+planner = FarmPlanner()
