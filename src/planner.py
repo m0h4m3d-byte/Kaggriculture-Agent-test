@@ -94,6 +94,10 @@ class FarmPlanner:
                         if cd["is_ongoing"] and age >= cd["first_yield_day"]:
                             jobs.append((pos, "FERTILIZE", 5))
                 elif isinstance(t, dict) and t.get("kind") == "WEED":
+                    # Phase 1 experiments (DIG@1, early containment @<=12)
+                    # BOTH crashed score ($57k vs $71k): chasing weeds starves
+                    # watering/planting. v11's prio 3 (ignoring weeds) wins.
+                    # Restored to v11 parity.
                     jobs.append(((x, y), "DIG", 3))
 
         build_target = min(PLAN["COW"] + PLAN["SHEEP"],

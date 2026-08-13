@@ -141,6 +141,20 @@ def test_plant_jobs_respect_plant_target():
     check("plant jobs <= 88 target", len(plants) <= 88, True)
 
 
+def test_dig_priority_v11_parity():
+    """Phase 1 weed-war experiments (DIG@1, early containment) crashed the
+    score ($57k vs $71k) - chasing weeds starves watering/planting. v11's
+    prio 3 (ignore weeds) is restored."""
+    p = planner_on(day=10)
+    tiles = [[None for _ in range(10)] for _ in range(10)]
+    tiles[0][0] = {"kind": "WEED"}
+    jobs = p.collect_jobs(10, tiles, {}, {"WHEAT": 100}, [{}],
+                          {"COW": 0, "SHEEP": 0, "GOOSE": 0})
+    digs = [j for j in jobs if j[1] == "DIG"]
+    check("DIG job present", len(digs), 1)
+    check("DIG priority == 3 (v11 parity)", digs[0][2], 3)
+
+
 def main():
     test_plant_tie_prefers_row_major()
     test_non_plant_tie_keeps_nearest()
@@ -148,6 +162,7 @@ def main():
     test_sequential_fill_order()
     test_harvest_then_replant_same_tile()
     test_plant_jobs_respect_plant_target()
+    test_dig_priority_v11_parity()
 
     if FAILURES:
         print(f"FAIL: {len(FAILURES)} mismatches")
