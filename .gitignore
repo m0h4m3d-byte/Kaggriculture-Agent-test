@@ -37,7 +37,6 @@ __pycache__/
 *.pyc
 *.json
 !requirements.txt
-!constants.py
 *.csv
 *.log
 *.pkl
@@ -46,6 +45,10 @@ benchmark_*.json
 benchmark_*.csv
 replays/*.json
 *.jsonl
+
+# Benchmark outputs (tests/ writes to repo root)
+tests/benchmark_*
+tests/detailed_*
 
 # Test outputs
 test_benchmark.pyc

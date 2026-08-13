@@ -18,13 +18,17 @@ test_benchmark.py - Comprehensive benchmark with advanced analysis.
 ✅ NEW: CLI flags: --games N --days D --opponent X --keep N --clean (no menu needed)
 """
 
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 from kaggle_environments import make
-from main import agent_function
+from src.main import agent_function
 import statistics
 import time
 import json
 import csv
-import os
 import glob
 from collections import Counter, defaultdict
 from datetime import datetime
