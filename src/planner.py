@@ -188,6 +188,13 @@ class FarmPlanner:
         # (peak plants 59.0 -> 53.8, avg $72,722 -> $71,767). v11's row-major
         # emission + nearest-tie dispatch is the empirically best order;
         # the pasture cap fix (28 -> ordered+2) is kept separately.
+        # Phase 6.4 verdict: center-out emission was gauged AGAIN (user
+        # requested "use the center ring first") and REPRODUCED Phase 4's
+        # loss exactly: avg $72,018 vs $81,607, strawberry plantings
+        # 183 -> 60, day-15 cash $323, peak plants 55.1. Near-first put
+        # day-0-13 melons on the best tiles and froze strawberry's field.
+        # v11 row-major stays - the shed-adjacent ring belongs to the
+        # fixed pasture positions already (the hierarchy IS implemented).
         for y in range(10):
             for x in range(10):
                 if (x, y) in shed_tiles or tiles[y][x] == "LOCKED":

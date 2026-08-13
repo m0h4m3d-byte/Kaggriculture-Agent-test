@@ -23,7 +23,11 @@ Phase 3/4/5 additions pinned here (benchmark-gated, see src/planner.py):
     only for unplaced animals) was benchmarked and REVERTED: herd shrank,
     $81,479 -> $74,982; ordered + 2 buffer stays
   * center-outward emission was tried in Phase 4 and REVERTED (melons
-    flooded the field, peak plants 59.0 -> 53.8); row-major stays
+    flooded the field, peak plants 59.0 -> 53.8); row-major stays.
+    Phase 6.4 re-gauged it and replicated the loss exactly: avg $72,018
+    vs $81,607, strawberry plantings 183 -> 60, day-15 cash $323.
+    v11 row-major emission stays - the shed-adjacent ring belongs to the
+    fixed pasture positions (the center-first hierarchy IS the layout)
   * stale unit_task       : tried clearing a committed task the moment its
     tile stops emitting (Phase 5); benchmarked NEGATIVE with JIT ($78,272)
     and reverted - mid-approach redirection costs more than it saves
