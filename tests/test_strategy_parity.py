@@ -11,8 +11,9 @@ NOTE: after all Phase 1/2 experiments were benchmarked and reverted, the
 gates below are back to FULL v11 parity, EXCEPT the documented divergences:
     strawberry sell day : 20 instead of v11's 14 (hold for rising prices)
     milk/wool/egg       : sold from day 16 instead of v11's day 0
-    (Phase 6 HIRE_TARGET 14 was tried and REVERTED: peak plants rose to
-     63.2 but hire cost doubled to $19.5k, score fell to $74,000)
+    (Phase 6: flat HIRE_TARGET 14 tried and REVERTED - hire cost doubled.
+     Phase 6.1: surge to 14 hands days 18..22 tried and REVERTED - cost
+     +$3.1k for score -$2.8k. Hiring stays at v11's 12.)
 
 Usage:
     python tests/test_strategy_parity.py
@@ -73,8 +74,8 @@ def test_day_gates():
               d >= 20)  # v11: 14; Phase 3 hold-for-price
         check(f"sell_milk d{d}", strategy.sell_milk_open(d),
               d >= 16)  # Phase 3 (v11: sold from day 0)
-        check(f"hire_target d{d}", strategy.hire_target(d),
-              min(12, 3 + d))  # Phase 6: 14 reverted (cost ran away)
+        check(f"hire_target d{d}", strategy.hire_target(d), min(12, 3 + d))
+              # Phase 6.1 surge (14 on 18..22) reverted: cost +$3.1k, score -$2.8k
 
 
 def test_land_gates():
