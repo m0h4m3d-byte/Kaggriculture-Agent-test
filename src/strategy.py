@@ -121,7 +121,8 @@ class Strategy:
     def hire_target(self, day=None) -> int:
         """main.py:126 min(HIRE_TARGET, HIRE_RAMP + day). v11 kept: the game
         resets hired hands to zero every day, so the daily ramp is required.
-        (Phase 6/6.1/6.2 hire experiments all benchmarked and reverted.)"""
+        (Phases 6/6.1/6.3 hire variants all benchmarked and reverted - the
+        hire lever is closed until a non-labor bottleneck is addressed.)"""
         return min(HIRE_TARGET, HIRE_RAMP + self._d(day))
 
     def land_due(self, unlocked: int, day=None) -> bool:

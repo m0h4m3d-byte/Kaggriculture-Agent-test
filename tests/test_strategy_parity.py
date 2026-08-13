@@ -14,10 +14,11 @@ gates below are back to FULL v11 parity, EXCEPT the documented divergences:
     (Phase 6: flat HIRE_TARGET 14 tried and REVERTED - hire cost doubled.
      Phase 6.1: surge to 14 hands days 18..22 tried and REVERTED - cost
      +$3.1k for score -$2.8k.
-     Phase 6.2: CARROT burst + surge 13 tried and REVERTED - the seed loop
-     re-bought carrot seeds every 3-day cycle (92 plantings vs 12-budget),
-     locking the field into melon/carrot and starving strawberry
-     (183 -> 102 plantings): avg crashed $81,607 -> $70,053.)
+     Phase 6.2: CARROT burst tried and REVERTED - seed-rebuy flood crashed
+     avg to $70,053 (strawberry 183 -> 102 plantings, day-15 cash $994).
+     Phase 6.3: surge to 13 hands days 18..22 tried and REVERTED - two 83-game
+     runs ($80,244 / $79,360) both below baseline ($81,607 / $81,479).
+     The HIRE lever is closed.)
 
 Usage:
     python tests/test_strategy_parity.py
@@ -82,7 +83,7 @@ def test_day_gates():
         check(f"sell_milk d{d}", strategy.sell_milk_open(d),
               d >= 16)  # Phase 3 (v11: sold from day 0)
         check(f"hire_target d{d}", strategy.hire_target(d), min(12, 3 + d))
-              # Phase 6/6.1/6.2 hire variants reverted - v11's 12 stands
+              # Phase 6/6.1/6.3 hire variants reverted - v11's 12 stands
 
 
 def test_land_gates():

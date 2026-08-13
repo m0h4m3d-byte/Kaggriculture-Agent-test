@@ -37,12 +37,16 @@ PASTURE_BUFFER = 2
 # (vs v11's $71k). Worker specialization (planner) stays; hiring is v11.
 HIRE_TARGET = 12  # v11 baseline
 HIRE_RAMP = 3
-# Phase 6/6.1/6.2 verdicts (all benchmarked and REVERTED to v11's 12):
-#   - flat 14     : hire cost doubled ($7.8k -> $19.5k), avg $74,000
-#   - surge 14 d18-22: cost +$3.1k for score -$2.8k, avg $78,808
-#   - surge 13 d18-22: bundled with CARROT 6.2 - reverted together after
-#     the carrot crash ($70,053); the 13-hand surge itself was never
-#     measured alone and remains an open experiment.
+# Phase 6/6.1/6.3 verdicts (all benchmarked, ALL REVERTED to v11's 12):
+#   - flat 14        : cost doubled, avg $74,000
+#   - surge 14 18-22 : cost +$3.1k, avg $78,808
+#   - surge 13 18-22 : avg $80,244 then $79,360 (2 runs) vs baseline
+#                      $81,607/$81,479 - a consistent -$1.5k made the hand
+#                      unprofitable even at ~$720. PEAK PLANTS rose
+#                      59.7 -> 60.7 in both, i.e. hiring is NOT the binding
+#                      constraint; labor surpluses cost more than they add.
+# The hire lever is CLOSED. Any future capacity gain must come from
+# allocation (sell timing / order mix), not more hands.
 RESERVE = 15
 
 # ============================================================
