@@ -35,6 +35,17 @@ Phase 4 (competitor-replay-driven, benchmark-gated):
     stays as the empirically best field order.
   * Hiring stays v11 (min(12, 3+day)) - already >= 5 workers by day 3 vs
     the observed competitor pattern of 5 by day 6; the 2+day/3 law crashed.
+
+Phase 5 (leaderboard-driven efficiency, benchmark-gated):
+  * Just-in-time pastures  : strict JIT (build ONLY for unplaced animals)
+    was tried and REVERTED - purchase latency shrank the herd
+    (wool 118 -> 69 units/game, day-15 cash $7,138 -> $438) and score fell
+    $81,479 -> $74,982. Ordered + 2-buffer pens (Phase 4) is the measured
+    optimum; the 2 empty-pen tiles are the only waste, and geometry proves
+    the pipeline cannot stall (pens = ordered+2 > animals >= placed).
+  * Dead-end task clear    : clearing stale unit_task was tried with the
+    JIT run ($78,272 avg) and REVERTED - mid-approach redirection costs
+    more trips than it saves; v11's approach affinity stays.
 """
 
 from typing import Dict, List, Optional, Set, Tuple
@@ -127,6 +138,15 @@ class FarmPlanner:
                     # Restored to v11 parity.
                     jobs.append(((x, y), "DIG", 3))
 
+                # Phase 5 verdict: strict JIT (build ONLY for unplaced animals) was
+        # benchmarked and REVERTED - purchase-wave latency shrank the herd
+        # (wool 118 -> 69 units/game) and score fell $81,479 -> $74,982.
+        # Empirically best: pens = animals ORDERED + PASTURE_BUFFER (2).
+        # Purchases arrive in a continuous stream, so pens are ready just
+        # before animals; the 2-tile buffer is the only empty-pen waste.
+        # Geometry note: total pens can never sit full while an animal is
+        # unplaced (pens > placed and pens = ordered+2 > animals >= placed),
+        # so the count below (existing pens of ANY occupancy) is deadlock-free.
         build_target = min(PLAN["COW"] + PLAN["SHEEP"],
                            sum(animals_ordered.get(k, 0) for k in ("COW", "SHEEP")) + PASTURE_BUFFER)
         total_pastures = self._count_structs(tiles, "PASTURE")
@@ -207,6 +227,11 @@ class FarmPlanner:
     def unit_action(self, pos, u_idx: int, jobs, used_jobs: Set, inv, shed) -> List[str]:
         """Pick a job for one unit and return its action list. Mirrors
         Agent._unit_action, including unit_task bookkeeping."""
+        # Phase 5 verdict: clearing stale unit_task the moment its tile
+        # stops emitting was benchmarked and REVERTED with the strict JIT
+        # run (avg $78,272 vs the $81,479 Phase-4 baseline): redirecting a
+        # worker mid-approach costs more trips than it saves (it abandons
+        # near-complete walks for far jobs). v11's approach affinity stays.
         task = self.unit_task.get(u_idx)
         task_tile = (task[0], task[1]) if task else None
         task_op = task[2] if task else None

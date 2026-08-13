@@ -15,12 +15,13 @@ from typing import Dict, List
 PLAN = {"COW": 6, "SHEEP": 12, "GOOSE": 0, "MELON": 12, "STRAWBERRY": 45, "WHEAT": 140}
 FEED_RESERVE = 4
 FERT_RESERVE = 0
-# Phase 4: pasture reduction. v11 built min(18, animals_ordered + 4) pasture
-# tiles, but the benchmark herd peaks at ~11-12 animals - so ~4-7 tiles sat
-# empty for the whole game as unusable pasture. Every freed tile is permanent
-# crop capacity (the only path toward higher plant peaks), and the herds of
-# top-competitor replays never exceeded 16, so a buffer of 2 still covers
-# assembly-line lag. Pasture tiles themselves stay next to the central shed.
+# Phase 5 verdict: strict just-in-time pastures (build ONLY for unplaced
+# animals, buffer 0) were benchmarked and REVERTED: purchase-wave latency
+# shrank the herd (wool 118 -> 69 units, day-15 cash $7,138 -> $438) and
+# score fell $81,479 -> $74,982. The empirically best policy stays the
+# Phase-4 one: build pens at ordered + PASTURE_BUFFER - purchases arrive in
+# a continuous stream, so pens are ready just before animals, and the 2-tile
+# buffer is the ONLY empty-pen waste (vs v11's unbounded empty pens).
 PASTURE_BUFFER = 2
 # NOTE: the Phase-2 hire law (workers = 2 + day//3) was tried and REVERTED:
 # the game RESETS hired hands to zero every day, so v11's aggressive daily

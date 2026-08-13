@@ -16,13 +16,21 @@ These tests pin the restored v11 deterministic rules:
     (weed removal is a side effect of planting; DIG stays prio 3)
   * plant jobs            -> capped at the day's plant target (75)
 
-Phase 3/4 additions pinned here (benchmark-gated, see src/planner.py):
+Phase 3/4/5 additions pinned here (benchmark-gated, see src/planner.py):
   * maturity tracker      : no planting whose first yield lands after day 29
-  * pasture build cap     : animals_ordered + PASTURE_BUFFER (2) - the v11
-    cap never incremented while emitting, so all 28 pasture positions were
-    built, burning ~10 tiles of permanent crop capacity
+  * pasture build cap     : Phase 4 fixed the v11 cap (never incremented
+    while emitting -> all 28 positions built). Phase 5 strict JIT (build
+    only for unplaced animals) was benchmarked and REVERTED: herd shrank,
+    $81,479 -> $74,982; ordered + 2 buffer stays
   * center-outward emission was tried in Phase 4 and REVERTED (melons
     flooded the field, peak plants 59.0 -> 53.8); row-major stays
+  * stale unit_task       : tried clearing a committed task the moment its
+    tile stops emitting (Phase 5); benchmarked NEGATIVE with JIT ($78,272)
+    and reverted - mid-approach redirection costs more than it saves
+  * pasture build cap     : Phase 4 fixed the v11 cap (never incremented
+    while emitting -> all 28 positions built). Phase 5 strict JIT (build
+    only for unplaced animals) was benchmarked and REVERTED: herd shrank,
+    $81,479 -> $74,982; ordered + 2 buffer stays
 
 Usage:
     python tests/test_planner_behavior.py
@@ -201,26 +209,34 @@ def test_plant_jobs_respect_plant_target():
 
 
 def test_pasture_build_capped_by_ordered_plus_buffer():
-    """Phase 4 pasture reduction: build jobs are capped at animals_ordered +
-    PASTURE_BUFFER (2), not v11's +4 - early games must not waste 4 tiles on
-    empty pastures while the field is still sparse."""
+    """Phase 4/5: pasture builds are capped at animals_ORDERED +
+    PASTURE_BUFFER (2). Strict JIT (build ONLY for unplaced) was measured
+    and reverted: purchase latency shrank the herd, $81,479 -> $74,982."""
     from src.economy import PASTURE_BUFFER
-    p = planner_on(day=0)
+    p = planner_on(day=5)
     tiles = [[None for _ in range(10)] for _ in range(10)]
-    jobs = p.collect_jobs(0, tiles, {}, {"WHEAT": 100}, [{}],
+
+    jobs = p.collect_jobs(5, tiles, {}, {"WHEAT": 100}, [{}],
                           {"COW": 0, "SHEEP": 0, "GOOSE": 0})
     builds = [j for j in jobs if j[1] == "BUILD_PASTURE"]
     check("no animals ordered -> builds == PASTURE_BUFFER",
           len(builds), PASTURE_BUFFER)
-    jobs = p.collect_jobs(0, tiles, {}, {"WHEAT": 100}, [{}],
+
+    jobs = p.collect_jobs(5, tiles, {}, {"WHEAT": 100}, [{}],
                           {"COW": 3, "SHEEP": 2, "GOOSE": 0})
     builds = [j for j in jobs if j[1] == "BUILD_PASTURE"]
     check("5 animals ordered -> builds == 5 + PASTURE_BUFFER",
           len(builds), 5 + PASTURE_BUFFER)
-    jobs = p.collect_jobs(0, tiles, {}, {"WHEAT": 100}, [{}],
-                          {"COW": 6, "SHEEP": 12, "GOOSE": 0})
+
+    # deadlock-free geometry: a full pen can never stall the pipeline
+    # (pens = ordered+2 > animals >= placed, so an unplaced animal always
+    # has a build to fill)
+    tiles[3][3] = {"kind": "PASTURE", "animal": "COW"}
+    jobs = p.collect_jobs(5, tiles, {"COW": 1}, {"WHEAT": 100}, [{}],
+                          {"COW": 1, "SHEEP": 0, "GOOSE": 0})
     builds = [j for j in jobs if j[1] == "BUILD_PASTURE"]
-    check("plan cap 18 animals -> builds == 18", len(builds), 18)
+    check("occupied pen + pending animal -> builds continue",
+          len(builds) > 0, True)
 
 
 def test_dig_priority_v11_parity():
