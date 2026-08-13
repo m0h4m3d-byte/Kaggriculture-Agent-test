@@ -2,13 +2,14 @@
 test_market_parity.py - Per-step parity check between the v11 monolith and
 the MarketEngine port in src/economy.py.
 
-Every game step: feed the monolith agent's exact inputs into
-economy.MarketEngine.build_orders() and assert the output is identical to
-the monolith's market orders. Any number change / logic drift fails loudly.
+The oracle is Phase3Agent: the frozen v11 monolith with ONLY _sell changed
+to the Phase-3 sales logic (hold windows for rising prices + 80% shed
+overflow dump) - the engine's deliberate divergences, reproduced inside the
+oracle so strict step-equality (including SELL orders) holds everywhere.
 
-Note: the Phase-2 hire law (2 + day//3) was tried and reverted - the game
-resets hired hands daily, so hiring is back to v11's min(12, 3 + day) and
-full strict parity (including HIRE) holds again.
+Every game step: feed the Phase3Agent's exact inputs into
+economy.MarketEngine.build_orders() and assert the output is identical.
+Any other logic/number drift fails loudly.
 
 Usage:
     python tests/test_market_parity.py --games 5 --opponent starter
@@ -23,8 +24,59 @@ import argparse
 
 from kaggle_environments import make
 
-from tests.monolith_ref import Agent
-from src.economy import MarketEngine
+import tests.monolith_ref as monolith
+from src.economy import MarketEngine, SHED_DUMP_AT, SELL_HOLD_DAY
+
+
+class Phase3Agent(monolith.Agent):
+    """Frozen v11 monolith + Phase-3 _sell. Mirrors MarketEngine._sell:
+    milk/wool/egg sold from SELL_HOLD_DAY (16), strawberry from day 20,
+    and a force-dump of all sellable items once inventory reaches 80% of
+    shed capacity (overflow at end-of-day is discarded)."""
+
+    def _sell(self, orders, shed, prices, day, animals_now):
+        sold = self.sold_today
+
+        def sell_capped(item, amount, cap):
+            amount = min(amount, cap - sold.get(item, 0))
+            if amount > 0 and len(orders) < 10:
+                sold[item] = sold.get(item, 0) + amount
+                orders.append(["SELL", item, amount])
+
+        sellable = ("MILK", "WOOL", "EGG", "FERTILIZER", "MELON",
+                    "STRAWBERRY", "WHEAT", "CARROT", "TOMATO")
+        force_dump = sum(shed.get(p, 0) for p in sellable) >= SHED_DUMP_AT
+
+        for p in ("MILK", "WOOL", "EGG"):
+            if shed.get(p, 0) > 0 and (force_dump or day >= SELL_HOLD_DAY[p]):
+                sell_capped(p, shed[p], 80)
+
+        fert = shed.get("FERTILIZER", 0)
+        if fert > 2 and (force_dump or prices.get("FERTILIZER", 100) >= 40):
+            sell_capped("FERTILIZER", fert - 2, 80)
+
+        melon = shed.get("MELON", 0)
+        if melon > 0 and (force_dump or prices.get("MELON", 250) >= 30 or day >= 12):
+            sell_capped("MELON", melon, 80)
+
+        strawberry = shed.get("STRAWBERRY", 0)
+        if strawberry > 0 and (force_dump or prices.get("STRAWBERRY", 120) >= 30
+                               or day >= SELL_HOLD_DAY["STRAWBERRY"]):
+            sell_capped("STRAWBERRY", strawberry, 80)
+
+        wheat = shed.get("WHEAT", 0)
+        sell_wheat_min = 0 if force_dump else animals_now + monolith.FEED_RESERVE
+        if wheat > sell_wheat_min and (force_dump or prices.get("WHEAT", 25) >= 25):
+            sell_capped("WHEAT", wheat - sell_wheat_min, 150)
+
+        for p in ("CARROT", "TOMATO"):
+            if shed.get(p, 0) > 0:
+                sell_capped(p, shed[p], 40)
+
+        if day >= 27:
+            for p, q in list(shed.items()):
+                if p not in ("COW", "SHEEP", "GOOSE") and q > 0:
+                    sell_capped(p, q, 999)
 
 
 def _parse_obs(obs):
@@ -44,10 +96,11 @@ def _parse_obs(obs):
 
 
 class ParityAgent:
-    """Runs the monolith, then replays the same inputs through MarketEngine."""
+    """Runs the Phase3Agent (v11 + Phase-3 sales), then replays the same
+    inputs through MarketEngine and asserts IDENTICAL orders every step."""
 
     def __init__(self):
-        self.monolith = Agent()
+        self.monolith = Phase3Agent()
         self.engine = MarketEngine()
         self.checked = 0
         self.mismatches = []
@@ -92,7 +145,7 @@ def main():
             print(m)
         sys.exit(1)
     print(f"Wins: {wins}/{args.games}")
-    print("PARITY OK - MarketEngine matches monolith at every step.")
+    print("PARITY OK - MarketEngine matches the Phase-3 sales oracle at every step.")
 
 
 if __name__ == "__main__":

@@ -29,7 +29,10 @@ MELON_DAY0_CAP = 12          # main.py:156 12 if day == 0 else 6
 MELON_REGULAR_CAP = 6        # main.py:156
 ANIMAL_LAST_BUY_DAY = 24     # main.py:168
 MELON_SELL_DAY = 12          # main.py:202
-STRAWBERRY_SELL_DAY = 14     # main.py:206
+STRAWBERRY_SELL_DAY = 20     # main.py:206 was 14; Phase 3: hold for rising prices
+MILK_SELL_DAY = 16           # Phase 3: hold milk/wool/eggs for rising prices
+WOOL_SELL_DAY = 16           # (market prices rise as the season drains)
+EGG_SELL_DAY = 16            #
 LIQUIDATE_DAY = 27           # main.py:218
 PLANT_TARGET_FULL = 75       # main.py:284 (Phase 1 raised to 88, reverted: never binding)
 PLANT_TARGET_LATE = 30       # main.py:284
@@ -101,12 +104,19 @@ class Strategy:
         return self._d(day) >= LIQUIDATE_DAY
 
     def sell_melon_open(self, day=None) -> bool:
-        """main.py:202 melon sells unconditionally from day >= 12."""
+        """main.py:202 melon sells unconditionally from day >= 12 (melon
+        prices FALL after mid-season - sell early)."""
         return self._d(day) >= MELON_SELL_DAY
 
     def sell_strawberry_open(self, day=None) -> bool:
-        """main.py:206 strawberry sells unconditionally from day >= 14."""
+        """Phase 3: strawberry sells from day >= 20 (was 14) - prices rise
+        as the season drains, so holding captures +30-40%."""
         return self._d(day) >= STRAWBERRY_SELL_DAY
+
+    def sell_milk_open(self, day=None) -> bool:
+        """Phase 3: milk/wool/eggs held for rising prices until day 16
+        (v11 sold them from day 0)."""
+        return self._d(day) >= MILK_SELL_DAY
 
     def hire_target(self, day=None) -> int:
         """main.py:126 min(HIRE_TARGET, HIRE_RAMP + day). v11 kept: the game

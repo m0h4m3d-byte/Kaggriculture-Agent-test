@@ -24,6 +24,20 @@ HIRE_TARGET = 12
 HIRE_RAMP = 3
 RESERVE = 15
 
+# ============================================================
+# Phase 3: storage / sales optimization (measured on real games)
+# ============================================================
+# Market prices RISE as the season drains the shared market inventory
+# (strawberry 128->256, milk 143->204, wool 206->246 over a game), so
+# holding premium products until SELL_HOLD_DAY captures +30-40% vs v11's
+# sell-on-sight. Melon prices FALL after ~day 15 (256->176), so melon keeps
+# v11's early sell. The shed holds at most SHED_CAPACITY items - overflow at
+# end-of-day is DISCARDED - so once sellable inventory reaches SHED_DUMP_AT
+# (80%), everything is force-sold regardless of price or hold windows.
+SHED_CAPACITY = 100
+SHED_DUMP_AT = 80
+SELL_HOLD_DAY = {"MILK": 16, "WOOL": 16, "EGG": 16, "STRAWBERRY": 20}
+
 ANIMALS = {
     "COW": {"cost": 400, "struct": "PASTURE", "product": "MILK"},
     "SHEEP": {"cost": 500, "struct": "PASTURE", "product": "WOOL"},
@@ -195,25 +209,33 @@ class MarketEngine:
                 sold[item] = sold.get(item, 0) + amount
                 orders.append(["SELL", item, amount])
 
+        # Phase 3: overflow guard - sellable inventory at 80% of shed
+        # capacity means end-of-day overflow discards are imminent; force
+        # everything out (capacity trumps hold windows and feed reserves).
+        sellable = ("MILK", "WOOL", "EGG", "FERTILIZER", "MELON",
+                    "STRAWBERRY", "WHEAT", "CARROT", "TOMATO")
+        force_dump = sum(shed.get(p, 0) for p in sellable) >= SHED_DUMP_AT
+
         for p in ("MILK", "WOOL", "EGG"):
-            if shed.get(p, 0) > 0:
+            if shed.get(p, 0) > 0 and (force_dump or day >= SELL_HOLD_DAY[p]):
                 sell_capped(p, shed[p], 80)
 
         fert = shed.get("FERTILIZER", 0)
-        if fert > 2 and prices.get("FERTILIZER", 100) >= 40:
+        if fert > 2 and (force_dump or prices.get("FERTILIZER", 100) >= 40):
             sell_capped("FERTILIZER", fert - 2, 80)
 
         melon = shed.get("MELON", 0)
-        if melon > 0 and (prices.get("MELON", 250) >= 30 or day >= 12):
+        if melon > 0 and (force_dump or prices.get("MELON", 250) >= 30 or day >= 12):
             sell_capped("MELON", melon, 80)
 
         strawberry = shed.get("STRAWBERRY", 0)
-        if strawberry > 0 and (prices.get("STRAWBERRY", 120) >= 30 or day >= 14):
+        if strawberry > 0 and (force_dump or prices.get("STRAWBERRY", 120) >= 30
+                               or day >= SELL_HOLD_DAY["STRAWBERRY"]):
             sell_capped("STRAWBERRY", strawberry, 80)
 
         wheat = shed.get("WHEAT", 0)
-        sell_wheat_min = animals_now + FEED_RESERVE
-        if wheat > sell_wheat_min and prices.get("WHEAT", 25) >= 25:
+        sell_wheat_min = 0 if force_dump else animals_now + FEED_RESERVE
+        if wheat > sell_wheat_min and (force_dump or prices.get("WHEAT", 25) >= 25):
             sell_capped("WHEAT", wheat - sell_wheat_min, 150)
 
         for p in ("CARROT", "TOMATO"):

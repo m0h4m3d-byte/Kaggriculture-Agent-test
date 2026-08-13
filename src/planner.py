@@ -32,6 +32,20 @@ from src.constants import (
 from src.economy import PLAN, MarketEngine
 from src.strategy import strategy
 
+# ============================================================
+# Phase 3: Maturity Tracker
+# ============================================================
+# The season is 30 days (obs day 0..29). A crop planted on day d can first
+# be harvested from day d + first_yield_day, so any planting with
+# d + first_yield_day > LAST_PLAYABLE_DAY can never yield (v11 wasted seeds,
+# tiles and labor: wheat planted day 28, strawberry planted days 20-22).
+LAST_PLAYABLE_DAY = 29
+
+
+def expected_ready_day(crop: str, planted_day: int) -> int:
+    """Maturity Tracker: the day a crop first becomes harvestable."""
+    return planted_day + CROP_CONFIG[crop]["first_yield_day"]
+
 
 class FarmPlanner:
     """
@@ -143,6 +157,12 @@ class FarmPlanner:
                         if not active.get(crop) or seeds.get(crop, 0) <= 0:
                             continue
                         if crop == "MELON" and melon_on_field >= melon_cap:
+                            continue
+                        # Maturity Tracker: skip crops whose first yield lands
+                        # after the last playable day (day 29) - e.g. wheat
+                        # planted on day 28 or strawberry planted after day 19
+                        # can never be harvested, wasting seeds, tiles and labor.
+                        if day + CROP_CONFIG[crop]["first_yield_day"] > LAST_PLAYABLE_DAY:
                             continue
                         jobs.append(((x, y), "PLANT", 2, crop))
                         plant_count += 1

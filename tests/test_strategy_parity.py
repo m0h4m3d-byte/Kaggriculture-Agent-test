@@ -7,12 +7,10 @@ Expected values are taken from src/main.py (lines cited in the comments):
     _sell:           202, 206 (melon/strawberry), 218 (liquidation)
     _collect_jobs:   281 (seasons), 284 (plant target)
 
-Intentional Phase-2 divergence (benchmark-gated, not parity-gated):
-    plant_target full : 88 instead of v11's 75 was also reverted. The Phase-2 hire law (2 + day//3) was tried and reverted: hands reset
-    daily, so v11's ramp min(12, 3+day) is kept.
-
 NOTE: after all Phase 1/2 experiments were benchmarked and reverted, the
-gates below are back to FULL v11 parity (plant_target 75 included).
+gates below are back to FULL v11 parity, EXCEPT the Phase-3 sell windows:
+    strawberry sell day : 20 instead of v11's 14 (hold for rising prices)
+    milk/wool/egg       : sold from day 16 instead of v11's day 0
 
 Usage:
     python tests/test_strategy_parity.py
@@ -31,6 +29,7 @@ from src.strategy import (
     strategy, Strategy,
     WHEAT_LAST_DAY, MELON_LAST_DAY, STRAWBERRY_START_DAY, STRAWBERRY_LAST_DAY,
     ANIMAL_LAST_BUY_DAY, MELON_SELL_DAY, STRAWBERRY_SELL_DAY, LIQUIDATE_DAY,
+    MILK_SELL_DAY, WOOL_SELL_DAY, EGG_SELL_DAY,
 )
 
 FAILURES = []
@@ -66,7 +65,10 @@ def test_day_gates():
               75 if d <= 22 else 30)
         check(f"liquidate d{d}", strategy.is_liquidating(d), d >= 27)
         check(f"sell_melon d{d}", strategy.sell_melon_open(d), d >= 12)
-        check(f"sell_strawberry d{d}", strategy.sell_strawberry_open(d), d >= 14)
+        check(f"sell_strawberry d{d}", strategy.sell_strawberry_open(d),
+              d >= 20)  # v11: 14; Phase 3 hold-for-price
+        check(f"sell_milk d{d}", strategy.sell_milk_open(d),
+              d >= 16)  # Phase 3 (v11: sold from day 0)
         check(f"hire_target d{d}", strategy.hire_target(d), min(12, 3 + d))
 
 

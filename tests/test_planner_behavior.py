@@ -145,6 +145,42 @@ def test_dig_then_plant_same_tile():
 
 # ---------------- structural smoke ----------------
 
+def test_maturity_tracker_gates_late_planting():
+    """Phase 3 Maturity Tracker: crops whose first yield lands after the
+    last playable day (29) must not be planted (wasted seeds/tiles/labor).
+    WHEAT fy=2 -> ok until day 27; STRAWBERRY fy=10 -> ok until day 19."""
+    from src.planner import expected_ready_day, LAST_PLAYABLE_DAY
+    animals = {"COW": 0, "SHEEP": 0, "GOOSE": 0}
+
+    check("wheat planted d27 matures d29",
+          expected_ready_day("WHEAT", 27), 29)
+    check("wheat planted d28 matures past end",
+          expected_ready_day("WHEAT", 28), 30)
+    check("strawberry planted d19 matures d29",
+          expected_ready_day("STRAWBERRY", 19), 29)
+    check("strawberry planted d20 matures past end",
+          expected_ready_day("STRAWBERRY", 20), 30)
+
+    # day 28: wheat plant jobs must NOT appear (28 + 2 > 29)
+    p = planner_on(day=28)
+    tiles = [[None for _ in range(10)] for _ in range(10)]
+    jobs = p.collect_jobs(28, tiles, {}, {"WHEAT": 100}, [{}], animals)
+    wheats = [j for j in jobs if j[1] == "PLANT" and j[3] == "WHEAT"]
+    check("day 28: no wheat plant jobs", len(wheats), 0)
+
+    # day 21: strawberry plant jobs must NOT appear (21 + 10 > 29)
+    p = planner_on(day=21)
+    jobs = p.collect_jobs(21, tiles, {}, {"STRAWBERRY": 100, "WHEAT": 100}, [{}], animals)
+    straws = [j for j in jobs if j[1] == "PLANT" and j[3] == "STRAWBERRY"]
+    check("day 21: no strawberry plant jobs", len(straws), 0)
+
+    # day 19: strawberry still allowed (19 + 10 == 29)
+    p = planner_on(day=19)
+    jobs = p.collect_jobs(19, tiles, {}, {"STRAWBERRY": 100, "WHEAT": 100}, [{}], animals)
+    straws = [j for j in jobs if j[1] == "PLANT" and j[3] == "STRAWBERRY"]
+    check("day 19: strawberry plant jobs allowed", len(straws) > 0, True)
+
+
 def test_plant_jobs_respect_plant_target():
     """collect_jobs must not emit more PLANT jobs than the day's target."""
     p = planner_on(day=5)
@@ -177,6 +213,7 @@ def main():
     test_dig_then_plant_same_tile()
     test_plant_jobs_respect_plant_target()
     test_dig_priority_v11_parity()
+    test_maturity_tracker_gates_late_planting()
 
     if FAILURES:
         print(f"FAIL: {len(FAILURES)} mismatches")
