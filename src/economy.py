@@ -86,16 +86,16 @@ RESERVE = 15
 # until shed capacity stops being the binding constraint.
 #
 # V14 BASELINE (2026-08): Phase 9 (pyramidal pens, constants.PASTURE_POS)
-# adopted - SIX 83-game runs (3 pre-adoption + 3 final): avg $86,266 /
-# $84,703 / $84,156 / $84,291 / $87,948 / $87,857 (combined $85,870, 100%
-# wins, median avg $87,269): strawberry plantings 146-166 vs v13's 136,
-# day-15 cash +$2.2k, wool +36%, milk +4%, travel -6% (WEST/NORTH 92-94/84
-# vs 95/97). Known cost: heavier tail (worst $39.1k-52.9k vs v13's $59.2k)
-# and lower concurrent plants (51.5-51.7 vs 55.9) - the 4 shed-adjacent
-# pens eat premium crop tiles.
-# CAVEAT: v13 (identical sell gates) scored 600.0 on the real Kaggle
-# leaderboard vs v12's 664.5 - the starter benchmark does NOT predict real
-# opponents; v14 inherits that risk. Reference: combined avg >= $85,042.
+# adopted - NINE 83-game runs: $86,266 / $84,703 / $84,156 / $84,291 /
+# $87,948 / $87,857 / $82,519 / $83,717 / $85,454 (9-run combined $85,212,
+# 100% wins x9, median avg $86,941). Confirmed structural gains vs v13:
+# wool +37%, milk +4%, strawberry plantings +9-36%, day-15 cash +$2.2k,
+# travel -8%. BUT the last 3-set averaged $83,897 (< $85k bar; 2 of 3 runs
+# below) - the score delta vs v13 is WITHIN run noise (~$1.6k combined) and
+# the tail stays heavier (worst $39.1k-57.4k vs v13's $59.2k).
+# CAVEAT: v13 (identical sell gates) rose to 828.7 on the real Kaggle
+# leaderboard vs v12's 664.5 - but the starter benchmark does NOT predict
+# real opponents. Reference: 9-run combined >= $85,212 + 100% wins.
 SHED_CAPACITY = 100
 SHED_DUMP_AT = 80
 SELL_HOLD_DAY = {"MILK": 8, "WOOL": 6, "EGG": 16, "STRAWBERRY": 20}
