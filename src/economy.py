@@ -75,6 +75,16 @@ RESERVE = 15
 # and wool from day 6 ($183-217); we held both to day 16 and sold into the
 # collapse. Gates updated: MILK 8, WOOL 6, EGG stays 16 (rising).
 #
+# Phase 8 (surplus-only wheat bank, 2026-08) tried and REVERTED: banking
+# wheat from day 12 until price >= 42 (winner-replay trick, 807u @ $44-51)
+# lost consistently - avg $79,949 / $81,470 (both below v13's $84,837, r2
+# even under v12's $81,607). The banked wheat fills the 100-cap shed
+# (d15 usage 52/100 vs 37): it collides with our standing stock (strawberry
+# hold to 20, egg to 16, fert) and forces sub-peak force-dumps, throttling
+# strawberry plantings 136 -> 101-110. The winner could bank because their
+# shed was otherwise empty (everything else sold from d6-8). Lever CLOSED
+# until shed capacity stops being the binding constraint.
+#
 # V13 BASELINE (2026-08): Phase 7 adopted as the new reference - two 83-game
 # runs avg $82,359 / $84,837 (100% wins, median $83,336/$86,015) vs v12's
 # $81,607. Reference for future phases: avg >= $84,837 + 100% wins.

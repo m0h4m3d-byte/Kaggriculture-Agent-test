@@ -35,7 +35,9 @@ class Phase3Agent(monolith.Agent):
     and a force-dump of all sellable items once inventory reaches 80% of
     shed capacity (overflow at end-of-day is discarded).
     (Phase 6.5 wheat-hold/strawberry-22 bundle was benchmarked and
-    REVERTED - see the docstring in src/economy.py.)"""
+     REVERTED - see the docstring in src/economy.py.
+     Phase 8 wheat-surplus bank was benchmarked and REVERTED - same
+     source, two 83-game runs below baseline.)"""
 
     def _sell(self, orders, shed, prices, day, animals_now):
         sold = self.sold_today
