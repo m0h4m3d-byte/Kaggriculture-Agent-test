@@ -30,9 +30,9 @@ MELON_REGULAR_CAP = 6        # main.py:156
 ANIMAL_LAST_BUY_DAY = 24     # main.py:168
 MELON_SELL_DAY = 12          # main.py:202
 STRAWBERRY_SELL_DAY = 20     # main.py:206 was 14; Phase 3: hold for rising prices
-MILK_SELL_DAY = 16           # Phase 3: hold milk/wool/eggs for rising prices
-WOOL_SELL_DAY = 16           # (market prices rise as the season drains)
-EGG_SELL_DAY = 16            #
+MILK_SELL_DAY = 8            # Phase 7 (ladder #1 replay): milk gluts after ~d15
+WOOL_SELL_DAY = 6            # and crashes 199->1 / 217->1; the winner sells
+EGG_SELL_DAY = 16            # from d8/d6 at the peak. Egg rises (50->59): stays.
 LIQUIDATE_DAY = 27           # main.py:218
 PLANT_TARGET_FULL = 75       # main.py:284 (Phase 1 raised to 88, reverted: never binding)
 PLANT_TARGET_LATE = 30       # main.py:284
@@ -115,8 +115,9 @@ class Strategy:
         return self._d(day) >= STRAWBERRY_SELL_DAY
 
     def sell_milk_open(self, day=None) -> bool:
-        """Phase 3: milk/wool/eggs held for rising prices until day 16
-        (v11 sold them from day 0)."""
+        """Phase 7: milk sells from day 8 (was 16) - the ladder #1 replay
+        shows milk glut-crash 199->1 after ~d15; the winner sells d8-14 at
+        $158-199. Wool 6, egg stays 16 (egg rises 50->59)."""
         return self._d(day) >= MILK_SELL_DAY
 
     def hire_target(self, day=None) -> int:

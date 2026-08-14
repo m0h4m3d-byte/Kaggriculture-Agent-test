@@ -60,17 +60,23 @@ RESERVE = 15
 # 11.1, feed purchases 295 vs ~80. Lesson: sell-timing must NEVER gate the
 # early cash flow; only the SURPLUS after expenses can be held. Any retry
 # needs a day>=12-ish floor so expansion capital keeps flowing.
-SHED_CAPACITY = 100
 # Market prices RISE as the season drains the shared market inventory
-# (strawberry 128->256, milk 143->204, wool 206->246 over a game), so
-# holding premium products until SELL_HOLD_DAY captures +30-40% vs v11's
-# sell-on-sight. Melon prices FALL after ~day 15 (256->176), so melon keeps
-# v11's early sell. The shed holds at most SHED_CAPACITY items - overflow at
-# end-of-day is DISCARDED - so once sellable inventory reaches SHED_DUMP_AT
-# (80%), everything is force-sold regardless of price or hold windows.
+# (strawberry 128->256 over a game), so holding premium products until
+# SELL_HOLD_DAY captures +30-40% vs v11's sell-on-sight. Melon prices FALL
+# after ~day 15 (256->176), so melon keeps v11's early sell. The shed holds
+# at most SHED_CAPACITY items - overflow at end-of-day is DISCARDED - so
+# once sellable inventory reaches SHED_DUMP_AT (80%), everything is
+# force-sold regardless of price or hold windows.
+#
+# Phase 7 (dominant-player replay, 2026-08): the ladder #1 seat's actual
+# price events REFUTE the "milk/wool rise" half of the Phase-3 claim -
+# milk 169->1 and wool 206->1 (glut collapse after ~day 15), while egg
+# rises monotonically 50->59. The winner sells milk from day 8 ($158-199)
+# and wool from day 6 ($183-217); we held both to day 16 and sold into the
+# collapse. Gates updated: MILK 8, WOOL 6, EGG stays 16 (rising).
 SHED_CAPACITY = 100
 SHED_DUMP_AT = 80
-SELL_HOLD_DAY = {"MILK": 16, "WOOL": 16, "EGG": 16, "STRAWBERRY": 20}
+SELL_HOLD_DAY = {"MILK": 8, "WOOL": 6, "EGG": 16, "STRAWBERRY": 20}
 
 ANIMALS = {
     "COW": {"cost": 400, "struct": "PASTURE", "product": "MILK"},

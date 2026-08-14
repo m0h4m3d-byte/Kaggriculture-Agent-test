@@ -10,7 +10,11 @@ Expected values are taken from src/main.py (lines cited in the comments):
 NOTE: after all Phase 1/2 experiments were benchmarked and reverted, the
 gates below are back to FULL v11 parity, EXCEPT the documented divergences:
     strawberry sell day : 20 instead of v11's 14 (hold for rising prices)
-    milk/wool/egg       : sold from day 16 instead of v11's day 0
+    milk/wool/egg       : milk from day 8, wool from day 6, egg from day 16
+                          (Phase 7: ladder #1 replay price events - milk
+                           169->1, wool 206->1 glut-collapse after ~d15;
+                           the winner sells milk d8-14 at $158-199 and wool
+                           d6-14 at $183-217. Egg rises 50->59, stays held)
     (Phase 6.5 sell-timing bundle - wheat hold + strawberry 22 - was
      benchmarked and REVERTED: deferring wheat sales starved mid-game
      cashflow, avg $70,824 vs $81,607; gates are back at Phase 3 values)
@@ -84,7 +88,7 @@ def test_day_gates():
         check(f"sell_strawberry d{d}", strategy.sell_strawberry_open(d),
               d >= 20)  # v11: 14; Phase 3 hold-for-price
         check(f"sell_milk d{d}", strategy.sell_milk_open(d),
-              d >= 16)  # Phase 3 (v11: sold from day 0)
+              d >= 8)  # Phase 7 (v11: sold from day 0, Phase 3 held to 16)
         check(f"hire_target d{d}", strategy.hire_target(d), min(12, 3 + d))
               # Phase 6/6.1/6.3 hire variants reverted - v11's 12 stands
 

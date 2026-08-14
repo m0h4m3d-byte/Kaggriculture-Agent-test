@@ -30,7 +30,8 @@ from src.economy import MarketEngine, SHED_DUMP_AT, SELL_HOLD_DAY
 
 class Phase3Agent(monolith.Agent):
     """Frozen v11 monolith + Phase-3 _sell. Mirrors MarketEngine._sell:
-    milk/wool/egg sold from SELL_HOLD_DAY (16), strawberry from day 20,
+    milk/wool/egg sold from SELL_HOLD_DAY (milk 8, wool 6, egg 16),
+    strawberry from day 20,
     and a force-dump of all sellable items once inventory reaches 80% of
     shed capacity (overflow at end-of-day is discarded).
     (Phase 6.5 wheat-hold/strawberry-22 bundle was benchmarked and
