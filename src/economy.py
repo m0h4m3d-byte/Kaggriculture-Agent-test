@@ -118,11 +118,38 @@ RESERVE = 15
 # milk is held; force-dump in bulls is benign (dumps at high prices).
 # WOOL corr rose 0.37 -> 0.47: wool is now the largest unhedged driver.
 # Reference for future phases: combined-3-run avg >= $85,517 + 100% wins.
+# Phase 11 (2026-08): late-game milk bail. Kaggle ladder replays (10 games,
+# 6W/4L) show a SECOND crash mode the d12 check cannot see: milk stays bull
+# through d15 (181-196) then slides to 112-40 by d20 and 1-22 by d29
+# (93000233, 93001169 - both losses; Phase 10's hold-to-20 sold at 112 vs
+# ~150 available at d17 when the -22% drop from d12 was already visible).
+# Rule: in bull games, if milk falls >=15% below its d12 value on days
+# 16-19, dump the whole herd output immediately. Never fires in true bulls
+# (milk rises monotonically 250-356 there, verified across 24 local games
+# and 6 Kaggle bull wins), so the v15 baseline is untouched in expectation.
+# Strawberry/melon are already sold daily (price gates always true), so
+# the late strawberry crash (120->1-24 at d25-29) is unavoidable market
+# luck for everyone; winners there just held fewer late strawberry seeds
+# (26 vs our 40) - Phase 12 candidate: stop strawberry expansion after d16.
+#
+# V16 BASELINE (2026-08): Phase 11 adopted - four 83-game runs $84,168 /
+# $85,025 / $83,992 / $82,442 (combined $83,907, 100% wins x4, worst floor
+# $44.8-56.1k - the highest floor ever seen at $56,109). Honest caveat:
+# the bail fired ZERO times in 30 instrumented live games - locally v16 is
+# behaviorally identical to v15, so the benchmark means differ only by
+# sampling noise (run-mean SE ~+/-1.7k; v15's $85,517 reference was itself
+# a lucky 3-run sample - its own r1 was $83,750; pooled mean of all 7 runs
+# ~$84.5k). The bail exists purely for the real-ladder late-crash profile
+# (93000233/93001169-class games: +5-8k, flipping losses to wins), which
+# the starter benchmark cannot generate. Reference for future phases:
+# combined-3-run avg >= $85,517 + 100% wins (unchanged from v15).
 SHED_CAPACITY = 100
 SHED_DUMP_AT = 80
 SELL_HOLD_DAY = {"MILK": 8, "WOOL": 6, "EGG": 16, "STRAWBERRY": 20}
 MILK_BULL_D12 = 180
 MILK_BULL_HOLD_DAY = 20
+MILK_BAIL_FROM_DAY = 16
+MILK_BAIL_FACTOR = 0.85
 
 ANIMALS = {
     "COW": {"cost": 400, "struct": "PASTURE", "product": "MILK"},
@@ -172,6 +199,8 @@ class MarketEngine:
         self.sold_today = {}
         self.animals_ordered = {"COW": 0, "SHEEP": 0, "GOOSE": 0}
         self.milk_bull = None
+        self.milk_d12_price = None
+        self.bail_fires = 0
 
     def _on_day(self, day: int):
         """Roll over day-trackers; a fresh game looks like a day reset."""
@@ -307,7 +336,16 @@ class MarketEngine:
         # (prices are constant per day, so the hour-0 snapshot is exact).
         if day == 12 and self.milk_bull is None:
             self.milk_bull = prices.get("MILK", 160) >= MILK_BULL_D12
+            self.milk_d12_price = prices.get("MILK", 160)
         milk_gate = MILK_BULL_HOLD_DAY if self.milk_bull else SELL_HOLD_DAY["MILK"]
+        # Phase 11: late-game bail - bulls that start sliding at d16+ (the
+        # d12 check cannot see a d21-29 collapse) dump at the visible
+        # -15% level instead of riding the hold to crash prices.
+        if (self.milk_bull and self.milk_d12_price
+                and MILK_BAIL_FROM_DAY <= day < MILK_BULL_HOLD_DAY
+                and prices.get("MILK", 160) < MILK_BAIL_FACTOR * self.milk_d12_price):
+            milk_gate = day
+            self.bail_fires += 1
         for p, gate in (("MILK", milk_gate), ("WOOL", SELL_HOLD_DAY["WOOL"]),
                         ("EGG", SELL_HOLD_DAY["EGG"])):
             if shed.get(p, 0) > 0 and (force_dump or day >= gate):

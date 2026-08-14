@@ -99,6 +99,22 @@ def analyze(path, totals_only=False):
         print(f"   {prod:<12} {price_first[prod]:>4} -> {price_last.get(prod):>4}"
               f"   [min {price_min.get(prod)}, max {price_max.get(prod)}]")
 
+    if PRICE_TRACE:
+        day_prices = defaultdict(dict)  # day -> product -> price (first seen)
+        for st in steps:
+            if not st:
+                continue
+            obs = (st[0] or {}).get("observation") or {}
+            day = obs.get("day", 0) or 0
+            prices = (obs.get("market") or {}).get("prices") or {}
+            for prod, price in prices.items():
+                if prod in PRICE_TRACE and prod not in day_prices[day]:
+                    day_prices[day][prod] = price
+        print(f"price trace per day ({', '.join(PRICE_TRACE)}):")
+        for d in sorted(day_prices):
+            row = " ".join(f"{prod}={day_prices[d].get(prod)}" for prod in PRICE_TRACE)
+            print(f"   d{d:02d} {row}")
+
     for p in range(n):
         day_orders = defaultdict(Counter)   # day -> Counter of aggregated orders
         day_actions = defaultdict(Counter)  # day -> Counter of unit ops
@@ -260,10 +276,18 @@ def _cleanup_replays(keep_last: int):
     return deleted
 
 
+PRICE_TRACE = []  # set via --prices P1,P2,.. ; prints shared market price per day
+
+
 def main(argv):
     if "--clean" in argv:
         n = int(argv[argv.index("--clean") + 1]) if len(argv) > argv.index("--clean") + 1 else 2
         _cleanup_replays(n)
+    global PRICE_TRACE
+    if "--prices" in argv:
+        idx = argv.index("--prices")
+        if len(argv) > idx + 1:
+            PRICE_TRACE = [p.strip() for p in argv[idx + 1].split(",") if p.strip()]
     globs = [g for a in argv for g in glob.glob(a) if not a.startswith("--")]
     totals_only = "--totals-only" in argv
     if not globs:
