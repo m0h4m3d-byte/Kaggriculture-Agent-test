@@ -23,6 +23,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+EXPORT_DIR = os.path.dirname(os.path.abspath(__file__))
+
 from kaggle_environments import make
 from src.main import agent_function
 import statistics
@@ -56,14 +58,14 @@ def cleanup_old_benchmarks(keep_last: int = 1):
     """Delete old benchmark files, keep only the last N of each type.
     With keep_last=1 only the most recent run's files survive, so the
     workspace never accumulates stale exports after local tests."""
-    csv_files = sorted(glob.glob("benchmark_results_*.csv"))
-    json_files = sorted(glob.glob("benchmark_summary_*.json"))
-    sales_files = sorted(glob.glob("detailed_sales_*.csv"))
-    purchases_files = sorted(glob.glob("detailed_purchases_*.csv"))
-    daily_files = sorted(glob.glob("detailed_daily_*.csv"))
-    shed_files = sorted(glob.glob("detailed_shed_*.csv"))
-    market_files = sorted(glob.glob("detailed_market_*.csv"))
-    hires_files = sorted(glob.glob("detailed_hires_*.csv"))
+    csv_files = sorted(glob.glob(os.path.join(EXPORT_DIR, "benchmark_results_*.csv")))
+    json_files = sorted(glob.glob(os.path.join(EXPORT_DIR, "benchmark_summary_*.json")))
+    sales_files = sorted(glob.glob(os.path.join(EXPORT_DIR, "detailed_sales_*.csv")))
+    purchases_files = sorted(glob.glob(os.path.join(EXPORT_DIR, "detailed_purchases_*.csv")))
+    daily_files = sorted(glob.glob(os.path.join(EXPORT_DIR, "detailed_daily_*.csv")))
+    shed_files = sorted(glob.glob(os.path.join(EXPORT_DIR, "detailed_shed_*.csv")))
+    market_files = sorted(glob.glob(os.path.join(EXPORT_DIR, "detailed_market_*.csv")))
+    hires_files = sorted(glob.glob(os.path.join(EXPORT_DIR, "detailed_hires_*.csv")))
 
     file_groups = {
         "benchmark_results": csv_files,
@@ -99,7 +101,7 @@ def cleanup_all_benchmarks():
     ]
     deleted = 0
     for pattern in patterns:
-        for f in sorted(glob.glob(pattern)):
+        for f in sorted(glob.glob(os.path.join(EXPORT_DIR, pattern))):
             try:
                 os.remove(f)
                 deleted += 1
@@ -1093,7 +1095,7 @@ class AdvancedBenchmarkRunner:
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         suffix = f"_{self.days}d" if self.label else ""
         
-        csv_file = f"benchmark_results_{self.days}d_{timestamp}.csv"
+        csv_file = os.path.join(EXPORT_DIR, f"benchmark_results_{self.days}d_{timestamp}.csv")
         try:
             with open(csv_file, 'w', newline='') as f:
                 writer = csv.writer(f)
@@ -1108,7 +1110,7 @@ class AdvancedBenchmarkRunner:
         except Exception as e:
             print(f"\n⚠️ Could not export CSV: {e}")
         
-        json_file = f"benchmark_summary_{self.days}d_{timestamp}.json"
+        json_file = os.path.join(EXPORT_DIR, f"benchmark_summary_{self.days}d_{timestamp}.json")
         try:
             summary = self._get_summary_data()
             with open(json_file, 'w') as f:
@@ -1125,7 +1127,7 @@ class AdvancedBenchmarkRunner:
         prefix = f"{self.days}d"
         
         # Sales data
-        sales_file = f"detailed_sales_{prefix}_{timestamp}.csv"
+        sales_file = os.path.join(EXPORT_DIR, f"detailed_sales_{prefix}_{timestamp}.csv")
         try:
             with open(sales_file, 'w', newline='') as f:
                 writer = csv.writer(f)
@@ -1142,7 +1144,7 @@ class AdvancedBenchmarkRunner:
             print(f"⚠️ Could not export sales: {e}")
         
         # Purchases data
-        purchases_file = f"detailed_purchases_{prefix}_{timestamp}.csv"
+        purchases_file = os.path.join(EXPORT_DIR, f"detailed_purchases_{prefix}_{timestamp}.csv")
         try:
             with open(purchases_file, 'w', newline='') as f:
                 writer = csv.writer(f)
@@ -1159,7 +1161,7 @@ class AdvancedBenchmarkRunner:
             print(f"⚠️ Could not export purchases: {e}")
         
         # Daily data
-        daily_file = f"detailed_daily_{prefix}_{timestamp}.csv"
+        daily_file = os.path.join(EXPORT_DIR, f"detailed_daily_{prefix}_{timestamp}.csv")
         try:
             with open(daily_file, 'w', newline='') as f:
                 writer = csv.writer(f)
@@ -1175,7 +1177,7 @@ class AdvancedBenchmarkRunner:
             print(f"⚠️ Could not export daily: {e}")
         
         # NEW: Shed data
-        shed_file = f"detailed_shed_{prefix}_{timestamp}.csv"
+        shed_file = os.path.join(EXPORT_DIR, f"detailed_shed_{prefix}_{timestamp}.csv")
         try:
             with open(shed_file, 'w', newline='') as f:
                 writer = csv.writer(f)
@@ -1195,7 +1197,7 @@ class AdvancedBenchmarkRunner:
             print(f"⚠️ Could not export shed: {e}")
 
         # ✅ NEW: Market price data
-        market_file = f"detailed_market_{prefix}_{timestamp}.csv"
+        market_file = os.path.join(EXPORT_DIR, f"detailed_market_{prefix}_{timestamp}.csv")
         try:
             with open(market_file, 'w', newline='') as f:
                 writer = csv.writer(f)
@@ -1211,7 +1213,7 @@ class AdvancedBenchmarkRunner:
             print(f"⚠️ Could not export market: {e}")
 
         # ✅ NEW: Hire data
-        hires_file = f"detailed_hires_{prefix}_{timestamp}.csv"
+        hires_file = os.path.join(EXPORT_DIR, f"detailed_hires_{prefix}_{timestamp}.csv")
         try:
             with open(hires_file, 'w', newline='') as f:
                 writer = csv.writer(f)
