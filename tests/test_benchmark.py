@@ -197,7 +197,10 @@ class AdvancedBenchmarkRunner:
         game_start = time.time()
         
         env = make("kaggriculture", configuration={"episodeSteps": self.turns}, debug=False)
-        env.run([agent_function, self.opponent])
+        from tests.opponents import OPPONENT_MAP  # noqa: E402
+        factory = OPPONENT_MAP.get(self.opponent)
+        opp = factory() if factory else self.opponent
+        env.run([agent_function, opp])
         
         game_time = time.time() - game_start
         
