@@ -25,19 +25,25 @@ import argparse
 from kaggle_environments import make
 
 import tests.monolith_ref as monolith
-from src.economy import MarketEngine, SHED_DUMP_AT, SELL_HOLD_DAY
+from src.economy import MarketEngine, SHED_DUMP_AT, SELL_HOLD_DAY, MILK_BULL_D12, MILK_BULL_HOLD_DAY
 
 
 class Phase3Agent(monolith.Agent):
-    """Frozen v11 monolith + Phase-3 _sell. Mirrors MarketEngine._sell:
-    milk/wool/egg sold from SELL_HOLD_DAY (milk 8, wool 6, egg 16),
-    strawberry from day 20,
-    and a force-dump of all sellable items once inventory reaches 80% of
-    shed capacity (overflow at end-of-day is discarded).
+    """Frozen v11 monolith + the current-phase _sell. Mirrors
+    MarketEngine._sell exactly: milk/wool/egg held to SELL_HOLD_DAY
+    (milk 8, wool 6, egg 16) with the Phase-10 adaptive milk hold (bull
+    games detected at d12 -> milk held to MILK_BULL_HOLD_DAY 20),
+    strawberry from day 20, and a force-dump of all sellable items once
+    inventory reaches 80% of shed capacity (overflow at end-of-day is
+    discarded).
     (Phase 6.5 wheat-hold/strawberry-22 bundle was benchmarked and
      REVERTED - see the docstring in src/economy.py.
      Phase 8 wheat-surplus bank was benchmarked and REVERTED - same
      source, two 83-game runs below baseline.)"""
+
+    def reset(self):
+        super().reset()
+        self.milk_bull = None
 
     def _sell(self, orders, shed, prices, day, animals_now):
         sold = self.sold_today
@@ -52,8 +58,12 @@ class Phase3Agent(monolith.Agent):
                     "STRAWBERRY", "WHEAT", "CARROT", "TOMATO")
         force_dump = sum(shed.get(p, 0) for p in sellable) >= SHED_DUMP_AT
 
-        for p in ("MILK", "WOOL", "EGG"):
-            if shed.get(p, 0) > 0 and (force_dump or day >= SELL_HOLD_DAY[p]):
+        if day == 12 and self.milk_bull is None:
+            self.milk_bull = prices.get("MILK", 160) >= MILK_BULL_D12
+        milk_gate = MILK_BULL_HOLD_DAY if self.milk_bull else SELL_HOLD_DAY["MILK"]
+        for p, gate in (("MILK", milk_gate), ("WOOL", SELL_HOLD_DAY["WOOL"]),
+                        ("EGG", SELL_HOLD_DAY["EGG"])):
+            if shed.get(p, 0) > 0 and (force_dump or day >= gate):
                 sell_capped(p, shed[p], 80)
 
         fert = shed.get("FERTILIZER", 0)

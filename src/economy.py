@@ -96,9 +96,33 @@ RESERVE = 15
 # CAVEAT: v13 (identical sell gates) rose to 828.7 on the real Kaggle
 # leaderboard vs v12's 664.5 - but the starter benchmark does NOT predict
 # real opponents. Reference: 9-run combined >= $85,212 + 100% wins.
+# Phase 10 (2026-08): adaptive milk hold. Per-day price traces across 24
+# games show milk is IDENTICAL through d8 (169->186) in every seed, so
+# herd/buy-side adaptation is impossible (cows finish by d4, sheep by d10).
+# From d12 the paths diverge: bear games collapse to 22-116 by d20-29
+# (holding = disaster), bull games keep RISING 195->250-356 (selling from
+# d8 leaves +30-60% on the table - corr(score, milk end price) = +0.79 is
+# the single biggest tail driver). Detect at d12: price >= MILK_BULL_D12
+# (180) -> hold milk to MILK_BULL_HOLD_DAY (20), dumping at 235-268; else
+# keep the d8 gate. Bears are never held. Wool's d12 price does NOT
+# separate bull/bear (195 in both) and wool crashes late in ~3/16 games -
+# holding wool adds variance without mean: unchanged.
+#
+# V15 BASELINE (2026-08): Phase 10 adopted - three 83-game runs $83,750 /
+# $87,074 / $85,726 (combined $85,517, 100% wins x3, median avg $86,504).
+# Volatility is the headline: std $11,755 vs v14's $15,676 (-25%), p5
+# $66,611 vs $49,961 (+$16.6k), worst $36.7-52.6k vs $39.1-57.4k (highest
+# floor ever at $52,553). Milk corr fell 0.79 -> 0.64 (bull upside now
+# captured: sold at 235-268 instead of 195-226). Known cost: day-15 cash
+# -$3.5k ($7.9-8.1k) and shed usage +16-19pts (46-49/100 at d15) while
+# milk is held; force-dump in bulls is benign (dumps at high prices).
+# WOOL corr rose 0.37 -> 0.47: wool is now the largest unhedged driver.
+# Reference for future phases: combined-3-run avg >= $85,517 + 100% wins.
 SHED_CAPACITY = 100
 SHED_DUMP_AT = 80
 SELL_HOLD_DAY = {"MILK": 8, "WOOL": 6, "EGG": 16, "STRAWBERRY": 20}
+MILK_BULL_D12 = 180
+MILK_BULL_HOLD_DAY = 20
 
 ANIMALS = {
     "COW": {"cost": 400, "struct": "PASTURE", "product": "MILK"},
@@ -147,6 +171,7 @@ class MarketEngine:
         self.ordered_today = {}
         self.sold_today = {}
         self.animals_ordered = {"COW": 0, "SHEEP": 0, "GOOSE": 0}
+        self.milk_bull = None
 
     def _on_day(self, day: int):
         """Roll over day-trackers; a fresh game looks like a day reset."""
@@ -278,8 +303,14 @@ class MarketEngine:
                     "STRAWBERRY", "WHEAT", "CARROT", "TOMATO")
         force_dump = sum(shed.get(p, 0) for p in sellable) >= SHED_DUMP_AT
 
-        for p in ("MILK", "WOOL", "EGG"):
-            if shed.get(p, 0) > 0 and (force_dump or day >= SELL_HOLD_DAY[p]):
+        # Phase 10: adaptive milk hold - classify the market once on d12
+        # (prices are constant per day, so the hour-0 snapshot is exact).
+        if day == 12 and self.milk_bull is None:
+            self.milk_bull = prices.get("MILK", 160) >= MILK_BULL_D12
+        milk_gate = MILK_BULL_HOLD_DAY if self.milk_bull else SELL_HOLD_DAY["MILK"]
+        for p, gate in (("MILK", milk_gate), ("WOOL", SELL_HOLD_DAY["WOOL"]),
+                        ("EGG", SELL_HOLD_DAY["EGG"])):
+            if shed.get(p, 0) > 0 and (force_dump or day >= gate):
                 sell_capped(p, shed[p], 80)
 
         fert = shed.get("FERTILIZER", 0)
