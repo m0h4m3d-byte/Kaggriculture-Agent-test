@@ -143,6 +143,27 @@ RESERVE = 15
 # (93000233/93001169-class games: +5-8k, flipping losses to wins), which
 # the starter benchmark cannot generate. Reference for future phases:
 # combined-3-run avg >= $85,517 + 100% wins (unchanged from v15).
+#
+# Phase 12 (2026-08): fertilizer price floor removed. Leader replay
+# (leader-1 vs leader-2, $99,105 vs $89,434 - a mid-bull game: milk
+# 160->183, wool crashed 200->11, strawberry crashed 120->1-57) decoded
+# the ladder blueprint: leader-1's biggest revenue line is FERTILIZER -
+# ~1970 units at ~$50 avg, sold DAILY with zero price floor and a shed
+# that never holds fert; he also sells melon at the d10 peak (66 units),
+# trades wheat (722 sold), sells strawberry from d17-19, buys only 2
+# lands (Q3) and hires ~277. Leader-2 runs a wheat machine instead (buy
+# 911 / sell 1271) and APPLIES fert to crops (5-16/day) instead of
+# selling. Our >=40 fert floor was the real-ladder bug: in crash games
+# fert falls to 4-27, stock never sells, shed clogs and the cascade
+# force-dumps held milk/strawberry/wheat at cratered prices (the
+# catastrophic losses). Locally fert stays >=40 (avg_min 47.5), so the
+# starter benchmark is behavior-neutral (shed keeps its 2-unit reserve).
+# NOTE: leader-1's ~65 fert/day vs our ~10-15/day at identical collect
+# rates (10.2 vs 9.2 COLLF/day) is NOT explained by the data (fert piles
+# spawn off-tiles); likely map-luck - not replicated blind.
+#
+# V17 (2026-08): Phase 12 adopted - reference for future phases:
+# combined-3-run avg >= $85,517 + 100% wins.
 SHED_CAPACITY = 100
 SHED_DUMP_AT = 80
 SELL_HOLD_DAY = {"MILK": 8, "WOOL": 6, "EGG": 16, "STRAWBERRY": 20}
@@ -352,7 +373,15 @@ class MarketEngine:
                 sell_capped(p, shed[p], 80)
 
         fert = shed.get("FERTILIZER", 0)
-        if fert > 2 and (force_dump or prices.get("FERTILIZER", 100) >= 40):
+        # Phase 12: no fertilizer price floor - sell everything above the
+        # reserve every day. The >=40 floor was a real-ladder bug: in
+        # crash games fert falls to 4-27, the stock never sells, the shed
+        # clogs and the cascade force-dumps milk/strawberry/wheat at
+        # cratered prices (leader-1 of the real ladder sells ~1970 fert
+        # at ~$50 avg = their single biggest revenue line). Locally the
+        # price rarely drops below 40, so this is behavior-neutral in the
+        # starter benchmark (shed stays ~2 units either way).
+        if fert > 2:
             sell_capped("FERTILIZER", fert - 2, 80)
 
         melon = shed.get("MELON", 0)

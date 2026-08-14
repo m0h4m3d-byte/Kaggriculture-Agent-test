@@ -76,7 +76,7 @@ class Phase3Agent(monolith.Agent):
                 sell_capped(p, shed[p], 80)
 
         fert = shed.get("FERTILIZER", 0)
-        if fert > 2 and (force_dump or prices.get("FERTILIZER", 100) >= 40):
+        if fert > 2:
             sell_capped("FERTILIZER", fert - 2, 80)
 
         melon = shed.get("MELON", 0)
