@@ -239,7 +239,31 @@ def _summary_block(tot_seed, tot_anim, tot_prod, tot_sell, sell_rev):
     return "   TOTALS | " + " | ".join(parts) if parts else "   TOTALS | (no trade)"
 
 
+def _cleanup_replays(keep_last: int):
+    """Delete all replay JSONs in replays/ except the newest `keep_last`.
+    Old ladder replays go stale - rotate them periodically so analysis
+    always reflects the current opponent pool (user rule)."""
+    pattern = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                           "replays", "*.json")
+    files = sorted(glob.glob(pattern))
+    deleted = 0
+    for f in files[:-keep_last] if len(files) > keep_last else []:
+        try:
+            os.remove(f)
+            deleted += 1
+            print(f"🗑️  Deleted stale replay: {os.path.basename(f)}")
+        except Exception:
+            pass
+    if deleted:
+        print(f"🧹 Replay rotation: {deleted} old file(s) removed, "
+              f"keeping the newest {min(keep_last, len(files))}.")
+    return deleted
+
+
 def main(argv):
+    if "--clean" in argv:
+        n = int(argv[argv.index("--clean") + 1]) if len(argv) > argv.index("--clean") + 1 else 2
+        _cleanup_replays(n)
     globs = [g for a in argv for g in glob.glob(a) if not a.startswith("--")]
     totals_only = "--totals-only" in argv
     if not globs:
