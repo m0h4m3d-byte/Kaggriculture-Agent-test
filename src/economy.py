@@ -86,12 +86,16 @@ RESERVE = 15
 # until shed capacity stops being the binding constraint.
 #
 # V14 BASELINE (2026-08): Phase 9 (pyramidal pens, constants.PASTURE_POS)
-# adopted - three 83-game runs avg $86,266 / $84,703 / $84,156 (combined
-# $85,042, 100% wins): median $87,075 (+$1.1k), best $117,350 (+$9k),
-# strawberry plantings 155-187 vs 136, day-15 cash +$2k, wool +40%.
-# Known cost: heavier tail (worst $40.5k-51.7k vs $59.2k) - the 4
-# shed-adjacent pens eat premium crop tiles (concurrent plants 50-52 vs 56).
-# Reference for future phases: combined-3-run avg >= $85,042 + 100% wins.
+# adopted - SIX 83-game runs (3 pre-adoption + 3 final): avg $86,266 /
+# $84,703 / $84,156 / $84,291 / $87,948 / $87,857 (combined $85,870, 100%
+# wins, median avg $87,269): strawberry plantings 146-166 vs v13's 136,
+# day-15 cash +$2.2k, wool +36%, milk +4%, travel -6% (WEST/NORTH 92-94/84
+# vs 95/97). Known cost: heavier tail (worst $39.1k-52.9k vs v13's $59.2k)
+# and lower concurrent plants (51.5-51.7 vs 55.9) - the 4 shed-adjacent
+# pens eat premium crop tiles.
+# CAVEAT: v13 (identical sell gates) scored 600.0 on the real Kaggle
+# leaderboard vs v12's 664.5 - the starter benchmark does NOT predict real
+# opponents; v14 inherits that risk. Reference: combined avg >= $85,042.
 SHED_CAPACITY = 100
 SHED_DUMP_AT = 80
 SELL_HOLD_DAY = {"MILK": 8, "WOOL": 6, "EGG": 16, "STRAWBERRY": 20}
