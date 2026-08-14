@@ -74,6 +74,10 @@ RESERVE = 15
 # rises monotonically 50->59. The winner sells milk from day 8 ($158-199)
 # and wool from day 6 ($183-217); we held both to day 16 and sold into the
 # collapse. Gates updated: MILK 8, WOOL 6, EGG stays 16 (rising).
+#
+# V13 BASELINE (2026-08): Phase 7 adopted as the new reference - two 83-game
+# runs avg $82,359 / $84,837 (100% wins, median $83,336/$86,015) vs v12's
+# $81,607. Reference for future phases: avg >= $84,837 + 100% wins.
 SHED_CAPACITY = 100
 SHED_DUMP_AT = 80
 SELL_HOLD_DAY = {"MILK": 8, "WOOL": 6, "EGG": 16, "STRAWBERRY": 20}

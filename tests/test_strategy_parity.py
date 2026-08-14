@@ -18,6 +18,9 @@ gates below are back to FULL v11 parity, EXCEPT the documented divergences:
     (Phase 6.5 sell-timing bundle - wheat hold + strawberry 22 - was
      benchmarked and REVERTED: deferring wheat sales starved mid-game
      cashflow, avg $70,824 vs $81,607; gates are back at Phase 3 values)
+    (Phase 7 - milk from day 8, wool from day 6 - benchmarked and ADOPTED
+     as the v13 baseline: avg $82,359 / $84,837 (100% wins) vs v12 $81,607.
+     Reference for future phases: avg >= $84,837 + 100% wins.)
     (Phase 6: flat HIRE_TARGET 14 tried and REVERTED - hire cost doubled.
      Phase 6.1: surge to 14 hands days 18..22 tried and REVERTED - cost
      +$3.1k for score -$2.8k.
