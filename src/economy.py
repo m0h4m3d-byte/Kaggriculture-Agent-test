@@ -85,9 +85,13 @@ RESERVE = 15
 # shed was otherwise empty (everything else sold from d6-8). Lever CLOSED
 # until shed capacity stops being the binding constraint.
 #
-# V13 BASELINE (2026-08): Phase 7 adopted as the new reference - two 83-game
-# runs avg $82,359 / $84,837 (100% wins, median $83,336/$86,015) vs v12's
-# $81,607. Reference for future phases: avg >= $84,837 + 100% wins.
+# V14 BASELINE (2026-08): Phase 9 (pyramidal pens, constants.PASTURE_POS)
+# adopted - three 83-game runs avg $86,266 / $84,703 / $84,156 (combined
+# $85,042, 100% wins): median $87,075 (+$1.1k), best $117,350 (+$9k),
+# strawberry plantings 155-187 vs 136, day-15 cash +$2k, wool +40%.
+# Known cost: heavier tail (worst $40.5k-51.7k vs $59.2k) - the 4
+# shed-adjacent pens eat premium crop tiles (concurrent plants 50-52 vs 56).
+# Reference for future phases: combined-3-run avg >= $85,042 + 100% wins.
 SHED_CAPACITY = 100
 SHED_DUMP_AT = 80
 SELL_HOLD_DAY = {"MILK": 8, "WOOL": 6, "EGG": 16, "STRAWBERRY": 20}
