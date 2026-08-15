@@ -16,6 +16,13 @@ test_benchmark.py - Comprehensive benchmark with advanced analysis.
 ✅ NEW: Opponent activity summary (their farmer actions, sells, final money)
 ✅ NEW: Money trajectory (bank at day 0/5/10/15/20/25/29)
 ✅ NEW: CLI flags: --games N --days D --opponent X --keep N --clean (no menu needed)
+✅ NEW: Official acceptance criteria - the archetypes (leader-balanced,
+       wheat-machine) are first-class opponents, and every run is judged
+       against ACCEPTANCE_CRITERIA:
+         - vs starter:  100% wins AND $85k+ average final score
+         - vs archetype: >= 85% wins
+       `--suite` runs all three opponents back-to-back (83 games x 30 days
+       by default) and prints a release-gate verdict.
 """
 
 import os
@@ -44,6 +51,97 @@ PRODUCT_BASE = {
 
 # Key days sampled for the money trajectory.
 MONEY_MILESTONES = (0, 5, 10, 15, 20, 25, 29)
+
+# Official acceptance criteria - the release gate for the project.
+# "starter" is the kaggle-environments built-in no-op opponent (2-player
+# empty farm); the archetypes are the scripted policies calibrated from
+# real Kaggle replays (leader-balanced / wheat-machine). Every benchmark
+# run reports a verdict against these thresholds.
+ACCEPTANCE_CRITERIA = {
+    "starter": {"win_rate": 100.0, "min_avg_score": 85000},
+    "leader": {"win_rate": 85.0},
+    "wheat": {"win_rate": 85.0},
+}
+
+
+def evaluate_acceptance(summary: dict, opponent: str) -> dict:
+    """Judge a run's summary against the official acceptance criteria.
+    Returns {"passed": bool, "metrics": [{metric, value, required, ok}]}."""
+    criteria = ACCEPTANCE_CRITERIA.get(opponent, {})
+    metrics = []
+    for metric, required in criteria.items():
+        if metric == "win_rate":
+            value = summary.get("win_rate", 0.0)
+            label = f"{value:.1f}% (required >= {required:.0f}%)"
+        elif metric == "min_avg_score":
+            value = summary.get("avg_score", 0.0)
+            label = f"${value:,.0f} (required >= ${required:,.0f})"
+        else:
+            continue
+        metrics.append({
+            "metric": metric,
+            "value": value,
+            "required": required,
+            "label": label,
+            "ok": bool(value >= required),
+        })
+    return {"passed": all(m["ok"] for m in metrics), "metrics": metrics}
+
+
+def print_acceptance_verdict(summary: dict, opponent: str):
+    """Print the acceptance-criteria verdict for a finished run."""
+    print("\n🎯 ACCEPTANCE CRITERIA")
+    print("-" * 40)
+    acc = evaluate_acceptance(summary, opponent)
+    for m in acc["metrics"]:
+        print(f"  {'✅' if m['ok'] else '❌'} {m['metric']}: {m['label']}")
+    if acc["passed"]:
+        print("  ✅ PASS - meets official criteria")
+    else:
+        print("  ❌ FAIL - does not meet official criteria")
+
+
+def run_acceptance_suite(games: int = 83, days: int = 30, keep_last: int = 1):
+    """Run the official acceptance suite: starter + archetypes (leader,
+    wheat) back-to-back, then judge every leg against the criteria and
+    print the release-gate verdict. Exports the full per-leg summaries to
+    acceptance_suite_<timestamp>.json. Returns True when all legs pass."""
+    turns = days * 24
+    opponents = ["starter", "leader", "wheat"]
+    results = {}
+    for opponent in opponents:
+        print("\n" + "#" * 80)
+        print(f"# SUITE LEG: {opponent:8s} ({games} games x {days} days)")
+        print("#" * 80)
+        runner = AdvancedBenchmarkRunner(
+            games=games, turns=turns, opponent=opponent, label=f"suite-{opponent}")
+        summary = runner.run(keep_last=keep_last)
+        print_acceptance_verdict(summary, opponent)
+        results[opponent] = summary
+
+    print("\n" + "=" * 80)
+    print("🏁 ACCEPTANCE SUITE VERDICT")
+    print("=" * 80)
+    all_ok = True
+    for opponent in opponents:
+        summary = results[opponent]
+        acc = summary.get("acceptance", {})
+        marks = " ".join("✅" if m["ok"] else "❌" for m in acc.get("metrics", []))
+        print(f"  {opponent:8s} win={summary['win_rate']:5.1f}%  "
+              f"avg=${summary['avg_score']:8,.0f}  best=${summary['best_score']:8,.0f}  "
+              f"worst=${summary['worst_score']:8,.0f}  {marks}")
+        all_ok = all_ok and acc.get("passed", False)
+
+    verdict = "✅ SUITE PASS - release gate open" if all_ok else "❌ SUITE FAIL - release gate closed"
+    print("\n" + verdict)
+    print("=" * 80)
+
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    out = os.path.join(EXPORT_DIR, f"acceptance_suite_{timestamp}.json")
+    with open(out, "w", encoding="utf-8") as f:
+        json.dump(results, f, indent=2, default=str)
+    print(f"💾 Suite report exported to: {out}")
+    return all_ok
 
 
 def _fib_value(n):
@@ -1088,7 +1186,9 @@ class AdvancedBenchmarkRunner:
             print("  ⚠️ Fair - Needs significant improvements")
         else:
             print("  ❌ Poor - Needs major overhaul")
-        
+
+        print_acceptance_verdict(self._get_summary_data(), self.opponent)
+
         print("\n" + "=" * 80)
         print("✅ BENCHMARK COMPLETE!")
         print("=" * 80)
@@ -1284,7 +1384,7 @@ class AdvancedBenchmarkRunner:
             for day, money in r.get("money_path", {}).items():
                 money_path_agg.setdefault(day, []).append(money)
 
-        return {
+        data = {
             "total_games": self.games,
             "total_time": self.total_time,
             "days": self.days,
@@ -1324,6 +1424,8 @@ class AdvancedBenchmarkRunner:
                 "avg_peak_quadrants": statistics.mean([r.get("field_stats", {}).get("peak_quadrants", 0) for r in self.results]) if self.results else 0,
             },
         }
+        data["acceptance"] = evaluate_acceptance(data, self.opponent)
+        return data
 
 
 def main():
@@ -1348,6 +1450,19 @@ def main():
         print("=" * 80)
         cleanup_all_benchmarks()
         return
+
+    if "--suite" in args:
+        games = int(_flag("--games", 83))
+        days = int(_flag("--days", 30))
+        keep = int(_flag("--keep", 1))
+        print("\n" + "=" * 80)
+        print("🏁 ACCEPTANCE SUITE MODE")
+        print("=" * 80)
+        print("Opponents: starter (100% wins + $85k+ avg), leader (85%+ wins), wheat (85%+ wins)")
+        print(f"Each leg: {games} games x {days} days")
+        print("=" * 80)
+        ok = run_acceptance_suite(games=games, days=days, keep_last=keep)
+        sys.exit(0 if ok else 1)
 
     if args:
         try:

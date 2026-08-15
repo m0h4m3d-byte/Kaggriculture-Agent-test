@@ -13,6 +13,12 @@ from typing import Dict, List
 # Economy tunables (ported verbatim from src/main.py v11)
 # ============================================================
 PLAN = {"COW": 6, "SHEEP": 12, "GOOSE": 0, "MELON": 12, "STRAWBERRY": 45, "WHEAT": 140}
+# Phase 14 (v15): COW 6 -> 8 tried and REVERTED (83 games: avg $68,220 ->
+# $66,278, -1.9k). The 12-animal herd starved on feed: 36 wheat/day needed
+# vs ~21-28 own + <=18 bought (buy cap 6), and the herd never even
+# completed (peak 9.8 animals). The replay's 12 cows were fed by a wheat
+# TRADING line (buy 911/sell 1271) we do not run. Milk expansion needs a
+# wheat/feed foundation first; the 6-cow optimum stays.
 # Phase 6.2 verdict: CARROT burst (days 0..5, PLAN 12) was benchmarked and
 # REVERTED. The seed loop re-buys whenever seeds < target, and carrot's 3-day
 # cycle made that recycle 3x faster than melon's - 92 plantings against a 12
@@ -22,6 +28,16 @@ PLAN = {"COW": 6, "SHEEP": 12, "GOOSE": 0, "MELON": 12, "STRAWBERRY": 45, "WHEAT
 # $81,607 -> $70,053. Carrot flavor stays OUT: v11 wheat/melon/strawberry.
 FEED_RESERVE = 4
 FERT_RESERVE = 0
+# E1 experiment (2026-08): COMPLETE DAILY FEEDING. Baseline keeps the small
+# per-day feed buy cap (2-4) that starved the herd in the live replays
+# (fed only 9-13 of 13-14 animals on many days). With FEED_FULL_NEED=True
+# the agent buys up to the full daily feed need (animals_now + reserve),
+# so every animal can be fed every day. EVERYTHING else is unchanged.
+# NOTE (measured from local engine): on the LOCAL engine feeding only
+# affects CARE bonuses + escape risk (fert collection is unconditional
+# per animal); the live-server fert-accrual hypothesis cannot be
+# validated locally - E1 measures the non-fert effects only.
+FEED_FULL_NEED = False  # E1 toggle
 # Phase 5 verdict: strict just-in-time pastures (build ONLY for unplaced
 # animals, buffer 0) were benchmarked and REVERTED: purchase-wave latency
 # shrank the herd (wool 118 -> 69 units, day-15 cash $7,138 -> $438) and
@@ -164,13 +180,50 @@ RESERVE = 15
 #
 # V17 (2026-08): Phase 12 adopted - reference for future phases:
 # combined-3-run avg >= $85,517 + 100% wins.
+#
+# Phase 13 (2026-08): berry-first opening + fertilizer engine (leader
+# replay 93002124, $89,353 - the best game in our 10-replay set):
+#   * strawberry seeds from day 0 (start 3 -> 0), strawberry FIRST in the
+#     seed budget; melon d0 cap 12 -> 8, wheat d0 cap 8 -> 6 (the d0 money
+#     cannot fit all four); animals buy BEFORE seeds with d0 pairs 1+1
+#     (not 2+2) so the herd still starts on day 0 (milk from d8).
+#   * FERTILIZER BUYS on days 10-24 while price <= 92, stocking the shed
+#     toward berry_count//4 (cap 12/day, cap 8). The engine's fertilizer
+#     bonus is +2 vs +1 yield per production day, and one application on
+#     day ~9-10 covers the day-10 AND day-12 production events of an
+#     ongoing strawberry tile: ~+2 berries (~$420-512) per fert bought at
+#     67-92 = ROI 5-7x (the replay buys 44 fert for exactly this).
+#   * fert sell reserve raised from 2 to 2 + berry_count//4 (cap 20) so
+#     bought fert is applied, not re-sold into a falling price.
+#   * strawberry selling: Phase 14 (v15) made the d13 hold LIVE (see the
+#     SELL_HOLD_DAY note) - Phase 13 kept the daily sell it inherited.
+# Phase 14 (v15, 2026-08): berry sell timing. The replay's winning line
+# (93002124) held the first production events (d10+d12) and started
+# selling from d13 at ~190-220 instead of dumping the d11 batch at ~173
+# (the price >= 30 gate below was always true, making the old STRAWBERRY
+# hold day dead code). SELL_HOLD_DAY["STRAWBERRY"] is now the LIVE gate:
+# hold through d12, then sell continuously from d13. The < 110 floor is a
+# pure safety net (never binds locally - strawberry min stays ~120) for a
+# hypothetical early crater.
 SHED_CAPACITY = 100
 SHED_DUMP_AT = 80
-SELL_HOLD_DAY = {"MILK": 8, "WOOL": 6, "EGG": 16, "STRAWBERRY": 20}
+SELL_HOLD_DAY = {"MILK": 8, "WOOL": 6, "EGG": 16, "STRAWBERRY": 13}
 MILK_BULL_D12 = 180
 MILK_BULL_HOLD_DAY = 20
 MILK_BAIL_FROM_DAY = 16
 MILK_BAIL_FACTOR = 0.85
+# Phase 13 fertilizer engine constants. The buy window opens on day 10
+# (one day before the first strawberry yield event) and closes on day 24;
+# fert is bought while it stays near/under its base price of 100 - the
+# replay's winning line bought 44 units at 67-92, and a slow-falling
+# price ladder (d10=97 in one game) would otherwise starve the gate
+# entirely. One fert = +2 strawberries across two production events
+# (~$400-500 at day-12+ prices) for ~100 -> ROI 4-5x even at the top of
+# the gate.
+FERT_BUY_FROM_DAY = 10
+FERT_BUY_TO_DAY = 24
+FERT_BUY_MAX_PRICE = 99
+FERT_BUY_CAP = 8
 
 ANIMALS = {
     "COW": {"cost": 400, "struct": "PASTURE", "product": "MILK"},
@@ -260,6 +313,9 @@ class MarketEngine:
         orders = []
         pending = 0
         animals_now, cows, sheep, geese = self._animal_counts(me)
+        berry_plants = sum(1 for row in me["tiles"] for t in row
+                           if isinstance(t, dict) and t.get("kind") == "PLANT"
+                           and t.get("crop") == "STRAWBERRY")
 
         def can(cost):
             return money - pending - cost >= RESERVE
@@ -277,7 +333,7 @@ class MarketEngine:
             pending += cost
             return True
 
-        self._sell(orders, shed, prices, day, animals_now)
+        self._sell(orders, shed, prices, day, animals_now, berry_plants)
 
         if day < 30:
             hired = me.get("hires_today", 0)
@@ -306,22 +362,16 @@ class MarketEngine:
         if shed.get("WHEAT", 0) < feed_need and wheat_price <= 70:
             q = min(feed_need - shed.get("WHEAT", 0), 6)
             if q > 0 and q * wheat_price <= money - pending:
-                feed_cap = 4 if animals_now <= 2 else 2 if animals_now < 8 else 3
+                if FEED_FULL_NEED:
+                    feed_cap = min(12, feed_need)
+                else:
+                    feed_cap = 4 if animals_now <= 2 else 2 if animals_now < 8 else 3
                 buy("feed", feed_cap, q * wheat_price, ["BUY_PRODUCT", "WHEAT", q], floor=0)
 
-        seed_plan = {"WHEAT": (PLAN["WHEAT"], 28, 8, 0), "MELON": (PLAN["MELON"], 13, 12 if day == 0 else 6, 0),
-                     "STRAWBERRY": (PLAN["STRAWBERRY"], 22, 10, 3)}
-        for crop, (target, last_day, cap, start_day) in seed_plan.items():
-            if day > last_day or day < start_day:
-                continue
-            have = seeds.get(crop, 0)
-            if have < target:
-                q = min(target - have, cap)
-                if q > 0:
-                    buy("seed_" + crop, cap, q * SEED_COST[crop], ["BUY_SEED", crop, q], units=q, floor=0)
-
+        # Phase 13: animals buy BEFORE seeds so the day-0 herd survives the
+        # berry-first seed budget (see module docstring).
         if day <= 24:
-            day0_n = {"SHEEP": 2, "COW": 2}
+            day0_n = {"SHEEP": 1, "COW": 1}
             for animal, target in (("SHEEP", PLAN["SHEEP"]), ("COW", PLAN["COW"])):
                 have = (cows if animal == "COW" else sheep if animal == "SHEEP" else geese) \
                     + self._unplaced_animal(invs, shed, animal)
@@ -335,9 +385,38 @@ class MarketEngine:
                 if n > 0 and buy("animal_" + animal, n, n * cost, ["BUY_ANIMAL", animal, n], units=n, floor=0):
                     self.animals_ordered[animal] = self.animals_ordered.get(animal, 0) + n
 
+        # Phase 13: berry-first seed plan - strawberry from day 0 and first
+        # in the budget; melon/wheat trim their day-0 cap to make room.
+        seed_plan = {"STRAWBERRY": (PLAN["STRAWBERRY"], 22, 10, 0),
+                     "MELON": (PLAN["MELON"], 13, 8 if day == 0 else 6, 0),
+                     "WHEAT": (PLAN["WHEAT"], 28, 6 if day == 0 else 8, 0)}
+        for crop, (target, last_day, cap, start_day) in seed_plan.items():
+            if day > last_day or day < start_day:
+                continue
+            have = seeds.get(crop, 0)
+            if have < target:
+                q = min(target - have, cap)
+                if q > 0:
+                    buy("seed_" + crop, cap, q * SEED_COST[crop], ["BUY_SEED", crop, q], units=q, floor=0)
+
+        # Phase 13: fertilizer engine - stock the shed toward the berry
+        # field's demand while fert stays cheap (price falls 100 -> ~56 over
+        # the season; the replay buys at 67-92 on days 10-24).
+        if FERT_BUY_FROM_DAY <= day <= FERT_BUY_TO_DAY and berry_plants > 0:
+            fert_price = prices.get("FERTILIZER", 100)
+            # Shed-only stock: units already carried by hands are committed
+            # to the field and never come back; counting them kept the gate
+            # permanently closed (0 buys across an 83-game run) because
+            # animal collection (2-4/day) masked the shed's true level.
+            fert_stock = shed.get("FERTILIZER", 0)
+            fert_target = min(40, max(4, berry_plants))
+            if fert_price <= FERT_BUY_MAX_PRICE and fert_stock < fert_target:
+                q = min(FERT_BUY_CAP, fert_target - fert_stock)
+                buy("fert", FERT_BUY_CAP, q * fert_price, ["BUY_PRODUCT", "FERTILIZER", q], units=q, floor=0)
+
         return orders
 
-    def _sell(self, orders, shed, prices, day, animals_now):
+    def _sell(self, orders, shed, prices, day, animals_now, berry_plants=0):
         sold = self.sold_today
 
         def sell_capped(item, amount, cap):
@@ -373,29 +452,31 @@ class MarketEngine:
                 sell_capped(p, shed[p], 80)
 
         fert = shed.get("FERTILIZER", 0)
-        # Phase 12: no fertilizer price floor - sell everything above the
-        # reserve every day. The >=40 floor was a real-ladder bug: in
-        # crash games fert falls to 4-27, the stock never sells, the shed
-        # clogs and the cascade force-dumps milk/strawberry/wheat at
-        # cratered prices (leader-1 of the real ladder sells ~1970 fert
-        # at ~$50 avg = their single biggest revenue line). Locally the
-        # price rarely drops below 40, so this is behavior-neutral in the
-        # starter benchmark (shed stays ~2 units either way).
-        if fert > 2:
-            sell_capped("FERTILIZER", fert - 2, 80)
+        # Phase 12: no fertilizer price floor. Phase 13: keep a working
+        # stock for the berry fertilizer engine - bought fert must be
+        # applied (see module docstring), not re-sold into the falling
+        # price; the reserve scales with the strawberry field.
+        fert_reserve = min(20, 2 + berry_plants // 4)
+        if fert > fert_reserve:
+            sell_capped("FERTILIZER", fert - fert_reserve, 80)
 
         melon = shed.get("MELON", 0)
         if melon > 0 and (force_dump or prices.get("MELON", 250) >= 30 or day >= 12):
             sell_capped("MELON", melon, 80)
 
         strawberry = shed.get("STRAWBERRY", 0)
-        if strawberry > 0 and (force_dump or prices.get("STRAWBERRY", 120) >= 30
-                               or day >= SELL_HOLD_DAY["STRAWBERRY"]):
+        if strawberry > 0 and (force_dump or day >= SELL_HOLD_DAY["STRAWBERRY"]
+                               or prices.get("STRAWBERRY", 120) < 110):
             sell_capped("STRAWBERRY", strawberry, 80)
 
         wheat = shed.get("WHEAT", 0)
         sell_wheat_min = 0 if force_dump else animals_now + FEED_RESERVE
-        if wheat > sell_wheat_min and (force_dump or prices.get("WHEAT", 25) >= 25):
+        # Phase 14 (v15): wheat timing gate >= 30 (was >= 25 - always true,
+        # dead code). Wheat starts at 25 and climbs to ~50 (avg 38, above
+        # base ~100% of turns): holding only the sub-30 early batches
+        # tightens the sell window without gating the mid-game cashflow
+        # (the Phase-6.5 lesson: never defer the expansion capital).
+        if wheat > sell_wheat_min and (force_dump or prices.get("WHEAT", 25) >= 30):
             sell_capped("WHEAT", wheat - sell_wheat_min, 150)
 
         for p in ("CARROT", "TOMATO"):

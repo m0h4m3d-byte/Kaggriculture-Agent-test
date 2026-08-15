@@ -255,7 +255,7 @@ class Agent:
                     elif not t.get("watered_today"):
                         jobs.append((pos, "WATER", 2))
                     if t.get("fertilized_until_day", -1) < self.day:
-                        if cd["ongoing"] and age >= cd["fy"]:
+                        if cd["ongoing"] and age >= cd["fy"] - 1:
                             jobs.append((pos, "FERTILIZE", 5))
                 elif isinstance(t, dict) and t.get("kind") == "WEED":
                     jobs.append(((x, y), "DIG", 3))

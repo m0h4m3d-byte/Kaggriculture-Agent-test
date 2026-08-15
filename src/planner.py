@@ -55,6 +55,7 @@ from src.constants import (
 )
 from src.economy import PLAN, PASTURE_BUFFER, MarketEngine
 from src.strategy import strategy
+import src.wheat_engine as wheat_engine
 
 # ============================================================
 # Phase 3: Maturity Tracker
@@ -129,8 +130,25 @@ class FarmPlanner:
                     elif not t.get("watered_today"):
                         jobs.append((pos, "WATER", 2))
                     if t.get("fertilized_until_day", -1) < day:
-                        if cd["is_ongoing"] and age >= cd["first_yield_day"]:
-                            jobs.append((pos, "FERTILIZE", 5))
+                        # Phase 13: allow fertilize ONE day before first
+                        # yield - an application on day fy-1 keeps the tile
+                        # fertilized through the first TWO production events
+                        # (+2 vs +1 each, ~+2 berries per fert on
+                        # strawberry), which the fy-gate missed by one day.
+                        # Phase 14 (v15): priority 5 -> 2 was tried and
+                        # REVERTED (83-game run: avg $68,219 -> $51,791).
+                        # Fert at 2 floods the queue with 45 refills at the
+                        # same priority as WATER/PLANT; the dispatcher's
+                        # nearest-tie starves planting and watering, cash
+                        # flow collapses (Phase-1 lesson repeats). v11's
+                        # priority 5 (field otherwise idle) is the
+                        # empirically best allocator - fert applies when
+                        # hands are free, never at the field's expense.
+                        if cd["is_ongoing"] or (t["crop"] == "WHEAT"
+                                                and wheat_engine.ENABLED
+                                                and day >= wheat_engine.WHEAT_ENGINE_DAY):
+                            if age >= cd["first_yield_day"] - 1:
+                                jobs.append((pos, "FERTILIZE", 5))
                 elif isinstance(t, dict) and t.get("kind") == "WEED":
                     # Phase 1 experiments (DIG@1, early containment @<=12)
                     # BOTH crashed score ($57k vs $71k): chasing weeds starves
@@ -195,31 +213,52 @@ class FarmPlanner:
         # day-0-13 melons on the best tiles and froze strawberry's field.
         # v11 row-major stays - the shed-adjacent ring belongs to the
         # fixed pasture positions already (the hierarchy IS implemented).
-        for y in range(10):
-            for x in range(10):
-                if (x, y) in shed_tiles or tiles[y][x] == "LOCKED":
-                    continue
-                if tiles[y][x] is None:
-                    if plant_count >= plant_target:
-                        break
-                    # Strawberry is the premium ongoing crop; let melon only fill
-                    # an early cash-burst quota so it does not starve strawberry.
-                    for crop in ("STRAWBERRY", "MELON", "WHEAT"):
-                        if not active.get(crop) or seeds.get(crop, 0) <= 0:
-                            continue
-                        if crop == "MELON" and melon_on_field >= melon_cap:
-                            continue
-                        # Maturity Tracker: skip crops whose first yield lands
-                        # after the last playable day (day 29) - e.g. wheat
-                        # planted on day 28 or strawberry planted after day 19
-                        # can never be harvested, wasting seeds, tiles and labor.
-                        if day + CROP_CONFIG[crop]["first_yield_day"] > LAST_PLAYABLE_DAY:
-                            continue
-                        jobs.append(((x, y), "PLANT", 2, crop))
-                        plant_count += 1
-                        if crop == "MELON":
-                            melon_on_field += 1
-                        break
+        # Wheat Engine (experiment): from day 14 the reserved zone is
+        # scanned FIRST so its field is planted before the strawberry/
+        # melon budget fills the board (without this the zone starves -
+        # row-major emits it after rows 0-4 hit the plant target).
+        if wheat_engine.ENABLED and day >= wheat_engine.WHEAT_ENGINE_DAY:
+            scan = list(wheat_engine.WHEAT_ZONE)
+            scan += [(x, y) for y in range(10) for x in range(10)
+                     if (x, y) not in wheat_engine.WHEAT_ZONE_SET]
+        else:
+            scan = [(x, y) for y in range(10) for x in range(10)]
+        for (x, y) in scan:
+            if (x, y) in shed_tiles or tiles[y][x] == "LOCKED":
+                continue
+            # Wheat Engine: the reserved zone must stay EMPTY until the
+            # engine day - otherwise the day-6+ strawberry wave fills it
+            # (NE unlocks first) and the field is unreclaimable until the
+            # strawberries die around day 24.
+            if wheat_engine.ENABLED and day < wheat_engine.WHEAT_ENGINE_DAY \
+                    and (x, y) in wheat_engine.WHEAT_ZONE_SET:
+                continue
+            if tiles[y][x] is None:
+                if plant_count >= plant_target:
+                    break
+                if (x, y) in wheat_engine.WHEAT_ZONE_SET \
+                        and wheat_engine.ENABLED and day >= wheat_engine.WHEAT_ENGINE_DAY:
+                    crops = ("WHEAT", "STRAWBERRY", "MELON")
+                else:
+                    crops = ("STRAWBERRY", "MELON", "WHEAT")
+                # Strawberry is the premium ongoing crop; let melon only fill
+                # an early cash-burst quota so it does not starve strawberry.
+                for crop in crops:
+                    if not active.get(crop) or seeds.get(crop, 0) <= 0:
+                        continue
+                    if crop == "MELON" and melon_on_field >= melon_cap:
+                        continue
+                    # Maturity Tracker: skip crops whose first yield lands
+                    # after the last playable day (day 29) - e.g. wheat
+                    # planted on day 28 or strawberry planted after day 19
+                    # can never be harvested, wasting seeds, tiles and labor.
+                    if day + CROP_CONFIG[crop]["first_yield_day"] > LAST_PLAYABLE_DAY:
+                        continue
+                    jobs.append(((x, y), "PLANT", 2, crop))
+                    plant_count += 1
+                    if crop == "MELON":
+                        melon_on_field += 1
+                    break
 
         for u_idx, inv in enumerate(invs):
             depositable = [k for k, v in inv.items() if v > 0 and k not in ("WHEAT", "COW", "SHEEP", "GOOSE")]
