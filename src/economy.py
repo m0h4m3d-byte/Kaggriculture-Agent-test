@@ -37,7 +37,16 @@ FERT_RESERVE = 0
 # affects CARE bonuses + escape risk (fert collection is unconditional
 # per animal); the live-server fert-accrual hypothesis cannot be
 # validated locally - E1 measures the non-fert effects only.
-FEED_FULL_NEED = False  # E1 toggle
+# Phase 5 FDE (Feed Demand Engine) guards: with FEED_FULL_NEED=True the
+# buy scales to the full daily need, but ONLY while (a) the shed keeps
+# headroom below the 80 force-dump (E1: shed peaked 98.9 and the
+# force-dumps crushed the milk/berry holds, net -$5,440) and (b) the
+# expansion ramp keeps its cash (E1: day-15 cash collapsed to $1.3k and
+# the herd under-completed). The guards live INSIDE the FEED_FULL_NEED
+# branch, so the baseline path stays byte-identical (parity oracle).
+FEED_FULL_NEED = False  # E1/FDE toggle
+FEED_SHED_BUDGET = 70   # FDE: stop buying wheat when sellable shed usage would exceed this
+FEED_CASH_FLOOR = 600   # FDE: keep this much cash after a feed buy
 # Phase 5 verdict: strict just-in-time pastures (build ONLY for unplaced
 # animals, buffer 0) were benchmarked and REVERTED: purchase-wave latency
 # shrank the herd (wool 118 -> 69 units, day-15 cash $7,138 -> $438) and
@@ -207,6 +216,8 @@ RESERVE = 15
 # hypothetical early crater.
 SHED_CAPACITY = 100
 SHED_DUMP_AT = 80
+SELLABLE = ("MILK", "WOOL", "EGG", "FERTILIZER", "MELON",
+            "STRAWBERRY", "WHEAT", "CARROT", "TOMATO")
 SELL_HOLD_DAY = {"MILK": 8, "WOOL": 6, "EGG": 16, "STRAWBERRY": 13}
 MILK_BULL_D12 = 180
 MILK_BULL_HOLD_DAY = 20
@@ -224,6 +235,51 @@ FERT_BUY_FROM_DAY = 10
 FERT_BUY_TO_DAY = 24
 FERT_BUY_MAX_PRICE = 99
 FERT_BUY_CAP = 8
+
+# ---- Shed Reservation Awareness (SRA) - Experiment 1 (PHASE 5.2) ----
+# Single-variable test: does making the BUY decisions aware of the shed's
+# projected near-term occupancy reduce the cross-resource damage seen in
+# E1/FDE/H2? OFF = byte-identical baseline; ON gates only the two
+# shed-consuming BUY decisions (feed wheat, fertilizer stock) before they
+# push the projected sellable occupancy past a fixed reservation budget.
+# The projection is deliberately crude (no valuation/forecasting):
+#   projected = current sellable occupancy
+#             + this decision's units
+#             + ready plants that will ACCUMULATE in the shed (melon;
+#               strawberry only while its sell gate is still closed)
+#             - units already committed to sell today
+# WHEAT plants are excluded: harvested wheat is consumed by feed or sold
+# the same day (>= 30 gate), so it flows through the shed, it does not
+# accumulate. The feed buy's q is counted at full value (it sits in the
+# shed until fed) - conservative for the feed, as the formula requires.
+# SHED_RESERVE_BUDGET = 75 sits between the baseline's measured d12
+# morning occupancy (63-69) and the 80 force-dump trigger; chosen ONCE,
+# no tuning loop.
+SHED_RESERVATION = False
+SHED_RESERVE_BUDGET = 75
+
+# ---- Anticipatory Exit (PHASE 5.3) - Discriminating Experiment ----
+# Interpretation A (decision-side coordination): the shed's danger is a
+# morning (h0) occupancy built overnight by HOLD decisions (strawberry
+# held to its SELL_HOLD_DAY gate, milk held in bull games) plus the
+# overnight balance of sold-daily items (melon/wheat/fert). The missing
+# capability is a DECISION that acts on the awareness: sell the held
+# strawberry EARLY (pre-emptive, at h0 of the day before) when the
+# morning occupancy is projected to breach the budget - freeing shed
+# room for the higher-value milk/melon instead of letting the force-dump
+# choose the sacrifices. OFF = byte-identical baseline; ON adds ONE rule:
+#   projected = current sellable occupancy + measured overnight growth
+# if projected > EXIT_BUDGET, sell the held strawberry up to the excess.
+# The growth rate is the engine's OWN measured h0-to-h0 net sellable
+# change (clamped >= 0) - a measurement from history, no forecasting and
+# no valuation. No buy-side / force-dump / gate / planner changes.
+# EXIT_BUDGET = 75: same budget as SRA, between the avg d12 morning
+# occupancy (~62) and the 80 force-dump trigger; chosen ONCE, no tuning.
+# Cost check (measured, 20 baseline games): strawberry price RISES
+# 167->193 through d12 then STALLS at d13 (avg 190, min drops to 108),
+# so exiting on d12 costs ~0 (d12 price >= d13 average).
+ANTICIPATORY_EXIT = False
+EXIT_BUDGET = 75
 
 ANIMALS = {
     "COW": {"cost": 400, "struct": "PASTURE", "product": "MILK"},
@@ -275,6 +331,11 @@ class MarketEngine:
         self.milk_bull = None
         self.milk_d12_price = None
         self.bail_fires = 0
+        self.reservation_blocks = 0
+        self.rate_day = -1
+        self.prev_h0_sellable = None
+        self.accum_rate = 0
+        self.anticipatory_exits = 0
 
     def _on_day(self, day: int):
         """Roll over day-trackers; a fresh game looks like a day reset."""
@@ -307,9 +368,77 @@ class MarketEngine:
             total += inv.get(animal, 0)
         return total
 
+    def _shed_projection(self, day, me, shed, sell_qty):
+        """Approximate the shed's sellable occupancy at the next sell point
+        (tomorrow morning): current occupancy + this decision's units +
+        units of ready plants that will ACCUMULATE in the shed (not sold
+        the same day) - units already committed to sell today."""
+        proj = sum(shed.get(p, 0) for p in SELLABLE) + sell_qty
+        for row in me["tiles"]:
+            for t in row:
+                if not (isinstance(t, dict) and t.get("kind") == "PLANT"):
+                    continue
+                y = t.get("yield_units", 0)
+                if y <= 0:
+                    continue
+                crop = t["crop"]
+                if crop == "WHEAT":
+                    continue
+                if crop == "STRAWBERRY" and day >= SELL_HOLD_DAY["STRAWBERRY"]:
+                    continue
+                proj += y
+        proj -= sum(self.sold_today.values())
+        return proj
+
+    def _reserve_qty(self, day, me, shed, q):
+        """Cap q so the projected shed stays within the reservation budget.
+        Records every reduction in reservation_blocks (per-game counter)."""
+        if not SHED_RESERVATION or q <= 0:
+            return q
+        proj = self._shed_projection(day, me, shed, q)
+        room = SHED_RESERVE_BUDGET - (proj - q)
+        if room >= q:
+            return q
+        capped = max(0, min(q, room))
+        if capped < q:
+            self.reservation_blocks += 1
+        return capped
+
+    def _measure_rate(self, day, shed):
+        """Once per day (h0): record the overnight net sellable growth."""
+        if not ANTICIPATORY_EXIT:
+            return
+        if day == self.rate_day:
+            return
+        self.rate_day = day
+        cur = sum(shed.get(p, 0) for p in SELLABLE)
+        if self.prev_h0_sellable is not None:
+            self.accum_rate = max(0, cur - self.prev_h0_sellable)
+        self.prev_h0_sellable = cur
+
+    def _anticipatory_exit_qty(self, day, shed, strawberry, force_dump):
+        """Pre-emptive strawberry sell qty, or 0. Only while the strawberry
+        is being HELD (not force-dumped, before its sell gate) and the
+        projected morning occupancy breaches the exit budget."""
+        if not ANTICIPATORY_EXIT:
+            return 0
+        if self.accum_rate <= 0 or strawberry <= 0:
+            return 0
+        if force_dump or day >= SELL_HOLD_DAY["STRAWBERRY"]:
+            return 0
+        projected = sum(shed.get(p, 0) for p in SELLABLE) + self.accum_rate
+        excess = projected - EXIT_BUDGET
+        if excess <= 0:
+            return 0
+        q = min(strawberry, excess)
+        if q > 0:
+            self.anticipatory_exits += 1
+        return q
+
     def build_orders(self, day: int, hour: int, me, shed, seeds, prices, money, invs) -> List[list]:
         """Return the market orders list. Mirrors Agent._market_orders exactly."""
         self._on_day(day)
+        self._measure_rate(day, shed)
         orders = []
         pending = 0
         animals_now, cows, sheep, geese = self._animal_counts(me)
@@ -364,9 +493,20 @@ class MarketEngine:
             if q > 0 and q * wheat_price <= money - pending:
                 if FEED_FULL_NEED:
                     feed_cap = min(12, feed_need)
+                    # FDE guards (E1 lessons): the full-feed buy must not
+                    # crowd the shed toward the 80 force-dump (which crushes
+                    # the milk/berry holds) nor starve the expansion ramp.
+                    if sum(shed.get(p, 0) for p in SELLABLE) \
+                            + self.ordered_today.get("feed", 0) + q > FEED_SHED_BUDGET:
+                        q = 0
+                    if q > 0 and money - pending - q * wheat_price < FEED_CASH_FLOOR:
+                        q = 0
                 else:
                     feed_cap = 4 if animals_now <= 2 else 2 if animals_now < 8 else 3
-                buy("feed", feed_cap, q * wheat_price, ["BUY_PRODUCT", "WHEAT", q], floor=0)
+                if q > 0:
+                    q = self._reserve_qty(day, me, shed, q)
+                if q > 0:
+                    buy("feed", feed_cap, q * wheat_price, ["BUY_PRODUCT", "WHEAT", q], floor=0)
 
         # Phase 13: animals buy BEFORE seeds so the day-0 herd survives the
         # berry-first seed budget (see module docstring).
@@ -412,7 +552,9 @@ class MarketEngine:
             fert_target = min(40, max(4, berry_plants))
             if fert_price <= FERT_BUY_MAX_PRICE and fert_stock < fert_target:
                 q = min(FERT_BUY_CAP, fert_target - fert_stock)
-                buy("fert", FERT_BUY_CAP, q * fert_price, ["BUY_PRODUCT", "FERTILIZER", q], units=q, floor=0)
+                q = self._reserve_qty(day, me, shed, q)
+                if q > 0:
+                    buy("fert", FERT_BUY_CAP, q * fert_price, ["BUY_PRODUCT", "FERTILIZER", q], units=q, floor=0)
 
         return orders
 
@@ -428,9 +570,7 @@ class MarketEngine:
         # Phase 3: overflow guard - sellable inventory at 80% of shed
         # capacity means end-of-day overflow discards are imminent; force
         # everything out (capacity trumps hold windows and feed reserves).
-        sellable = ("MILK", "WOOL", "EGG", "FERTILIZER", "MELON",
-                    "STRAWBERRY", "WHEAT", "CARROT", "TOMATO")
-        force_dump = sum(shed.get(p, 0) for p in sellable) >= SHED_DUMP_AT
+        force_dump = sum(shed.get(p, 0) for p in SELLABLE) >= SHED_DUMP_AT
 
         # Phase 10: adaptive milk hold - classify the market once on d12
         # (prices are constant per day, so the hour-0 snapshot is exact).
@@ -468,6 +608,14 @@ class MarketEngine:
         if strawberry > 0 and (force_dump or day >= SELL_HOLD_DAY["STRAWBERRY"]
                                or prices.get("STRAWBERRY", 120) < 110):
             sell_capped("STRAWBERRY", strawberry, 80)
+
+        # PHASE 5.3 Anticipatory Exit: pre-emptive strawberry sell when the
+        # projected morning occupancy (current + measured overnight growth)
+        # breaches the exit budget - before the force-dump picks the
+        # sacrifices. Fires only while the strawberry is being held.
+        eq = self._anticipatory_exit_qty(day, shed, strawberry, force_dump)
+        if eq > 0:
+            sell_capped("STRAWBERRY", eq, 80)
 
         wheat = shed.get("WHEAT", 0)
         sell_wheat_min = 0 if force_dump else animals_now + FEED_RESERVE

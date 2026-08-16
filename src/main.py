@@ -69,7 +69,7 @@ class Agent:
         orders = self.market.build_orders(day, self.hour, me, shed, seeds, prices, money, invs)
         self.planner.on_day(day)
         jobs = self.planner.collect_jobs(day, tiles, shed, seeds, invs,
-                                         self.market.animals_ordered)
+                                         self.market.animals_ordered, prices)
         actions = []
         used_jobs = set()
         for u_idx, pos in enumerate(units):

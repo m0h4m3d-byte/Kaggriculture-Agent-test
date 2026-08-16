@@ -67,6 +67,18 @@ import src.wheat_engine as wheat_engine
 LAST_PLAYABLE_DAY = 29
 
 
+# H2 (Phase 5, 2026-08): MELON EARLY EXIT. Ready melons get a harvest
+# priority boost (1 vs 2) while the melon price is at the season peak
+# (>= MELON_EARLY_PRICE, replay-measured d10-13: 271/272/245/213), so the
+# units reach the shed and sell through the existing economy gate
+# (price >= 30 or day >= 12) on the ready day instead of trickling out
+# afterwards. Probe: does the earlier exit relieve shed pressure and
+# protect higher-value resources (milk/wool/fert/berry)? No economy change.
+MELON_EARLY_EXIT = False  # H2 toggle
+MELON_EARLY_PRICE = 200
+MELON_EARLY_PRIORITY = 1  # above WATER/PLANT/DEPOSIT (2), below FEED (0)
+
+
 def expected_ready_day(crop: str, planted_day: int) -> int:
     """Maturity Tracker: the day a crop first becomes harvestable."""
     return planted_day + CROP_CONFIG[crop]["first_yield_day"]
@@ -99,7 +111,7 @@ class FarmPlanner:
                    if isinstance(t, dict) and t.get("kind") == kind)
 
     def collect_jobs(self, day: int, tiles, shed, seeds, invs,
-                     animals_ordered: Dict[str, int]) -> List[tuple]:
+                     animals_ordered: Dict[str, int], prices=None) -> List[tuple]:
         """Build the priority-sorted job queue. Mirrors Agent._collect_jobs."""
         jobs = []
         melon_cap = 28
@@ -126,7 +138,11 @@ class FarmPlanner:
                     age = day - t["planted_day"]
                     ready = t.get("yield_units", 0) > 0 and (cd["is_ongoing"] or age >= cd["first_yield_day"])
                     if ready:
-                        jobs.append((pos, "HARVEST", 2))
+                        prio = 2
+                        if t["crop"] == "MELON" and MELON_EARLY_EXIT and prices is not None \
+                                and prices.get("MELON", 250) >= MELON_EARLY_PRICE:
+                            prio = MELON_EARLY_PRIORITY
+                        jobs.append((pos, "HARVEST", prio))
                     elif not t.get("watered_today"):
                         jobs.append((pos, "WATER", 2))
                     if t.get("fertilized_until_day", -1) < day:
