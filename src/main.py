@@ -18,6 +18,7 @@ bundled with its src/ package (see docs/AGENTS.md).
 
 from src.economy import MarketEngine
 from src.planner import FarmPlanner
+import src.coord.config as coord_cfg
 
 
 class Agent:
@@ -31,6 +32,9 @@ class Agent:
         self.hour = 0
         self.market = MarketEngine()
         self.planner = FarmPlanner()
+        if coord_cfg.COORD_LAYER:
+            from src.coord.state import get_registry
+            get_registry().reset()
 
     # Live views kept for introspection / regression tests.
     @property
@@ -70,6 +74,23 @@ class Agent:
         self.planner.on_day(day)
         jobs = self.planner.collect_jobs(day, tiles, shed, seeds, invs,
                                          self.market.animals_ordered, prices)
+        if coord_cfg.COORD_LAYER:
+            # PHASE 6 Stage 1: advisory read-side only. The layer observes
+            # the state, projects the shed's horizon, and records history -
+            # it never alters the orders/jobs/actions below (parity guard).
+            # Orders are recorded BEFORE the read so the projection knows
+            # today's committed sells (market orders execute same-step).
+            # R4: the state/projection/record are built ONCE per day at h0
+            # (the projection is an h0 snapshot by construction); the sell
+            # orders keep accumulating every step for the measured series.
+            from src.coord.state import build_economic_state, get_registry
+            from src.coord.projection import build_projection
+            registry = get_registry()
+            registry.record_action(orders, obs.get("day", 0))
+            if obs.get("hour", 0) == 0:
+                state = build_economic_state(obs, registry)
+                projection = build_projection(state, registry)
+                registry.record(obs, state, projection)
         actions = []
         used_jobs = set()
         for u_idx, pos in enumerate(units):
