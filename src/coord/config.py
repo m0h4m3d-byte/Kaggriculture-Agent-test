@@ -28,6 +28,11 @@ COORD_LAYER = False
 # deterministic arrival schedules (crop maturity days, animal production
 # intervals) stay reliable without modeling the cash path.
 HORIZON_DAYS = 5
+# Last trading day of the season (configuration): the standard episode is
+# 720 steps at 24 turns/day, so day 29 is the final day; the market stops
+# there and no price exists beyond it. The valuation caps its horizon at
+# this day (days beyond it are not valued).
+SEASON_END_DAY = 29
 # Price-direction window in days (state.price_direction derives the sign of
 # the price change over this window from the registry's measured history).
 TREND_WINDOW_DAYS = 3

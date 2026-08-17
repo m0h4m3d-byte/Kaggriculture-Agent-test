@@ -172,6 +172,13 @@ class CoordRegistry:
         self.arrivals_by_day: Dict[str, Dict[int, int]] = {}
         self.scheduled_arrivals: Dict[str, Dict[int, int]] = {}
         self._last_action_day = -1
+        # Stage 2: measured h0 money series (cash-opportunity input; the
+        # farm's own capital productivity is measured, never assumed).
+        self.h0_money: Dict[int, int] = {}
+        # Stage 2: the advisory valuation built at each h0 (measured state +
+        # derived mechanism; never read by the action path).
+        self.h0_valuations: Dict[int, object] = {}
+        self.last_valuation = None
 
     @property
     def fert_arrivals_by_day(self) -> Dict[int, int]:
@@ -196,6 +203,7 @@ class CoordRegistry:
         self.last_state = state
         self.last_projection = projection
         if state.hour.value == 0:
+            self.h0_money[state.day.value] = state.money.value
             self.h0_shed[state.day.value] = {
                 k: t.value for k, t in state.shed.items()
             }
@@ -361,6 +369,21 @@ class CoordRegistry:
         if anchor is None:
             anchor = hist[0][1]
         return today_price - anchor
+
+    def farm_cash_rate(self, window: int = 3) -> float:
+        """Stage 2: measured farm cash productivity - mean daily h0-money
+        growth over the last recorded days, as a fraction of the money
+        level (the return of the farm's own working capital). 0 when the
+        series is too short or the money is not growing (cash is then not
+        an earning asset). Derived from measured h0_money."""
+        days = sorted(d for d in self.h0_money if d >= 0)[-window:]
+        if len(days) < 2:
+            return 0.0
+        money = [self.h0_money[d] for d in days]
+        deltas = [money[i] - money[i - 1] for i in range(1, len(money))]
+        level = sum(money) / len(money)
+        rate = sum(deltas) / len(deltas) / level if level > 0 else 0.0
+        return max(0.0, rate)
 
 
 _registry = CoordRegistry()

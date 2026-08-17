@@ -91,6 +91,16 @@ class Agent:
                 state = build_economic_state(obs, registry)
                 projection = build_projection(state, registry)
                 registry.record(obs, state, projection)
+                # Stage 2 (Valuation): advisory, read-only. Ranks the
+                # shed/arrival pool by expected marginal value (mechanism
+                # in src/coord/valuation.py); never alters the orders/jobs
+                # below and nothing reads it in the action path (parity
+                # guard).
+                from src.coord.valuation import value_flows
+                registry.last_valuation = value_flows(state, registry,
+                                                      projection)
+                registry.h0_valuations[state.day.value] = \
+                    registry.last_valuation
         actions = []
         used_jobs = set()
         for u_idx, pos in enumerate(units):
