@@ -48,10 +48,14 @@ Timing model (verified against the env source + measured replays):
 """
 
 from dataclasses import dataclass, field
+import math
 from typing import Dict, List, Optional
 
 from src.coord.config import (HORIZON_DAYS, ENV_ANIMALS, ENV_CROPS,
-                              DAY_SLOTS, DEPOSIT_SLOT)
+                              DAY_SLOTS, DEPOSIT_SLOT,
+                              PRICE_TREND_WINDOW_DAYS,
+                              PRICE_MOMENTUM_WINDOW_DAYS,
+                              PRICE_SNR_SLOPE_SCALE)
 from src.coord.state import EconomicState, CoordRegistry
 from src.economy import (
     SHED_CAPACITY, SHED_DUMP_AT, SELLABLE, SELL_HOLD_DAY, FEED_RESERVE,
@@ -78,6 +82,14 @@ class DayFlow:
     discarded: int = 0
     net_delta: int = 0
     occupancy: int = 0
+    raw_occupancy: int = 0      # pre-clamp total: the would-be occupancy
+                                # before the capacity clamp discards the
+                                # overflow. The env discards EOD overflow
+                                # silently; the COORDINATED scarcity signal
+                                # must read the RAW curve (an overflow is
+                                # exactly the pressure the layer manages),
+                                # while occupancy stays the realistic
+                                # post-discard level.
     sellable: int = 0
     force_dump: bool = False
     # R2: the day's deposits as DATA - [(slot, item, qty)] with slot in
@@ -111,25 +123,107 @@ def _milk_classification(registry: Optional[CoordRegistry], today: int,
     return p12 >= MILK_BULL_D12
 
 
+def _ols(points):
+    """(slope, level, vol) of an OLS fit over [(day, price)]: slope per day,
+    level = the fitted price at the LAST measured point (the anchor - a
+    measurement read through the trend, not the raw price), vol = the
+    residual standard deviation (the noise the confidence snr divides
+    against)."""
+    n = len(points)
+    if n < 2:
+        return 0.0, (points[0][1] if points else 0.0), 0.0
+    xs = [i for i in range(n)]
+    ys = [p for _d, p in points]
+    xbar = (n - 1) / 2.0
+    ybar = sum(ys) / n
+    sxx = sum((x - xbar) ** 2 for x in xs)
+    if sxx == 0:
+        return 0.0, ys[-1], 0.0
+    slope = sum((x - xbar) * (y - ybar) for x, y in zip(xs, ys)) / sxx
+    level = ybar + slope * (n - 1 - xbar)
+    vol = math.sqrt(sum((y - (ybar + slope * (x - xbar))) ** 2
+                        for x, y in zip(xs, ys)) / n)
+    return slope, level, vol
+
+
+def _trend_estimate(registry: Optional[CoordRegistry], item: str):
+    """(drift, level, conf_today) of an item's MEASURED price series:
+
+      - trend:    OLS over the last PRICE_TREND_WINDOW_DAYS days
+      - momentum: OLS over the last PRICE_MOMENTUM_WINDOW_DAYS days
+      - on SIGN DISAGREEMENT the momentum wins (a turn is in progress)
+      - level = the fitted price at today (the anchor, not the raw price)
+      - confidence = depth (history length / trend window, capped at 1)
+        x snr (signal / (signal + residual noise)); 0 when history is too
+        short or the drift is flat. Continuous, 0..1 - an operating
+        assumption, never a decision threshold.
+    """
+    if registry is None:
+        return 0.0, None, 0.0
+    hist = registry.price_history.get(item, [])
+    n = len(hist)
+    if n < 2:
+        return 0.0, (hist[-1][1] if hist else None), 0.0
+    t_slope, t_level, t_vol = _ols(hist[-PRICE_TREND_WINDOW_DAYS:])
+    m_slope, m_level, m_vol = _ols(hist[-PRICE_MOMENTUM_WINDOW_DAYS:])
+    if m_slope * t_slope < 0.0:
+        slope, level, vol = m_slope, m_level, m_vol
+    else:
+        slope, level, vol = t_slope, t_level, t_vol
+    depth = min(1.0, n / PRICE_TREND_WINDOW_DAYS)
+    signal = abs(slope) * PRICE_SNR_SLOPE_SCALE
+    snr = signal / (signal + vol) if signal > 0 else 0.0
+    return slope, level, depth * snr
+
+
 def _price_drift(registry: Optional[CoordRegistry], item: str) -> int:
-    """Measured linear price drift (units/day) of an item over the last
-    recorded days (2 latest deltas averaged; 0 when history is short)."""
+    """Measured linear price drift (units/day): the OLS trend estimate of
+    the measured series (momentum wins on sign disagreement). Kept for the
+    projection's gate prediction; the valuation uses the confidence-weighted
+    projection. 0 when the history is short."""
     if registry is None:
         return 0
-    hist = registry.price_history.get(item, [])
-    if len(hist) < 3:
-        return 0
-    deltas = [hist[i][1] - hist[i - 1][1] for i in range(-2, 0)]
-    return round(sum(deltas) / len(deltas))
+    slope, _level, _conf = _trend_estimate(registry, item)
+    return round(slope)
 
 
 def _projected_price(registry: Optional[CoordRegistry], item: str,
-                     today_price: int, day: int, today: int) -> int:
-    """Future price = today's observed price + measured drift * horizon days.
-    A measurement-based forecast (prices rise/fall monotonically in the
-    early game); never negative."""
-    drift = _price_drift(registry, item)
-    return max(0, today_price + drift * (day - today))
+                     today_price: int, day: int, today: int) -> float:
+    """Future price = the FITTED LEVEL at today + the confidence-SHRUNK
+    drift applied per day: each day's increment is conf_today x drift x
+    that day's distance decay ((HORIZON_DAYS + 1 - k) / (HORIZON_DAYS + 1),
+    k = the day's offset; 0 beyond the horizon). The projection is
+    MONOTONE in the direction of the drift (a rising item's best day is
+    the horizon end) while its MARGINAL premium fades with distance - the
+    far horizon is pulled back toward the anchor level, and one-day noise
+    cannot project a confident trend. Flat (today's price, no drift) when
+    the history is too short. Never negative."""
+    if registry is None:
+        return float(max(0, today_price))
+    hist = registry.price_history.get(item, [])
+    if len(hist) < 2:
+        return float(max(0, today_price))
+    drift, level, conf_today = _trend_estimate(registry, item)
+    base = level if level is not None else float(today_price)
+    delta = day - today
+    if delta <= 0:
+        return float(base)
+    premium = 0.0
+    for k in range(1, delta + 1):
+        decay = max(0.0, (HORIZON_DAYS + 1 - k) / (HORIZON_DAYS + 1))
+        premium += conf_today * drift * decay
+    return max(0.0, base + premium)
+
+
+def price_confidence(registry: Optional[CoordRegistry],
+                     item: str) -> float:
+    """The item's CURRENT price-projection confidence (0..1, today): the
+    continuous reliability of the drift - used by the valuation on BOTH
+    sides of the shadow comparison; labeled for traces only."""
+    if registry is None:
+        return 0.0
+    _drift, _level, conf = _trend_estimate(registry, item)
+    return conf
 
 
 def _projected_fert(registry: Optional[CoordRegistry], herd: int) -> int:
@@ -189,9 +283,11 @@ def _fert_buy_qty(day: int, berry_plants: int, shed_fert: int, price: int) -> in
 
 def _animal_buy_qty(day: int, placed: Dict[str, int], unplaced: Dict[str, int]) -> int:
     """The engine's herd-completion buys (self-prediction; cash path
-    approximate - the agent funds the ramp, measured). Animals are bought
-    into the shed and placed the same day (pens are pre-built), so their
-    net shed effect is ~0; the count is reported for interpretability."""
+    approximate - the agent funds the ramp, measured). The env BUY_ANIMAL
+    lands the animal in the shed the same step, but placements LAG (the
+    shed holds the unplaced animals ~1/day through d12-24, measured), so
+    the bought units enter the EOD ledger (the projection's animal-buys
+    deposit, B4 fix); the count is reported alongside the ledger entry."""
     total = 0
     if day > 24:
         return 0
@@ -282,6 +378,37 @@ def _policy_sales(day: int, ledger: Dict[str, int], prices: Dict[str, int],
     return out
 
 
+def _wheat_planting_stopped(state: EconomicState) -> bool:
+    """Live-field berry dominance: the env/agent-execution semantics behind
+    the R1/X2b wheat-arrival gate.
+
+    WHY this condition: wheat arrivals are EXECUTED harvests of tiles the
+    agent plants. The planner (src/planner.py) plants each tile in priority
+    order strawberry > melon > wheat, and the single worker's capacity
+    (~20 steps/day) is consumed by the strawberry ramp once it takes the
+    field. Measured consequence (20 seeds): wheat plantings = 0 on d12-d19,
+    the whole interval in which the LIVE strawberry tiles outnumber the
+    live wheat tiles, and a 2-3/day wheat-zone residual only after the
+    field rebalances (d20-d22). The live-field flip is therefore the exact
+    transition point of the agent's wheat planting behavior - a semantic
+    consequence of the execution state, not a tuned threshold.
+
+    WHAT it measures: the LIVE crop mix at the build (state.crop_tiles) -
+    tiles currently planted, regardless of readiness or stage.
+
+    WHY observable BEFORE the registry at B13+: the registry records the
+    PREVIOUS day's plantings AFTER each h0 build (state.py record()), so
+    the d12 wheat stop (planted_by_day[12] = 0) only reaches the registry
+    at the B14 build, and the 3-day rate window dilutes it further; the
+    live field shows the flip at the B13 build itself. Gating the registry
+    rate on the live field keeps the extrapolation faithful to the
+    execution behavior instead of continuing a stale pre-transition rate
+    (R1: the B9-B13 builds' h2-h5 wheat over-prediction)."""
+    strawberries = sum(1 for c in state.crop_tiles if c.crop.value == "STRAWBERRY")
+    wheat = sum(1 for c in state.crop_tiles if c.crop.value == "WHEAT")
+    return strawberries >= wheat
+
+
 def build_projection(state: EconomicState, registry: Optional[CoordRegistry] = None,
                      horizon: int = HORIZON_DAYS) -> Projection:
     """Simulate the shed's per-day ledger over the horizon (h0 snapshots)."""
@@ -312,9 +439,11 @@ def build_projection(state: EconomicState, registry: Optional[CoordRegistry] = N
         "fed_cov ~0.99); animals with consecutive_unfed >= 1 are at "
         "escape risk and their units may be optimistic",
         "fert_collected uses the herd-size upper bound (labor-limited); "
-        "the engine sells fert down to its reserve, bounding the error",
-        "animal buys are placed the same day (pens pre-built): net shed "
-        "effect ~0, reported for interpretability",
+        "the engine sells fert down to its reserve, bounding the error; "
+        "the fert buy is cash-guarded (B4 fix) like the engine's buy()",
+        "animal buys land in the shed the same step (env BUY_ANIMAL) while "
+        "placements lag (measured ~1/day through d12-24): the bought "
+        "animals enter the EOD ledger (B4 fix)",
         "R1 execution-aware arrivals: harvest intent (tile schedules + "
         "projected plantings) is split by the MEASURED execution fraction "
         "(arrived vs intended over the last 3 scheduled days); the backlog "
@@ -337,6 +466,17 @@ def build_projection(state: EconomicState, registry: Optional[CoordRegistry] = N
     # 5-day horizon (first_yield_day 2); their harvest units are the
     # measured constant 1.
     wheat_rate = registry.planting_rate("WHEAT") if registry is not None else 0
+    # R1/X2b: the extrapolation below predicts the AGENT's future wheat
+    # plantings from the measured 3-day rate. Once the live field turns
+    # berry-dominant the agent has stopped planting wheat (planner priority
+    # strawberry > melon > wheat + the single worker's capacity) - the
+    # measured rate is a stale pre-transition rate and extrapolating it
+    # over-predicts arrivals (R1). Gate it on the live field mix - the
+    # env/agent-execution semantics (see _wheat_planting_stopped). The gate
+    # only zeroes FUTURE plantings: the already-planted wheat tiles still
+    # flow through their tile schedules below.
+    if _wheat_planting_stopped(state):
+        wheat_rate = 0
     # Animals bought WITHIN the horizon (1 sheep + 1 cow per day while the
     # documented PLAN is unmet, day <= 24) will start producing mid-horizon
     # (sheep first event at B+3, cow at B+8). Their events are derived from
@@ -448,6 +588,13 @@ def build_projection(state: EconomicState, registry: Optional[CoordRegistry] = N
                                   "FERTILIZER", flow.fert_collected))
         for k, v in flow.in_transit_drop.items():
             flow.deposits.append((DEPOSIT_SLOT.get(k, "EOD"), k, v))
+        # B4 fix: the env BUY_ANIMAL lands the bought animal in the shed
+        # the same step, and the placements lag (the shed holds the
+        # unplaced animals ~1/day during d12-24, measured on replays), so
+        # the herd-completion buys enter the EOD ledger like the crops.
+        for animal, n in _projected_buys(d_prev, herd, unplaced).items():
+            if n > 0:
+                flow.deposits.append(("EOD", animal, n))
 
         # ENV TIMING (verified on replays at the hour level), expressed as
         # R2 slot data: the day's events run in coord.config.DAY_SLOTS
@@ -490,6 +637,26 @@ def build_projection(state: EconomicState, registry: Optional[CoordRegistry] = N
                 flow.fert_bought = _fert_buy_qty(
                     d_prev, berry_plants, ledger.get("FERTILIZER", 0),
                     proj_prices.get("FERTILIZER", 100))
+                # B4 fix: cash guard mirroring the engine's buy() check
+                # (economy.build_orders: money - pending - cost >= floor,
+                # floor=0 for the fert buy). The projection's known cash
+                # is the h0 money at the build, funded intra-day by this
+                # day's own sell revenue (the engine sells first, then
+                # buys); the day's wheat/animal spends are the pending.
+                if flow.fert_bought > 0:
+                    revenue = sum(
+                        flow.policy_sales.get(it, 0) * proj_prices.get(it, 0)
+                        for it in flow.policy_sales)
+                    animal_cost = sum(
+                        ENV_ANIMALS[a]["cost"]
+                        for a in _projected_buys(d_prev, herd, unplaced))
+                    available = max(
+                        0, state.money.value + revenue
+                        - flow.wheat_bought * proj_prices.get("WHEAT", 25)
+                        - animal_cost)
+                    flow.fert_bought = min(
+                        flow.fert_bought,
+                        available // max(1, proj_prices.get("FERTILIZER", 100)))
                 if flow.fert_bought:
                     ledger["FERTILIZER"] = ledger.get("FERTILIZER", 0) + flow.fert_bought
                 flow.animal_bought = _animal_buy_qty(d_prev, herd, unplaced)
@@ -502,6 +669,7 @@ def build_projection(state: EconomicState, registry: Optional[CoordRegistry] = N
                         ledger[item] = ledger.get(item, 0) + qty
 
         total = sum(ledger.values())
+        flow.raw_occupancy = total
         if total > SHED_CAPACITY:
             flow.discarded = total - SHED_CAPACITY
             # capacity clamp: the item split of discards is order-dependent
@@ -546,6 +714,6 @@ def build_projection(state: EconomicState, registry: Optional[CoordRegistry] = N
         built_hour=state.hour.value,
         horizon=horizon,
         days=days,
-        peak_occupancy=max(f.occupancy for f in days),
+        peak_occupancy=max(f.raw_occupancy for f in days),
         notes=flow_notes,
     )

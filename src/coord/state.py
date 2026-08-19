@@ -179,6 +179,23 @@ class CoordRegistry:
         # derived mechanism; never read by the action path).
         self.h0_valuations: Dict[int, object] = {}
         self.last_valuation = None
+        # Stage 3: the advisory allocation built at each h0 (marginal value
+        # vs shed shadow price; never read by the action path unless
+        # COORD_SELL is ON - then the exit directives execute at h0).
+        self.h0_allocations: Dict[int, object] = {}
+        self.last_allocation = None
+        # Stage 3: executed directive quantities per day per item (only
+        # populated when COORD_SELL is ON; the trace of what the layer
+        # actually sold on top of the legacy gates).
+        self.executed_directives: Dict[int, Dict[str, int]] = {}
+        # Stage 3/B (Q6 evidence): the measured h0 shed totals and the
+        # projected daily discard totals. The realized PER-ITEM discard
+        # composition is NOT observable (the env discards EOD overflow
+        # silently and order-dependently - verified against the env
+        # source); the h0 totals + the projection's discard totals are the
+        # observable evidence base for the overflow assumption.
+        self.h0_shed_totals: Dict[int, int] = {}
+        self.projected_discards: Dict[int, int] = {}
 
     @property
     def fert_arrivals_by_day(self) -> Dict[int, int]:
@@ -208,6 +225,15 @@ class CoordRegistry:
                 k: t.value for k, t in state.shed.items()
             }
             self.h0_projections[state.day.value] = projection
+            # Q6 evidence: the measured h0 shed total + the projection's
+            # predicted discard totals per day (the overflow pressure the
+            # coordination manages; the per-item discard split is not
+            # observable in the env observation).
+            self.h0_shed_totals[state.day.value] = sum(
+                t.value for t in state.shed.values())
+            if projection is not None:
+                self.projected_discards[state.day.value] = sum(
+                    getattr(f, "discarded", 0) for f in projection.days)
             # R1: implied arrivals of the PREVIOUS day, for EVERY harvested
             # item (labor-limited execution is measured, not assumed): the
             # h0 delta plus the day's sells (added back) minus the product
@@ -325,7 +351,14 @@ class CoordRegistry:
         record() runs - 'measurement within the horizon when available').
         None when there is no execution history yet - the projection then
         keeps the theoretical schedule (honest fallback, flagged as
-        uncertain by the projection's uncertainty band)."""
+        uncertain by the projection's uncertainty band).
+        B4 fix: an item with NO positive measured arrivals at all is an
+        unmeasured FIRST burst (the melon harvests on day 11 have no
+        history at the day-10/11 builds). The measured first-burst
+        execution is labor-limited (~30-34/40 on replays, the rest spilling
+        to the next day): fall back to the calibrated 0.85 instead of the
+        theoretical 100%, so the projected sellable no longer crosses the
+        force-dump line the real shed stays under."""
         measured = dict(self.arrivals_by_day.get(item, {}))
         if measured_extra:
             measured.update(measured_extra)
@@ -333,6 +366,8 @@ class CoordRegistry:
         days = sorted(d for d in scheduled
                       if scheduled[d] > 0 and d in measured)[-window:]
         if not days:
+            if not any(v > 0 for v in self.arrivals_by_day.get(item, {}).values()):
+                return 0.85
             return None
         total_m = sum(measured[d] for d in days)
         total_s = sum(scheduled[d] for d in days)

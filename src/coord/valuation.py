@@ -7,18 +7,45 @@ wired to the agent's orders (that seam is Stage 3). No per-item rules, no
 fixed sell days, no imported policy, no tuning: every number is measured,
 derived from measured, or game-spec configuration (table below).
 
-The mechanism (uniform for every item):
-    value_k(d) = price_k(d) * (1 - discard_risk_k(d)) - cash_cost(d)
-    value_k    = max over sell days d in [available_day .. today+HORIZON_DAYS]
-  The sell day EMERGES from the maximization (argmax over the horizon); it
-  is never a constant, never per-item, never per-day.
+The mechanism (uniform for every item; D3 - EXECUTABLE valuation, Stage
+3/B revision):
+    value_k = max(S_k, T_k, 0)
+    S_k     = price_k(today)             - the EXIT value: an in-shed unit
+              can be sold today at the h0 market (gross, no risk: nothing
+              stands between the order and the money).
+    T_k     = price_k(d*) * (1 - r_k) - c_k(d*)   - the HOLD value to the
+              terminal day d* = max(LIQUIDATE_DAY, available_day): the
+              legacy's day-27 liquidation gate sells every non-animal shed
+              item, and after the season end there is no market at all
+              (reward = the final money; leftover inventory is worth
+              zero). d* is the LAST EXECUTABLE sale day of the season, so
+              the argmax over [today .. d*] reduces to two points (price
+              monotone over the window, risk and cash non-decreasing
+              toward d*).
+    The sell day is EMERGENT from the two-point comparison; it is never a
+    constant, never per-item, never per-day.
 
-  price_k(d) = the MEASURED-drift price projection at d (Stage 1
-  _projected_price: today's observed price + measured drift x days) PLUS
-  the env curve's own marginal response to the k-th unit
-  (market_price(inv_base + k - 1) - market_price(inv_base)): our own
-  selling pressure is priced by the env's mechanism, the market's
-  exogenous direction is the measured drift.
+    forgone gain  g_k = value_k - S_k = max(0, T_k - S_k): the upside a
+    unit forgoes if the coordination exits it today. The Stage-3 allocator
+    ranks EXIT CANDIDATES (in-shed units) by g ascending - the resource is
+    the marginal shed slot and the cost of freeing it is the forgone gain,
+    NOT the level value V. The V-level ranking is correct only when every
+    candidate shares the same S (uniform sell price) - a 10-shed world; the
+    env has ONE mixed shed (capacity 100, src/economy SHED_CAPACITY; env
+    private.shed), so S differs across items and the V-ranking is not
+    valid (E1, Stage 3/B).
+
+  price_k(d) = the confidence-shrunk price projection at d (Stage 1
+  _projected_price: OLS trend over the last 5 measured days, OLS momentum
+  over the last 3 (the momentum wins on sign disagreement - a turn), the
+  fitted LEVEL at today as the anchor, and the drift multiplied by a 0..1
+  confidence = depth x snr x distance decay - the premium shrinks with the
+  distance from the measured history; the horizon premium saturates at
+  2.5 x confidence x drift for d beyond 6 days) PLUS the env curve's own
+  marginal response to the k-th unit (market_price(inv_base + k - 1) -
+  market_price(inv_base)): our own selling pressure is priced by the env's
+  mechanism, the market's exogenous direction is the measured trend read
+  through the confidence.
 
 Parameter provenance:
   price_k(d)         measured + configuration: drift from the measured
@@ -28,9 +55,11 @@ Parameter provenance:
                      our predicted own sells (Projection.policy_sales) up
                      to d + (k-1) pool units sold before it.
   discard_risk_k(d)  derived: the fraction of the k held units the shed
-                     overflows (SHED_CAPACITY, env config) on any day before
-                     d - EOD overflow is discarded (measured env behavior).
-                     Occupancy comes from the Projection ledger.
+                     overflows (SHED_CAPACITY, env config) on any day
+                     before the sale - EOD overflow is discarded (measured
+                     env behavior). Occupancy comes from the Projection
+                     ledger's RAW pre-clamp total (an overflow is exactly
+                     the pressure the layer manages).
   cash_cost(d)       derived, ACTIVE ONLY in the budget-constrained regime
                      (measured money < measured next_land_cost): gross x
                      measured farm cash rate x days held beyond availability
@@ -40,14 +69,18 @@ Parameter provenance:
   pool               measured shed + Projection deposits - the engine's own
                      predicted sells (policy_sales): the units this layer
                      could still influence; committed sells are not ranked.
+  A unit whose deposit lands AFTER the season end (available_day > 29)
+  can never be sold: value 0, never an exit candidate (the projection's
+  5-day window can cross day 29 - such units are valued honestly at 0).
 """
 
 import math
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Tuple
 
-from src.coord.config import HORIZON_DAYS, SEASON_END_DAY
-from src.coord.projection import Projection, _price_drift, _projected_price
+from src.coord.config import (LIQUIDATE_DAY, SEASON_END_DAY,
+                              CONFIDENCE_HIGH_TAG, CONFIDENCE_LOW_TAG)
+from src.coord.projection import Projection, _projected_price, price_confidence
 from src.coord.state import EconomicState, CoordRegistry
 from src.economy import SHED_CAPACITY
 
@@ -112,11 +145,20 @@ class UnitValuation:
     """The value of the k-th marginal pool unit of an item."""
     k: int
     available_day: int            # the day the unit lands in the shed
-    best_sell_day: int            # argmax day (emerges from the mechanism)
-    sell_price: int               # market_price at the best day's inventory
-    value: float                  # gross * (1 - risk) - cash
-    discard_risk: float           # 0..1 (occupancy overflow before the sale)
+    best_sell_day: int            # the executable argmax day (today for an
+                                  # in-shed exit, d* for a hold)
+    sell_price: int               # S = price today for an in-shed unit (the
+                                  # EXIT price the coordination realizes);
+                                  # p̂(d*) for a future arrival
+    value: float                  # max(S, T, 0) - the executable value
+    discard_risk: float           # 0..1 (raw occupancy overflow before d*)
     cash_cost: float              # active only in the constrained regime
+    item: str = ""                # the item the unit belongs to
+    terminal_day: int = 0         # d* = max(LIQUIDATE_DAY, available_day)
+    g: Optional[float] = None     # forgone gain = value - sell_price for an
+                                  # in-shed unit (the allocator's exit cost);
+                                  # None for future arrivals (never exit
+                                  # candidates)
 
 
 @dataclass
@@ -125,11 +167,12 @@ class ItemValuation:
     item: str
     pool: int                     # units the layer could still influence
     direction: str                # measured price direction (rising/falling/...)
+    price_confidence: float       # 0..1 continuous reliability of the drift
     baseline_value: float         # pool value selling each unit as it lands
     best_value: float             # pool value at the pool's best sell day
     hold_premium: float           # (best - baseline) per unit
     best_sell_day: Optional[int]  # the pool's argmax day (None -> SELL_NOW)
-    recommend: str                # SELL_NOW / HOLD_TO(d) / HOLD (advisory)
+    recommend: str                # SELL_NOW / HOLD (advisory)
     reason: str
     units: List[UnitValuation] = field(default_factory=list)
 
@@ -141,6 +184,16 @@ class Valuation:
     items: Dict[str, ItemValuation] = field(default_factory=dict)
     cash_constrained: bool = False
     notes: List[str] = field(default_factory=list)
+
+
+def confidence_label(conf: float) -> str:
+    """Trace LABEL for the continuous confidence value (an operating
+    assumption for interpretability - NEVER a decision threshold)."""
+    if conf >= CONFIDENCE_HIGH_TAG:
+        return "high"
+    if conf < CONFIDENCE_LOW_TAG:
+        return "low"
+    return "mid"
 
 
 # ============================================================
@@ -179,14 +232,16 @@ def _discard_risk(projection: Projection, available_day: int,
                   sell_day: int, k: int) -> float:
     """The fraction of the k held units the shed overflows on any day before
     the sale (EOD discard is a measured env behavior; occupancy is the
-    projection ledger's h0 occupancy - derived)."""
+    projection ledger's RAW pre-clamp total - the overflow pressure the
+    coordination manages - derived)."""
     if sell_day <= available_day:
         return 0.0
     worst = 0.0
     for f in projection.days:
         if f.day < available_day or f.day >= sell_day:
             continue
-        overflow = (f.occupancy + k) - SHED_CAPACITY
+        occ = getattr(f, "raw_occupancy", f.occupancy)
+        overflow = (occ + k) - SHED_CAPACITY
         risk = overflow / max(1, k)
         if risk > worst:
             worst = risk
@@ -209,14 +264,16 @@ def _cash_rate(registry: CoordRegistry) -> float:
 
 def _pool_chunks(state: EconomicState, projection: Projection,
                  item: str, today: int) -> List[Tuple[int, int]]:
-    """[(qty, available_day)] of the units the layer could still influence:
-    the shed (minus today's committed sells) plus the horizon deposits,
-    minus the engine's own predicted sells per day. Clamped at 0."""
+    """[(qty, available_day)] of the units the layer could still influence
+    - the pool EXCLUDES the owner's units (including today's): the shed
+    minus the owner's sell intent for TODAY (the first flow models today,
+    f.day - 1 == today) plus the horizon deposits minus the owner's
+    predicted sells per landing day. Clamped at 0."""
     shed_qty = state.shed.get(item)
     shed_qty = shed_qty.value if shed_qty is not None else 0
     today_sales = 0
     for f in projection.days:
-        if f.day == today:
+        if f.day - 1 == today:
             today_sales = f.policy_sales.get(item, 0)
     leftover = max(0, shed_qty - today_sales)
     chunks = [(leftover, today)]
@@ -225,7 +282,8 @@ def _pool_chunks(state: EconomicState, projection: Projection,
         for _slot, dep_item, qty in f.deposits:
             if dep_item == item:
                 q += qty
-        q -= f.policy_sales.get(item, 0)
+        if f.day - 1 != today:
+            q -= f.policy_sales.get(item, 0)
         if q > 0:
             chunks.append((q, f.day))
     return chunks
@@ -238,12 +296,14 @@ def value_flows(state: EconomicState, registry: CoordRegistry,
                 projection: Projection) -> Valuation:
     """Rank every item present in the pool by expected marginal value.
 
-    Uniform mechanism for every item: value_k(d) = price_k(d) *
-    (1 - discard_risk_k(d)) - cash_cost(d), maximized over the horizon;
-    the sell day emerges from the maximization.
+    Uniform mechanism for every item (D3, executable valuation):
+        value_k = max(S_k, T_k, 0) with S_k = price_k(today) and
+        T_k = price_k(d*) * (1 - risk) - cash at the terminal day
+        d* = max(LIQUIDATE_DAY, available_day); the sell day emerges from
+        the two-point comparison. g_k = value_k - S_k is the allocator's
+        exit cost (forgone gain).
     """
     today = state.day.value
-    horizon_end = min(today + HORIZON_DAYS, SEASON_END_DAY)
     cash_rate = _cash_rate(registry)
     next_land = state.alternatives.get("next_land_cost")
     next_land_cost = next_land.value if next_land is not None else None
@@ -272,67 +332,91 @@ def value_flows(state: EconomicState, registry: CoordRegistry,
             continue
         direction = state.price_direction.get(item)
         direction = direction.value if direction is not None else "flat"
+        conf = price_confidence(registry, item)
 
         units = []
         k = 1
         for qty, avail in chunks:
-            # deposits may land beyond the season end (the projection's
-            # 5-day window can cross day 29): there is no market after the
-            # season - the unit can only sell on the last trading day.
-            avail = min(avail, horizon_end)
+            if avail > SEASON_END_DAY:
+                # a deposit landing beyond the season end can never be sold
+                # (the market stops at day 29; leftover inventory is worth
+                # zero) - value 0, never an exit candidate.
+                for _u in range(qty):
+                    units.append(UnitValuation(
+                        k=k, available_day=avail,
+                        best_sell_day=SEASON_END_DAY,
+                        sell_price=0, value=0.0, discard_risk=0.0,
+                        cash_cost=0.0, item=item,
+                        terminal_day=SEASON_END_DAY))
+                    k += 1
+                continue
+            # EXECUTABLE evaluation days (D3): today - the exit day of an
+            # in-shed unit - and d* = max(LIQUIDATE_DAY, avail) - the last
+            # executable sale day of the season (the legacy's day-27
+            # liquidation gate, then no market at all). Days in between are
+            # dominated: the price projection is monotone between the
+            # endpoints, the discard risk and cash cost are non-decreasing
+            # toward d*.
+            terminal = max(LIQUIDATE_DAY, avail)
             for _u in range(qty):
-                best_v = -1.0
-                best_d = avail
-                best_price = 0
-                best_risk = 0.0
-                best_cash = 0.0
-                for d in range(avail, horizon_end + 1):
-                    price = _expected_price_k(state, registry, projection,
-                                              item, d, k, today)
-                    risk = _discard_risk(projection, avail, d, k)
+                if avail == today:
+                    sell_price = _expected_price_k(state, registry,
+                                                   projection, item,
+                                                   today, k, today)
+                    hold_price = _expected_price_k(state, registry,
+                                                   projection, item,
+                                                   terminal, k, today)
+                    risk = _discard_risk(projection, avail, terminal, k)
                     cash = 0.0
                     if constrained and cash_rate > 0:
-                        cash = price * cash_rate * (d - avail)
-                    v = price * (1.0 - risk) - cash
-                    if v > best_v:
-                        best_v, best_d, best_price = v, d, price
-                        best_risk, best_cash = risk, cash
+                        cash = hold_price * cash_rate * (terminal - avail)
+                    hold_v = hold_price * (1.0 - risk) - cash
+                    if hold_v > sell_price:
+                        value, best_d = hold_v, terminal
+                    else:
+                        value, best_d = float(sell_price), avail
+                    g = value - sell_price
+                else:
+                    # a future arrival cannot be sold today: its executable
+                    # value is the hold value to the terminal day (0 when
+                    # the hold is worthless); never an exit candidate.
+                    hold_price = _expected_price_k(state, registry,
+                                                   projection, item,
+                                                   terminal, k, today)
+                    risk = _discard_risk(projection, avail, terminal, k)
+                    cash = 0.0
+                    if constrained and cash_rate > 0:
+                        cash = hold_price * cash_rate * (terminal - avail)
+                    value = max(0.0, hold_price * (1.0 - risk) - cash)
+                    best_d = terminal
+                    sell_price = hold_price
+                    g = None
                 units.append(UnitValuation(
                     k=k, available_day=avail, best_sell_day=best_d,
-                    sell_price=best_price, value=best_v,
-                    discard_risk=best_risk, cash_cost=best_cash))
+                    sell_price=sell_price, value=value,
+                    discard_risk=risk, cash_cost=cash, item=item,
+                    terminal_day=terminal, g=g))
                 k += 1
 
-        baseline = sum(u.value if u.best_sell_day == u.available_day
-                       else _expected_price_k(state, registry, projection,
-                                              item, u.available_day, u.k,
-                                              today) * (1.0 - _discard_risk(
-                                                  projection,
-                                                  u.available_day,
-                                                  u.available_day, u.k))
-                       for u in units)
+        baseline = sum(u.sell_price if u.available_day == today
+                       else u.value for u in units)
         best = sum(u.value for u in units)
         premium = (best - baseline) / pool
         best_days = [u.best_sell_day for u in units]
         best_day = max(best_days) if best_days else None
-        rising_at_end = best_day == horizon_end
         if premium > 0.0:
-            if rising_at_end:
-                recommend = "HOLD"
-                reason = ("value still rising at horizon end (%s trend); "
-                          "waiting premium %.1f/unit" % (direction, premium))
-            else:
-                recommend = "HOLD_TO_%d" % best_day
-                reason = ("price %s; optimal sell day %d emerges from the "
-                          "argmax, premium %.1f/unit"
-                          % (direction, best_day, premium))
+            recommend = "HOLD"
+            reason = ("value still rising at the terminal day %d (%s trend); "
+                      "waiting premium %.1f/unit"
+                      % (max(LIQUIDATE_DAY, today), direction, premium))
         else:
             recommend = "SELL_NOW"
             reason = ("price %s; holding adds no value (premium %.1f/unit): "
-                      "the mechanism sells as the units land"
+                      "sell as the units land"
                       % (direction, premium))
         out.items[item] = ItemValuation(
             item=item, pool=pool, direction=direction,
+            price_confidence=conf,
             baseline_value=baseline, best_value=best,
             hold_premium=premium, best_sell_day=best_day,
             recommend=recommend, reason=reason, units=units)

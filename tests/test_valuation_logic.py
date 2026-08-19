@@ -10,12 +10,26 @@ specific numbers, not KAWASHIGI-like behavior, and no tuning:
                        picks today; no fixed sell day anywhere)
   3. wave peak:        after the inflection the optimal day pulls back and
                        the waiting premium falls (SELL_NOW on a hard turn)
-  4. sensitivity:      the SAME item's value changes when the expected
-                       price, the sell day, the quantity (marginal units),
-                       the scarce-capacity cost, or the alternatives
-                       (cash-constrained regime) change
-  5. uniformity:       one mechanism for every item - no per-item branches,
-                       no fixed days (the argmax day is data-driven)
+4. sensitivity:      the SAME item's value changes when the expected
+                        price, the sell day, the quantity (marginal units),
+                        the scarce-capacity cost, or the alternatives
+                        (cash-constrained regime) change
+   5. uniformity:       one mechanism for every item - no per-item branches
+                        (the executable sell day emerges from the two-point
+                        comparison: exit today vs hold to the terminal day)
+   6. price projection: the OLS-5 trend anchored at the FITTED level, the
+                        OLS-3 momentum winning on sign disagreement (a
+                        turn), and the confidence (depth x snr x distance
+                        decay) shrinking the premium with the distance from
+                        the measured history - one-day noise cannot create
+                        a confident trend; flat history projects flat
+   7. executable valuation (D3): value_k = max(S_k, T_k, 0) with the
+                        terminal day d* = max(LIQUIDATE_DAY, available_day)
+                        - the last executable sale day of the season (the
+                        day-27 liquidation gate, no market after day 29);
+                        g_k = value_k - S_k is the allocator's exit cost
+                        (the forgone gain); a deposit landing after the
+                        season end is worth 0
 
 Usage:
     python tests/test_valuation_logic.py
@@ -77,6 +91,10 @@ def mk_registry(history, h0_money=None):
 
 def mk_projection(occupancies, deposits=None, sales=None, horizon=5,
                   built_day=10):
+    """A synthetic projection: the DayFlow occupancy IS the raw pre-clamp
+    signal (real projections always set raw_occupancy; the fixtures model
+    the raw curve the coordination reads - occupancies > 100 are legal
+    here, they represent the overflow pressure)."""
     deposits = deposits or {}
     sales = sales or {}
     days = []
@@ -87,6 +105,7 @@ def mk_projection(occupancies, deposits=None, sales=None, horizon=5,
             deposits=[("EOD", item, q) for item, q in deposits.get(d, {}).items()],
             policy_sales=dict(sales.get(d, {})),
             occupancy=occupancies.get(d, 30),
+            raw_occupancy=occupancies.get(d, 30),
         ))
     return Projection(built_day=built_day, built_hour=0, horizon=horizon,
                       days=days, peak_occupancy=0, notes=[])
@@ -173,7 +192,7 @@ def test_price_level_sensitivity():
 
 
 def test_sell_day_sensitivity():
-    hist = {"WHEAT": [(7, 24), (8, 24), (9, 25), (10, 26)]}     # drift +1
+    hist = {"WHEAT": [(7, 24), (8, 24), (9, 25), (10, 26)]}     # drift +0.7
     proj = mk_projection({})
     free = mk_state(money=2000, shed={"WHEAT": 10},
                     prices={"WHEAT": 26}, inv={"WHEAT": 10000},
@@ -182,17 +201,21 @@ def test_sell_day_sensitivity():
                      prices={"WHEAT": 26}, inv={"WHEAT": 10000},
                      direction={"WHEAT": "rising"}, next_land=1000)
     reg_free = mk_registry(hist)
-    reg_tight = mk_registry(hist, h0_money={8: 1000, 9: 1035, 10: 1070})
+    # a MILD cash rate (~1%/day): high enough to pull the optimal day
+    # inside the horizon, low enough that the confidence-shrunk holding
+    # premium (~1.7%/day) stays visible for the first days.
+    reg_tight = mk_registry(hist, h0_money={8: 1000, 9: 1010, 10: 1020})
     v_free = value_flows(free, reg_free, proj).items["WHEAT"]
     v_tight = value_flows(tight, reg_tight, proj).items["WHEAT"]
-    check("day: rising trend saturates at the horizon end when holding is "
-          "free", v_free.best_sell_day == 15, f"best={v_free.best_sell_day}")
+    check("day: rising trend saturates at the TERMINAL day (the day-27 "
+          "liquidation gate) when holding is free",
+          v_free.best_sell_day == 27, f"best={v_free.best_sell_day}")
     check("day: the cash alternative pulls the optimal day INSIDE the "
           "horizon (the day is data-driven, not fixed)",
           v_tight.best_sell_day < v_free.best_sell_day,
           f"{v_tight.best_sell_day} vs {v_free.best_sell_day}")
-    check("day: inside the horizon", 10 < v_tight.best_sell_day <= 15,
-          f"best={v_tight.best_sell_day}")
+    check("day: cash-constrained holding adds no value -> SELL_NOW (today)",
+          v_tight.best_sell_day == 10, f"best={v_tight.best_sell_day}")
 
 
 def test_quantity_sensitivity():
@@ -220,10 +243,11 @@ def test_opportunity_cost_sensitivity():
     check("capacity: scarce shed lowers the hold value",
           v_full.best_value < v_empty.best_value,
           f"{v_full.best_value} vs {v_empty.best_value}")
-    check("capacity: congestion pushes the MARGINAL units to exit before "
-          "the congested day (the first units still ride the trend)",
-          min(u.best_sell_day for u in v_full.units) < 15
-          and all(u.best_sell_day == 15 for u in v_empty.units),
+    check("capacity: congestion prices the MARGINAL units at today (V = S: "
+          "exit now) while the first units still ride the trend to the "
+          "terminal day",
+          min(u.best_sell_day for u in v_full.units) < 27
+          and all(u.best_sell_day == 27 for u in v_empty.units),
           f"full={min(u.best_sell_day for u in v_full.units)} "
           f"empty={min(u.best_sell_day for u in v_empty.units)}")
 
@@ -237,7 +261,7 @@ def test_cash_alternative_sensitivity():
     free = mk_state(money=2000, shed={"WHEAT": 10},
                     prices={"WHEAT": 26}, inv={"WHEAT": 10000},
                     direction={"WHEAT": "rising"}, next_land=1000)
-    reg = mk_registry(hist, h0_money={8: 1000, 9: 1035, 10: 1070})
+    reg = mk_registry(hist, h0_money={8: 1000, 9: 1010, 10: 1020})
     v_c = value_flows(constrained, reg, proj)
     v_f = value_flows(free, reg, proj)
     check("alternatives: constrained flag is reported",
@@ -295,8 +319,11 @@ def test_animals_in_shed_ignored():
 
 def test_season_end_cap():
     """The market stops at the season end (day 29): no day beyond it is
-    valued - near the end, even a rising item must sell on the last day."""
-    from src.coord.config import SEASON_END_DAY
+    valued. The terminal day of an in-shed unit is
+    max(LIQUIDATE_DAY, available_day) - at day 28 the day-27 liquidation
+    gate has already fired and the market ends at 29, so the ONLY
+    executable sell day is today: even a rising item sells now."""
+    from src.coord.config import SEASON_END_DAY, LIQUIDATE_DAY
     hist = {"WHEAT": [(25, 26), (26, 27), (27, 28), (28, 29)]}   # drift +1
     state = mk_state(day=28, shed={"WHEAT": 10}, prices={"WHEAT": 29},
                      inv={"WHEAT": 10000}, direction={"WHEAT": "rising"})
@@ -304,11 +331,143 @@ def test_season_end_cap():
     v = value_flows(state, mk_registry(hist), proj).items["WHEAT"]
     check("season: no value beyond the last trading day",
           v.best_sell_day <= SEASON_END_DAY, f"best={v.best_sell_day}")
-    check("season: rising item still sells on the last day",
-          v.best_sell_day == SEASON_END_DAY, f"best={v.best_sell_day}")
-    check("season: sell-day never exceeds the horizon",
+    check("season: terminal day = max(LIQUIDATE_DAY, available_day)",
+          all(u.terminal_day == max(LIQUIDATE_DAY, u.available_day)
+              for u in v.units),
+          str([(u.available_day, u.terminal_day) for u in v.units]))
+    check("season: at day 28 the only executable day is today",
+          v.best_sell_day == 28, f"best={v.best_sell_day}")
+    check("season: sell-day never exceeds the season end",
           all(u.best_sell_day <= SEASON_END_DAY for u in v.units),
           "unit day beyond season end")
+
+
+# ============================================================
+# 7. Executable valuation (D3): the two-point value, the forgone
+#    gain g, and the terminal day
+# ============================================================
+def test_g_is_the_forgone_gain():
+    rising = {"WHEAT": [(7, 24), (8, 24), (9, 25), (10, 26)]}
+    falling = {"WHEAT": [(7, 30), (8, 29), (9, 28), (10, 26)]}
+    state = mk_state(shed={"WHEAT": 10}, prices={"WHEAT": 26},
+                     inv={"WHEAT": 10000}, direction={"WHEAT": "rising"})
+    proj = mk_projection({})
+    v_up = value_flows(state, mk_registry(rising), proj).items["WHEAT"]
+    st_fall = mk_state(shed={"WHEAT": 10}, prices={"WHEAT": 26},
+                       inv={"WHEAT": 10000}, direction={"WHEAT": "falling"})
+    v_down = value_flows(st_fall, mk_registry(falling), proj).items["WHEAT"]
+    check("g: rising in-shed unit -> g = value - S > 0",
+          all(u.g == u.value - u.sell_price and u.g > 0
+              for u in v_up.units),
+          str([(u.g, u.value, u.sell_price) for u in v_up.units[:3]]))
+    check("g: falling in-shed unit -> g = 0 (value == S, nothing forgoen)",
+          all(u.g == 0.0 for u in v_down.units),
+          str([u.g for u in v_down.units[:3]]))
+    check("g: the terminal day is the liquidation gate for in-shed units",
+          all(u.terminal_day == 27 for u in v_up.units),
+          str([u.terminal_day for u in v_up.units[:3]]))
+
+
+def test_arrival_units_are_not_exit_candidates():
+    hist = {"WHEAT": [(7, 24), (8, 24), (9, 25), (10, 26)]}
+    state = mk_state(day=10, shed={"WHEAT": 5}, prices={"WHEAT": 26},
+                     inv={"WHEAT": 10000}, direction={"WHEAT": "rising"})
+    proj = mk_projection({12: 30}, deposits={12: {"WHEAT": 4}})
+    v = value_flows(state, mk_registry(hist), proj).items["WHEAT"]
+    arrivals = [u for u in v.units if u.available_day == 12]
+    check("arrival: valued at the terminal day, not today",
+          len(arrivals) == 4 and all(u.best_sell_day == 27
+                                     for u in arrivals),
+          str([(u.available_day, u.best_sell_day) for u in arrivals]))
+    check("arrival: never an exit candidate (g is None)",
+          all(u.g is None for u in arrivals),
+          str([u.g for u in arrivals]))
+    check("arrival: positive executable value on a rising trend",
+          all(u.value > 0 for u in arrivals),
+          str([u.value for u in arrivals]))
+
+
+def test_deposit_after_season_end_is_zero():
+    hist = {"WHEAT": [(25, 26), (26, 27), (27, 28), (28, 29)]}
+    state = mk_state(day=28, shed={}, prices={"WHEAT": 29},
+                     inv={"WHEAT": 10000}, direction={"WHEAT": "rising"})
+    proj = mk_projection({}, deposits={31: {"WHEAT": 5}}, built_day=28)
+    v = value_flows(state, mk_registry(hist), proj).items["WHEAT"]
+    check("late deposit: valued at 0 (no market after the season end)",
+          all(u.value == 0.0 and u.sell_price == 0 for u in v.units),
+          str([(u.value, u.sell_price) for u in v.units]))
+
+
+# ============================================================
+# 6. Price projection refinement: OLS trend, momentum reversal,
+#    fitted-level anchor, confidence shrinkage
+# ============================================================
+def test_confidence_shrinks_with_distance():
+    from src.coord.projection import _projected_price
+    hist = {"WHEAT": [(6, 23), (7, 24), (8, 24), (9, 25), (10, 26)]}
+    state = mk_state(shed={"WHEAT": 10}, prices={"WHEAT": 26},
+                     inv={"WHEAT": 10000}, direction={"WHEAT": "rising"})
+    v = value_flows(state, mk_registry(hist), mk_projection({})).items["WHEAT"]
+    check("confidence: continuous 0..1", 0.0 < v.price_confidence <= 1.0,
+          str(v.price_confidence))
+    reg = mk_registry(hist)
+    inc1 = (_projected_price(reg, "WHEAT", 26, 12, 10)
+            - _projected_price(reg, "WHEAT", 26, 11, 10))
+    inc2 = (_projected_price(reg, "WHEAT", 26, 13, 10)
+            - _projected_price(reg, "WHEAT", 26, 12, 10))
+    check("confidence: the marginal premium SHRINKS with distance",
+          inc2 < inc1, f"{inc2} vs {inc1}")
+
+
+def test_anchor_smooths_noise():
+    from src.coord.projection import _projected_price, _trend_estimate
+    # a one-day spike on the last measured day: the anchor is the FITTED
+    # level (the spike is smoothed at today) and the drift stays the OLS
+    # slope - the spike's own delta does not become the trend; the far
+    # premium is confidence-shrunk, far below the naive extrapolation.
+    hist = {"WHEAT": [(6, 23), (7, 24), (8, 24), (9, 25), (10, 30)]}
+    reg = mk_registry(hist)
+    p_today = _projected_price(reg, "WHEAT", 30, 10, 10)
+    check("anchor: the fitted level smooths the spike at today",
+          p_today < 30, f"{p_today} vs raw 30")
+    drift, _level, _conf = _trend_estimate(reg, "WHEAT")
+    check("anchor: the drift is the OLS slope, not the spike delta",
+          abs(drift - 1.5) < 0.01, f"drift {drift:.2f} (spike delta 5)")
+    p_far = _projected_price(reg, "WHEAT", 30, 15, 10)
+    check("anchor: the far premium is confidence-shrunk",
+          p_far < 35.0, f"{p_far} (naive spike extrapolation 55)")
+
+
+def test_reversal_momentum_wins():
+    """5-day rising trend + a 3-day turn: the momentum overrides the trend
+    on sign disagreement (a turn in progress) - the mechanism sells."""
+    hist = {"WHEAT": [(6, 20), (7, 24), (8, 28), (9, 31), (10, 24)]}
+    state = mk_state(day=10, shed={"WHEAT": 10}, prices={"WHEAT": 24},
+                     inv={"WHEAT": 10000}, direction={"WHEAT": "flat"})
+    v = value_flows(state, mk_registry(hist), mk_projection({})).items["WHEAT"]
+    check("reversal: the 3-day turn wins over the 5-day trend",
+          v.recommend == "SELL_NOW", v.recommend)
+
+
+def test_flat_history_projects_flat():
+    hist = {"WHEAT": [(7, 25), (8, 25), (9, 25), (10, 25)]}
+    state = mk_state(shed={"WHEAT": 10}, prices={"WHEAT": 25},
+                     inv={"WHEAT": 10000}, direction={"WHEAT": "flat"})
+    v = value_flows(state, mk_registry(hist), mk_projection({})).items["WHEAT"]
+    check("flat: confidence 0 (no drift, no projection)",
+          v.price_confidence == 0.0, str(v.price_confidence))
+    check("flat: sells as the units land", v.recommend == "SELL_NOW",
+          v.recommend)
+
+
+def test_confidence_labels():
+    from src.coord.valuation import confidence_label
+    check("label: high at 0.6", confidence_label(0.6) == "high",
+          confidence_label(0.6))
+    check("label: low below 0.3", confidence_label(0.29) == "low",
+          confidence_label(0.29))
+    check("label: mid between", confidence_label(0.45) == "mid",
+          confidence_label(0.45))
 
 
 if __name__ == "__main__":
@@ -323,9 +482,17 @@ if __name__ == "__main__":
     test_uniformity()
     test_animals_in_shed_ignored()
     test_season_end_cap()
+    test_confidence_shrinks_with_distance()
+    test_anchor_smooths_noise()
+    test_reversal_momentum_wins()
+    test_flat_history_projects_flat()
+    test_confidence_labels()
+    test_g_is_the_forgone_gain()
+    test_arrival_units_are_not_exit_candidates()
+    test_deposit_after_season_end_is_zero()
     if FAILURES:
         print("VALUATION LOGIC FAILED:")
         for f in FAILURES:
             print("  -", f)
         sys.exit(1)
-    print("VALUATION LOGIC OK - 11 logical cases hold (no tuning, no fixed days).")
+    print("VALUATION LOGIC OK - 19 logical cases hold (no tuning, no fixed days).")

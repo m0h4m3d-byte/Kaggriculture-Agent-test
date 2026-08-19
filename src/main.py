@@ -101,6 +101,46 @@ class Agent:
                                                       projection)
                 registry.h0_valuations[state.day.value] = \
                     registry.last_valuation
+                # Stage 3 (Allocation): advisory, read-only by default.
+                # Ranks the pool by marginal value against the shed's
+                # shadow price and emits HOLD/EXIT directives (mechanism
+                # in src/coord/allocation.py). COORD_SELL=False (default):
+                # built and traced, never executed (parity guard).
+                # COORD_SELL=True: the exit directives are appended to the
+                # h0 market orders, RECONCILED with the owner: the legacy
+                # (src/economy's gates) owns the decisions in Stage 3 -
+                # coordination executes only the units the owner did NOT
+                # already sell in this step (execution_cap on the ACTUAL
+                # orders), so the final quantity per item is
+                # owner_sells + coord_exits over DISJOINT unit sets -
+                # no double action by construction. The Conflict Ledger
+                # (allocation.conflicts) records the tensions, evidence
+                # only, no override.
+                from src.coord.allocation import allocate, execution_cap
+                registry.last_allocation = allocate(
+                    state, registry.last_valuation, projection)
+                registry.h0_allocations[state.day.value] = \
+                    registry.last_allocation
+                if coord_cfg.COORD_SELL:
+                    day = state.day.value
+                    owner_orders = {}
+                    for o in orders:
+                        if len(o) >= 3 and o[0] == "SELL":
+                            owner_orders[o[1]] = owner_orders.get(o[1], 0) + o[2]
+                    directive_orders = []
+                    for dv in registry.last_allocation.directives:
+                        qty = execution_cap(dv.qty, dv.item, shed, owner_orders)
+                        if qty > 0:
+                            directive_orders.append(["SELL", dv.item, qty])
+                    if directive_orders:
+                        orders.extend(directive_orders)
+                        # record the executed sells so the measured arrival
+                        # reconciliation (record/current_arrivals) adds
+                        # them back to the day's implied arrivals.
+                        registry.record_action(directive_orders, day)
+                        ex = registry.executed_directives.setdefault(day, {})
+                        for o in directive_orders:
+                            ex[o[1]] = ex.get(o[1], 0) + o[2]
         actions = []
         used_jobs = set()
         for u_idx, pos in enumerate(units):

@@ -6,6 +6,7 @@ On a real replay (coord layer ON) the projection must satisfy:
   * the ledger identity per day:
         net_delta == (arrivals + in_transit + buys) - (feed + committed
         + policy sales) - discarded
+    (buys includes the animal purchases the env lands in the shed, B4)
     and flow.occupancy == previous occupancy + net_delta
   * every quantity non-negative; occupancy <= SHED_CAPACITY (capacity
     clamp, overflow reported as discarded)
@@ -76,6 +77,12 @@ def _verify(seed):
         check(f"d{day} notes", len(proj.notes) > 0, True)
         check(f"d{day} peak >= last occupancy",
               proj.peak_occupancy >= proj.days[-1].occupancy, True)
+        check(f"d{day} Q6: h0 shed total recorded",
+              registry.h0_shed_totals.get(day)
+              == sum(registry.h0_shed[day].values()), True)
+        check(f"d{day} Q6: projected discard totals recorded",
+              registry.projected_discards.get(day)
+              == sum(getattr(f, "discarded", 0) for f in proj.days), True)
 
         expected_day = day + 1
         prev_occ = sum(registry.h0_shed[day].values()) if day in registry.h0_shed else 0
@@ -87,7 +94,8 @@ def _verify(seed):
                        + sum(flow.animal_production.values())
                        + flow.fert_collected
                        + sum(flow.in_transit_drop.values())
-                       + flow.wheat_bought + flow.fert_bought)
+                       + flow.wheat_bought + flow.fert_bought
+                       + flow.animal_bought)
             outflows = (flow.feed_consumption
                         + sum(flow.committed_removed.values())
                         + sum(flow.policy_sales.values()))
@@ -105,6 +113,10 @@ def _verify(seed):
                 check(f"d{flow.day} non-negative quantity", v >= 0, True)
             check(f"d{flow.day} occupancy <= capacity",
                   flow.occupancy <= SHED_CAPACITY, True)
+            check(f"d{flow.day} raw occupancy = clamped + discarded "
+                  "(the overflow stays visible to the coordination)",
+                  flow.raw_occupancy == flow.occupancy + flow.discarded,
+                  True)
             check(f"d{flow.day} force_dump <-> sellable >= {SHED_DUMP_AT}",
                   flow.force_dump, flow.sellable >= SHED_DUMP_AT)
             for p in SELLABLE:
@@ -113,6 +125,107 @@ def _verify(seed):
                           flow.policy_sales[p] >= 0, True)
         base = prev_occ
     return timings
+
+
+def _check_gate_units():
+    """X2b gate unit semantics: the boundary of the live-field mix rule."""
+    import types
+    from src.coord.projection import _wheat_planting_stopped
+
+    class _C:
+        def __init__(self, v):
+            self.value = v
+
+    class _T:
+        def __init__(self, v):
+            self.crop = _C(v)
+
+    def mk(straw, wheat):
+        tiles = [_T("STRAWBERRY") for _ in range(straw)] \
+            + [_T("WHEAT") for _ in range(wheat)]
+        return types.SimpleNamespace(crop_tiles=tiles)
+
+    check("boundary: equal mix activates", _wheat_planting_stopped(mk(3, 3)), True)
+    check("boundary: berry-majority activates", _wheat_planting_stopped(mk(5, 3)), True)
+    check("non-activation: wheat-majority", _wheat_planting_stopped(mk(3, 5)), False)
+    check("non-activation: wheat only", _wheat_planting_stopped(mk(0, 4)), False)
+    check("empty field activates (benign: the registry rate is 0 with "
+          "no plantings)", _wheat_planting_stopped(mk(0, 0)), True)
+
+
+def _verify_x2b_gate(seed):
+    """X2b gate semantics on a real replay:
+      * the live-field flip (strawberries >= wheat) activates the gate at a
+        build BEFORE the registry's recorded series shows the wheat stop
+        (record() runs AFTER each build, so the registry lags one day)
+      * gate-on vs gate-off projections differ ONLY in the wheat
+        extrapolation cells (p_day > today); every other item is identical
+      * pre-flip builds keep the extrapolation (gate inactive)
+    """
+    import src.coord.projection as proj_mod
+    from src.coord.projection import _wheat_planting_stopped
+
+    captured = {}
+    orig = proj_mod.build_projection
+
+    def wrapped(state, registry=None, horizon=None):
+        if 8 <= state.day.value <= 17:
+            captured[state.day.value] = state
+        if horizon is not None:
+            return orig(state, registry, horizon)
+        return orig(state, registry)
+
+    proj_mod.build_projection = wrapped
+    try:
+        _run_game(seed)
+    finally:
+        proj_mod.build_projection = orig
+
+    days = sorted(captured)
+    flip = None
+    for d in days:
+        gate = _wheat_planting_stopped(captured[d])
+        if flip is None and gate:
+            flip = d
+        if d >= 13:
+            check(f"seed {seed} d{d}: gate active from B13 on", gate, True)
+    check(f"seed {seed}: first gate-active build found in [10, 15]",
+          flip is not None, True)
+    if flip is not None:
+        check(f"seed {seed}: first gate-active build <= B14 (the registry "
+              "only sees the wheat stop at B14+)", flip <= 14, True)
+        reg = get_registry()
+        visible = [k for k in reg.planted_by_day
+                   if k <= flip - 2
+                   and reg.planted_by_day[k].get("WHEAT", 0) > 0]
+        last_wheat = max(visible) if visible else None
+        check(f"seed {seed}: at the flip build the registry still sees wheat "
+              "in its 3-day window (the gate fires before the registry update)",
+              last_wheat is not None and flip - last_wheat <= 3, True)
+
+    for d in (flip, flip - 1):
+        if d not in captured:
+            continue
+        st = captured[d]
+        reg = get_registry()
+        on = orig(st, reg)
+        proj_mod._wheat_planting_stopped = lambda state: False
+        try:
+            off = orig(st, reg)
+        finally:
+            proj_mod._wheat_planting_stopped = _wheat_planting_stopped
+        for f_on, f_off in zip(on.days, off.days):
+            for item in ("STRAWBERRY", "MELON", "CARROT", "TOMATO"):
+                check(f"seed {seed} d{d}: {item} arrivals identical on/off",
+                      f_on.crop_arrivals.get(item), f_off.crop_arrivals.get(item))
+            if f_on.day - 3 > st.day.value:
+                check(f"seed {seed} d{d}: wheat extrapolation cell gate-on <= off",
+                      f_on.crop_arrivals.get("WHEAT", 0)
+                      <= f_off.crop_arrivals.get("WHEAT", 0), True)
+            else:
+                check(f"seed {seed} d{d}: wheat schedule cell identical on/off",
+                      f_on.crop_arrivals.get("WHEAT"),
+                      f_off.crop_arrivals.get("WHEAT"))
 
 
 def main():
@@ -124,6 +237,9 @@ def main():
     timings = []
     for seed in range(1, args.games + 1):
         timings += _verify(seed)
+    _check_gate_units()
+    for seed in range(1, 4):
+        _verify_x2b_gate(seed)
 
     # ---- parity: ON vs OFF action streams on the same seeds ----
     off_streams = {}
