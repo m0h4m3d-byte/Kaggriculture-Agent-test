@@ -137,6 +137,14 @@ class EconomicState:
     placed_herd: Dict[str, Tagged]
     price_direction: Dict[str, Tagged]
     alternatives: Dict[str, Tagged]
+    free_tiles_exact: Tagged = field(default=None)
+    plant_count: Tagged = field(default=None)
+    plant_target_value: Tagged = field(default=None)
+    legal_planting_capacity: Tagged = field(default=None)
+    # Phase 5B.5: per-tile execution/task state preservation (research instrumentation)
+    # Stores planner unit_task affinity at h0 for deterministic branch reconstruction.
+    # None when not captured (research-only, read-only, not decision rail).
+    planner_tasks: Tagged = field(default=None)
 
 
 # ============================================================
@@ -188,6 +196,12 @@ class CoordRegistry:
         # populated when COORD_SELL is ON; the trace of what the layer
         # actually sold on top of the legacy gates).
         self.executed_directives: Dict[int, Dict[str, int]] = {}
+        # Stage 4 (BUY-side refinement): the advisory buy evaluations built
+        # at each h0 (only populated when COORD_BUY is ON). Each entry is a
+        # list of ActionValuation objects (src/coord/evaluation.py). They
+        # are diagnostic information ONLY - never read by the action path.
+        self.h0_buy_evaluations: Dict[int, object] = {}
+        self.last_buy_evaluation = None
         # Stage 3/B (Q6 evidence): the measured h0 shed totals and the
         # projected daily discard totals. The realized PER-ITEM discard
         # composition is NOT observable (the env discards EOD overflow
@@ -423,6 +437,17 @@ class CoordRegistry:
 
 _registry = CoordRegistry()
 
+# Research-only instrumentation for per-tile task preservation (Phase 5B.5)
+# Holds last planner unit_task map captured by research wrapper, read-only.
+RESEARCH_PLANNER_SNAPSHOT = {}
+
+def set_research_planner_snapshot(snapshot: dict):
+    RESEARCH_PLANNER_SNAPSHOT.clear()
+    RESEARCH_PLANNER_SNAPSHOT.update(snapshot)
+
+def get_research_planner_snapshot() -> dict:
+    return dict(RESEARCH_PLANNER_SNAPSHOT)
+
 
 def get_registry() -> CoordRegistry:
     return _registry
@@ -628,6 +653,20 @@ def build_economic_state(obs, registry: Optional[CoordRegistry] = None) -> Econo
     }
 
     feed_wheat = shed.get("WHEAT", 0)
+    # Exact free-tile audit (Phase 2): derive actual legal planting capacity from board primitives
+    # Reuses planner's mechanics: count None tiles not on shed center and not LOCKED.
+    # This is the exact `actual_legal_planting_capacity` vs estimated `target - live` (see report §7).
+    from src.constants import SHED_TILES
+    from src.strategy import PLANT_TARGET_FULL, PLANT_TARGET_LATE, STRAWBERRY_LAST_DAY
+    free_tiles_exact = 0
+    for y, row in enumerate(tiles):
+        for x, t in enumerate(row):
+            if t is None and (x, y) not in SHED_TILES:
+                free_tiles_exact += 1
+    plant_count_val = len(crop_tiles)
+    plant_target_val = PLANT_TARGET_FULL if day <= STRAWBERRY_LAST_DAY else PLANT_TARGET_LATE
+    legal_capacity_val = min(free_tiles_exact, max(0, plant_target_val - plant_count_val))
+    planner_tasks_val = dict(RESEARCH_PLANNER_SNAPSHOT) if RESEARCH_PLANNER_SNAPSHOT else {}
     return EconomicState(
         day=M(day, "obs.day"),
         hour=M(hour, "obs.hour"),
@@ -653,4 +692,9 @@ def build_economic_state(obs, registry: Optional[CoordRegistry] = None) -> Econo
         placed_herd=herd_tagged,
         price_direction=price_direction,
         alternatives=alternatives,
+        free_tiles_exact=D(free_tiles_exact, "count None tiles not shed/locked (planner mechanics)"),
+        plant_count=D(plant_count_val, "len(crop_tiles)"),
+        plant_target_value=C(plant_target_val, "strategy PLANT_TARGET_FULL/LATE via day<=22"),
+        legal_planting_capacity=D(legal_capacity_val, "min(free_tiles_exact, target - plant_count)"),
+        planner_tasks=D(planner_tasks_val, "research planner_tasks snapshot (unit_task affinity)"),
     )

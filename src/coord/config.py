@@ -28,6 +28,15 @@ COORD_LAYER = False
 # deleted in Stage 3; the engine's gates remain the fallback).
 COORD_SELL = False
 
+# Stage 4 (BUY-side refinement) toggle (parity gate): False = the buy-side
+# evaluator is never built (byte-identical behavior - the same guard as
+# COORD_LAYER). True = the evaluator is built and traced at every h0 in
+# ADVISORY mode only: it emits NO orders, mutates no production state, and
+# changes nothing about the orders/jobs/actions below (the legacy buy gates
+# keep full ownership). The evaluator lives in src/coord/evaluation.py and
+# reuses the state/projection/valuation/allocation machinery by call.
+COORD_BUY = False
+
 # ============================================================
 # Engineering parameters (replaceable; provenance documented)
 # ============================================================

@@ -121,6 +121,22 @@ class Agent:
                     state, registry.last_valuation, projection)
                 registry.h0_allocations[state.day.value] = \
                     registry.last_allocation
+                # Stage 4 (BUY-side refinement): advisory, read-only. The
+                # evaluator (src/coord/evaluation.py) ranks the day's
+                # candidate purchases by expected marginal value
+                # (BUY/DO_NOTHING/AMBIGUOUS with the full reason trace). It
+                # emits NO orders, mutates nothing, and never alters the
+                # orders/jobs/actions below - the legacy buy gates keep full
+                # ownership (parity guard). COORD_BUY=False (default): never
+                # built. COORD_BUY=True: built and traced at h0 only.
+                if coord_cfg.COORD_BUY:
+                    from src.coord.evaluation import candidate_set, evaluate_action
+                    buy_evals = []
+                    for cand in candidate_set(state, registry, projection):
+                        buy_evals.append(evaluate_action(
+                            state, registry, projection, cand))
+                    registry.h0_buy_evaluations[state.day.value] = buy_evals
+                    registry.last_buy_evaluation = buy_evals
                 if coord_cfg.COORD_SELL:
                     day = state.day.value
                     owner_orders = {}
