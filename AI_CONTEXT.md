@@ -1,6 +1,7 @@
 # AI_CONTEXT.md — Kaggriculture Agent Operation Context
 
 > **اقرأ هذا الملف أولًا قبل أي عمل داخل المشروع.**
+> **اقرأ أيضًا `docs/overview.txt` بالكامل — هو جزء أساسي من Project Context ويجب اعتبار محتواه مرجعًا إلزاميًا إلى جانب هذا الملف قبل تنفيذ أي مهمة تؤثر على المشروع أو معماريته أو الاستراتيجية أو البحث أو الـbenchmarks أو الـbehavioral clones.**
 > هذا ملف "مصدر السياق التشغيلي الموحد" لأي وكيل AI جديد يدخل المشروع.
 > الهدف: منع تكرار التحقيقات، منع الرجوع للخلف، منع إعادة نفس التحليل، ونقل الحالة الدقيقة بلا فقد.
 
@@ -375,6 +376,8 @@ Phase 5C **لا تبدأ** إلا بعد إغلاق Phase 5B.
 # 17. IMPORTANT REPORTS / FILES
 
 قبل أي قرار جديد، راجع التقارير النشطة (مرجعية الحالة الحالية) أولًا — وهي موجودة الآن في **`docs/reports/active/`** (انظر `docs/reports/active/index.md`). التقارير التاريخية/المطوية في **`docs/reports/history/`** (`docs/reports/history/index.md`).
+
+- **`docs/overview.txt`** — **مرجع إلزامي ضمن Project Context**: يحتوي المواصفات الكاملة للمنافسة (قواعد اللعبة، جداول المحاصيل والحيوانات، آلية السوق والتسعير الديناميكي، ترتيب معالجة الأدوار، تنسيق الملاحظات، قيود التقديم، والمكافآت). يجب قراءته بالكامل قبل بدء أي مهمة تؤثر على المشروع أو معماريته أو الاستراتيجية أو البحث أو الـbenchmarks أو الـbehavioral clones، ويجب اعتبار محتواه جزءًا من السياق المرجعي إلى جانب `AI_CONTEXT.md`.
 
 - **`BUY_SIDE_PHASE5B_STATE_CORRECTION_IMPLEMENTATION.md`** — التصحيح الحالي (state preservation).
 - **`BUY_SIDE_PHASE5B_CORRECTION_COMPLETION_REPORT.md`** — feed per-animal + الجزئية.
