@@ -174,17 +174,33 @@ BASELINE
 | Labor valuation | **NOT FULLY RESOLVED** |
 | Water / Harvest execution economics | **NOT FULLY RESOLVED** (المشكلة المفتوحة الحالية) |
 | Uncertainty | **NOT AUTHORIZED AS A WAY TO HIDE DETERMINISTIC ERROR** |
-| Harmful vetoes | **STILL PRESENT** (**Seeds 6/12/15/17**) |
+| Harmful vetoes | **STILL PRESENT** (**Seeds 6/12/15/17**) — attributed ≤54% UB، residual ≥46% |
+| Production correction | **NONE JUSTIFIED** (لا تغيير إنتاجي؛ `src/` و`tests/` بلا تعديل) |
 | COORD_BUY | **FALSE** |
 | Activation | **BLOCKED** |
-| Phase 5C | **NOT AUTHORIZED** |
+| Phases 1 → 5A | **CLOSED** |
+| Phase 5B | **CLOSED** (causal root cause **PARTIALLY closed**) |
+| Phase 5C / 5D | **CLOSED** (reality alignment؛ M1 wheat shadow = valuation-only) |
+| Phase 6 | **EVIDENCE BANK / بحث — لم تُغلق بعد** |
+| Phase 7 (activation review) | **NOT STARTED** |
 
 > ملاحظة: الحالة أعلاه مكتوبة من الكود الحالي (`evaluation.py`, `state.py`) وتقارير Phase 5A/5B، وليس من الذاكرة.
 ---
 
 # 9. LAST COMPLETED TASK
 
-**Phase 5B state-preservation correction** — آخر مهمة تم تنفيذها.
+**2026-08-22 — PHASE 5B FORMAL CLOSURE** (بعد موافقة المستخدم الصريحة) — آخر مهمة تم تنفيذها:
+
+- **causal closure = PARTIAL**: المنسوب إلى الـvetoes **≤54% حدّ أعلى** ($11,449 من $21,364)؛ residual **≥46%** ($9,915)، يسيطر عليه s17؛ لكل veto $1,003–$3,879 (24.2–74.8%).
+- **Gap 1 (تدقيق محاسبي):** ادعاء "95% closed / residual 311–611" في 5B.5 **سُحب** — نتج عن جبر مسودة منشور حرفيًا + globalizing قيم خاصة بـs6 + دمج مزدوج + إعادة تقييم مكونات.
+- **Gap 2 (SELL telemetry):** baseline لتحقيق البيع المنفذ أُنشئ بتكافؤ تام 4/4 بذور {6,12,15,17} (plain == instrumented == stored؛ منحنى نقود ساعي متطابق؛ EOD snapshots متطابقة؛ 0 mismatches تسوية نقدية عبر 2,233 دورة). حقائق: حد الـ10 أوامر/دورة غير مُقيِّد (0 cap-cut)؛ رفض نقص المخزون 25–33 وحدة/بذرة (~3–5%، WHEAT الأعلى)؛ MELON منفذ 100% بمتوسط 82–92% من ذروة $272؛ shed overflow شبه غائب.
+- **M1 (wheat shadow):** valuation-only — **$0 measured decision recovery**.
+- **WATER-veto displacement hypothesis:** **مرفوضة**.
+- **قاعدة إلزامية جديدة:** أي استدلال اقتصادي أو counterfactual لاحق يجب أن يستخدم **executed SELL** (وليس submitted) — submitted ≠ executed؛ مرجع القياس: `research/output/sell_telemetry_results.json`.
+- **لا يوجد production correction مبرَّر**؛ `COORD_BUY=False` كما هو؛ `src/` و`tests/` **بدون أي تعديل**.
+- التقرير الحاسم: `docs/reports/active/PHASE5B_CLOSURE_REVIEW.md` (متضمنًا ملحق تنفيذ Option 2).
+
+*(سجل تاريخي — قبل الإغلاق)* **Phase 5B state-preservation correction** — آخر مهمة تم تنفيذها آنذاك.
 
 ما تم **حفظه** في الـ state (`EconomicState` ثم `_BranchState`):
 
@@ -210,7 +226,11 @@ BASELINE
 
 **المهمة الحالية (صريح):**
 
-> "إثبات واستكمال الاستخدام الاقتصادي للحالة المحفوظة قبل الانتقال إلى Phase 5C."
+> "لا توجد مهمة نشطة حاليًا — بانتظار توجيه المستخدم بعد إغلاق Phase 5B."
+
+**(محدَّث بعد الإغلاق)** المطلوب الآن: لا شيء تلقائيًا. المرحلة التالية وفق خارطة الطريق هي مراجعة **Phase 6 evidence bank** ثم **Phase 7 activation review** — ولا تبدأ إلا بتصريح صريح.
+
+*(سجل تاريخي — مهمة ما قبل الإغلاق، لا تُنفَّذ الآن):*
 
 المطلوب:
 
@@ -231,6 +251,10 @@ BASELINE
 # 11. NEXT STEP
 
 الخطوة التالية المحددة:
+
+> **(محدَّث بعد إغلاق 5B):** لا خطوة تالية قبل تصريح المستخدم. عند التصريح: مراجعة/دمج Phase 6 evidence bank، ثم Phase 7 activation review. **لا تنتقل تلقائيًا إلى أي مرحلة.**
+
+*(سجل تاريخي)* الخطوة التالية آنذاك:
 
 > **Research-only forensic tracing داخل research harness.**
 
@@ -330,8 +354,14 @@ Phase 5C **لا تبدأ** إلا بعد إغلاق Phase 5B.
 | **Water / HARVEST** | NOT FULLY RESOLVED (**open**) | `_plant_schedule` لا يقرأ `watered_today`/`unwatered_days` |
 | **Uncertainty** | NOT AUTHORIZED as hiding mechanism | `_uncertainty_band` measured only |
 | **Harmful vetoes** | STILL PRESENT (6/12/15/17) | overlays |
-| **Phase 5B** | OPEN (partially closed causal) | 5B1-5B5 |
-| **Phase 5C** | NOT AUTHORIZED | — |
+| **Phase 5B** | **CLOSED — causal root cause PARTIALLY closed** (attributed ≤54% UB؛ residual ≥46%؛ s17-dominated) | `PHASE5B_CLOSURE_REVIEW.md` + 5B1–5B7 |
+| **Phase 5C** | **CLOSED** (reality-alignment validation) | `PHASE5C_REALITY_ALIGNMENT_REPORT.md` |
+| **Phase 5D (M1 wheat shadow)** | **CLOSED — valuation-only، $0 measured decision recovery** | `PHASE5D_M1_WHEAT_SHADOW_VALIDATION_REPORT.md` |
+| **WATER-veto displacement** | **REJECTED** | water-harvest traces (`wh_*`) |
+| **SELL executed-telemetry baseline** | **ESTABLISHED — submitted ≠ executed** | `research/output/sell_telemetry_*.json` |
+| **Production correction** | **NONE justified** | closure review verdict |
+| **Phase 6** | **Evidence bank / بحث — NOT closed** | `PHASE6_LEADER_REVERSE_ENGINEERING_REPORT.md` |
+| **Phase 7** | **NOT STARTED** | — |
 | **Activation** | BLOCKED | COORD_BUY=False |
 ---
 
@@ -347,6 +377,9 @@ Phase 5C **لا تبدأ** إلا بعد إغلاق Phase 5B.
 - **`BUY_SIDE_PHASE5B4_FINAL_CAUSAL_CLOSURE.md`** (53: تصحيح 560×8 ⟶ 70)
 - **`BUY_SIDE_PHASE5B5_FINAL_RESIDUAL_GATE.md`**
 - **`BUY_SIDE_PHASE5A1_FORENSIC_COMPLETION.md`**
+- **`PHASE5B_CLOSURE_REVIEW.md`** — مراجعة إغلاق Phase 5B الرسمية (verdict + Gap 1 residual audit + Gap 2 SELL executed-telemetry). **المرجع الحاسم لحالة 5B.**
+- **`PHASE5C_REALITY_ALIGNMENT_REPORT.md`**, **`PHASE5D_M1_WHEAT_SHADOW_VALIDATION_REPORT.md`**, **`PHASE6_LEADER_REVERSE_ENGINEERING_REPORT.md`**, **`PHASE7_COUNTERFACTUAL_VALIDATION_REPORT.md`** — تقارير الأطوار اللاحقة (الفهرس الرسمي والحالة اللحظية: `docs/reports/active/index.md`).
+- **`research/run_sell_telemetry.py` / `analyze_sell_telemetry.py`** + **`research/output/sell_telemetry_results.json` / `sell_telemetry_summary.json`** — baseline تحقيق البيع المنفذ (المرجع الإلزامي لأي reasoning اقتصادي لاحق).
 - **`BUY_SIDE_PHASE4_ROOT_CAUSE_INVESTIGATION.md`**
 - **`BUY_SIDE_COUNTERFACTUAL_ECONOMIC_MODEL_ROOT_CAUSE_REPORT.md`**
 - **`BUY_SIDE_DECISION_PRIMITIVE_REFINEMENT_IMPLEMENTATION_REPORT.md`**
@@ -380,7 +413,7 @@ Phase 5C **لا تبدأ** إلا بعد إغلاق Phase 5B.
 2. اقرأ الملفات التي يشير إليها قسم **CURRENT TASK** (خصوصًا 5B* + `evaluation.py` + `state.py`).
 3. تحقق من **الكود الحالي** بدل افتراض أن التقرير القديم ما زال صحيحًا.
 4. لا تعيد تحقيقًا تم **إغلاقه** إلا إذا ظهر **دليل جديد**.
-5. لا تقفز إلى **Phase 5C**.
+5. لا تقفز إلى أي مرحلة جديدة (**Phase 6 implementation / Phase 7**) دون تصريح صريح من المستخدم.
 6. لا تفعل **COORD_BUY**.
 7. لا تعدّل **production code** إلا بعد **authorization واضح**.
 8. اذكر ما هو **CONFIRMED / PARTIALLY PROVEN / UNRESOLVED**.
@@ -400,9 +433,14 @@ BASELINE PROTECTED
 → state preservation implemented
 → state preservation validated
 → economic utilization still incomplete
-→ harmful vetoes remain
-→ PHASE 5B OPEN
-→ PHASE 5C BLOCKED
+→ harmful vetoes remain (attributed ≤54% UB؛ residual ≥46%؛ s17-dominated)
+→ no production correction justified
+→ SELL executed-telemetry baseline established (submitted ≠ executed — إلزامي في أي استدلال اقتصادي/counterfactual لاحق)
+→ M1 valuation-only ($0 measured decision recovery)
+→ WATER-veto displacement rejected
+→ PHASE 5B CLOSED
+→ PHASE 6 evidence bank OPEN (not closed)
+→ PHASE 7 NOT STARTED
 → COORD_BUY FALSE
 → ACTIVATION BLOCKED
 ```
