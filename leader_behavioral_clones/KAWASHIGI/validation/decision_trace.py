@@ -140,7 +140,9 @@ def compare_day(trace, plan, state):
 
 
 def main():
-    root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+    # Repo root: three levels up from this file
+    # (leader_behavioral_clones/KAWASHIGI/validation/decision_trace.py).
+    root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
     totals = {}
     rows = []
     for rel, seat, label in REPLAYS:

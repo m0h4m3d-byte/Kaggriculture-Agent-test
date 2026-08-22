@@ -8,9 +8,9 @@ import os
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 
-from leader_behavioral_clone.state.farm_state import FarmState
-from leader_behavioral_clone.policy.decisions import plan_day
-from leader_behavioral_clone.actions.encoder import Encoder
+from leader_behavioral_clones.KAWASHIGI.state.farm_state import FarmState
+from leader_behavioral_clones.KAWASHIGI.policy.decisions import plan_day
+from leader_behavioral_clones.KAWASHIGI.actions.encoder import Encoder
 
 VALID_OPS = {
     "PASS", "NORTH", "SOUTH", "EAST", "WEST", "DROP", "PICKUP", "PLACE",

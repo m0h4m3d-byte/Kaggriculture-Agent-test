@@ -221,14 +221,25 @@ documented as the leader's own variability rather than model errors.
 
 ```bash
 # unit tests for the encoder (farmer/hands/market op generation)
-python -m leader_behavioral_clone.tests.test_encoder
+python -m leader_behavioral_clones.KAWASHIGI.tests.test_encoder
 
 # decision-level validation vs the two LEADER DATA replays
-python -m leader_behavioral_clone.validation.decision_trace
+python -m leader_behavioral_clones.KAWASHIGI.validation.decision_trace
 
 # use the clone as an agent
-from leader_behavioral_clone.agent import agent, reset
+from leader_behavioral_clones.KAWASHIGI.agent import agent, reset
 ```
 
 Validation is deterministic: the same output is produced every run
 (days with any mismatch: 16/60).
+
+## 13. Package location note
+
+This package was moved verbatim from `leader_behavioral_clone/` to
+`leader_behavioral_clones/KAWASHIGI/` (umbrella folder for all clones).
+Only mechanical path fixes were applied: this README's usage commands,
+the absolute-import prefix in `tests/test_encoder.py`, the repo-root
+computation in `validation/decision_trace.py`, and the added
+`__init__.py` files that make the pytest module path unique
+(`leader_behavioral_clones.KAWASHIGI.tests...` instead of a colliding
+bare `tests.*`). No behavioral file was changed.
