@@ -181,7 +181,7 @@ BASELINE
 | Phases 1 → 5A | **CLOSED** |
 | Phase 5B | **CLOSED** (causal root cause **PARTIALLY closed**) |
 | Phase 5C / 5D | **CLOSED** (reality alignment؛ M1 wheat shadow = valuation-only) |
-| Phase 6 | **EVIDENCE BANK / بحث — لم تُغلق بعد** |
+| Phase 6 | **CLOSED — evidence bank (H1–H9 مصنّفة، لا تنفيذ)** |
 | Phase 7 (activation review) | **NOT STARTED** |
 
 > ملاحظة: الحالة أعلاه مكتوبة من الكود الحالي (`evaluation.py`, `state.py`) وتقارير Phase 5A/5B، وليس من الذاكرة.
@@ -189,7 +189,14 @@ BASELINE
 
 # 9. LAST COMPLETED TASK
 
-**2026-08-22 — PHASE 5B FORMAL CLOSURE** (بعد موافقة المستخدم الصريحة) — آخر مهمة تم تنفيذها:
+**2026-08-22 — PHASE 6 CLOSED (evidence bank)** — آخر مهمة تم تنفيذها:
+
+- مراجعة وإغلاق رسمي فوق كل أدلة 6A–6E، مع دمج executed-SELL telemetry من Phase 5B Gap-2 (قاعدة: submitted ≠ executed) — **بدون أي تجربة جديدة** وبدون أي مواد Phase 7.
+- التصنيفات النهائية: H1 CONFIRMED (scoped؛ baseline متوافق 4/4 → لا فجوة مفتوحة) · H2 CONFIRMED (correlational؛ متوافق) · H3 CONFIRMED كـmarket-clock principle بفجوة منفّذة محدودة 8.1–17.8% من خط الميلون (~$1.3k–$6.0k UB/لعبة — تصحيح لتقدير $12.9k المبني على submitted) · H4/H5 CONFIRMED كفجوات هيكلية (الشكل القوي "wheat replaces all" مرفوض) · **H6 VALUATION-ONLY** (التصدير المنفذ ~280–312 وحدة/لعبة ≈ $23.5k–$25.4k محقق أصلًا في baseline — تصحيح جذري لادعاء "we under-export") · H7 UNPROVEN · H8 CONFIRMED (never-starve invariant gap) · H9 CONFIRMED (meta).
+- لا يوجد causal proof لأي lever قبل تدخل إنتاجي + بوابة مستقبلية مصرّح بها؛ سلوك القادة = أنماط لها ثمن، ليست حقائق بذاتها.
+- التقرير: `docs/reports/active/PHASE6_LEADER_REVERSE_ENGINEERING_REPORT.md` ← قسم "PHASE 6 CLOSURE REVIEW".
+
+*(سابقًا في نفس اليوم)* **PHASE 5B FORMAL CLOSURE** (بعد موافقة المستخدم الصريحة):
 
 - **causal closure = PARTIAL**: المنسوب إلى الـvetoes **≤54% حدّ أعلى** ($11,449 من $21,364)؛ residual **≥46%** ($9,915)، يسيطر عليه s17؛ لكل veto $1,003–$3,879 (24.2–74.8%).
 - **Gap 1 (تدقيق محاسبي):** ادعاء "95% closed / residual 311–611" في 5B.5 **سُحب** — نتج عن جبر مسودة منشور حرفيًا + globalizing قيم خاصة بـs6 + دمج مزدوج + إعادة تقييم مكونات.
@@ -360,7 +367,7 @@ Phase 5C **لا تبدأ** إلا بعد إغلاق Phase 5B.
 | **WATER-veto displacement** | **REJECTED** | water-harvest traces (`wh_*`) |
 | **SELL executed-telemetry baseline** | **ESTABLISHED — submitted ≠ executed** | `research/output/sell_telemetry_*.json` |
 | **Production correction** | **NONE justified** | closure review verdict |
-| **Phase 6** | **Evidence bank / بحث — NOT closed** | `PHASE6_LEADER_REVERSE_ENGINEERING_REPORT.md` |
+| **Phase 6** | **CLOSED — evidence bank (H1–H9 classified؛ no implementation)** | closure section 2026-08-22 in `PHASE6_LEADER_REVERSE_ENGINEERING_REPORT.md` |
 | **Phase 7** | **NOT STARTED** | — |
 | **Activation** | BLOCKED | COORD_BUY=False |
 ---
@@ -439,7 +446,7 @@ BASELINE PROTECTED
 → M1 valuation-only ($0 measured decision recovery)
 → WATER-veto displacement rejected
 → PHASE 5B CLOSED
-→ PHASE 6 evidence bank OPEN (not closed)
+→ PHASE 6 CLOSED (evidence bank: H1–H9 classified)
 → PHASE 7 NOT STARTED
 → COORD_BUY FALSE
 → ACTIVATION BLOCKED

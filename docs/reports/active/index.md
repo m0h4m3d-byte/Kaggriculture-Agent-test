@@ -1,6 +1,6 @@
 # ACTIVE REPORTS — INDEX
 
-Active reference reports for the current work. Last verified: 2026-08-21.
+Active reference reports for the current work. Last verified: 2026-08-22.
 
 | Report | Phase | Purpose | Status | Reference |
 |---|---|---|---|---|
@@ -17,5 +17,5 @@ Active reference reports for the current work. Last verified: 2026-08-21.
 | `BUY_SIDE_DECISION_PRIMITIVE_REFINEMENT_IMPLEMENTATION_REPORT.md` | Decision primitive | Read-only refinement layer implementation (evaluation.py). | IMPLEMENTED | CURRENT |
 | `BUY_SIDE_MARGINAL_MEASUREMENT_REGISTRY_INVENTORY.md` | Registry | Marginal-measurement registry & inventory (measured series). | IMPLEMENTED | CURRENT |
 | `BUY_SIDE_PROJECT_STATUS_AND_REMAINING_ROADMAP.md` | Roadmap | Project status + remaining roadmap (Phases 5B open). | READ-ONLY | CURRENT |
-| `PHASE6_LEADER_REVERSE_ENGINEERING_REPORT.md` | Phase 6 | Cross-leader replay reverse engineering (H1-H9, policy principles) + 6E baseline-trace cross-validation. RESEARCH ONLY — Phase 5B stays open/frozen. | RESEARCH COMPLETE (+6E) | CURRENT |
-| `PHASE5B_CLOSURE_REVIEW.md` | Phase 5B | Formal closure review combining 5A/5B.4-5B.7/5C/5D evidence with Phase 6 H1-H9 + 6E; SELL treated as first-class economic variable. Option 2 EXECUTED: Gap-1 residual audit (95%-claim retracted; attributed ≤54% UB) + Gap-2 executed-SELL telemetry (parity 4/4). | GAPS EXECUTED — CLOSURE PENDING USER APPROVAL | CURRENT |
+| `PHASE6_LEADER_REVERSE_ENGINEERING_REPORT.md` | Phase 6 | Cross-leader replay reverse engineering (H1-H9, policy principles) + 6E baseline-trace cross-validation + formal closure review (2026-08-22): H1-H9 classified with executed-SELL accounting integrated. RESEARCH ONLY, NO IMPLEMENTATION. | CLOSED — EVIDENCE BANK | CURRENT |
+| `PHASE5B_CLOSURE_REVIEW.md` | Phase 5B | Formal closure review combining 5A/5B.4-5B.7/5C/5D evidence with Phase 6 H1-H9 + 6E; SELL treated as first-class economic variable. Option 2 EXECUTED: Gap-1 residual audit (95%-claim retracted; attributed ≤54% UB) + Gap-2 executed-SELL telemetry (parity 4/4). | GAPS EXECUTED — CLOSED (user-approved 2026-08-22) | CURRENT |
