@@ -1,0 +1,151 @@
+{
+  "meta": {
+    "version": "7.1C.2",
+    "total_states": 732,
+    "matched_levels": 6
+  },
+  "results": {
+    "M1_Production": {
+      "matching_definition": "crop composition, maturity buckets (0-2,3-4,5+), yield/fertilization — from CROPS max_yield_day/first_yield_day",
+      "matched_groups": 65,
+      "total_groups": 497,
+      "economic_conflicts": 0,
+      "execution_only_conflicts": 6,
+      "candidate_set_overlap": "require ≥2 common candidates",
+      "counterfactual_coverage": "6/732 states have counterfactual"
+    },
+    "M2_Portfolio": {
+      "matching_definition": "M1 + cash//500 (LAND costs), shed//20, seeds, unlocked — portfolio resources",
+      "matched_groups": 68,
+      "total_groups": 605,
+      "economic_conflicts": 0,
+      "execution_only_conflicts": 0,
+      "candidate_set_overlap": "require ≥2 common candidates",
+      "counterfactual_coverage": "6/732 states have counterfactual"
+    },
+    "M3_Market": {
+      "matching_definition": "M2 + prices bucketed by base/10-20, inventory//200 — market state",
+      "matched_groups": 66,
+      "total_groups": 617,
+      "economic_conflicts": 0,
+      "execution_only_conflicts": 0,
+      "candidate_set_overlap": "require ≥2 common candidates",
+      "counterfactual_coverage": "6/732 states have counterfactual"
+    },
+    "M4_Temporal": {
+      "matching_definition": "M3 + day//3, remaining//24 — horizon/maturity deadlines",
+      "matched_groups": 66,
+      "total_groups": 617,
+      "economic_conflicts": 0,
+      "execution_only_conflicts": 0,
+      "candidate_set_overlap": "require ≥2 common candidates",
+      "counterfactual_coverage": "6/732 states have counterfactual"
+    },
+    "M5_Execution": {
+      "matching_definition": "M4 + workers, quadrant, empty//5, legal_market — execution feasibility",
+      "matched_groups": 31,
+      "total_groups": 678,
+      "economic_conflicts": 0,
+      "execution_only_conflicts": 0,
+      "candidate_set_overlap": "require ≥2 common candidates",
+      "counterfactual_coverage": "6/732 states have counterfactual"
+    },
+    "M6_History": {
+      "matching_definition": "M5 + prev plants//5 — trajectory",
+      "matched_groups": 31,
+      "total_groups": 678,
+      "economic_conflicts": 0,
+      "execution_only_conflicts": 0,
+      "candidate_set_overlap": "require ≥2 common candidates",
+      "counterfactual_coverage": "6/732 states have counterfactual"
+    }
+  },
+  "decomposition_s3_s21": [
+    {
+      "seed": "12",
+      "pref": "CONTINUE",
+      "delta": -760.0,
+      "cash": 5468.0,
+      "shed_total": 59,
+      "crop_counts": {
+        "WHEAT": 11,
+        "STRAWBERRY": 20,
+        "MELON": 5
+      },
+      "m1": "((('MELON', 0, False, 0), 5), (('STRAWBERRY', 0, False, 0), ",
+      "m2": "(10, 2, 7, 3)"
+    },
+    {
+      "seed": "15",
+      "pref": "TRANSITION",
+      "delta": 1777.0,
+      "cash": 3153.0,
+      "shed_total": 63,
+      "crop_counts": {
+        "WHEAT": 1,
+        "STRAWBERRY": 20,
+        "MELON": 15
+      },
+      "m1": "((('MELON', 0, False, 0), 15), (('STRAWBERRY', 0, False, 0),",
+      "m2": "(6, 3, 7, 3)"
+    },
+    {
+      "seed": "17",
+      "pref": "TRANSITION",
+      "delta": 2656.0,
+      "cash": 3386.0,
+      "shed_total": 60,
+      "crop_counts": {
+        "WHEAT": 13,
+        "STRAWBERRY": 19,
+        "MELON": 6
+      },
+      "m1": "((('MELON', 0, False, 0), 6), (('STRAWBERRY', 0, False, 0), ",
+      "m2": "(6, 3, 4, 3)"
+    },
+    {
+      "seed": "21",
+      "pref": "CONTINUE",
+      "delta": -6218.0,
+      "cash": 6702.0,
+      "shed_total": 58,
+      "crop_counts": {
+        "WHEAT": 9,
+        "STRAWBERRY": 19,
+        "MELON": 0
+      },
+      "m1": "((('STRAWBERRY', 0, False, 0), 9), (('STRAWBERRY', 2, False,",
+      "m2": "(13, 2, 7, 3)"
+    },
+    {
+      "seed": "3",
+      "pref": "TRANSITION",
+      "delta": 1124.0,
+      "cash": 3603.0,
+      "shed_total": 72,
+      "crop_counts": {
+        "WHEAT": 6,
+        "STRAWBERRY": 20,
+        "MELON": 10
+      },
+      "m1": "((('MELON', 0, False, 0), 5), (('MELON', 1, False, 0), 5), (",
+      "m2": "(7, 3, 7, 3)"
+    },
+    {
+      "seed": "6",
+      "pref": "TRANSITION",
+      "delta": 2678.0,
+      "cash": 5764.0,
+      "shed_total": 67,
+      "crop_counts": {
+        "WHEAT": 6,
+        "STRAWBERRY": 19,
+        "MELON": 5
+      },
+      "m1": "((('MELON', 1, False, 0), 5), (('STRAWBERRY', 0, False, 0), ",
+      "m2": "(11, 3, 7, 3)"
+    }
+  ],
+  "verdict": "INSUFFICIENT_COUNTERFACTUAL_COVERAGE — 0 economic conflicts but only 6/732 states have known preference (day13 h45conv), so matched groups with conflicting preferences cannot be formed. Need more counterfactuals.",
+  "limitations": "Only 6/732 states have counterfactual preference (day13 h45conv); other 726 are UNKNOWN — cannot test economic preference identifiability without more counterfactuals. Candidate set intersection filters out many states."
+}

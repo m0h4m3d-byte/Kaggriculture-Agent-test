@@ -1,0 +1,203 @@
+{
+  "hypothesis": "Broader but semantically justified confidence range may improve out-of-sample performance without systematic regression",
+  "thresholds_tested": {
+    "T500_frozen": 500,
+    "T100_wheat_seed": 100,
+    "T25_harvest_min": 25
+  },
+  "results": {
+    "T500_frozen": {
+      "threshold": 500,
+      "semantic_basis": "current frozen",
+      "dev_rewards": [
+        78430.0,
+        80705.0,
+        76742.0,
+        76664.0,
+        58883.0,
+        77526.0
+      ],
+      "dev_mean": 74825.0,
+      "dev_overrides": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "indep_rewards": [
+        72172.0,
+        68141.0,
+        75216.0,
+        67746.0,
+        58630.0
+      ],
+      "indep_mean": 68381.0,
+      "indep_overrides": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "holdout_rewards": [
+        71247.0,
+        62668.0,
+        71914.0,
+        81539.0,
+        57100.0,
+        44955.0,
+        64983.0,
+        64920.0,
+        70613.0,
+        68313.0
+      ],
+      "holdout_mean": 65825.2,
+      "holdout_worst": 44955.0,
+      "holdout_overrides": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "T100_wheat_seed": {
+      "threshold": 100,
+      "semantic_basis": "wheat seed cost — min meaningful PLANT",
+      "dev_rewards": [
+        33094.0,
+        53126.0,
+        56383.0,
+        38772.0,
+        33132.0,
+        34232.0
+      ],
+      "dev_mean": 41456.5,
+      "dev_overrides": [
+        25,
+        25,
+        24,
+        25,
+        24,
+        25
+      ],
+      "indep_rewards": [
+        49452.0,
+        47641.0,
+        49561.0,
+        31691.0,
+        55674.0
+      ],
+      "indep_mean": 46803.8,
+      "indep_overrides": [
+        26,
+        26,
+        26,
+        26,
+        25
+      ],
+      "holdout_rewards": [
+        52608.0,
+        59534.0,
+        46732.0,
+        24841.0,
+        41678.0,
+        36971.0,
+        49086.0,
+        40486.0,
+        52212.0,
+        33477.0
+      ],
+      "holdout_mean": 43762.5,
+      "holdout_worst": 24841.0,
+      "holdout_overrides": [
+        26,
+        24,
+        25,
+        25,
+        26,
+        25,
+        28,
+        25,
+        25,
+        25
+      ]
+    },
+    "T25_harvest_min": {
+      "threshold": 25,
+      "semantic_basis": "one wheat harvest — min meaningful SELL/HARVEST",
+      "dev_rewards": [
+        33094.0,
+        53126.0,
+        56383.0,
+        38772.0,
+        33132.0,
+        34232.0
+      ],
+      "dev_mean": 41456.5,
+      "dev_overrides": [
+        25,
+        26,
+        25,
+        25,
+        25,
+        25
+      ],
+      "indep_rewards": [
+        49452.0,
+        47641.0,
+        49561.0,
+        31691.0,
+        55674.0
+      ],
+      "indep_mean": 46803.8,
+      "indep_overrides": [
+        26,
+        26,
+        26,
+        26,
+        26
+      ],
+      "holdout_rewards": [
+        52608.0,
+        59534.0,
+        46732.0,
+        24841.0,
+        41678.0,
+        36971.0,
+        49086.0,
+        40486.0,
+        52212.0,
+        33477.0
+      ],
+      "holdout_mean": 43762.5,
+      "holdout_worst": 24841.0,
+      "holdout_overrides": [
+        27,
+        25,
+        25,
+        25,
+        26,
+        26,
+        28,
+        25,
+        25,
+        26
+      ]
+    }
+  },
+  "verdicts": {
+    "T100_wheat_seed": "NOT_SUPPORTED",
+    "T25_harvest_min": "NOT_SUPPORTED"
+  },
+  "overall_verdict": "NOT_SUPPORTED",
+  "anti_overfitting": "3 semantic thresholds only, no grid search, no per-seed tuning",
+  "leakage_audit": "PASS — no outcome used as feature"
+}

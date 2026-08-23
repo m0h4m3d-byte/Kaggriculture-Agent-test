@@ -1,0 +1,159 @@
+{
+  "meta": {
+    "version": "7.1C.1",
+    "test_states": 6,
+    "seeds": [
+      "3",
+      "6",
+      "12",
+      "15",
+      "17",
+      "21"
+    ]
+  },
+  "results": [
+    {
+      "representation": "R1 Local only",
+      "layers": [
+        "R1"
+      ],
+      "exact_fields": "local planted list, cash, seeds, shed, crop counts, prices, day, workers, pos",
+      "matched_groups": 0,
+      "total_groups": 6,
+      "economic_conflicts": 0,
+      "unresolved": 0,
+      "history_dependency": "no",
+      "verdict": "NO CONFLICT"
+    },
+    {
+      "representation": "R2 Local+Portfolio",
+      "layers": [
+        "R1",
+        "R2"
+      ],
+      "exact_fields": "local planted list, cash, seeds, shed, crop counts, prices, day, workers, pos",
+      "matched_groups": 0,
+      "total_groups": 6,
+      "economic_conflicts": 0,
+      "unresolved": 0,
+      "history_dependency": "no",
+      "verdict": "NO CONFLICT"
+    },
+    {
+      "representation": "R3 +Market",
+      "layers": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "exact_fields": "local planted list, cash, seeds, shed, crop counts, prices, day, workers, pos",
+      "matched_groups": 0,
+      "total_groups": 6,
+      "economic_conflicts": 0,
+      "unresolved": 0,
+      "history_dependency": "no",
+      "verdict": "NO CONFLICT"
+    },
+    {
+      "representation": "R4 +Temporal",
+      "layers": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "exact_fields": "local planted list, cash, seeds, shed, crop counts, prices, day, workers, pos",
+      "matched_groups": 0,
+      "total_groups": 6,
+      "economic_conflicts": 0,
+      "unresolved": 0,
+      "history_dependency": "no",
+      "verdict": "NO CONFLICT"
+    },
+    {
+      "representation": "R5 +Execution",
+      "layers": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "exact_fields": "local planted list, cash, seeds, shed, crop counts, prices, day, workers, pos",
+      "matched_groups": 0,
+      "total_groups": 6,
+      "economic_conflicts": 0,
+      "unresolved": 0,
+      "history_dependency": "no",
+      "verdict": "NO CONFLICT"
+    },
+    {
+      "representation": "R6 +History",
+      "layers": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6"
+      ],
+      "exact_fields": "local planted list, cash, seeds, shed, crop counts, prices, day, workers, pos",
+      "matched_groups": 0,
+      "total_groups": 6,
+      "economic_conflicts": 0,
+      "unresolved": 0,
+      "history_dependency": "R6 adds prev_count",
+      "verdict": "NO CONFLICT"
+    }
+  ],
+  "test_details": [
+    {
+      "seed": "3",
+      "pref": "TRANSITION",
+      "delta": 1124.0,
+      "cash": 3603.0,
+      "shed_total": 72,
+      "crops": 36
+    },
+    {
+      "seed": "6",
+      "pref": "TRANSITION",
+      "delta": 2678.0,
+      "cash": 5764.0,
+      "shed_total": 67,
+      "crops": 30
+    },
+    {
+      "seed": "12",
+      "pref": "CONTINUE",
+      "delta": -760.0,
+      "cash": 5468.0,
+      "shed_total": 59,
+      "crops": 36
+    },
+    {
+      "seed": "15",
+      "pref": "TRANSITION",
+      "delta": 1777.0,
+      "cash": 3153.0,
+      "shed_total": 63,
+      "crops": 36
+    },
+    {
+      "seed": "17",
+      "pref": "TRANSITION",
+      "delta": 2656.0,
+      "cash": 3386.0,
+      "shed_total": 60,
+      "crops": 38
+    },
+    {
+      "seed": "21",
+      "pref": "CONTINUE",
+      "delta": -6218.0,
+      "cash": 6702.0,
+      "shed_total": 58,
+      "crops": 28
+    }
+  ]
+}

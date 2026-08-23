@@ -1,0 +1,856 @@
+{
+ "calibration": {
+  "n_rows": 1110,
+  "n_legal": 526,
+  "fork_verdicts": {
+   "BUY": 41,
+   "DO_NOTHING": 195,
+   "AMBIGUOUS": 290
+  },
+  "prod_verdicts": {
+   "BUY": 22,
+   "DO_NOTHING": 381,
+   "AMBIGUOUS": 123
+  },
+  "cross_tab": {
+   "BUY->BUY": 21,
+   "BUY->DO_NOTHING": 0,
+   "BUY->AMBIGUOUS": 1,
+   "DO_NOTHING->BUY": 10,
+   "DO_NOTHING->DO_NOTHING": 163,
+   "DO_NOTHING->AMBIGUOUS": 208,
+   "AMBIGUOUS->BUY": 10,
+   "AMBIGUOUS->DO_NOTHING": 32,
+   "AMBIGUOUS->AMBIGUOUS": 81
+  },
+  "stats_all": {
+   "net": {
+    "n": 526,
+    "mean": -60.7485,
+    "median": -6.6667,
+    "min": -5960.1728,
+    "max": 7069.1966
+   },
+   "band": {
+    "n": 526,
+    "mean": 486.2202,
+    "median": 9.2841,
+    "min": 0.0,
+    "max": 7203.2381
+   },
+   "branch_diff": {
+    "n": 526,
+    "mean": 408.8148,
+    "median": 400.0,
+    "min": -6947.4541,
+    "max": 9706.3615
+   },
+   "sales_delta": {
+    "n": 526,
+    "mean": 195.8057,
+    "median": 0.0,
+    "min": -6474.4596,
+    "max": 8064.4843
+   },
+   "purchase_delta": {
+    "n": 526,
+    "mean": -223.4089,
+    "median": -80.0,
+    "min": -1085.4123,
+    "max": 100.0
+   },
+   "shed_delta": {
+    "n": 526,
+    "mean": -10.3998,
+    "median": 0.0,
+    "min": -1758.4389,
+    "max": 3134.5841
+   },
+   "direct": {
+    "n": 526,
+    "mean": 427.2015,
+    "median": 500.0,
+    "min": 10,
+    "max": 1000
+   },
+   "labor_delta": {
+    "n": 526,
+    "mean": 42.1344,
+    "median": 0.0,
+    "min": -2971.8451,
+    "max": 3857.115
+   },
+   "capacity": {
+    "n": 526,
+    "mean": 0.0,
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "downstream": {
+    "n": 526,
+    "mean": 0.2274,
+    "median": 0.0,
+    "min": 0.0,
+    "max": 71.012
+   },
+   "delta_steps": {
+    "n": 526,
+    "mean": 0.7452,
+    "median": 0.0,
+    "min": -119.0,
+    "max": 130.0
+   }
+  },
+  "stats_dn": {
+   "net": {
+    "n": 195,
+    "mean": -1000.2168,
+    "median": -80.0,
+    "min": -5960.1728,
+    "max": -0.4088
+   },
+   "band": {
+    "n": 195,
+    "mean": 264.5274,
+    "median": 4.7185,
+    "min": 0.0,
+    "max": 1891.677
+   },
+   "branch_diff": {
+    "n": 195,
+    "mean": -825.5076,
+    "median": 0.0,
+    "min": -6947.4541,
+    "max": 833.522
+   },
+   "sales_delta": {
+    "n": 195,
+    "mean": -802.8709,
+    "median": 0.0,
+    "min": -6474.4596,
+    "max": 956.0828
+   },
+   "purchase_delta": {
+    "n": 195,
+    "mean": -188.6223,
+    "median": -10.0,
+    "min": -1072.7646,
+    "max": 100.0
+   },
+   "shed_delta": {
+    "n": 195,
+    "mean": -211.259,
+    "median": 0.0,
+    "min": -1758.4389,
+    "max": 793.522
+   },
+   "direct": {
+    "n": 195,
+    "mean": 227.5641,
+    "median": 80,
+    "min": 80,
+    "max": 1000
+   },
+   "labor_delta": {
+    "n": 195,
+    "mean": -53.063,
+    "median": 0.0,
+    "min": -1067.2812,
+    "max": 1000.1408
+   },
+   "capacity": {
+    "n": 195,
+    "mean": 0.0,
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "downstream": {
+    "n": 195,
+    "mean": 0.2082,
+    "median": 0.0,
+    "min": 0.0,
+    "max": 13.5943
+   },
+   "delta_steps": {
+    "n": 195,
+    "mean": -14.5333,
+    "median": 0.0,
+    "min": -119.0,
+    "max": 90.0
+   }
+  },
+  "stats_amb": {
+   "net": {
+    "n": 290,
+    "mean": 78.7694,
+    "median": 0.0,
+    "min": -2876.1736,
+    "max": 4849.2465
+   },
+   "band": {
+    "n": 290,
+    "mean": 452.9305,
+    "median": 0.9229,
+    "min": 0.0,
+    "max": 7203.2381
+   },
+   "branch_diff": {
+    "n": 290,
+    "mean": 620.6922,
+    "median": 500.0,
+    "min": -5389.2831,
+    "max": 9706.3615
+   },
+   "sales_delta": {
+    "n": 290,
+    "mean": 349.9025,
+    "median": 0.0,
+    "min": -5534.6211,
+    "max": 7563.7228
+   },
+   "purchase_delta": {
+    "n": 290,
+    "mean": -231.2465,
+    "median": -80.0,
+    "min": -1085.4123,
+    "max": 90.6667
+   },
+   "shed_delta": {
+    "n": 290,
+    "mean": 39.5432,
+    "median": 0.0,
+    "min": -1734.5453,
+    "max": 2241.9739
+   },
+   "direct": {
+    "n": 290,
+    "mean": 504.8034,
+    "median": 500.0,
+    "min": 10,
+    "max": 1000
+   },
+   "labor_delta": {
+    "n": 290,
+    "mean": 36.8468,
+    "median": 0.0,
+    "min": -2971.8451,
+    "max": 3857.115
+   },
+   "capacity": {
+    "n": 290,
+    "mean": 0.0,
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "downstream": {
+    "n": 290,
+    "mean": 0.2725,
+    "median": 0.0,
+    "min": 0.0,
+    "max": 71.012
+   },
+   "delta_steps": {
+    "n": 290,
+    "mean": 2.9034,
+    "median": 0.0,
+    "min": -91.0,
+    "max": 130.0
+   }
+  },
+  "stats_buy": {
+   "net": {
+    "n": 41,
+    "mean": 3420.6204,
+    "median": 3492.6878,
+    "min": 10.0,
+    "max": 7069.1966
+   },
+   "band": {
+    "n": 41,
+    "mean": 1776.0765,
+    "median": 1817.2086,
+    "min": 0.0,
+    "max": 4478.0922
+   },
+   "branch_diff": {
+    "n": 41,
+    "mean": 4780.7276,
+    "median": 5144.3133,
+    "min": 456.3902,
+    "max": 8848.058
+   },
+   "sales_delta": {
+    "n": 41,
+    "mean": 3855.6566,
+    "median": 4375.1797,
+    "min": -371.0251,
+    "max": 8064.4843
+   },
+   "purchase_delta": {
+    "n": 41,
+    "mean": -333.4203,
+    "median": -311.6667,
+    "min": -973.4337,
+    "max": 20.0
+   },
+   "shed_delta": {
+    "n": 41,
+    "mean": 591.6506,
+    "median": 0.0,
+    "min": -1300.909,
+    "max": 3134.5841
+   },
+   "direct": {
+    "n": 41,
+    "mean": 827.8049,
+    "median": 1000,
+    "min": 80,
+    "max": 1000
+   },
+   "labor_delta": {
+    "n": 41,
+    "mean": 532.3023,
+    "median": 863.0647,
+    "min": -1591.2263,
+    "max": 1395.9287
+   },
+   "capacity": {
+    "n": 41,
+    "mean": 0.0,
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "downstream": {
+    "n": 41,
+    "mean": 0.0,
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "delta_steps": {
+    "n": 41,
+    "mean": 58.1463,
+    "median": 90.0,
+    "min": -54.0,
+    "max": 110.0
+   }
+  },
+  "capital_max": 0.0,
+  "capital_min": 0.0,
+  "capacity_max": 0.0,
+  "identity_err": {
+   "n": 526,
+   "mean": 0.0,
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "fork_dn_rebuy": {
+   "n_dn": 195,
+   "n_dn_rebuy": 176,
+   "frac": 0.9025641025641026
+  },
+  "prod_dn_rebuy": {
+   "n_dn": 381,
+   "n_dn_rebuy": 358,
+   "frac": 0.9396325459317585
+  },
+  "band_calibration": {
+   "amb_within": 290,
+   "buy_above": 41,
+   "dn_below": 195,
+   "n_amb": 290,
+   "n_buy": 41,
+   "n_dn": 195
+  },
+  "by_kind": {
+   "BUY_SEED:WHEAT": {
+    "n": 221,
+    "verdicts": {
+     "BUY": 1,
+     "DO_NOTHING": 147,
+     "AMBIGUOUS": 73
+    },
+    "rebuy": 207,
+    "net": {
+     "n": 221,
+     "mean": -872.5012,
+     "median": -80.0,
+     "min": -5960.1728,
+     "max": 481.3652
+    },
+    "branch_diff": {
+     "n": 221,
+     "mean": -985.3104,
+     "median": 0.0,
+     "min": -6947.4541,
+     "max": 456.3902
+    },
+    "direct": {
+     "n": 221,
+     "mean": 78.9593,
+     "median": 80,
+     "min": 10,
+     "max": 80
+    },
+    "labor_delta": {
+     "n": 221,
+     "mean": -191.9521,
+     "median": 0.0,
+     "min": -2971.8451,
+     "max": 0.0
+    },
+    "band": {
+     "n": 221,
+     "mean": 403.7835,
+     "median": 0.0,
+     "min": 0.0,
+     "max": 5600.2139
+    },
+    "sales_delta": {
+     "n": 221,
+     "mean": -973.4229,
+     "median": 0.0,
+     "min": -6474.4596,
+     "max": 0.0
+    },
+    "purchase_delta": {
+     "n": 221,
+     "mean": -211.7493,
+     "median": -80.0,
+     "min": -1085.4123,
+     "max": 20.0
+    }
+   },
+   "BUY_ANIMAL:COW": {
+    "n": 14,
+    "verdicts": {
+     "BUY": 0,
+     "DO_NOTHING": 0,
+     "AMBIGUOUS": 14
+    },
+    "rebuy": 14,
+    "net": {
+     "n": 14,
+     "mean": 0.0,
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "branch_diff": {
+     "n": 14,
+     "mean": 400.0,
+     "median": 400.0,
+     "min": 400.0,
+     "max": 400.0
+    },
+    "direct": {
+     "n": 14,
+     "mean": 400.0,
+     "median": 400.0,
+     "min": 400,
+     "max": 400
+    },
+    "labor_delta": {
+     "n": 14,
+     "mean": 0.0,
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "band": {
+     "n": 14,
+     "mean": 0.0,
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "sales_delta": {
+     "n": 14,
+     "mean": 0.0,
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "purchase_delta": {
+     "n": 14,
+     "mean": -400.0,
+     "median": -400.0,
+     "min": -400.0,
+     "max": -400.0
+    }
+   },
+   "BUY_ANIMAL:SHEEP": {
+    "n": 67,
+    "verdicts": {
+     "BUY": 5,
+     "DO_NOTHING": 1,
+     "AMBIGUOUS": 61
+    },
+    "rebuy": 67,
+    "net": {
+     "n": 67,
+     "mean": 3.9461,
+     "median": 0.0,
+     "min": -33.9795,
+     "max": 100.0
+    },
+    "branch_diff": {
+     "n": 67,
+     "mean": 503.2466,
+     "median": 500.0,
+     "min": 466.0205,
+     "max": 600.0
+    },
+    "direct": {
+     "n": 67,
+     "mean": 500.0,
+     "median": 500,
+     "min": 500,
+     "max": 500
+    },
+    "labor_delta": {
+     "n": 67,
+     "mean": -0.6996,
+     "median": 0.0,
+     "min": -31.6756,
+     "max": 0.0
+    },
+    "band": {
+     "n": 67,
+     "mean": 1.4964,
+     "median": 0.0,
+     "min": 0.0,
+     "max": 70.2241
+    },
+    "sales_delta": {
+     "n": 67,
+     "mean": -7.3057,
+     "median": 0.0,
+     "min": -274.5,
+     "max": 0.0
+    },
+    "purchase_delta": {
+     "n": 67,
+     "mean": -510.5522,
+     "median": -500.0,
+     "min": -805.0,
+     "max": -500.0
+    }
+   },
+   "BUY_FERT:FERTILIZER": {
+    "n": 121,
+    "verdicts": {
+     "BUY": 0,
+     "DO_NOTHING": 22,
+     "AMBIGUOUS": 99
+    },
+    "rebuy": 111,
+    "net": {
+     "n": 121,
+     "mean": -11.191,
+     "median": -9.9519,
+     "min": -196.0525,
+     "max": 8.4429
+    },
+    "branch_diff": {
+     "n": 121,
+     "mean": 648.6834,
+     "median": 668.7795,
+     "min": -1058.3029,
+     "max": 757.2386
+    },
+    "direct": {
+     "n": 121,
+     "mean": 672.4876,
+     "median": 688,
+     "min": 96,
+     "max": 760
+    },
+    "labor_delta": {
+     "n": 121,
+     "mean": -12.6796,
+     "median": 0.0,
+     "min": -1542.2504,
+     "max": 8.0245
+    },
+    "band": {
+     "n": 121,
+     "mean": 81.5003,
+     "median": 22.2224,
+     "min": 0.0,
+     "max": 2964.8731
+    },
+    "sales_delta": {
+     "n": 121,
+     "mean": 651.8864,
+     "median": 674.6667,
+     "min": -851.4101,
+     "max": 827.8333
+    },
+    "purchase_delta": {
+     "n": 121,
+     "mean": 1.4931,
+     "median": 0.0,
+     "min": -20.0,
+     "max": 100.0
+    }
+   },
+   "BUY_SEED:STRAWBERRY": {
+    "n": 86,
+    "verdicts": {
+     "BUY": 28,
+     "DO_NOTHING": 16,
+     "AMBIGUOUS": 42
+    },
+    "rebuy": 85,
+    "net": {
+     "n": 86,
+     "mean": 1599.4599,
+     "median": 1440.6337,
+     "min": -2896.6266,
+     "max": 7069.1966
+    },
+    "branch_diff": {
+     "n": 86,
+     "mean": 3370.2607,
+     "median": 3586.0893,
+     "min": -1328.3111,
+     "max": 9706.3615
+    },
+    "direct": {
+     "n": 86,
+     "mean": 938.3721,
+     "median": 1000.0,
+     "min": 100,
+     "max": 1000
+    },
+    "labor_delta": {
+     "n": 86,
+     "mean": 831.603,
+     "median": 795.6905,
+     "min": 0.0,
+     "max": 3857.115
+    },
+    "band": {
+     "n": 86,
+     "mean": 1633.8835,
+     "median": 1586.6214,
+     "min": 0.0,
+     "max": 7203.2381
+    },
+    "sales_delta": {
+     "n": 86,
+     "mean": 2468.0424,
+     "median": 2478.1912,
+     "min": -379.2185,
+     "max": 8064.4843
+    },
+    "purchase_delta": {
+     "n": 86,
+     "mean": -325.3634,
+     "median": -100.0,
+     "min": -1004.5103,
+     "max": 0.0
+    }
+   },
+   "BUY_SEED:MELON": {
+    "n": 11,
+    "verdicts": {
+     "BUY": 7,
+     "DO_NOTHING": 4,
+     "AMBIGUOUS": 0
+    },
+    "rebuy": 1,
+    "net": {
+     "n": 11,
+     "mean": 2491.6308,
+     "median": 3600.4288,
+     "min": -480.0,
+     "max": 4989.5471
+    },
+    "branch_diff": {
+     "n": 11,
+     "mean": 2503.8483,
+     "median": 3133.2167,
+     "min": -0.0,
+     "max": 5810.5126
+    },
+    "direct": {
+     "n": 11,
+     "mean": 480.0,
+     "median": 480,
+     "min": 480,
+     "max": 480
+    },
+    "labor_delta": {
+     "n": 11,
+     "mean": -467.7825,
+     "median": 0.0,
+     "min": -1591.2263,
+     "max": 340.9655
+    },
+    "band": {
+     "n": 11,
+     "mean": 1405.167,
+     "median": 1204.7918,
+     "min": 0.0,
+     "max": 4478.0922
+    },
+    "sales_delta": {
+     "n": 11,
+     "mean": 2724.5918,
+     "median": 3613.4061,
+     "min": 0.0,
+     "max": 5810.5126
+    },
+    "purchase_delta": {
+     "n": 11,
+     "mean": -209.0909,
+     "median": -100.0,
+     "min": -600.0,
+     "max": 0.0
+    }
+   },
+   "BUY_FEED:WHEAT": {
+    "n": 6,
+    "verdicts": {
+     "BUY": 0,
+     "DO_NOTHING": 5,
+     "AMBIGUOUS": 1
+    },
+    "rebuy": 6,
+    "net": {
+     "n": 6,
+     "mean": -500.4539,
+     "median": -69.6658,
+     "min": -1410.8085,
+     "max": 27.891
+    },
+    "branch_diff": {
+     "n": 6,
+     "mean": -400.4629,
+     "median": 53.6904,
+     "min": -1330.4596,
+     "max": 75.3807
+    },
+    "direct": {
+     "n": 6,
+     "mean": 134.5,
+     "median": 155.0,
+     "min": 32,
+     "max": 155
+    },
+    "labor_delta": {
+     "n": 6,
+     "mean": -34.509,
+     "median": -18.9222,
+     "min": -74.6512,
+     "max": -9.9535
+    },
+    "band": {
+     "n": 6,
+     "mean": 97.1752,
+     "median": 33.74,
+     "min": 16.2857,
+     "max": 241.5
+    },
+    "sales_delta": {
+     "n": 6,
+     "mean": -415.1101,
+     "median": 0.0,
+     "min": -1245.3302,
+     "max": 0.0
+    },
+    "purchase_delta": {
+     "n": 6,
+     "mean": -134.8173,
+     "median": -75.3807,
+     "min": -275.3807,
+     "max": -32.0
+    }
+   }
+  },
+  "by_phase": {
+   "early": {
+    "n": 60,
+    "net": {
+     "n": 60,
+     "mean": -2411.2769,
+     "median": -2690.0,
+     "min": -5868.7065,
+     "max": -0.4088
+    },
+    "labor_delta": {
+     "n": 60,
+     "mean": -175.2799,
+     "median": -109.7442,
+     "min": -683.3053,
+     "max": -0.0
+    },
+    "band": {
+     "n": 60,
+     "mean": 576.2613,
+     "median": 480.0,
+     "min": 0.0,
+     "max": 1758.9342
+    },
+    "amb_frac": 0.0
+   },
+   "mid": {
+    "n": 318,
+    "net": {
+     "n": 318,
+     "mean": 371.0724,
+     "median": 0.0,
+     "min": -5960.1728,
+     "max": 7069.1966
+    },
+    "labor_delta": {
+     "n": 318,
+     "mean": 107.6155,
+     "median": 0.0,
+     "min": -2971.8451,
+     "max": 3857.115
+    },
+    "band": {
+     "n": 318,
+     "mean": 683.2921,
+     "median": 17.7026,
+     "min": 0.0,
+     "max": 7203.2381
+    },
+    "amb_frac": 0.6540880503144654
+   },
+   "late": {
+    "n": 148,
+    "net": {
+     "n": 148,
+     "mean": -35.6631,
+     "median": -13.3333,
+     "min": -300.0,
+     "max": 0.0
+    },
+    "labor_delta": {
+     "n": 148,
+     "mean": -10.4206,
+     "median": 0.0,
+     "min": -1542.2504,
+     "max": 0.0
+    },
+    "band": {
+     "n": 148,
+     "mean": 26.2789,
+     "median": 0.0,
+     "min": 0.0,
+     "max": 2964.8731
+    },
+    "amb_frac": 0.5540540540540541
+   }
+  }
+ }
+}

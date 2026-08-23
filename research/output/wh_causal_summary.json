@@ -1,0 +1,58 @@
+[
+ {
+  "seed": 6,
+  "parity_plain_eq_trace": true,
+  "reward_trace": 80705.0,
+  "reward_waterbias": 61659.0,
+  "reward_delta_control": -19046.0,
+  "value_loss_water_total": 2758,
+  "weed_deaths": 0,
+  "seed_value_lost_deaths": 0,
+  "bonus_deficit_tiles": 13,
+  "bonus_deficit_units": 17,
+  "value_loss_bonus": 2758,
+  "missed_water_days": 94
+ },
+ {
+  "seed": 12,
+  "parity_plain_eq_trace": true,
+  "reward_trace": 76742.0,
+  "reward_waterbias": 47451.0,
+  "reward_delta_control": -29291.0,
+  "value_loss_water_total": 1950,
+  "weed_deaths": 0,
+  "seed_value_lost_deaths": 0,
+  "bonus_deficit_tiles": 14,
+  "bonus_deficit_units": 14,
+  "value_loss_bonus": 1950,
+  "missed_water_days": 71
+ },
+ {
+  "seed": 15,
+  "parity_plain_eq_trace": true,
+  "reward_trace": 76664.0,
+  "reward_waterbias": 41337.0,
+  "reward_delta_control": -35327.0,
+  "value_loss_water_total": 4159,
+  "weed_deaths": 0,
+  "seed_value_lost_deaths": 0,
+  "bonus_deficit_tiles": 16,
+  "bonus_deficit_units": 23,
+  "value_loss_bonus": 4159,
+  "missed_water_days": 75
+ },
+ {
+  "seed": 17,
+  "parity_plain_eq_trace": true,
+  "reward_trace": 58883.0,
+  "reward_waterbias": 35906.0,
+  "reward_delta_control": -22977.0,
+  "value_loss_water_total": 3439,
+  "weed_deaths": 0,
+  "seed_value_lost_deaths": 0,
+  "bonus_deficit_tiles": 17,
+  "bonus_deficit_units": 22,
+  "value_loss_bonus": 3439,
+  "missed_water_days": 69
+ }
+]

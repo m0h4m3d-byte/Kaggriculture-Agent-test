@@ -1,0 +1,691 @@
+{
+ "env_truth": {
+  "STRAWBERRY": {
+   "tiles": 203,
+   "fates": {
+    "harvested": 126,
+    "alive_eog": 77
+   },
+   "units_hist_harvested": {
+    "0": 116,
+    "1": 10
+   },
+   "mean_units_harvested": 0.08,
+   "mean_price_at_ref": 210.2,
+   "value_per_tile": 16.7,
+   "bonus_deficit_units": 33
+  },
+  "MELON": {
+   "tiles": 82,
+   "fates": {
+    "harvested": 82
+   },
+   "units_hist_harvested": {
+    "1": 7,
+    "3": 2,
+    "4": 7,
+    "5": 66
+   },
+   "mean_units_harvested": 4.52,
+   "mean_price_at_ref": 254.7,
+   "value_per_tile": 1152.3,
+   "bonus_deficit_units": 16
+  },
+  "WHEAT": {
+   "tiles": 278,
+   "fates": {
+    "harvested": 278
+   },
+   "units_hist_harvested": {
+    "1": 278
+   },
+   "mean_units_harvested": 1.0,
+   "mean_price_at_ref": 35.9,
+   "value_per_tile": 35.9,
+   "bonus_deficit_units": 27
+  }
+ },
+ "model_candidates": {
+  "BUY_ANIMAL|COW": {
+   "n": 17,
+   "recs": {
+    "DO_NOTHING": 13,
+    "BUY": 3,
+    "AMBIGUOUS": 1
+   },
+   "net_min": -37.6,
+   "net_max": 1359.8,
+   "pred_units_min": 6,
+   "pred_units_max": 36,
+   "days_by_seed": {
+    "6": [
+     10,
+     11,
+     12,
+     13
+    ],
+    "12": [
+     10,
+     11,
+     12,
+     13
+    ],
+    "15": [
+     10,
+     11,
+     12
+    ],
+    "17": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   }
+  },
+  "BUY_ANIMAL|SHEEP": {
+   "n": 39,
+   "recs": {
+    "DO_NOTHING": 14,
+    "AMBIGUOUS": 19,
+    "BUY": 6
+   },
+   "net_min": -992.1,
+   "net_max": 233.4,
+   "pred_units_min": 0,
+   "pred_units_max": 30,
+   "days_by_seed": {
+    "6": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "12": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "15": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "17": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ]
+   }
+  },
+  "BUY_FERT|FERTILIZER": {
+   "n": 60,
+   "recs": {
+    "DO_NOTHING": 53,
+    "AMBIGUOUS": 5,
+    "BUY": 2
+   },
+   "net_min": -934.4,
+   "net_max": 3.3,
+   "pred_units_min": 1,
+   "pred_units_max": 8,
+   "days_by_seed": {
+    "6": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "12": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "15": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24
+    ],
+    "17": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24
+    ]
+   }
+  },
+  "BUY_SEED|STRAWBERRY": {
+   "n": 46,
+   "recs": {
+    "DO_NOTHING": 14,
+    "AMBIGUOUS": 19,
+    "BUY": 13
+   },
+   "net_min": -221.3,
+   "net_max": 8951.6,
+   "pred_units_min": 0,
+   "pred_units_max": 40,
+   "days_by_seed": {
+    "6": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ],
+    "12": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ],
+    "15": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "17": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ]
+   }
+  },
+  "BUY_SEED|MELON": {
+   "n": 16,
+   "recs": {
+    "DO_NOTHING": 12,
+    "BUY": 4
+   },
+   "net_min": -480.0,
+   "net_max": 5343.7,
+   "pred_units_min": 0,
+   "pred_units_max": 24,
+   "days_by_seed": {
+    "6": [
+     10,
+     11,
+     12,
+     13
+    ],
+    "12": [
+     10,
+     11,
+     12,
+     13
+    ],
+    "15": [
+     10,
+     11,
+     12,
+     13
+    ],
+    "17": [
+     10,
+     11,
+     12,
+     13
+    ]
+   }
+  },
+  "BUY_SEED|WHEAT": {
+   "n": 73,
+   "recs": {
+    "AMBIGUOUS": 44,
+    "DO_NOTHING": 27,
+    "BUY": 2
+   },
+   "net_min": -379.3,
+   "net_max": 80.0,
+   "pred_units_min": 0,
+   "pred_units_max": 0,
+   "days_by_seed": {
+    "6": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26
+    ],
+    "12": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27
+    ],
+    "15": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28
+    ],
+    "17": [
+     10,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28
+    ]
+   }
+  }
+ },
+ "wheat_flip": {
+  "n_flip_instances": 16,
+  "bound_labor_adj": 5475.1,
+  "bound_gross_only": 5475.1,
+  "flips": [
+   {
+    "seed": 6,
+    "day": 13,
+    "qty": 8,
+    "net_pred": -80.0,
+    "band": 0.0,
+    "price_h": 38,
+    "truth_marginal": 224.0
+   },
+   {
+    "seed": 6,
+    "day": 14,
+    "qty": 8,
+    "net_pred": -89.8,
+    "band": 0.0,
+    "price_h": 39,
+    "truth_marginal": 232.0
+   },
+   {
+    "seed": 12,
+    "day": 15,
+    "qty": 8,
+    "net_pred": -100.0,
+    "band": 0.0,
+    "price_h": 41,
+    "truth_marginal": 248.0
+   },
+   {
+    "seed": 15,
+    "day": 14,
+    "qty": 8,
+    "net_pred": -100.0,
+    "band": 0.0,
+    "price_h": 41,
+    "truth_marginal": 248.0
+   },
+   {
+    "seed": 15,
+    "day": 25,
+    "qty": 8,
+    "net_pred": -50.0,
+    "band": 0.0,
+    "price_h": 51,
+    "truth_marginal": 328.0
+   },
+   {
+    "seed": 15,
+    "day": 26,
+    "qty": 8,
+    "net_pred": -50.0,
+    "band": 0.0,
+    "price_h": 51,
+    "truth_marginal": 328.0
+   },
+   {
+    "seed": 15,
+    "day": 27,
+    "qty": 8,
+    "net_pred": -80.0,
+    "band": 0.0,
+    "price_h": 52,
+    "truth_marginal": 336.0
+   },
+   {
+    "seed": 17,
+    "day": 13,
+    "qty": 8,
+    "net_pred": -80.0,
+    "band": 0.0,
+    "price_h": 37,
+    "truth_marginal": 216.0
+   },
+   {
+    "seed": 17,
+    "day": 14,
+    "qty": 8,
+    "net_pred": -379.3,
+    "band": 0.0,
+    "price_h": 38,
+    "truth_marginal": 224.0
+   },
+   {
+    "seed": 17,
+    "day": 16,
+    "qty": 8,
+    "net_pred": -80.0,
+    "band": 0.0,
+    "price_h": 39,
+    "truth_marginal": 232.0
+   },
+   {
+    "seed": 17,
+    "day": 17,
+    "qty": 8,
+    "net_pred": -20.0,
+    "band": 0.0,
+    "price_h": 40,
+    "truth_marginal": 240.0
+   },
+   {
+    "seed": 17,
+    "day": 18,
+    "qty": 8,
+    "net_pred": -20.0,
+    "band": 0.0,
+    "price_h": 41,
+    "truth_marginal": 248.0
+   },
+   {
+    "seed": 17,
+    "day": 19,
+    "qty": 8,
+    "net_pred": -20.0,
+    "band": 0.0,
+    "price_h": 42,
+    "truth_marginal": 256.0
+   },
+   {
+    "seed": 17,
+    "day": 20,
+    "qty": 8,
+    "net_pred": -50.0,
+    "band": 0.0,
+    "price_h": 43,
+    "truth_marginal": 264.0
+   },
+   {
+    "seed": 17,
+    "day": 21,
+    "qty": 8,
+    "net_pred": -50.0,
+    "band": 0.0,
+    "price_h": 44,
+    "truth_marginal": 272.0
+   },
+   {
+    "seed": 17,
+    "day": 22,
+    "qty": 8,
+    "net_pred": -50.0,
+    "band": 0.0,
+    "price_h": 45,
+    "truth_marginal": 280.0
+   }
+  ]
+ },
+ "ongoing_pooling": {
+  "STRAWBERRY": {
+   "n_tiles": 203,
+   "mean_realized_units_per_tile": 2.81,
+   "hist": {
+    "0": 39,
+    "1": 12,
+    "2": 7,
+    "3": 36,
+    "4": 109
+   }
+  }
+ },
+ "animals": {
+  "6": {
+   "placed_first_seen": {
+    "4@3": 0,
+    "3@4": 0,
+    "5@3": 9,
+    "3@3": 9,
+    "6@4": 10,
+    "5@2": 10,
+    "2@3": 11,
+    "3@5": 12,
+    "6@5": 13
+   },
+   "realized_shed_delta_d11plus": {
+    "MILK": 33,
+    "WOOL": 6
+   },
+   "model_lower_bound_events": {
+    "MILK": 40,
+    "WOOL": 18
+   }
+  },
+  "12": {
+   "placed_first_seen": {
+    "4@3": 0,
+    "3@4": 0,
+    "5@3": 9,
+    "3@3": 9,
+    "2@3": 9,
+    "6@4": 10,
+    "3@5": 12,
+    "5@2": 12,
+    "1@5": 12,
+    "6@5": 13,
+    "0@3": 20,
+    "0@4": 25
+   },
+   "realized_shed_delta_d11plus": {
+    "MILK": 36,
+    "WOOL": 16
+   },
+   "model_lower_bound_events": {
+    "MILK": 41,
+    "WOOL": 23
+   }
+  },
+  "15": {
+   "placed_first_seen": {
+    "4@3": 0,
+    "3@4": 0,
+    "5@3": 9,
+    "3@3": 9,
+    "2@3": 9,
+    "6@4": 10,
+    "5@2": 11,
+    "3@5": 12,
+    "1@5": 12,
+    "1@2": 22
+   },
+   "realized_shed_delta_d11plus": {
+    "MILK": 36,
+    "WOOL": 8
+   },
+   "model_lower_bound_events": {
+    "MILK": 41,
+    "WOOL": 19
+   }
+  },
+  "17": {
+   "placed_first_seen": {
+    "4@3": 0,
+    "3@4": 0,
+    "5@3": 9,
+    "3@3": 9,
+    "6@4": 10,
+    "5@2": 10,
+    "3@5": 12,
+    "2@3": 13,
+    "6@5": 13
+   },
+   "realized_shed_delta_d11plus": {
+    "MILK": 9,
+    "WOOL": 16
+   },
+   "model_lower_bound_events": {
+    "MILK": 27,
+    "WOOL": 27
+   }
+  }
+ },
+ "fert": {
+  "fert_advisory_rows": 60,
+  "pred_covered_units_minmax": [
+   1,
+   8
+  ]
+ }
+}

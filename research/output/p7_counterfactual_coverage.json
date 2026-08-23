@@ -1,0 +1,674 @@
+{
+  "protocol": {
+    "state_selection": "stratified 24 states from 732, covering day/cash/shed/crop regimes, not outcome",
+    "candidate_selection": "LEGAL_ECONOMIC from STATE_BEFORE_ACTION, discovered per state, not assumed",
+    "forcing": "fork at identical serialized STATE_BEFORE_ACTION, same seed, candidate only difference",
+    "horizon": {
+      "PLANT": "terminal (29) — needs 4-16 days to mature",
+      "SELL": "EOD + terminal — overflow at EOD, price at execution",
+      "HARVEST": "EOD + terminal",
+      "BUY": "terminal",
+      "CONTINUE": "terminal"
+    },
+    "preference_label": "raw Δ, no fixed ε, UNKNOWN if near-tie or execution-confounded",
+    "anti_leakage": "features = STATE_BEFORE_ACTION only, outcome only for preference direction, no tuning"
+  },
+  "selected_states": 24,
+  "results": [
+    {
+      "state_fingerprint": "3166fac8",
+      "seed": "3",
+      "time": {
+        "step": 72,
+        "day": 3,
+        "hour": 0
+      },
+      "candidate_legality_source": "STATE_BEFORE_ACTION legal_farm/market (game rules, kaggriculture.py:404)",
+      "fork_integrity": "identical serialized STATE_BEFORE_ACTION (hash 3166fac8)",
+      "baseline_policy_version": "src/main.py agent v11 (economy+planner)",
+      "horizon_definition": "EOD + terminal — overflow at EOD, price at execution / terminal",
+      "raw_delta_by_horizon": {
+        "terminal": 981.0
+      },
+      "execution_confounds": "none / none",
+      "preference_evidence": "SELL > CONTINUE",
+      "preference_confidence": "high",
+      "selection_reason": "stratum (0, 0, 0, 'STRAWBERRY') day 3 cash 24",
+      "matching_level": "M6",
+      "order_control": "randomized SELL first",
+      "reproducibility": "seed 3 deterministic, fork hash 3166fac8",
+      "candidates": [
+        "SELL",
+        "CONTINUE"
+      ]
+    },
+    {
+      "state_fingerprint": "a844af16",
+      "seed": "17",
+      "time": {
+        "step": 168,
+        "day": 7,
+        "hour": 0
+      },
+      "candidate_legality_source": "STATE_BEFORE_ACTION legal_farm/market (game rules, kaggriculture.py:404)",
+      "fork_integrity": "identical serialized STATE_BEFORE_ACTION (hash a844af16)",
+      "baseline_policy_version": "src/main.py agent v11 (economy+planner)",
+      "horizon_definition": "terminal (29) — needs 4-16 days to mature / terminal",
+      "raw_delta_by_horizon": {
+        "terminal": 3081.0
+      },
+      "execution_confounds": "none / none",
+      "preference_evidence": "PLANT > CONTINUE",
+      "preference_confidence": "high",
+      "selection_reason": "stratum (1, 0, 0, 'STRAWBERRY') day 7 cash 243",
+      "matching_level": "M6",
+      "order_control": "randomized PLANT first",
+      "reproducibility": "seed 17 deterministic, fork hash a844af16",
+      "candidates": [
+        "PLANT",
+        "CONTINUE"
+      ]
+    },
+    {
+      "state_fingerprint": "ec7ad3b1",
+      "seed": "17",
+      "time": {
+        "step": 216,
+        "day": 9,
+        "hour": 0
+      },
+      "candidate_legality_source": "STATE_BEFORE_ACTION legal_farm/market (game rules, kaggriculture.py:404)",
+      "fork_integrity": "identical serialized STATE_BEFORE_ACTION (hash ec7ad3b1)",
+      "baseline_policy_version": "src/main.py agent v11 (economy+planner)",
+      "horizon_definition": "terminal (29) — needs 4-16 days to mature / terminal",
+      "raw_delta_by_horizon": {
+        "terminal": 9961.0
+      },
+      "execution_confounds": "none / none",
+      "preference_evidence": "CONTINUE > PLANT",
+      "preference_confidence": "high",
+      "selection_reason": "stratum (1, 0, 0, 'WHEAT') day 9 cash 328",
+      "matching_level": "M6",
+      "order_control": "randomized CONTINUE first",
+      "reproducibility": "seed 17 deterministic, fork hash ec7ad3b1",
+      "candidates": [
+        "PLANT",
+        "CONTINUE"
+      ]
+    },
+    {
+      "state_fingerprint": "fb6ea120",
+      "seed": "21",
+      "time": {
+        "step": 216,
+        "day": 9,
+        "hour": 0
+      },
+      "candidate_legality_source": "STATE_BEFORE_ACTION legal_farm/market (game rules, kaggriculture.py:404)",
+      "fork_integrity": "identical serialized STATE_BEFORE_ACTION (hash fb6ea120)",
+      "baseline_policy_version": "src/main.py agent v11 (economy+planner)",
+      "horizon_definition": "terminal (29) — needs 4-16 days to mature / terminal",
+      "raw_delta_by_horizon": {
+        "terminal": 3168.0
+      },
+      "execution_confounds": "none / none",
+      "preference_evidence": "PLANT > CONTINUE",
+      "preference_confidence": "high",
+      "selection_reason": "stratum (1, 0, 1, 'WHEAT') day 9 cash 128",
+      "matching_level": "M6",
+      "order_control": "randomized PLANT first",
+      "reproducibility": "seed 21 deterministic, fork hash fb6ea120",
+      "candidates": [
+        "PLANT",
+        "CONTINUE"
+      ]
+    },
+    {
+      "state_fingerprint": "ff2e20c3",
+      "seed": "17",
+      "time": {
+        "step": 350,
+        "day": 14,
+        "hour": 14
+      },
+      "candidate_legality_source": "STATE_BEFORE_ACTION legal_farm/market (game rules, kaggriculture.py:404)",
+      "fork_integrity": "identical serialized STATE_BEFORE_ACTION (hash ff2e20c3)",
+      "baseline_policy_version": "src/main.py agent v11 (economy+planner)",
+      "horizon_definition": "EOD + terminal — overflow at EOD, price at execution / terminal",
+      "raw_delta_by_horizon": {
+        "terminal": 0.0
+      },
+      "execution_confounds": "none / none",
+      "preference_evidence": "UNKNOWN (near-tie)",
+      "preference_confidence": "low",
+      "selection_reason": "stratum (2, 0, 0, 'STRAWBERRY') day 14 cash 535",
+      "matching_level": "M6",
+      "order_control": "randomized CONTINUE first",
+      "reproducibility": "seed 17 deterministic, fork hash ff2e20c3",
+      "candidates": [
+        "SELL",
+        "CONTINUE"
+      ]
+    },
+    {
+      "state_fingerprint": "b8057c75",
+      "seed": "3",
+      "time": {
+        "step": 240,
+        "day": 10,
+        "hour": 0
+      },
+      "candidate_legality_source": "STATE_BEFORE_ACTION legal_farm/market (game rules, kaggriculture.py:404)",
+      "fork_integrity": "identical serialized STATE_BEFORE_ACTION (hash b8057c75)",
+      "baseline_policy_version": "src/main.py agent v11 (economy+planner)",
+      "horizon_definition": "EOD + terminal — overflow at EOD, price at execution / terminal",
+      "raw_delta_by_horizon": {
+        "terminal": 3721.0
+      },
+      "execution_confounds": "none / none",
+      "preference_evidence": "SELL > CONTINUE",
+      "preference_confidence": "high",
+      "selection_reason": "stratum (2, 0, 0, 'WHEAT') day 10 cash 129",
+      "matching_level": "M6",
+      "order_control": "randomized SELL first",
+      "reproducibility": "seed 3 deterministic, fork hash b8057c75",
+      "candidates": [
+        "SELL",
+        "CONTINUE"
+      ]
+    },
+    {
+      "state_fingerprint": "8114c3a9",
+      "seed": "3",
+      "time": {
+        "step": 264,
+        "day": 11,
+        "hour": 0
+      },
+      "candidate_legality_source": "STATE_BEFORE_ACTION legal_farm/market (game rules, kaggriculture.py:404)",
+      "fork_integrity": "identical serialized STATE_BEFORE_ACTION (hash 8114c3a9)",
+      "baseline_policy_version": "src/main.py agent v11 (economy+planner)",
+      "horizon_definition": "EOD + terminal — overflow at EOD, price at execution / terminal",
+      "raw_delta_by_horizon": {
+        "terminal": 1461.0
+      },
+      "execution_confounds": "none / none",
+      "preference_evidence": "CONTINUE > SELL",
+      "preference_confidence": "high",
+      "selection_reason": "stratum (2, 0, 1, 'MELON') day 11 cash 147",
+      "matching_level": "M6",
+      "order_control": "randomized CONTINUE first",
+      "reproducibility": "seed 3 deterministic, fork hash 8114c3a9",
+      "candidates": [
+        "SELL",
+        "CONTINUE"
+      ]
+    },
+    {
+      "state_fingerprint": "b364706a",
+      "seed": "21",
+      "time": {
+        "step": 264,
+        "day": 11,
+        "hour": 0
+      },
+      "candidate_legality_source": "STATE_BEFORE_ACTION legal_farm/market (game rules, kaggriculture.py:404)",
+      "fork_integrity": "identical serialized STATE_BEFORE_ACTION (hash b364706a)",
+      "baseline_policy_version": "src/main.py agent v11 (economy+planner)",
+      "horizon_definition": "terminal (29) — needs 4-16 days to mature / terminal",
+      "raw_delta_by_horizon": {
+        "terminal": 7120.0
+      },
+      "execution_confounds": "none / none",
+      "preference_evidence": "PLANT > CONTINUE",
+      "preference_confidence": "high",
+      "selection_reason": "stratum (2, 0, 1, 'STRAWBERRY') day 11 cash 68",
+      "matching_level": "M6",
+      "order_control": "randomized PLANT first",
+      "reproducibility": "seed 21 deterministic, fork hash b364706a",
+      "candidates": [
+        "PLANT",
+        "CONTINUE"
+      ]
+    },
+    {
+      "state_fingerprint": "4a1ddc48",
+      "seed": "3",
+      "time": {
+        "step": 288,
+        "day": 12,
+        "hour": 0
+      },
+      "candidate_legality_source": "STATE_BEFORE_ACTION legal_farm/market (game rules, kaggriculture.py:404)",
+      "fork_integrity": "identical serialized STATE_BEFORE_ACTION (hash 4a1ddc48)",
+      "baseline_policy_version": "src/main.py agent v11 (economy+planner)",
+      "horizon_definition": "EOD + terminal — overflow at EOD, price at execution / terminal",
+      "raw_delta_by_horizon": {
+        "terminal": -8699.0
+      },
+      "execution_confounds": "none / none",
+      "preference_evidence": "SELL > CONTINUE",
+      "preference_confidence": "high",
+      "selection_reason": "stratum (2, 0, 1, 'WHEAT') day 12 cash 1407",
+      "matching_level": "M6",
+      "order_control": "randomized CONTINUE first",
+      "reproducibility": "seed 3 deterministic, fork hash 4a1ddc48",
+      "candidates": [
+        "SELL",
+        "CONTINUE"
+      ]
+    },
+    {
+      "state_fingerprint": "f10b0774",
+      "seed": "15",
+      "time": {
+        "step": 288,
+        "day": 12,
+        "hour": 0
+      },
+      "candidate_legality_source": "STATE_BEFORE_ACTION legal_farm/market (game rules, kaggriculture.py:404)",
+      "fork_integrity": "identical serialized STATE_BEFORE_ACTION (hash f10b0774)",
+      "baseline_policy_version": "src/main.py agent v11 (economy+planner)",
+      "horizon_definition": "terminal (29) — needs 4-16 days to mature / terminal",
+      "raw_delta_by_horizon": {
+        "terminal": 2076.0
+      },
+      "execution_confounds": "none / none",
+      "preference_evidence": "CONTINUE > PLANT",
+      "preference_confidence": "high",
+      "selection_reason": "stratum (2, 0, 2, 'STRAWBERRY') day 12 cash 257",
+      "matching_level": "M6",
+      "order_control": "randomized CONTINUE first",
+      "reproducibility": "seed 15 deterministic, fork hash f10b0774",
+      "candidates": [
+        "PLANT",
+        "CONTINUE"
+      ]
+    },
+    {
+      "state_fingerprint": "2b1cdaff",
+      "seed": "21",
+      "time": {
+        "step": 288,
+        "day": 12,
+        "hour": 0
+      },
+      "candidate_legality_source": "STATE_BEFORE_ACTION legal_farm/market (game rules, kaggriculture.py:404)",
+      "fork_integrity": "identical serialized STATE_BEFORE_ACTION (hash 2b1cdaff)",
+      "baseline_policy_version": "src/main.py agent v11 (economy+planner)",
+      "horizon_definition": "terminal (29) — needs 4-16 days to mature / terminal",
+      "raw_delta_by_horizon": {
+        "terminal": -4529.0
+      },
+      "execution_confounds": "none / none",
+      "preference_evidence": "CONTINUE > PLANT",
+      "preference_confidence": "high",
+      "selection_reason": "stratum (2, 0, 2, 'WHEAT') day 12 cash 128",
+      "matching_level": "M6",
+      "order_control": "randomized PLANT first",
+      "reproducibility": "seed 21 deterministic, fork hash 2b1cdaff",
+      "candidates": [
+        "PLANT",
+        "CONTINUE"
+      ]
+    },
+    {
+      "state_fingerprint": "d7c2c14d",
+      "seed": "12",
+      "time": {
+        "step": 329,
+        "day": 13,
+        "hour": 17
+      },
+      "candidate_legality_source": "STATE_BEFORE_ACTION legal_farm/market (game rules, kaggriculture.py:404)",
+      "fork_integrity": "identical serialized STATE_BEFORE_ACTION (hash d7c2c14d)",
+      "baseline_policy_version": "src/main.py agent v11 (economy+planner)",
+      "horizon_definition": "EOD + terminal — overflow at EOD, price at execution / terminal",
+      "raw_delta_by_horizon": {
+        "terminal": -109.0
+      },
+      "execution_confounds": "none / none",
+      "preference_evidence": "CONTINUE > SELL",
+      "preference_confidence": "medium",
+      "selection_reason": "stratum (2, 1, 0, 'STRAWBERRY') day 13 cash 3385",
+      "matching_level": "M6",
+      "order_control": "randomized SELL first",
+      "reproducibility": "seed 12 deterministic, fork hash d7c2c14d",
+      "candidates": [
+        "SELL",
+        "CONTINUE"
+      ]
+    },
+    {
+      "state_fingerprint": "60a4aa81",
+      "seed": "21",
+      "time": {
+        "step": 336,
+        "day": 14,
+        "hour": 0
+      },
+      "candidate_legality_source": "STATE_BEFORE_ACTION legal_farm/market (game rules, kaggriculture.py:404)",
+      "fork_integrity": "identical serialized STATE_BEFORE_ACTION (hash 60a4aa81)",
+      "baseline_policy_version": "src/main.py agent v11 (economy+planner)",
+      "horizon_definition": "terminal (29) — needs 4-16 days to mature / terminal",
+      "raw_delta_by_horizon": {
+        "terminal": -1601.0
+      },
+      "execution_confounds": "none / none",
+      "preference_evidence": "PLANT > CONTINUE",
+      "preference_confidence": "high",
+      "selection_reason": "stratum (2, 1, 1, 'STRAWBERRY') day 14 cash 3377",
+      "matching_level": "M6",
+      "order_control": "randomized CONTINUE first",
+      "reproducibility": "seed 21 deterministic, fork hash 60a4aa81",
+      "candidates": [
+        "PLANT",
+        "CONTINUE"
+      ]
+    },
+    {
+      "state_fingerprint": "090517f3",
+      "seed": "15",
+      "time": {
+        "step": 312,
+        "day": 13,
+        "hour": 0
+      },
+      "candidate_legality_source": "STATE_BEFORE_ACTION legal_farm/market (game rules, kaggriculture.py:404)",
+      "fork_integrity": "identical serialized STATE_BEFORE_ACTION (hash 090517f3)",
+      "baseline_policy_version": "src/main.py agent v11 (economy+planner)",
+      "horizon_definition": "terminal (29) — needs 4-16 days to mature / terminal",
+      "raw_delta_by_horizon": {
+        "terminal": -3107.0
+      },
+      "execution_confounds": "none / none",
+      "preference_evidence": "CONTINUE > PLANT",
+      "preference_confidence": "high",
+      "selection_reason": "stratum (2, 1, 2, 'STRAWBERRY') day 13 cash 3153",
+      "matching_level": "M6",
+      "order_control": "randomized PLANT first",
+      "reproducibility": "seed 15 deterministic, fork hash 090517f3",
+      "candidates": [
+        "PLANT",
+        "CONTINUE"
+      ]
+    },
+    {
+      "state_fingerprint": "83cf03a0",
+      "seed": "21",
+      "time": {
+        "step": 313,
+        "day": 13,
+        "hour": 1
+      },
+      "candidate_legality_source": "STATE_BEFORE_ACTION legal_farm/market (game rules, kaggriculture.py:404)",
+      "fork_integrity": "identical serialized STATE_BEFORE_ACTION (hash 83cf03a0)",
+      "baseline_policy_version": "src/main.py agent v11 (economy+planner)",
+      "horizon_definition": "terminal (29) — needs 4-16 days to mature / terminal",
+      "raw_delta_by_horizon": {
+        "terminal": 4786.0
+      },
+      "execution_confounds": "none / none",
+      "preference_evidence": "PLANT > CONTINUE",
+      "preference_confidence": "high",
+      "selection_reason": "stratum (2, 2, 0, 'STRAWBERRY') day 13 cash 4232",
+      "matching_level": "M6",
+      "order_control": "randomized PLANT first",
+      "reproducibility": "seed 21 deterministic, fork hash 83cf03a0",
+      "candidates": [
+        "PLANT",
+        "CONTINUE"
+      ]
+    },
+    {
+      "state_fingerprint": "2715e13b",
+      "seed": "12",
+      "time": {
+        "step": 312,
+        "day": 13,
+        "hour": 0
+      },
+      "candidate_legality_source": "STATE_BEFORE_ACTION legal_farm/market (game rules, kaggriculture.py:404)",
+      "fork_integrity": "identical serialized STATE_BEFORE_ACTION (hash 2715e13b)",
+      "baseline_policy_version": "src/main.py agent v11 (economy+planner)",
+      "horizon_definition": "terminal (29) — needs 4-16 days to mature / terminal",
+      "raw_delta_by_horizon": {
+        "terminal": 129.0
+      },
+      "execution_confounds": "none / none",
+      "preference_evidence": "PLANT > CONTINUE",
+      "preference_confidence": "medium",
+      "selection_reason": "stratum (2, 2, 1, 'STRAWBERRY') day 13 cash 5468",
+      "matching_level": "M6",
+      "order_control": "randomized PLANT first",
+      "reproducibility": "seed 12 deterministic, fork hash 2715e13b",
+      "candidates": [
+        "PLANT",
+        "CONTINUE"
+      ]
+    },
+    {
+      "state_fingerprint": "125650ba",
+      "seed": "6",
+      "time": {
+        "step": 312,
+        "day": 13,
+        "hour": 0
+      },
+      "candidate_legality_source": "STATE_BEFORE_ACTION legal_farm/market (game rules, kaggriculture.py:404)",
+      "fork_integrity": "identical serialized STATE_BEFORE_ACTION (hash 125650ba)",
+      "baseline_policy_version": "src/main.py agent v11 (economy+planner)",
+      "horizon_definition": "terminal (29) — needs 4-16 days to mature / terminal",
+      "raw_delta_by_horizon": {
+        "terminal": 3537.0
+      },
+      "execution_confounds": "none / none",
+      "preference_evidence": "PLANT > CONTINUE",
+      "preference_confidence": "high",
+      "selection_reason": "stratum (2, 2, 2, 'STRAWBERRY') day 13 cash 5764",
+      "matching_level": "M6",
+      "order_control": "randomized PLANT first",
+      "reproducibility": "seed 6 deterministic, fork hash 125650ba",
+      "candidates": [
+        "PLANT",
+        "CONTINUE"
+      ]
+    },
+    {
+      "state_fingerprint": "2be5f4aa",
+      "seed": "15",
+      "time": {
+        "step": 313,
+        "day": 13,
+        "hour": 1
+      },
+      "candidate_legality_source": "STATE_BEFORE_ACTION legal_farm/market (game rules, kaggriculture.py:404)",
+      "fork_integrity": "identical serialized STATE_BEFORE_ACTION (hash 2be5f4aa)",
+      "baseline_policy_version": "src/main.py agent v11 (economy+planner)",
+      "horizon_definition": "terminal (29) — needs 4-16 days to mature / terminal",
+      "raw_delta_by_horizon": {
+        "terminal": 3107.0
+      },
+      "execution_confounds": "none / none",
+      "preference_evidence": "CONTINUE > PLANT",
+      "preference_confidence": "high",
+      "selection_reason": "stratum (2, 3, 0, 'STRAWBERRY') day 13 cash 7051",
+      "matching_level": "M6",
+      "order_control": "randomized CONTINUE first",
+      "reproducibility": "seed 15 deterministic, fork hash 2be5f4aa",
+      "candidates": [
+        "PLANT",
+        "CONTINUE"
+      ]
+    },
+    {
+      "state_fingerprint": "9b24f0f8",
+      "seed": "21",
+      "time": {
+        "step": 312,
+        "day": 13,
+        "hour": 0
+      },
+      "candidate_legality_source": "STATE_BEFORE_ACTION legal_farm/market (game rules, kaggriculture.py:404)",
+      "fork_integrity": "identical serialized STATE_BEFORE_ACTION (hash 9b24f0f8)",
+      "baseline_policy_version": "src/main.py agent v11 (economy+planner)",
+      "horizon_definition": "terminal (29) — needs 4-16 days to mature / terminal",
+      "raw_delta_by_horizon": {
+        "terminal": -4786.0
+      },
+      "execution_confounds": "none / none",
+      "preference_evidence": "PLANT > CONTINUE",
+      "preference_confidence": "high",
+      "selection_reason": "stratum (2, 3, 1, 'STRAWBERRY') day 13 cash 6702",
+      "matching_level": "M6",
+      "order_control": "randomized CONTINUE first",
+      "reproducibility": "seed 21 deterministic, fork hash 9b24f0f8",
+      "candidates": [
+        "PLANT",
+        "CONTINUE"
+      ]
+    },
+    {
+      "state_fingerprint": "41d1564c",
+      "seed": "17",
+      "time": {
+        "step": 313,
+        "day": 13,
+        "hour": 1
+      },
+      "candidate_legality_source": "STATE_BEFORE_ACTION legal_farm/market (game rules, kaggriculture.py:404)",
+      "fork_integrity": "identical serialized STATE_BEFORE_ACTION (hash 41d1564c)",
+      "baseline_policy_version": "src/main.py agent v11 (economy+planner)",
+      "horizon_definition": "terminal (29) — needs 4-16 days to mature / terminal",
+      "raw_delta_by_horizon": {
+        "terminal": -7785.0
+      },
+      "execution_confounds": "none / none",
+      "preference_evidence": "PLANT > CONTINUE",
+      "preference_confidence": "high",
+      "selection_reason": "stratum (2, 4, 0, 'STRAWBERRY') day 13 cash 8666",
+      "matching_level": "M6",
+      "order_control": "randomized CONTINUE first",
+      "reproducibility": "seed 17 deterministic, fork hash 41d1564c",
+      "candidates": [
+        "PLANT",
+        "CONTINUE"
+      ]
+    },
+    {
+      "state_fingerprint": "7ca336a0",
+      "seed": "6",
+      "time": {
+        "step": 381,
+        "day": 15,
+        "hour": 21
+      },
+      "candidate_legality_source": "STATE_BEFORE_ACTION legal_farm/market (game rules, kaggriculture.py:404)",
+      "fork_integrity": "identical serialized STATE_BEFORE_ACTION (hash 7ca336a0)",
+      "baseline_policy_version": "src/main.py agent v11 (economy+planner)",
+      "horizon_definition": "terminal (29) — needs 4-16 days to mature / terminal",
+      "raw_delta_by_horizon": {
+        "terminal": 1677.0
+      },
+      "execution_confounds": "none / none",
+      "preference_evidence": "PLANT > CONTINUE",
+      "preference_confidence": "high",
+      "selection_reason": "stratum (3, 0, 0, 'STRAWBERRY') day 15 cash 942",
+      "matching_level": "M6",
+      "order_control": "randomized PLANT first",
+      "reproducibility": "seed 6 deterministic, fork hash 7ca336a0",
+      "candidates": [
+        "PLANT",
+        "CONTINUE"
+      ]
+    },
+    {
+      "state_fingerprint": "d6d54c7f",
+      "seed": "6",
+      "time": {
+        "step": 385,
+        "day": 16,
+        "hour": 1
+      },
+      "candidate_legality_source": "STATE_BEFORE_ACTION legal_farm/market (game rules, kaggriculture.py:404)",
+      "fork_integrity": "identical serialized STATE_BEFORE_ACTION (hash d6d54c7f)",
+      "baseline_policy_version": "src/main.py agent v11 (economy+planner)",
+      "horizon_definition": "terminal (29) — needs 4-16 days to mature / terminal",
+      "raw_delta_by_horizon": {
+        "terminal": 1286.0
+      },
+      "execution_confounds": "none / none",
+      "preference_evidence": "CONTINUE > PLANT",
+      "preference_confidence": "high",
+      "selection_reason": "stratum (3, 0, 1, 'STRAWBERRY') day 16 cash 1545",
+      "matching_level": "M6",
+      "order_control": "randomized CONTINUE first",
+      "reproducibility": "seed 6 deterministic, fork hash d6d54c7f",
+      "candidates": [
+        "PLANT",
+        "CONTINUE"
+      ]
+    },
+    {
+      "state_fingerprint": "07a61ca4",
+      "seed": "6",
+      "time": {
+        "step": 408,
+        "day": 17,
+        "hour": 0
+      },
+      "candidate_legality_source": "STATE_BEFORE_ACTION legal_farm/market (game rules, kaggriculture.py:404)",
+      "fork_integrity": "identical serialized STATE_BEFORE_ACTION (hash 07a61ca4)",
+      "baseline_policy_version": "src/main.py agent v11 (economy+planner)",
+      "horizon_definition": "terminal (29) — needs 4-16 days to mature / terminal",
+      "raw_delta_by_horizon": {
+        "terminal": 508.0
+      },
+      "execution_confounds": "none / none",
+      "preference_evidence": "PLANT > CONTINUE",
+      "preference_confidence": "high",
+      "selection_reason": "stratum (3, 0, 2, 'STRAWBERRY') day 17 cash 1965",
+      "matching_level": "M6",
+      "order_control": "randomized PLANT first",
+      "reproducibility": "seed 6 deterministic, fork hash 07a61ca4",
+      "candidates": [
+        "PLANT",
+        "CONTINUE"
+      ]
+    },
+    {
+      "state_fingerprint": "6770f43d",
+      "seed": "15",
+      "time": {
+        "step": 407,
+        "day": 16,
+        "hour": 23
+      },
+      "candidate_legality_source": "STATE_BEFORE_ACTION legal_farm/market (game rules, kaggriculture.py:404)",
+      "fork_integrity": "identical serialized STATE_BEFORE_ACTION (hash 6770f43d)",
+      "baseline_policy_version": "src/main.py agent v11 (economy+planner)",
+      "horizon_definition": "EOD + terminal — overflow at EOD, price at execution / terminal",
+      "raw_delta_by_horizon": {
+        "terminal": -119.0
+      },
+      "execution_confounds": "none / none",
+      "preference_evidence": "CONTINUE > SELL",
+      "preference_confidence": "medium",
+      "selection_reason": "stratum (3, 1, 0, 'STRAWBERRY') day 16 cash 2120",
+      "matching_level": "M6",
+      "order_control": "randomized SELL first",
+      "reproducibility": "seed 15 deterministic, fork hash 6770f43d",
+      "candidates": [
+        "SELL",
+        "CONTINUE"
+      ]
+    }
+  ],
+  "coverage_by_regime": {
+    "M6": 24
+  },
+  "unresolved_cases": 1,
+  "leakage_audit": "PASS — no outcome in state representation",
+  "limitations": "24 states, 6 seeds retrospective only; need freeze before unseen",
+  "stop_condition": "If ≥10 matched pairs with known preference and ≥3 reversals → sufficient for next; else INSUFFICIENT"
+}

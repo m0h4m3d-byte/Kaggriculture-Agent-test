@@ -1,0 +1,164 @@
+[
+ {
+  "seed": 1,
+  "suppress_kind": "BUY_ANIMAL",
+  "suppress_item": "SHEEP",
+  "reward": 41392.0,
+  "fail_open": 0,
+  "baseline_reward": 67553.0,
+  "delta": -26161.0
+ },
+ {
+  "seed": 1,
+  "suppress_kind": "BUY_ANIMAL",
+  "suppress_item": "COW",
+  "reward": 64081.0,
+  "fail_open": 0,
+  "baseline_reward": 67553.0,
+  "delta": -3472.0
+ },
+ {
+  "seed": 1,
+  "suppress_kind": "BUY_SEED",
+  "suppress_item": "WHEAT",
+  "reward": 64948.0,
+  "fail_open": 0,
+  "baseline_reward": 67553.0,
+  "delta": -2605.0
+ },
+ {
+  "seed": 1,
+  "suppress_kind": "BUY_PRODUCT",
+  "suppress_item": "WHEAT",
+  "reward": 72233.0,
+  "fail_open": 0,
+  "baseline_reward": 67553.0,
+  "delta": 4680.0
+ },
+ {
+  "seed": 1,
+  "suppress_kind": "BUY_PRODUCT",
+  "suppress_item": "FERTILIZER",
+  "reward": 62668.0,
+  "fail_open": 0,
+  "baseline_reward": 67553.0,
+  "delta": -4885.0
+ },
+ {
+  "seed": 1,
+  "suppress_kind": "BUY_SEED",
+  "suppress_item": "STRAWBERRY",
+  "reward": 67490.0,
+  "fail_open": 0,
+  "baseline_reward": 67553.0,
+  "delta": -63.0
+ },
+ {
+  "seed": 2,
+  "suppress_kind": "BUY_ANIMAL",
+  "suppress_item": "SHEEP",
+  "reward": 85240.0,
+  "fail_open": 0,
+  "baseline_reward": 90705.0,
+  "delta": -5465.0
+ },
+ {
+  "seed": 2,
+  "suppress_kind": "BUY_ANIMAL",
+  "suppress_item": "COW",
+  "reward": 68908.0,
+  "fail_open": 0,
+  "baseline_reward": 90705.0,
+  "delta": -21797.0
+ },
+ {
+  "seed": 2,
+  "suppress_kind": "BUY_SEED",
+  "suppress_item": "WHEAT",
+  "reward": 68140.0,
+  "fail_open": 0,
+  "baseline_reward": 90705.0,
+  "delta": -22565.0
+ },
+ {
+  "seed": 2,
+  "suppress_kind": "BUY_PRODUCT",
+  "suppress_item": "WHEAT",
+  "reward": 74768.0,
+  "fail_open": 0,
+  "baseline_reward": 90705.0,
+  "delta": -15937.0
+ },
+ {
+  "seed": 2,
+  "suppress_kind": "BUY_PRODUCT",
+  "suppress_item": "FERTILIZER",
+  "reward": 71914.0,
+  "fail_open": 0,
+  "baseline_reward": 90705.0,
+  "delta": -18791.0
+ },
+ {
+  "seed": 2,
+  "suppress_kind": "BUY_SEED",
+  "suppress_item": "STRAWBERRY",
+  "reward": 76480.0,
+  "fail_open": 0,
+  "baseline_reward": 90705.0,
+  "delta": -14225.0
+ },
+ {
+  "seed": 3,
+  "suppress_kind": "BUY_ANIMAL",
+  "suppress_item": "SHEEP",
+  "reward": 86188.0,
+  "fail_open": 0,
+  "baseline_reward": 85086.0,
+  "delta": 1102.0
+ },
+ {
+  "seed": 3,
+  "suppress_kind": "BUY_ANIMAL",
+  "suppress_item": "COW",
+  "reward": 71031.0,
+  "fail_open": 0,
+  "baseline_reward": 85086.0,
+  "delta": -14055.0
+ },
+ {
+  "seed": 3,
+  "suppress_kind": "BUY_SEED",
+  "suppress_item": "WHEAT",
+  "reward": 69779.0,
+  "fail_open": 0,
+  "baseline_reward": 85086.0,
+  "delta": -15307.0
+ },
+ {
+  "seed": 3,
+  "suppress_kind": "BUY_PRODUCT",
+  "suppress_item": "WHEAT",
+  "reward": 70782.0,
+  "fail_open": 0,
+  "baseline_reward": 85086.0,
+  "delta": -14304.0
+ },
+ {
+  "seed": 3,
+  "suppress_kind": "BUY_PRODUCT",
+  "suppress_item": "FERTILIZER",
+  "reward": 78430.0,
+  "fail_open": 0,
+  "baseline_reward": 85086.0,
+  "delta": -6656.0
+ },
+ {
+  "seed": 3,
+  "suppress_kind": "BUY_SEED",
+  "suppress_item": "STRAWBERRY",
+  "reward": 75983.0,
+  "fail_open": 0,
+  "baseline_reward": 85086.0,
+  "delta": -9103.0
+ }
+]

@@ -1,0 +1,84 @@
+{
+  "phase": "9 — Bottleneck Selection (evidence from existing artifacts, no implementation)",
+  "current_baseline": {
+    "frozen_phase8": {
+      "dev_seeds_3_6_12": [78430, 80705, 76742],
+      "holdout_avg_10_seeds": 65825,
+      "fallback_rate": "0.86 avg",
+      "action_distribution": {"PLANT_WHEAT": "~23/day", "SELL_WHEAT": "3/day", "HOLD": "2/day"},
+      "known_valuation_accuracy": "M2.1 = 16/23 on counterfactuals"
+    },
+    "v11_baseline_dev": [78430, 80705, 76742],
+    "leader_reference": ["99105 (leader-1)", "89434 (leader-2)"]
+  },
+  "candidate_bottlenecks": [
+    {
+      "#1": {
+        "bottleneck": "Confidence threshold 500 too conservative — blocks high-confidence PLANT decisions that baseline would take",
+        "evidence": "P8 holdout fallback 0.86 means only ~3 decisions per day actually override baseline; frozen dev rewards identical to baseline (78430/80705/76742) meaning DecisionEngine adds ZERO economic value in practice",
+        "affected_actions": ["PLANT", "HARVEST"],
+        "frequency": "every day (24h) where confidence low",
+        "economic_impact": "Decision layer is dead weight — no measurable gain or loss, but also no upside potential",
+        "confidence": "HIGH — direct evidence from Phase 7.4/8 (identical rewards to baseline)",
+        "confounders": "None — deterministic behavior observed across all seeds",
+        "actionability": "HIGH — one parameter (threshold), semantic justification possible (e.g. seed cost vs harvest value)",
+        "complexity": "LOW — single constant change + test",
+        "risk_of_regression": "LOW-MEDIUM — if threshold lowered, more decisions override baseline; must validate no collapse"
+      }
+    },
+    {
+      "#2": {
+        "bottleneck": "M2.1 valuation errors in HOLD vs PLANT (6/7 residual failures classified as market_interaction or portfolio_constraint)",
+        "evidence": "Phase 7.3 diagnosis: H5_market explains 6/6 failures but correlated with temporal/portfolio; P9 SELL capacity test NOT_SUPPORTED; D.3 portfolio independence INSUFFICIENT",
+        "affected_actions": ["PLANT vs HOLD"],
+        "frequency": "6/17 PLANT states (~35%)",
+        "economic_impact": "Unknown — M2.1 wrong in 7 cases but actual reward impact unmeasured (no forced-run delta)",
+        "confidence": "MEDIUM — mechanism unclear, correlated dimensions",
+        "confounders": "market × temporal × portfolio correlated",
+        "actionability": "LOW — requires new component (market or portfolio), but both failed independence tests",
+        "complexity": "MEDIUM-HIGH — needs new V component with semantic justification",
+        "risk_of_regression": "HIGH — previous attempts (D.4 constraint guard) gave NO_MEANINGFUL_GAIN"
+      }
+    },
+    {
+      "#3": {
+        "bottleneck": "SELL timing / market realization",
+        "evidence": "P9 SELL timing NOT_SUPPORTED (3/12 vs 4/12); P9 SELL capacity NOT_SUPPORTED (0/6 HIGH, 0/6 LOW); B1 mechanics deterministic and already integrated",
+        "affected_actions": ["SELL vs HOLD"],
+        "frequency": "~3 SELL decisions per game",
+        "economic_impact": "LOW — SELL immediate value already captured by baseline",
+        "confidence": "HIGH that it is NOT the bottleneck (two independent tests rejected)",
+        "confounders": "capacity × production correlated",
+        "actionability": "REJECTED — two targeted experiments failed",
+        "complexity": "N/A",
+        "risk_of_regression": "N/A"
+      }
+    }
+  ],
+  "ranking": [
+    {"rank": 1, "bottleneck": "Confidence threshold too conservative (dead decision layer)", "score": "high impact × low complexity × low risk"},
+    {"rank": 2, "bottleneck": "M2.1 HOLD vs PLANT valuation error", "score": "medium impact × medium-high complexity"},
+    {"rank": 3, "bottleneck": "SELL timing", "score": "rejected by two experiments"}
+  ],
+  "selected_bottleneck": {
+    "id": "#1",
+    "name": "Dead decision layer due to conservative confidence threshold",
+    "why_best_target": "The entire Phase 7 architecture (EconomicState, CandidateGenerator, Valuation, Feasibility) produces ZERO behavioral difference from v11 baseline because confidence=low triggers fallback 86% of the time. This is the largest measurable weakness: we built a brain that never speaks. Lowering the threshold (with semantic justification, not tuned on outcomes) is ONE change that could unlock real economic decisions without touching valuation.",
+    "one_hypothesis": "If the confidence threshold (500) is the bottleneck blocking valuable PLANT/HARVEST overrides, then lowering it to a semantically-justified level (e.g., wheat seed cost 10 or strawberry harvest value ~480) should produce measurable reward differences from baseline on development seeds WITHOUT systematic regression on holdout.",
+    "test_design": {
+      "step1_semantic_threshold_derivation": "From game mechanics: minimum meaningful economic delta = wheat seed cost ($10) for small decisions, strawberry harvest value (~$480) for large. Test 2 thresholds: T=$100 (aggressive) and T=$400 (moderate).",
+      "step2_development_test": "Run frozen agent with each threshold on seeds 3,6,12,15,17,21. Record: override count, reward delta vs baseline.",
+      "step3_independent_validation": "Best threshold from step2 → run on 5 unseen seeds (not holdout). Confirm no regression.",
+      "step4_holdout_confirmation": "If independent passes, run full 10-seed holdout. Compare to P8 baseline 65825.",
+      "measurable_outcome": "Override rate increases from ~14% to >25% AND mean reward does not drop below baseline -2000 AND no single seed collapses below 40k."
+    },
+    "supported_if": "Threshold change produces ≥1 seed with reward improvement ≥+2000 over baseline AND no seed regresses ≥-3000 AND holdout avg ≥65000.",
+    "not_supported_if": "Any threshold causes systematic collapse OR override increase correlates with reward decrease OR results are seed-inconsistent.",
+    "revert_if": "Independent validation fails after development success."
+  },
+  "stop_conditions": {
+    "supported": "Proceed to implement threshold in src/decision_engine.py as configuration, then re-freeze and validate",
+    "not_supported": "Keep threshold 500, declare decision layer dormant, move to #2 bottleneck (M2.1 valuation) or accept current performance",
+    "inconclusive": "If override increase but no reward signal, the decision layer may need better valuation before it can help — escalate to user"
+  }
+}

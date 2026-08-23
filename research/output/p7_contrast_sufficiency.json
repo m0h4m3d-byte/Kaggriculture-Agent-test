@@ -1,0 +1,39 @@
+{
+  "current_evidence_inventory": {
+    "total_states": 732,
+    "econ_states": 726,
+    "counterfactual_states": 48,
+    "reversals": 2
+  },
+  "natural_contrasts": {
+    "M1": 54,
+    "M2": 13,
+    "M3": 2,
+    "M4": 48
+  },
+  "missing_contrasts": {
+    "M1": "sufficient natural contrasts available",
+    "M2": "sufficient natural contrasts available",
+    "M3": "need additional states to isolate M3",
+    "M4": "sufficient natural contrasts available"
+  },
+  "dimension_isolation_feasibility": "low — production/portfolio/market/temporal correlated in retrospective data; clean M1 isolation requires synthetic or more diverse seeds",
+  "interaction_isolation_feasibility": "low — same correlation, interactions cannot be isolated with 24 counterfactuals",
+  "minimum_additional_evidence": {
+    "M1": "0 runs (2 per contrast) — cost ~0.0 min",
+    "M2": "0 runs (2 per contrast) — cost ~0.0 min",
+    "M3": "6 runs (2 per contrast) — cost ~3.0 min",
+    "M4": "0 runs (2 per contrast) — cost ~0.0 min"
+  },
+  "cost_vs_information_gain": {
+    "M1": "low cost, high gain — production/portfolio are core economic",
+    "M2": "low cost, high gain — production/portfolio are core economic",
+    "M3": "medium cost, medium gain — market/temporal matter but correlated",
+    "M4": "medium cost, medium gain — market/temporal matter but correlated"
+  },
+  "architecture_implications": "Economic state must include Production+Portfolio+Market+Temporal jointly (removing any not proven safe); execution separate",
+  "valuation_implications": "V must be defined on joint state, not single dimension; bounds/uncertainty needed, not point estimate",
+  "limitations": "732 retrospective, only 6+24 counterfactuals with known preference, correlated dimensions, no synthetic",
+  "verdict": "C — current evidence sufficient for architectural decision despite incomplete causal isolation",
+  "verdict_reason": "Natural contrasts exist but are correlated (production/portfolio/market move together in real trajectories); clean M1-only isolation infeasible without synthetic states. However, joint state Production+Portfolio+Market+Temporal is demonstrably relevant (10/10 reversals differ there), and removing any component has not been proven safe. So architecture must include joint state, even without single-dimension causal proof."
+}

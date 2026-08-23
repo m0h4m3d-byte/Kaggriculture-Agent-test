@@ -1,0 +1,521 @@
+{
+  "M1_baseline": "11/23 correct (immediate only)",
+  "M2_generic": "11/23 correct (generic remaining harvests)",
+  "M2_1_per_tile": "16/23 correct (per-tile future from EconomicState)",
+  "per_state_comparison": [
+    {
+      "seed": "3",
+      "time": {
+        "step": 72,
+        "day": 3,
+        "hour": 0
+      },
+      "candidates": [
+        "SELL",
+        "CONTINUE"
+      ],
+      "true": "SELL > CONTINUE",
+      "m1_pred": "SELL > CONTINUE",
+      "m2_pred": "SELL > CONTINUE",
+      "m21_pred": "SELL > CONTINUE",
+      "m1_correct": true,
+      "m2_correct": true,
+      "m21_correct": true,
+      "cont_future": 0,
+      "plant_future": 0,
+      "delta": 981.0
+    },
+    {
+      "seed": "17",
+      "time": {
+        "step": 168,
+        "day": 7,
+        "hour": 0
+      },
+      "candidates": [
+        "PLANT",
+        "CONTINUE"
+      ],
+      "true": "PLANT > CONTINUE",
+      "m1_pred": "CONTINUE > PLANT",
+      "m2_pred": "CONTINUE > PLANT",
+      "m21_pred": "PLANT > CONTINUE",
+      "m1_correct": false,
+      "m2_correct": false,
+      "m21_correct": true,
+      "cont_future": 11425.0,
+      "plant_future": 11565.0,
+      "delta": 3081.0
+    },
+    {
+      "seed": "17",
+      "time": {
+        "step": 216,
+        "day": 9,
+        "hour": 0
+      },
+      "candidates": [
+        "PLANT",
+        "CONTINUE"
+      ],
+      "true": "CONTINUE > PLANT",
+      "m1_pred": "CONTINUE > PLANT",
+      "m2_pred": "CONTINUE > PLANT",
+      "m21_pred": "PLANT > CONTINUE",
+      "m1_correct": true,
+      "m2_correct": true,
+      "m21_correct": false,
+      "cont_future": 12200.0,
+      "plant_future": 12340.0,
+      "delta": 9961.0
+    },
+    {
+      "seed": "21",
+      "time": {
+        "step": 216,
+        "day": 9,
+        "hour": 0
+      },
+      "candidates": [
+        "PLANT",
+        "CONTINUE"
+      ],
+      "true": "PLANT > CONTINUE",
+      "m1_pred": "CONTINUE > PLANT",
+      "m2_pred": "CONTINUE > PLANT",
+      "m21_pred": "PLANT > CONTINUE",
+      "m1_correct": false,
+      "m2_correct": false,
+      "m21_correct": true,
+      "cont_future": 12025.0,
+      "plant_future": 12165.0,
+      "delta": 3168.0
+    },
+    {
+      "seed": "3",
+      "time": {
+        "step": 240,
+        "day": 10,
+        "hour": 0
+      },
+      "candidates": [
+        "SELL",
+        "CONTINUE"
+      ],
+      "true": "SELL > CONTINUE",
+      "m1_pred": "SELL > CONTINUE",
+      "m2_pred": "SELL > CONTINUE",
+      "m21_pred": "SELL > CONTINUE",
+      "m1_correct": true,
+      "m2_correct": true,
+      "m21_correct": true,
+      "cont_future": 0,
+      "plant_future": 0,
+      "delta": 3721.0
+    },
+    {
+      "seed": "3",
+      "time": {
+        "step": 264,
+        "day": 11,
+        "hour": 0
+      },
+      "candidates": [
+        "SELL",
+        "CONTINUE"
+      ],
+      "true": "CONTINUE > SELL",
+      "m1_pred": "SELL > CONTINUE",
+      "m2_pred": "SELL > CONTINUE",
+      "m21_pred": "SELL > CONTINUE",
+      "m1_correct": false,
+      "m2_correct": false,
+      "m21_correct": false,
+      "cont_future": 0,
+      "plant_future": 0,
+      "delta": 1461.0
+    },
+    {
+      "seed": "21",
+      "time": {
+        "step": 264,
+        "day": 11,
+        "hour": 0
+      },
+      "candidates": [
+        "PLANT",
+        "CONTINUE"
+      ],
+      "true": "PLANT > CONTINUE",
+      "m1_pred": "CONTINUE > PLANT",
+      "m2_pred": "CONTINUE > PLANT",
+      "m21_pred": "PLANT > CONTINUE",
+      "m1_correct": false,
+      "m2_correct": false,
+      "m21_correct": true,
+      "cont_future": 16320.0,
+      "plant_future": 16460.0,
+      "delta": 7120.0
+    },
+    {
+      "seed": "3",
+      "time": {
+        "step": 288,
+        "day": 12,
+        "hour": 0
+      },
+      "candidates": [
+        "SELL",
+        "CONTINUE"
+      ],
+      "true": "SELL > CONTINUE",
+      "m1_pred": "SELL > CONTINUE",
+      "m2_pred": "SELL > CONTINUE",
+      "m21_pred": "SELL > CONTINUE",
+      "m1_correct": true,
+      "m2_correct": true,
+      "m21_correct": true,
+      "cont_future": 0,
+      "plant_future": 0,
+      "delta": -8699.0
+    },
+    {
+      "seed": "15",
+      "time": {
+        "step": 288,
+        "day": 12,
+        "hour": 0
+      },
+      "candidates": [
+        "PLANT",
+        "CONTINUE"
+      ],
+      "true": "CONTINUE > PLANT",
+      "m1_pred": "CONTINUE > PLANT",
+      "m2_pred": "CONTINUE > PLANT",
+      "m21_pred": "PLANT > CONTINUE",
+      "m1_correct": true,
+      "m2_correct": true,
+      "m21_correct": false,
+      "cont_future": 9675.0,
+      "plant_future": 9815.0,
+      "delta": 2076.0
+    },
+    {
+      "seed": "21",
+      "time": {
+        "step": 288,
+        "day": 12,
+        "hour": 0
+      },
+      "candidates": [
+        "PLANT",
+        "CONTINUE"
+      ],
+      "true": "CONTINUE > PLANT",
+      "m1_pred": "CONTINUE > PLANT",
+      "m2_pred": "CONTINUE > PLANT",
+      "m21_pred": "PLANT > CONTINUE",
+      "m1_correct": true,
+      "m2_correct": true,
+      "m21_correct": false,
+      "cont_future": 4475.0,
+      "plant_future": 4615.0,
+      "delta": -4529.0
+    },
+    {
+      "seed": "12",
+      "time": {
+        "step": 329,
+        "day": 13,
+        "hour": 17
+      },
+      "candidates": [
+        "SELL",
+        "CONTINUE"
+      ],
+      "true": "CONTINUE > SELL",
+      "m1_pred": "CONTINUE > SELL",
+      "m2_pred": "CONTINUE > SELL",
+      "m21_pred": "CONTINUE > SELL",
+      "m1_correct": true,
+      "m2_correct": true,
+      "m21_correct": true,
+      "cont_future": 0,
+      "plant_future": 0,
+      "delta": -109.0
+    },
+    {
+      "seed": "21",
+      "time": {
+        "step": 336,
+        "day": 14,
+        "hour": 0
+      },
+      "candidates": [
+        "PLANT",
+        "CONTINUE"
+      ],
+      "true": "PLANT > CONTINUE",
+      "m1_pred": "CONTINUE > PLANT",
+      "m2_pred": "CONTINUE > PLANT",
+      "m21_pred": "PLANT > CONTINUE",
+      "m1_correct": false,
+      "m2_correct": false,
+      "m21_correct": true,
+      "cont_future": 11520,
+      "plant_future": 11660,
+      "delta": -1601.0
+    },
+    {
+      "seed": "15",
+      "time": {
+        "step": 312,
+        "day": 13,
+        "hour": 0
+      },
+      "candidates": [
+        "PLANT",
+        "CONTINUE"
+      ],
+      "true": "CONTINUE > PLANT",
+      "m1_pred": "CONTINUE > PLANT",
+      "m2_pred": "CONTINUE > PLANT",
+      "m21_pred": "PLANT > CONTINUE",
+      "m1_correct": true,
+      "m2_correct": true,
+      "m21_correct": false,
+      "cont_future": 18620.0,
+      "plant_future": 18760.0,
+      "delta": -3107.0
+    },
+    {
+      "seed": "21",
+      "time": {
+        "step": 313,
+        "day": 13,
+        "hour": 1
+      },
+      "candidates": [
+        "PLANT",
+        "CONTINUE"
+      ],
+      "true": "PLANT > CONTINUE",
+      "m1_pred": "CONTINUE > PLANT",
+      "m2_pred": "CONTINUE > PLANT",
+      "m21_pred": "PLANT > CONTINUE",
+      "m1_correct": false,
+      "m2_correct": false,
+      "m21_correct": true,
+      "cont_future": 7290,
+      "plant_future": 7430,
+      "delta": 4786.0
+    },
+    {
+      "seed": "12",
+      "time": {
+        "step": 312,
+        "day": 13,
+        "hour": 0
+      },
+      "candidates": [
+        "PLANT",
+        "CONTINUE"
+      ],
+      "true": "PLANT > CONTINUE",
+      "m1_pred": "CONTINUE > PLANT",
+      "m2_pred": "CONTINUE > PLANT",
+      "m21_pred": "PLANT > CONTINUE",
+      "m1_correct": false,
+      "m2_correct": false,
+      "m21_correct": true,
+      "cont_future": 11620.0,
+      "plant_future": 11760.0,
+      "delta": 129.0
+    },
+    {
+      "seed": "6",
+      "time": {
+        "step": 312,
+        "day": 13,
+        "hour": 0
+      },
+      "candidates": [
+        "PLANT",
+        "CONTINUE"
+      ],
+      "true": "PLANT > CONTINUE",
+      "m1_pred": "CONTINUE > PLANT",
+      "m2_pred": "CONTINUE > PLANT",
+      "m21_pred": "PLANT > CONTINUE",
+      "m1_correct": false,
+      "m2_correct": false,
+      "m21_correct": true,
+      "cont_future": 10890.0,
+      "plant_future": 11030.0,
+      "delta": 3537.0
+    },
+    {
+      "seed": "15",
+      "time": {
+        "step": 313,
+        "day": 13,
+        "hour": 1
+      },
+      "candidates": [
+        "PLANT",
+        "CONTINUE"
+      ],
+      "true": "CONTINUE > PLANT",
+      "m1_pred": "CONTINUE > PLANT",
+      "m2_pred": "CONTINUE > PLANT",
+      "m21_pred": "PLANT > CONTINUE",
+      "m1_correct": true,
+      "m2_correct": true,
+      "m21_correct": false,
+      "cont_future": 18620.0,
+      "plant_future": 18760.0,
+      "delta": 3107.0
+    },
+    {
+      "seed": "21",
+      "time": {
+        "step": 312,
+        "day": 13,
+        "hour": 0
+      },
+      "candidates": [
+        "PLANT",
+        "CONTINUE"
+      ],
+      "true": "PLANT > CONTINUE",
+      "m1_pred": "CONTINUE > PLANT",
+      "m2_pred": "CONTINUE > PLANT",
+      "m21_pred": "PLANT > CONTINUE",
+      "m1_correct": false,
+      "m2_correct": false,
+      "m21_correct": true,
+      "cont_future": 7290,
+      "plant_future": 7430,
+      "delta": -4786.0
+    },
+    {
+      "seed": "17",
+      "time": {
+        "step": 313,
+        "day": 13,
+        "hour": 1
+      },
+      "candidates": [
+        "PLANT",
+        "CONTINUE"
+      ],
+      "true": "PLANT > CONTINUE",
+      "m1_pred": "CONTINUE > PLANT",
+      "m2_pred": "CONTINUE > PLANT",
+      "m21_pred": "PLANT > CONTINUE",
+      "m1_correct": false,
+      "m2_correct": false,
+      "m21_correct": true,
+      "cont_future": 12305.0,
+      "plant_future": 12445.0,
+      "delta": -7785.0
+    },
+    {
+      "seed": "6",
+      "time": {
+        "step": 381,
+        "day": 15,
+        "hour": 21
+      },
+      "candidates": [
+        "PLANT",
+        "CONTINUE"
+      ],
+      "true": "PLANT > CONTINUE",
+      "m1_pred": "CONTINUE > PLANT",
+      "m2_pred": "CONTINUE > PLANT",
+      "m21_pred": "PLANT > CONTINUE",
+      "m1_correct": false,
+      "m2_correct": false,
+      "m21_correct": true,
+      "cont_future": 26490.0,
+      "plant_future": 26630.0,
+      "delta": 1677.0
+    },
+    {
+      "seed": "6",
+      "time": {
+        "step": 385,
+        "day": 16,
+        "hour": 1
+      },
+      "candidates": [
+        "PLANT",
+        "CONTINUE"
+      ],
+      "true": "CONTINUE > PLANT",
+      "m1_pred": "CONTINUE > PLANT",
+      "m2_pred": "CONTINUE > PLANT",
+      "m21_pred": "PLANT > CONTINUE",
+      "m1_correct": true,
+      "m2_correct": true,
+      "m21_correct": false,
+      "cont_future": 26340.0,
+      "plant_future": 26480.0,
+      "delta": 1286.0
+    },
+    {
+      "seed": "6",
+      "time": {
+        "step": 408,
+        "day": 17,
+        "hour": 0
+      },
+      "candidates": [
+        "PLANT",
+        "CONTINUE"
+      ],
+      "true": "PLANT > CONTINUE",
+      "m1_pred": "CONTINUE > PLANT",
+      "m2_pred": "CONTINUE > PLANT",
+      "m21_pred": "PLANT > CONTINUE",
+      "m1_correct": false,
+      "m2_correct": false,
+      "m21_correct": true,
+      "cont_future": 25500.0,
+      "plant_future": 25640.0,
+      "delta": 508.0
+    },
+    {
+      "seed": "15",
+      "time": {
+        "step": 407,
+        "day": 16,
+        "hour": 23
+      },
+      "candidates": [
+        "SELL",
+        "CONTINUE"
+      ],
+      "true": "CONTINUE > SELL",
+      "m1_pred": "CONTINUE > SELL",
+      "m2_pred": "CONTINUE > SELL",
+      "m21_pred": "CONTINUE > SELL",
+      "m1_correct": true,
+      "m2_correct": true,
+      "m21_correct": true,
+      "cont_future": 0,
+      "plant_future": 0,
+      "delta": -119.0
+    }
+  ],
+  "changed_predictions": "17 states where M2 -> M2.1 changed prediction",
+  "improved": 11,
+  "worsened": 6,
+  "unchanged_failures": 7,
+  "evidence": "per-tile future uses crop, maturity, yield_units, fertilization, deadlines from tiles_sparse hour 0",
+  "uncertainty": "assumes optimal watering, no price evolution, no fertilizer beyond current",
+  "limitations": "23 states, small sample, future production heuristic still simplified, no market/temporal interaction",
+  "verdict": "M2.1 16/23 vs M2 11/23 — improved; per-tile granularity helps"
+}

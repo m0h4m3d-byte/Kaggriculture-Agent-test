@@ -1,0 +1,253 @@
+{
+  "seven_failures": [
+    {
+      "seed": "17",
+      "time": {
+        "step": 216,
+        "day": 9,
+        "hour": 0
+      },
+      "true": "CONTINUE > PLANT",
+      "m21_pred": "PLANT > CONTINUE",
+      "delta": 9961.0,
+      "class": "portfolio_constraint",
+      "evidence": {
+        "portfolio_constraint": "cash 328 low",
+        "execution_feasibility": "workers 1 low"
+      }
+    },
+    {
+      "seed": "3",
+      "time": {
+        "step": 264,
+        "day": 11,
+        "hour": 0
+      },
+      "true": "CONTINUE > SELL",
+      "m21_pred": "SELL > CONTINUE",
+      "delta": 1461.0,
+      "class": "portfolio_constraint",
+      "evidence": {
+        "portfolio_constraint": "cash 147 low",
+        "market_interaction": "straw 185 wheat 33",
+        "execution_feasibility": "workers 1 low"
+      }
+    },
+    {
+      "seed": "15",
+      "time": {
+        "step": 288,
+        "day": 12,
+        "hour": 0
+      },
+      "true": "CONTINUE > PLANT",
+      "m21_pred": "PLANT > CONTINUE",
+      "delta": 2076.0,
+      "class": "portfolio_constraint",
+      "evidence": {
+        "portfolio_constraint": "cash 257 low",
+        "market_interaction": "straw 178 wheat 37",
+        "execution_feasibility": "workers 1 low"
+      }
+    },
+    {
+      "seed": "21",
+      "time": {
+        "step": 288,
+        "day": 12,
+        "hour": 0
+      },
+      "true": "CONTINUE > PLANT",
+      "m21_pred": "PLANT > CONTINUE",
+      "delta": -4529.0,
+      "class": "portfolio_constraint",
+      "evidence": {
+        "portfolio_constraint": "cash 128 low",
+        "market_interaction": "straw 166 wheat 34",
+        "execution_feasibility": "workers 1 low"
+      }
+    },
+    {
+      "seed": "15",
+      "time": {
+        "step": 312,
+        "day": 13,
+        "hour": 0
+      },
+      "true": "CONTINUE > PLANT",
+      "m21_pred": "PLANT > CONTINUE",
+      "delta": -3107.0,
+      "class": "market_interaction",
+      "evidence": {
+        "market_interaction": "straw 186 wheat 38",
+        "execution_feasibility": "workers 1 low",
+        "opportunity_cost": "straw 20 plants with remaining harvests"
+      }
+    },
+    {
+      "seed": "15",
+      "time": {
+        "step": 313,
+        "day": 13,
+        "hour": 1
+      },
+      "true": "CONTINUE > PLANT",
+      "m21_pred": "PLANT > CONTINUE",
+      "delta": 3107.0,
+      "class": "market_interaction",
+      "evidence": {
+        "market_interaction": "straw 176 wheat 38",
+        "opportunity_cost": "straw 20 plants with remaining harvests"
+      }
+    },
+    {
+      "seed": "6",
+      "time": {
+        "step": 385,
+        "day": 16,
+        "hour": 1
+      },
+      "true": "CONTINUE > PLANT",
+      "m21_pred": "PLANT > CONTINUE",
+      "delta": 1286.0,
+      "class": "market_interaction",
+      "evidence": {
+        "market_interaction": "straw 157 wheat 39",
+        "opportunity_cost": "straw 44 plants with remaining harvests"
+      }
+    }
+  ],
+  "failure_classification": {
+    "portfolio_constraint": 4,
+    "market_interaction": 3
+  },
+  "evidence_per_failure": [
+    {
+      "seed": "17",
+      "time": {
+        "step": 216,
+        "day": 9,
+        "hour": 0
+      },
+      "true": "CONTINUE > PLANT",
+      "m21_pred": "PLANT > CONTINUE",
+      "delta": 9961.0,
+      "class": "portfolio_constraint",
+      "evidence": {
+        "portfolio_constraint": "cash 328 low",
+        "execution_feasibility": "workers 1 low"
+      }
+    },
+    {
+      "seed": "3",
+      "time": {
+        "step": 264,
+        "day": 11,
+        "hour": 0
+      },
+      "true": "CONTINUE > SELL",
+      "m21_pred": "SELL > CONTINUE",
+      "delta": 1461.0,
+      "class": "portfolio_constraint",
+      "evidence": {
+        "portfolio_constraint": "cash 147 low",
+        "market_interaction": "straw 185 wheat 33",
+        "execution_feasibility": "workers 1 low"
+      }
+    },
+    {
+      "seed": "15",
+      "time": {
+        "step": 288,
+        "day": 12,
+        "hour": 0
+      },
+      "true": "CONTINUE > PLANT",
+      "m21_pred": "PLANT > CONTINUE",
+      "delta": 2076.0,
+      "class": "portfolio_constraint",
+      "evidence": {
+        "portfolio_constraint": "cash 257 low",
+        "market_interaction": "straw 178 wheat 37",
+        "execution_feasibility": "workers 1 low"
+      }
+    },
+    {
+      "seed": "21",
+      "time": {
+        "step": 288,
+        "day": 12,
+        "hour": 0
+      },
+      "true": "CONTINUE > PLANT",
+      "m21_pred": "PLANT > CONTINUE",
+      "delta": -4529.0,
+      "class": "portfolio_constraint",
+      "evidence": {
+        "portfolio_constraint": "cash 128 low",
+        "market_interaction": "straw 166 wheat 34",
+        "execution_feasibility": "workers 1 low"
+      }
+    },
+    {
+      "seed": "15",
+      "time": {
+        "step": 312,
+        "day": 13,
+        "hour": 0
+      },
+      "true": "CONTINUE > PLANT",
+      "m21_pred": "PLANT > CONTINUE",
+      "delta": -3107.0,
+      "class": "market_interaction",
+      "evidence": {
+        "market_interaction": "straw 186 wheat 38",
+        "execution_feasibility": "workers 1 low",
+        "opportunity_cost": "straw 20 plants with remaining harvests"
+      }
+    },
+    {
+      "seed": "15",
+      "time": {
+        "step": 313,
+        "day": 13,
+        "hour": 1
+      },
+      "true": "CONTINUE > PLANT",
+      "m21_pred": "PLANT > CONTINUE",
+      "delta": 3107.0,
+      "class": "market_interaction",
+      "evidence": {
+        "market_interaction": "straw 176 wheat 38",
+        "opportunity_cost": "straw 20 plants with remaining harvests"
+      }
+    },
+    {
+      "seed": "6",
+      "time": {
+        "step": 385,
+        "day": 16,
+        "hour": 1
+      },
+      "true": "CONTINUE > PLANT",
+      "m21_pred": "PLANT > CONTINUE",
+      "delta": 1286.0,
+      "class": "market_interaction",
+      "evidence": {
+        "market_interaction": "straw 157 wheat 39",
+        "opportunity_cost": "straw 44 plants with remaining harvests"
+      }
+    }
+  ],
+  "component_frequency": {
+    "portfolio_constraint": 4,
+    "market_interaction": 3
+  },
+  "common_patterns": [
+    "portfolio_constraint",
+    "market_interaction"
+  ],
+  "unresolved_cases": 0,
+  "complexity_justification": "Adding component only if it explains ≥3/7 with game-mechanical support and decision impact",
+  "verdict": "Component portfolio_constraint explains 4/7 — candidate for single addition, but need semantic justification and not force-fit"
+}

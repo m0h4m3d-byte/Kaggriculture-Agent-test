@@ -32,6 +32,9 @@ class Agent:
         self.hour = 0
         self.market = MarketEngine()
         self.planner = FarmPlanner()
+        self.last_decision = None
+        self.economic_decision = None
+        self.economic_decision_day = -1
         if coord_cfg.COORD_LAYER:
             from src.coord.state import get_registry
             get_registry().reset()
@@ -157,6 +160,47 @@ class Agent:
                         ex = registry.executed_directives.setdefault(day, {})
                         for o in directive_orders:
                             ex[o[1]] = ex.get(o[1], 0) + o[2]
+        # Phase 7 Decision Engine — advisory at hour 0 + Decision-to-Execution Integration (HOLD/PLANT/SELL subset)
+        if obs.get("hour", 0) == 0:
+            try:
+                from src.decision_engine import decide_from_obs
+                self.last_decision = decide_from_obs(obs)
+                # Store for day-long execution (decision per day, executed all 24h)
+                self.economic_decision = self.last_decision.get("selected") if self.last_decision else None
+                self.economic_decision_day = day
+            except Exception as e:
+                self.last_decision = {"error": str(e), "hour": obs.get("hour", 0)}
+                self.economic_decision = None
+        # Adapter: Decision → Action Intent → Existing Executor (minimal, HOLD/PLANT/SELL only)
+        # Keep WATER/HARVEST/FEED/CARE/MOVE on current path
+        # Phase 7.4: conservative fallback if confidence low
+        econ_sel = getattr(self, "economic_decision", None)
+        confidence = self.last_decision.get("confidence", "high") if self.last_decision else "high"
+        if econ_sel and getattr(self, "economic_decision_day", None) == day and confidence == "high":
+            sel_type = econ_sel.get("type")
+            sel_action = econ_sel.get("action", "")
+            # HOLD: conservative — do not suppress PLANT/SELL, fallback to baseline safe path
+            # (M2.1 HOLD vs PLANT is uncertain 7/23, so HOLD should not block planting)
+            if sel_type == "HOLD":
+                pass  # no filtering, let baseline handle
+            elif sel_type == "PLANT":
+                crop = econ_sel.get("crop", "WHEAT")
+                # Keep only PLANT jobs for selected crop, remove other PLANT types
+                # Jobs are tuples: ((x,y), "PLANT", prio, crop)
+                filtered_jobs = []
+                for j in jobs:
+                    if isinstance(j, (list, tuple)) and len(j) > 1 and j[1] == "PLANT":
+                        # j[3] is crop if present
+                        job_crop = j[3] if len(j) > 3 else None
+                        if job_crop and job_crop != crop:
+                            continue
+                    filtered_jobs.append(j)
+                jobs = filtered_jobs
+            elif sel_type == "SELL":
+                # SELL: conservative — do not filter to single item, let baseline handle all SELLs
+                # (B1 mechanics: order matters, but baseline already handles priority)
+                pass
+
         actions = []
         used_jobs = set()
         for u_idx, pos in enumerate(units):

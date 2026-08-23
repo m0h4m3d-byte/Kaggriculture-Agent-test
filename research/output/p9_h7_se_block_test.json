@@ -1,0 +1,58 @@
+{
+  "hypothesis": "Blocking SE quadrant purchase ($4k) improves performance",
+  "evidence_basis": "7/7 leaders stop at 3 quadrants (NE+SW only), never buy SE",
+  "results": {
+    "dev": {
+      "rewards": {
+        "3": 88297,
+        "6": 74868,
+        "12": 71299,
+        "15": 77095,
+        "17": 65715,
+        "21": 78311
+      },
+      "deltas": {
+        "3": 9867,
+        "6": -5837,
+        "12": -5443,
+        "15": 431,
+        "17": 6832,
+        "21": 785
+      },
+      "mean_delta": 1106
+    },
+    "indep": {
+      "rewards": {
+        "30": 71694,
+        "31": 61315,
+        "32": 76864,
+        "33": 68840,
+        "34": 51740
+      },
+      "mean": 66091
+    },
+    "holdout": {
+      "rewards": {
+        "0": 69467,
+        "1": 77133,
+        "2": 72341,
+        "4": 85292,
+        "5": 58973,
+        "7": 48442,
+        "8": 71436,
+        "9": 61506,
+        "10": 69803,
+        "11": 68036
+      },
+      "mean": 68243,
+      "worst": 48442
+    }
+  },
+  "success_criteria": {
+    "no_collapse": false,
+    "holdout_ok": true,
+    "improved_count": 3
+  },
+  "verdict": "NOT_SUPPORTED — regression detected",
+  "note": "$4k saved can be reinvested in strawberry/wheat seeds even if reward delta is neutral"
+}

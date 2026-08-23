@@ -1,0 +1,3142 @@
+{
+ "reward": 76664.0,
+ "tiles": [
+  {
+   "tile": "4,2:STRAWBERRY@d0",
+   "fate": "harvested",
+   "harvest_age": 17,
+   "harvested_units": 0,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 195,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "2,2:STRAWBERRY@d0",
+   "fate": "harvested",
+   "harvest_age": 17,
+   "harvested_units": 0,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 195,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "3,2:STRAWBERRY@d0",
+   "fate": "harvested",
+   "harvest_age": 17,
+   "harvested_units": 0,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 195,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "4,1:STRAWBERRY@d0",
+   "fate": "harvested",
+   "harvest_age": 17,
+   "harvested_units": 0,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 195,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "2,4:STRAWBERRY@d0",
+   "fate": "harvested",
+   "harvest_age": 17,
+   "harvested_units": 0,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 195,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "2,1:STRAWBERRY@d0",
+   "fate": "harvested",
+   "harvest_age": 17,
+   "harvested_units": 0,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 195,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "3,1:STRAWBERRY@d0",
+   "fate": "harvested",
+   "harvest_age": 17,
+   "harvested_units": 0,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 195,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "4,0:STRAWBERRY@d0",
+   "fate": "harvested",
+   "harvest_age": 17,
+   "harvested_units": 0,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 195,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "1,4:STRAWBERRY@d0",
+   "fate": "harvested",
+   "harvest_age": 17,
+   "harvested_units": 0,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 195,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "1,3:STRAWBERRY@d1",
+   "fate": "harvested",
+   "harvest_age": 17,
+   "harvested_units": 0,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 198,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "3,0:MELON@d1",
+   "fate": "harvested",
+   "harvest_age": 10,
+   "harvested_units": 5,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 272,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "1,2:MELON@d1",
+   "fate": "harvested",
+   "harvest_age": 10,
+   "harvested_units": 5,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 272,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "2,0:MELON@d1",
+   "fate": "harvested",
+   "harvest_age": 10,
+   "harvested_units": 5,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 272,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "1,1:MELON@d1",
+   "fate": "harvested",
+   "harvest_age": 10,
+   "harvested_units": 5,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 272,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "0,0:MELON@d1",
+   "fate": "harvested",
+   "harvest_age": 10,
+   "harvested_units": 5,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 272,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "1,0:MELON@d1",
+   "fate": "harvested",
+   "harvest_age": 10,
+   "harvested_units": 5,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 272,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "0,1:MELON@d1",
+   "fate": "harvested",
+   "harvest_age": 10,
+   "harvested_units": 5,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 272,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "0,2:MELON@d1",
+   "fate": "harvested",
+   "harvest_age": 11,
+   "harvested_units": 4,
+   "missed_water_days_preready": [
+    9
+   ],
+   "unwatered_window_days": [
+    9,
+    11
+   ],
+   "bonus_deficit_units": 2,
+   "price_at_ref": 268,
+   "value_loss_bonus": 536,
+   "divergence_day": 9,
+   "displacement_ops_that_day": {
+    "PICKUP": 6,
+    "NORTH": 34,
+    "WEST": 36,
+    "FEED": 5,
+    "CARE": 5,
+    "HARVEST": 8,
+    "EAST": 27,
+    "COLLECT_FERTILIZER": 2,
+    "SOUTH": 12,
+    "BUILD_PASTURE": 2,
+    "WATER": 27,
+    "PLACE": 3,
+    "PLANT": 5,
+    "PASS": 4
+   },
+   "unit_task_eod": {
+    "0": [
+     2,
+     3,
+     "CARE"
+    ],
+    "6": [
+     8,
+     0,
+     "HARVEST"
+    ],
+    "7": [
+     7,
+     1,
+     "HARVEST"
+    ],
+    "3": [
+     8,
+     1,
+     "HARVEST"
+    ]
+   }
+  },
+  {
+   "tile": "0,3:WHEAT@d1",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 29,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "0,4:WHEAT@d1",
+   "fate": "harvested",
+   "harvest_age": 0,
+   "harvested_units": 1,
+   "missed_water_days_preready": [
+    1
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 28,
+   "value_loss_bonus": 0,
+   "divergence_day": 1,
+   "displacement_ops_that_day": {
+    "PICKUP": 3,
+    "NORTH": 23,
+    "FEED": 2,
+    "WEST": 23,
+    "CARE": 2,
+    "COLLECT_FERTILIZER": 2,
+    "WATER": 19,
+    "SOUTH": 17,
+    "PLANT": 11,
+    "EAST": 1,
+    "PLACE": 1,
+    "PASS": 10
+   },
+   "unit_task_eod": {
+    "0": [
+     3,
+     4,
+     "CARE"
+    ]
+   }
+  },
+  {
+   "tile": "0,4:WHEAT@d3",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 30,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "0,3:WHEAT@d3",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 30,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "0,4:WHEAT@d5",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 33,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "0,3:WHEAT@d5",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 33,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "6,4:WHEAT@d6",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 34,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "6,2:WHEAT@d6",
+   "fate": "harvested",
+   "harvest_age": 0,
+   "harvested_units": 1,
+   "missed_water_days_preready": [
+    6
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 31,
+   "value_loss_bonus": 0,
+   "divergence_day": 6,
+   "displacement_ops_that_day": {
+    "PICKUP": 3,
+    "NORTH": 37,
+    "FEED": 2,
+    "WEST": 21,
+    "CARE": 2,
+    "COLLECT_FERTILIZER": 2,
+    "WATER": 27,
+    "SOUTH": 13,
+    "HARVEST": 1,
+    "EAST": 37,
+    "PLACE": 2,
+    "PASS": 2,
+    "PLANT": 11
+   },
+   "unit_task_eod": {
+    "0": [
+     3,
+     4,
+     "HARVEST"
+    ]
+   }
+  },
+  {
+   "tile": "7,4:WHEAT@d6",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 34,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "8,4:WHEAT@d6",
+   "fate": "harvested",
+   "harvest_age": 3,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [
+    8
+   ],
+   "bonus_deficit_units": 1,
+   "price_at_ref": 35,
+   "value_loss_bonus": 35
+  },
+  {
+   "tile": "5,1:WHEAT@d6",
+   "fate": "harvested",
+   "harvest_age": 0,
+   "harvested_units": 1,
+   "missed_water_days_preready": [
+    6
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 31,
+   "value_loss_bonus": 0,
+   "divergence_day": 6,
+   "displacement_ops_that_day": {
+    "PICKUP": 3,
+    "NORTH": 37,
+    "FEED": 2,
+    "WEST": 21,
+    "CARE": 2,
+    "COLLECT_FERTILIZER": 2,
+    "WATER": 27,
+    "SOUTH": 13,
+    "HARVEST": 1,
+    "EAST": 37,
+    "PLACE": 2,
+    "PASS": 2,
+    "PLANT": 11
+   },
+   "unit_task_eod": {
+    "0": [
+     3,
+     4,
+     "HARVEST"
+    ]
+   }
+  },
+  {
+   "tile": "7,3:WHEAT@d6",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 34,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "6,1:WHEAT@d6",
+   "fate": "harvested",
+   "harvest_age": 3,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [
+    8
+   ],
+   "bonus_deficit_units": 1,
+   "price_at_ref": 35,
+   "value_loss_bonus": 35
+  },
+  {
+   "tile": "5,2:WHEAT@d6",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 34,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "5,0:WHEAT@d6",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [
+    6
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 34,
+   "value_loss_bonus": 0,
+   "divergence_day": 6,
+   "displacement_ops_that_day": {
+    "PICKUP": 3,
+    "NORTH": 37,
+    "FEED": 2,
+    "WEST": 21,
+    "CARE": 2,
+    "COLLECT_FERTILIZER": 2,
+    "WATER": 27,
+    "SOUTH": 13,
+    "HARVEST": 1,
+    "EAST": 37,
+    "PLACE": 2,
+    "PASS": 2,
+    "PLANT": 11
+   },
+   "unit_task_eod": {
+    "0": [
+     3,
+     4,
+     "HARVEST"
+    ]
+   }
+  },
+  {
+   "tile": "7,2:WHEAT@d6",
+   "fate": "harvested",
+   "harvest_age": 0,
+   "harvested_units": 1,
+   "missed_water_days_preready": [
+    6
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 31,
+   "value_loss_bonus": 0,
+   "divergence_day": 6,
+   "displacement_ops_that_day": {
+    "PICKUP": 3,
+    "NORTH": 37,
+    "FEED": 2,
+    "WEST": 21,
+    "CARE": 2,
+    "COLLECT_FERTILIZER": 2,
+    "WATER": 27,
+    "SOUTH": 13,
+    "HARVEST": 1,
+    "EAST": 37,
+    "PLACE": 2,
+    "PASS": 2,
+    "PLANT": 11
+   },
+   "unit_task_eod": {
+    "0": [
+     3,
+     4,
+     "HARVEST"
+    ]
+   }
+  },
+  {
+   "tile": "8,3:WHEAT@d6",
+   "fate": "harvested",
+   "harvest_age": 0,
+   "harvested_units": 1,
+   "missed_water_days_preready": [
+    6
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 31,
+   "value_loss_bonus": 0,
+   "divergence_day": 6,
+   "displacement_ops_that_day": {
+    "PICKUP": 3,
+    "NORTH": 37,
+    "FEED": 2,
+    "WEST": 21,
+    "CARE": 2,
+    "COLLECT_FERTILIZER": 2,
+    "WATER": 27,
+    "SOUTH": 13,
+    "HARVEST": 1,
+    "EAST": 37,
+    "PLACE": 2,
+    "PASS": 2,
+    "PLANT": 11
+   },
+   "unit_task_eod": {
+    "0": [
+     3,
+     4,
+     "HARVEST"
+    ]
+   }
+  },
+  {
+   "tile": "5,3:WHEAT@d7",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 35,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "6,3:WHEAT@d7",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 35,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "9,4:WHEAT@d7",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [
+    8
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 35,
+   "value_loss_bonus": 0,
+   "divergence_day": 8,
+   "displacement_ops_that_day": {
+    "PICKUP": 6,
+    "NORTH": 36,
+    "WEST": 38,
+    "FEED": 2,
+    "CARE": 2,
+    "WATER": 35,
+    "EAST": 57,
+    "COLLECT_FERTILIZER": 2,
+    "SOUTH": 8,
+    "HARVEST": 6,
+    "PLANT": 8,
+    "PLACE": 2,
+    "PASS": 2
+   },
+   "unit_task_eod": {
+    "4": [
+     8,
+     4,
+     "HARVEST"
+    ],
+    "2": [
+     6,
+     1,
+     "HARVEST"
+    ]
+   }
+  },
+  {
+   "tile": "6,0:WHEAT@d7",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [
+    8
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 35,
+   "value_loss_bonus": 0,
+   "divergence_day": 8,
+   "displacement_ops_that_day": {
+    "PICKUP": 6,
+    "NORTH": 36,
+    "WEST": 38,
+    "FEED": 2,
+    "CARE": 2,
+    "WATER": 35,
+    "EAST": 57,
+    "COLLECT_FERTILIZER": 2,
+    "SOUTH": 8,
+    "HARVEST": 6,
+    "PLANT": 8,
+    "PLACE": 2,
+    "PASS": 2
+   },
+   "unit_task_eod": {
+    "4": [
+     8,
+     4,
+     "HARVEST"
+    ],
+    "2": [
+     6,
+     1,
+     "HARVEST"
+    ]
+   }
+  },
+  {
+   "tile": "7,0:WHEAT@d7",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [
+    8
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 35,
+   "value_loss_bonus": 0,
+   "divergence_day": 8,
+   "displacement_ops_that_day": {
+    "PICKUP": 6,
+    "NORTH": 36,
+    "WEST": 38,
+    "FEED": 2,
+    "CARE": 2,
+    "WATER": 35,
+    "EAST": 57,
+    "COLLECT_FERTILIZER": 2,
+    "SOUTH": 8,
+    "HARVEST": 6,
+    "PLANT": 8,
+    "PLACE": 2,
+    "PASS": 2
+   },
+   "unit_task_eod": {
+    "4": [
+     8,
+     4,
+     "HARVEST"
+    ],
+    "2": [
+     6,
+     1,
+     "HARVEST"
+    ]
+   }
+  },
+  {
+   "tile": "7,1:WHEAT@d7",
+   "fate": "harvested",
+   "harvest_age": 3,
+   "harvested_units": 1,
+   "missed_water_days_preready": [
+    8
+   ],
+   "unwatered_window_days": [
+    9
+   ],
+   "bonus_deficit_units": 1,
+   "price_at_ref": 35,
+   "value_loss_bonus": 35,
+   "divergence_day": 8,
+   "displacement_ops_that_day": {
+    "PICKUP": 6,
+    "NORTH": 36,
+    "WEST": 38,
+    "FEED": 2,
+    "CARE": 2,
+    "WATER": 35,
+    "EAST": 57,
+    "COLLECT_FERTILIZER": 2,
+    "SOUTH": 8,
+    "HARVEST": 6,
+    "PLANT": 8,
+    "PLACE": 2,
+    "PASS": 2
+   },
+   "unit_task_eod": {
+    "4": [
+     8,
+     4,
+     "HARVEST"
+    ],
+    "2": [
+     6,
+     1,
+     "HARVEST"
+    ]
+   }
+  },
+  {
+   "tile": "8,0:WHEAT@d7",
+   "fate": "harvested",
+   "harvest_age": 3,
+   "harvested_units": 1,
+   "missed_water_days_preready": [
+    8
+   ],
+   "unwatered_window_days": [
+    9
+   ],
+   "bonus_deficit_units": 1,
+   "price_at_ref": 35,
+   "value_loss_bonus": 35,
+   "divergence_day": 8,
+   "displacement_ops_that_day": {
+    "PICKUP": 6,
+    "NORTH": 36,
+    "WEST": 38,
+    "FEED": 2,
+    "CARE": 2,
+    "WATER": 35,
+    "EAST": 57,
+    "COLLECT_FERTILIZER": 2,
+    "SOUTH": 8,
+    "HARVEST": 6,
+    "PLANT": 8,
+    "PLACE": 2,
+    "PASS": 2
+   },
+   "unit_task_eod": {
+    "4": [
+     8,
+     4,
+     "HARVEST"
+    ],
+    "2": [
+     6,
+     1,
+     "HARVEST"
+    ]
+   }
+  },
+  {
+   "tile": "9,3:WHEAT@d7",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [
+    8
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 35,
+   "value_loss_bonus": 0,
+   "divergence_day": 8,
+   "displacement_ops_that_day": {
+    "PICKUP": 6,
+    "NORTH": 36,
+    "WEST": 38,
+    "FEED": 2,
+    "CARE": 2,
+    "WATER": 35,
+    "EAST": 57,
+    "COLLECT_FERTILIZER": 2,
+    "SOUTH": 8,
+    "HARVEST": 6,
+    "PLANT": 8,
+    "PLACE": 2,
+    "PASS": 2
+   },
+   "unit_task_eod": {
+    "4": [
+     8,
+     4,
+     "HARVEST"
+    ],
+    "2": [
+     6,
+     1,
+     "HARVEST"
+    ]
+   }
+  },
+  {
+   "tile": "8,1:WHEAT@d7",
+   "fate": "harvested",
+   "harvest_age": 3,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [
+    9
+   ],
+   "bonus_deficit_units": 1,
+   "price_at_ref": 35,
+   "value_loss_bonus": 35
+  },
+  {
+   "tile": "9,0:WHEAT@d7",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [
+    8
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 35,
+   "value_loss_bonus": 0,
+   "divergence_day": 8,
+   "displacement_ops_that_day": {
+    "PICKUP": 6,
+    "NORTH": 36,
+    "WEST": 38,
+    "FEED": 2,
+    "CARE": 2,
+    "WATER": 35,
+    "EAST": 57,
+    "COLLECT_FERTILIZER": 2,
+    "SOUTH": 8,
+    "HARVEST": 6,
+    "PLANT": 8,
+    "PLACE": 2,
+    "PASS": 2
+   },
+   "unit_task_eod": {
+    "4": [
+     8,
+     4,
+     "HARVEST"
+    ],
+    "2": [
+     6,
+     1,
+     "HARVEST"
+    ]
+   }
+  },
+  {
+   "tile": "9,1:WHEAT@d7",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [
+    8
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 35,
+   "value_loss_bonus": 0,
+   "divergence_day": 8,
+   "displacement_ops_that_day": {
+    "PICKUP": 6,
+    "NORTH": 36,
+    "WEST": 38,
+    "FEED": 2,
+    "CARE": 2,
+    "WATER": 35,
+    "EAST": 57,
+    "COLLECT_FERTILIZER": 2,
+    "SOUTH": 8,
+    "HARVEST": 6,
+    "PLANT": 8,
+    "PLACE": 2,
+    "PASS": 2
+   },
+   "unit_task_eod": {
+    "4": [
+     8,
+     4,
+     "HARVEST"
+    ],
+    "2": [
+     6,
+     1,
+     "HARVEST"
+    ]
+   }
+  },
+  {
+   "tile": "9,2:WHEAT@d7",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [
+    8
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 35,
+   "value_loss_bonus": 0,
+   "divergence_day": 8,
+   "displacement_ops_that_day": {
+    "PICKUP": 6,
+    "NORTH": 36,
+    "WEST": 38,
+    "FEED": 2,
+    "CARE": 2,
+    "WATER": 35,
+    "EAST": 57,
+    "COLLECT_FERTILIZER": 2,
+    "SOUTH": 8,
+    "HARVEST": 6,
+    "PLANT": 8,
+    "PLACE": 2,
+    "PASS": 2
+   },
+   "unit_task_eod": {
+    "4": [
+     8,
+     4,
+     "HARVEST"
+    ],
+    "2": [
+     6,
+     1,
+     "HARVEST"
+    ]
+   }
+  },
+  {
+   "tile": "8,2:WHEAT@d7",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 35,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "0,3:WHEAT@d7",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [
+    7
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 35,
+   "value_loss_bonus": 0,
+   "divergence_day": 7,
+   "displacement_ops_that_day": {
+    "PICKUP": 4,
+    "NORTH": 42,
+    "WEST": 39,
+    "FEED": 2,
+    "EAST": 39,
+    "CARE": 2,
+    "WATER": 39,
+    "COLLECT_FERTILIZER": 2,
+    "SOUTH": 22,
+    "PLANT": 14,
+    "PLACE": 1,
+    "HARVEST": 2,
+    "PASS": 16,
+    "DIG": 2
+   },
+   "unit_task_eod": {
+    "1": [
+     0,
+     4,
+     "HARVEST"
+    ]
+   }
+  },
+  {
+   "tile": "5,2:WHEAT@d8",
+   "fate": "harvested",
+   "harvest_age": 3,
+   "harvested_units": 1,
+   "missed_water_days_preready": [
+    8
+   ],
+   "unwatered_window_days": [
+    10
+   ],
+   "bonus_deficit_units": 1,
+   "price_at_ref": 36,
+   "value_loss_bonus": 36,
+   "divergence_day": 8,
+   "displacement_ops_that_day": {
+    "PICKUP": 6,
+    "NORTH": 36,
+    "WEST": 38,
+    "FEED": 2,
+    "CARE": 2,
+    "WATER": 35,
+    "EAST": 57,
+    "COLLECT_FERTILIZER": 2,
+    "SOUTH": 8,
+    "HARVEST": 6,
+    "PLANT": 8,
+    "PLACE": 2,
+    "PASS": 2
+   },
+   "unit_task_eod": {
+    "4": [
+     8,
+     4,
+     "HARVEST"
+    ],
+    "2": [
+     6,
+     1,
+     "HARVEST"
+    ]
+   }
+  },
+  {
+   "tile": "6,4:WHEAT@d8",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 35,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "7,4:WHEAT@d8",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 35,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "7,3:WHEAT@d8",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 35,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "0,4:WHEAT@d8",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [
+    9
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 35,
+   "value_loss_bonus": 0,
+   "divergence_day": 9,
+   "displacement_ops_that_day": {
+    "PICKUP": 6,
+    "NORTH": 34,
+    "WEST": 36,
+    "FEED": 5,
+    "CARE": 5,
+    "HARVEST": 8,
+    "EAST": 27,
+    "COLLECT_FERTILIZER": 2,
+    "SOUTH": 12,
+    "BUILD_PASTURE": 2,
+    "WATER": 27,
+    "PLACE": 3,
+    "PLANT": 5,
+    "PASS": 4
+   },
+   "unit_task_eod": {
+    "0": [
+     2,
+     3,
+     "CARE"
+    ],
+    "6": [
+     8,
+     0,
+     "HARVEST"
+    ],
+    "7": [
+     7,
+     1,
+     "HARVEST"
+    ],
+    "3": [
+     8,
+     1,
+     "HARVEST"
+    ]
+   }
+  },
+  {
+   "tile": "8,3:WHEAT@d8",
+   "fate": "harvested",
+   "harvest_age": 3,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [
+    10
+   ],
+   "bonus_deficit_units": 1,
+   "price_at_ref": 36,
+   "value_loss_bonus": 36
+  },
+  {
+   "tile": "5,0:WHEAT@d8",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 35,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "6,2:WHEAT@d8",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [
+    8
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 35,
+   "value_loss_bonus": 0,
+   "divergence_day": 8,
+   "displacement_ops_that_day": {
+    "PICKUP": 6,
+    "NORTH": 36,
+    "WEST": 38,
+    "FEED": 2,
+    "CARE": 2,
+    "WATER": 35,
+    "EAST": 57,
+    "COLLECT_FERTILIZER": 2,
+    "SOUTH": 8,
+    "HARVEST": 6,
+    "PLANT": 8,
+    "PLACE": 2,
+    "PASS": 2
+   },
+   "unit_task_eod": {
+    "4": [
+     8,
+     4,
+     "HARVEST"
+    ],
+    "2": [
+     6,
+     1,
+     "HARVEST"
+    ]
+   }
+  },
+  {
+   "tile": "6,3:WHEAT@d9",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 36,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "6,1:WHEAT@d9",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 36,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "6,0:WHEAT@d9",
+   "fate": "harvested",
+   "harvest_age": 0,
+   "harvested_units": 1,
+   "missed_water_days_preready": [
+    9
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 35,
+   "value_loss_bonus": 0,
+   "divergence_day": 9,
+   "displacement_ops_that_day": {
+    "PICKUP": 6,
+    "NORTH": 34,
+    "WEST": 36,
+    "FEED": 5,
+    "CARE": 5,
+    "HARVEST": 8,
+    "EAST": 27,
+    "COLLECT_FERTILIZER": 2,
+    "SOUTH": 12,
+    "BUILD_PASTURE": 2,
+    "WATER": 27,
+    "PLACE": 3,
+    "PLANT": 5,
+    "PASS": 4
+   },
+   "unit_task_eod": {
+    "0": [
+     2,
+     3,
+     "CARE"
+    ],
+    "6": [
+     8,
+     0,
+     "HARVEST"
+    ],
+    "7": [
+     7,
+     1,
+     "HARVEST"
+    ],
+    "3": [
+     8,
+     1,
+     "HARVEST"
+    ]
+   }
+  },
+  {
+   "tile": "8,2:WHEAT@d9",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [
+    10
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 36,
+   "value_loss_bonus": 0,
+   "divergence_day": 10,
+   "displacement_ops_that_day": {
+    "PICKUP": 9,
+    "NORTH": 27,
+    "FEED": 6,
+    "CARE": 6,
+    "WEST": 22,
+    "EAST": 27,
+    "COLLECT_FERTILIZER": 5,
+    "HARVEST": 16,
+    "BUILD_PASTURE": 1,
+    "WATER": 25,
+    "PLACE": 4,
+    "SOUTH": 9,
+    "PLANT": 5
+   },
+   "unit_task_eod": {
+    "3": [
+     8,
+     1,
+     "HARVEST"
+    ],
+    "0": [
+     5,
+     2,
+     "HARVEST"
+    ],
+    "5": [
+     8,
+     0,
+     "HARVEST"
+    ],
+    "7": [
+     8,
+     3,
+     "HARVEST"
+    ],
+    "8": [
+     0,
+     4,
+     "HARVEST"
+    ]
+   }
+  },
+  {
+   "tile": "6,2:WHEAT@d10",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 37,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "7,4:WHEAT@d10",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 37,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "5,0:WHEAT@d10",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 37,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "7,1:WHEAT@d10",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 37,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "7,3:WHEAT@d10",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [
+    10
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 37,
+   "value_loss_bonus": 0,
+   "divergence_day": 10,
+   "displacement_ops_that_day": {
+    "PICKUP": 9,
+    "NORTH": 27,
+    "FEED": 6,
+    "CARE": 6,
+    "WEST": 22,
+    "EAST": 27,
+    "COLLECT_FERTILIZER": 5,
+    "HARVEST": 16,
+    "BUILD_PASTURE": 1,
+    "WATER": 25,
+    "PLACE": 4,
+    "SOUTH": 9,
+    "PLANT": 5
+   },
+   "unit_task_eod": {
+    "3": [
+     8,
+     1,
+     "HARVEST"
+    ],
+    "0": [
+     5,
+     2,
+     "HARVEST"
+    ],
+    "5": [
+     8,
+     0,
+     "HARVEST"
+    ],
+    "7": [
+     8,
+     3,
+     "HARVEST"
+    ],
+    "8": [
+     0,
+     4,
+     "HARVEST"
+    ]
+   }
+  },
+  {
+   "tile": "6,3:MELON@d11",
+   "fate": "harvested",
+   "harvest_age": 10,
+   "harvested_units": 5,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 247,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "3,0:MELON@d11",
+   "fate": "harvested",
+   "harvest_age": 10,
+   "harvested_units": 5,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 247,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "6,1:MELON@d11",
+   "fate": "harvested",
+   "harvest_age": 10,
+   "harvested_units": 5,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 247,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "8,3:MELON@d11",
+   "fate": "harvested",
+   "harvest_age": 10,
+   "harvested_units": 5,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 247,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "1,0:MELON@d11",
+   "fate": "harvested",
+   "harvest_age": 11,
+   "harvested_units": 3,
+   "missed_water_days_preready": [
+    17,
+    19,
+    20
+   ],
+   "unwatered_window_days": [
+    17,
+    19,
+    20,
+    21
+   ],
+   "bonus_deficit_units": 3,
+   "price_at_ref": 247,
+   "value_loss_bonus": 741,
+   "divergence_day": 17,
+   "displacement_ops_that_day": {
+    "PICKUP": 13,
+    "NORTH": 26,
+    "FEED": 9,
+    "WEST": 48,
+    "CARE": 9,
+    "COLLECT_FERTILIZER": 9,
+    "EAST": 47,
+    "SOUTH": 54,
+    "HARVEST": 4,
+    "WATER": 43,
+    "PLACE": 2,
+    "PLANT": 6
+   },
+   "unit_task_eod": {
+    "0": [
+     1,
+     5,
+     "CARE"
+    ]
+   }
+  },
+  {
+   "tile": "1,1:MELON@d11",
+   "fate": "harvested",
+   "harvest_age": 10,
+   "harvested_units": 3,
+   "missed_water_days_preready": [
+    17,
+    19
+   ],
+   "unwatered_window_days": [
+    17,
+    19
+   ],
+   "bonus_deficit_units": 2,
+   "price_at_ref": 247,
+   "value_loss_bonus": 494,
+   "divergence_day": 17,
+   "displacement_ops_that_day": {
+    "PICKUP": 13,
+    "NORTH": 26,
+    "FEED": 9,
+    "WEST": 48,
+    "CARE": 9,
+    "COLLECT_FERTILIZER": 9,
+    "EAST": 47,
+    "SOUTH": 54,
+    "HARVEST": 4,
+    "WATER": 43,
+    "PLACE": 2,
+    "PLANT": 6
+   },
+   "unit_task_eod": {
+    "0": [
+     1,
+     5,
+     "CARE"
+    ]
+   }
+  },
+  {
+   "tile": "8,2:WHEAT@d11",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [
+    11
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 38,
+   "value_loss_bonus": 0,
+   "divergence_day": 11,
+   "displacement_ops_that_day": {
+    "PICKUP": 8,
+    "NORTH": 29,
+    "FEED": 7,
+    "CARE": 7,
+    "WEST": 27,
+    "EAST": 18,
+    "COLLECT_FERTILIZER": 6,
+    "WATER": 22,
+    "HARVEST": 13,
+    "SOUTH": 13,
+    "BUILD_PASTURE": 3,
+    "PLANT": 8,
+    "PLACE": 5,
+    "PASS": 12
+   },
+   "unit_task_eod": {
+    "3": [
+     0,
+     1,
+     "HARVEST"
+    ]
+   }
+  },
+  {
+   "tile": "7,4:STRAWBERRY@d12",
+   "fate": "harvested",
+   "harvest_age": 17,
+   "harvested_units": 0,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 244,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "6,2:STRAWBERRY@d12",
+   "fate": "harvested",
+   "harvest_age": 17,
+   "harvested_units": 0,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 244,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "7,3:STRAWBERRY@d12",
+   "fate": "harvested",
+   "harvest_age": 17,
+   "harvested_units": 0,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 244,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "2,5:STRAWBERRY@d12",
+   "fate": "harvested",
+   "harvest_age": 17,
+   "harvested_units": 0,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 244,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "4,6:STRAWBERRY@d12",
+   "fate": "harvested",
+   "harvest_age": 17,
+   "harvested_units": 0,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 244,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "7,1:STRAWBERRY@d12",
+   "fate": "harvested",
+   "harvest_age": 17,
+   "harvested_units": 0,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 244,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "0,5:STRAWBERRY@d12",
+   "fate": "harvested",
+   "harvest_age": 17,
+   "harvested_units": 0,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 244,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "2,6:STRAWBERRY@d12",
+   "fate": "harvested",
+   "harvest_age": 17,
+   "harvested_units": 0,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 244,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "5,0:STRAWBERRY@d12",
+   "fate": "harvested",
+   "harvest_age": 17,
+   "harvested_units": 0,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 244,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "1,6:STRAWBERRY@d12",
+   "fate": "harvested",
+   "harvest_age": 17,
+   "harvested_units": 0,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 244,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "0,6:MELON@d12",
+   "fate": "harvested",
+   "harvest_age": 10,
+   "harvested_units": 5,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 247,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "0,7:MELON@d12",
+   "fate": "harvested",
+   "harvest_age": 10,
+   "harvested_units": 5,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 247,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "3,7:MELON@d12",
+   "fate": "harvested",
+   "harvest_age": 10,
+   "harvested_units": 5,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 247,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "1,7:MELON@d12",
+   "fate": "harvested",
+   "harvest_age": 10,
+   "harvested_units": 5,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 247,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "3,6:MELON@d12",
+   "fate": "harvested",
+   "harvest_age": 10,
+   "harvested_units": 5,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 247,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "4,7:MELON@d12",
+   "fate": "harvested",
+   "harvest_age": 10,
+   "harvested_units": 5,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 247,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "1,8:MELON@d12",
+   "fate": "harvested",
+   "harvest_age": 10,
+   "harvested_units": 5,
+   "missed_water_days_preready": [
+    12
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 247,
+   "value_loss_bonus": 0,
+   "divergence_day": 12,
+   "displacement_ops_that_day": {
+    "PICKUP": 13,
+    "NORTH": 27,
+    "FEED": 9,
+    "CARE": 9,
+    "WEST": 54,
+    "COLLECT_FERTILIZER": 7,
+    "EAST": 27,
+    "HARVEST": 17,
+    "BUILD_PASTURE": 3,
+    "WATER": 35,
+    "PLANT": 22,
+    "PLACE": 5,
+    "SOUTH": 42
+   },
+   "unit_task_eod": {
+    "5": [
+     2,
+     1,
+     "HARVEST"
+    ]
+   }
+  },
+  {
+   "tile": "2,7:MELON@d12",
+   "fate": "harvested",
+   "harvest_age": 0,
+   "harvested_units": 1,
+   "missed_water_days_preready": [
+    12
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 268,
+   "value_loss_bonus": 0,
+   "divergence_day": 12,
+   "displacement_ops_that_day": {
+    "PICKUP": 13,
+    "NORTH": 27,
+    "FEED": 9,
+    "CARE": 9,
+    "WEST": 54,
+    "COLLECT_FERTILIZER": 7,
+    "EAST": 27,
+    "HARVEST": 17,
+    "BUILD_PASTURE": 3,
+    "WATER": 35,
+    "PLANT": 22,
+    "PLACE": 5,
+    "SOUTH": 42
+   },
+   "unit_task_eod": {
+    "5": [
+     2,
+     1,
+     "HARVEST"
+    ]
+   }
+  },
+  {
+   "tile": "0,8:MELON@d12",
+   "fate": "harvested",
+   "harvest_age": 10,
+   "harvested_units": 5,
+   "missed_water_days_preready": [
+    12
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 247,
+   "value_loss_bonus": 0,
+   "divergence_day": 12,
+   "displacement_ops_that_day": {
+    "PICKUP": 13,
+    "NORTH": 27,
+    "FEED": 9,
+    "CARE": 9,
+    "WEST": 54,
+    "COLLECT_FERTILIZER": 7,
+    "EAST": 27,
+    "HARVEST": 17,
+    "BUILD_PASTURE": 3,
+    "WATER": 35,
+    "PLANT": 22,
+    "PLACE": 5,
+    "SOUTH": 42
+   },
+   "unit_task_eod": {
+    "5": [
+     2,
+     1,
+     "HARVEST"
+    ]
+   }
+  },
+  {
+   "tile": "0,9:MELON@d12",
+   "fate": "harvested",
+   "harvest_age": 10,
+   "harvested_units": 4,
+   "missed_water_days_preready": [
+    12,
+    18
+   ],
+   "unwatered_window_days": [
+    18
+   ],
+   "bonus_deficit_units": 1,
+   "price_at_ref": 247,
+   "value_loss_bonus": 247,
+   "divergence_day": 12,
+   "displacement_ops_that_day": {
+    "PICKUP": 13,
+    "NORTH": 27,
+    "FEED": 9,
+    "CARE": 9,
+    "WEST": 54,
+    "COLLECT_FERTILIZER": 7,
+    "EAST": 27,
+    "HARVEST": 17,
+    "BUILD_PASTURE": 3,
+    "WATER": 35,
+    "PLANT": 22,
+    "PLACE": 5,
+    "SOUTH": 42
+   },
+   "unit_task_eod": {
+    "5": [
+     2,
+     1,
+     "HARVEST"
+    ]
+   }
+  },
+  {
+   "tile": "6,5:STRAWBERRY@d13",
+   "fate": "alive_eog",
+   "harvest_age": null,
+   "harvested_units": 0,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 244,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "7,5:STRAWBERRY@d13",
+   "fate": "alive_eog",
+   "harvest_age": null,
+   "harvested_units": 0,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 244,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "8,5:STRAWBERRY@d13",
+   "fate": "alive_eog",
+   "harvest_age": null,
+   "harvested_units": 0,
+   "missed_water_days_preready": [
+    21
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 244,
+   "value_loss_bonus": 0,
+   "divergence_day": 21,
+   "displacement_ops_that_day": {
+    "PICKUP": 14,
+    "NORTH": 25,
+    "FEED": 9,
+    "WEST": 53,
+    "CARE": 9,
+    "COLLECT_FERTILIZER": 9,
+    "EAST": 61,
+    "SOUTH": 34,
+    "HARVEST": 9,
+    "WATER": 37,
+    "PLANT": 4,
+    "PLACE": 5,
+    "BUILD_PASTURE": 1
+   },
+   "unit_task_eod": {
+    "4": [
+     1,
+     0,
+     "HARVEST"
+    ]
+   }
+  },
+  {
+   "tile": "9,5:STRAWBERRY@d13",
+   "fate": "alive_eog",
+   "harvest_age": null,
+   "harvested_units": 0,
+   "missed_water_days_preready": [
+    21
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 244,
+   "value_loss_bonus": 0,
+   "divergence_day": 21,
+   "displacement_ops_that_day": {
+    "PICKUP": 14,
+    "NORTH": 25,
+    "FEED": 9,
+    "WEST": 53,
+    "CARE": 9,
+    "COLLECT_FERTILIZER": 9,
+    "EAST": 61,
+    "SOUTH": 34,
+    "HARVEST": 9,
+    "WATER": 37,
+    "PLANT": 4,
+    "PLACE": 5,
+    "BUILD_PASTURE": 1
+   },
+   "unit_task_eod": {
+    "4": [
+     1,
+     0,
+     "HARVEST"
+    ]
+   }
+  },
+  {
+   "tile": "9,6:STRAWBERRY@d13",
+   "fate": "alive_eog",
+   "harvest_age": null,
+   "harvested_units": 0,
+   "missed_water_days_preready": [
+    21
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 244,
+   "value_loss_bonus": 0,
+   "divergence_day": 21,
+   "displacement_ops_that_day": {
+    "PICKUP": 14,
+    "NORTH": 25,
+    "FEED": 9,
+    "WEST": 53,
+    "CARE": 9,
+    "COLLECT_FERTILIZER": 9,
+    "EAST": 61,
+    "SOUTH": 34,
+    "HARVEST": 9,
+    "WATER": 37,
+    "PLANT": 4,
+    "PLACE": 5,
+    "BUILD_PASTURE": 1
+   },
+   "unit_task_eod": {
+    "4": [
+     1,
+     0,
+     "HARVEST"
+    ]
+   }
+  },
+  {
+   "tile": "5,7:STRAWBERRY@d13",
+   "fate": "alive_eog",
+   "harvest_age": null,
+   "harvested_units": 0,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 244,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "8,6:STRAWBERRY@d13",
+   "fate": "harvested",
+   "harvest_age": 0,
+   "harvested_units": 0,
+   "missed_water_days_preready": [
+    13
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 186,
+   "value_loss_bonus": 0,
+   "divergence_day": 13,
+   "displacement_ops_that_day": {
+    "PICKUP": 12,
+    "NORTH": 27,
+    "FEED": 9,
+    "WEST": 31,
+    "CARE": 9,
+    "COLLECT_FERTILIZER": 9,
+    "EAST": 43,
+    "PLANT": 18,
+    "SOUTH": 59,
+    "WATER": 50,
+    "HARVEST": 2,
+    "PLACE": 1
+   },
+   "unit_task_eod": {
+    "0": [
+     1,
+     5,
+     "CARE"
+    ]
+   }
+  },
+  {
+   "tile": "9,7:STRAWBERRY@d13",
+   "fate": "harvested",
+   "harvest_age": 14,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 239,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "8,2:STRAWBERRY@d13",
+   "fate": "alive_eog",
+   "harvest_age": null,
+   "harvested_units": 0,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 244,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "2,8:STRAWBERRY@d13",
+   "fate": "alive_eog",
+   "harvest_age": null,
+   "harvested_units": 0,
+   "missed_water_days_preready": [
+    13,
+    22
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 244,
+   "value_loss_bonus": 0,
+   "divergence_day": 13,
+   "displacement_ops_that_day": {
+    "PICKUP": 12,
+    "NORTH": 27,
+    "FEED": 9,
+    "WEST": 31,
+    "CARE": 9,
+    "COLLECT_FERTILIZER": 9,
+    "EAST": 43,
+    "PLANT": 18,
+    "SOUTH": 59,
+    "WATER": 50,
+    "HARVEST": 2,
+    "PLACE": 1
+   },
+   "unit_task_eod": {
+    "0": [
+     1,
+     5,
+     "CARE"
+    ]
+   }
+  },
+  {
+   "tile": "7,6:MELON@d13",
+   "fate": "harvested",
+   "harvest_age": 3,
+   "harvested_units": 1,
+   "missed_water_days_preready": [
+    13,
+    15,
+    16
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 245,
+   "value_loss_bonus": 0,
+   "divergence_day": 13,
+   "displacement_ops_that_day": {
+    "PICKUP": 12,
+    "NORTH": 27,
+    "FEED": 9,
+    "WEST": 31,
+    "CARE": 9,
+    "COLLECT_FERTILIZER": 9,
+    "EAST": 43,
+    "PLANT": 18,
+    "SOUTH": 59,
+    "WATER": 50,
+    "HARVEST": 2,
+    "PLACE": 1
+   },
+   "unit_task_eod": {
+    "0": [
+     1,
+     5,
+     "CARE"
+    ]
+   }
+  },
+  {
+   "tile": "8,7:MELON@d13",
+   "fate": "harvested",
+   "harvest_age": 10,
+   "harvested_units": 5,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 235,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "6,7:MELON@d13",
+   "fate": "harvested",
+   "harvest_age": 10,
+   "harvested_units": 5,
+   "missed_water_days_preready": [
+    14,
+    22
+   ],
+   "unwatered_window_days": [
+    22
+   ],
+   "bonus_deficit_units": 1,
+   "price_at_ref": 235,
+   "value_loss_bonus": 235,
+   "divergence_day": 14,
+   "displacement_ops_that_day": {
+    "PICKUP": 12,
+    "NORTH": 28,
+    "FEED": 9,
+    "WEST": 40,
+    "CARE": 9,
+    "COLLECT_FERTILIZER": 9,
+    "EAST": 35,
+    "HARVEST": 10,
+    "WATER": 51,
+    "SOUTH": 60,
+    "PLACE": 2,
+    "PLANT": 5
+   },
+   "unit_task_eod": {
+    "0": [
+     1,
+     5,
+     "COLLECT_FERTILIZER"
+    ]
+   }
+  },
+  {
+   "tile": "3,8:MELON@d13",
+   "fate": "harvested",
+   "harvest_age": 5,
+   "harvested_units": 1,
+   "missed_water_days_preready": [
+    15,
+    17,
+    18
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 246,
+   "value_loss_bonus": 0,
+   "divergence_day": 15,
+   "displacement_ops_that_day": {
+    "PICKUP": 12,
+    "NORTH": 26,
+    "FEED": 9,
+    "WEST": 43,
+    "CARE": 9,
+    "COLLECT_FERTILIZER": 9,
+    "EAST": 43,
+    "WATER": 51,
+    "SOUTH": 59,
+    "HARVEST": 3,
+    "PLACE": 4,
+    "PLANT": 2
+   },
+   "unit_task_eod": {
+    "0": [
+     2,
+     3,
+     "HARVEST"
+    ]
+   }
+  },
+  {
+   "tile": "5,6:MELON@d13",
+   "fate": "harvested",
+   "harvest_age": 10,
+   "harvested_units": 5,
+   "missed_water_days_preready": [
+    13
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 235,
+   "value_loss_bonus": 0,
+   "divergence_day": 13,
+   "displacement_ops_that_day": {
+    "PICKUP": 12,
+    "NORTH": 27,
+    "FEED": 9,
+    "WEST": 31,
+    "CARE": 9,
+    "COLLECT_FERTILIZER": 9,
+    "EAST": 43,
+    "PLANT": 18,
+    "SOUTH": 59,
+    "WATER": 50,
+    "HARVEST": 2,
+    "PLACE": 1
+   },
+   "unit_task_eod": {
+    "0": [
+     1,
+     5,
+     "CARE"
+    ]
+   }
+  },
+  {
+   "tile": "7,7:MELON@d13",
+   "fate": "harvested",
+   "harvest_age": 0,
+   "harvested_units": 1,
+   "missed_water_days_preready": [
+    13
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 245,
+   "value_loss_bonus": 0,
+   "divergence_day": 13,
+   "displacement_ops_that_day": {
+    "PICKUP": 12,
+    "NORTH": 27,
+    "FEED": 9,
+    "WEST": 31,
+    "CARE": 9,
+    "COLLECT_FERTILIZER": 9,
+    "EAST": 43,
+    "PLANT": 18,
+    "SOUTH": 59,
+    "WATER": 50,
+    "HARVEST": 2,
+    "PLACE": 1
+   },
+   "unit_task_eod": {
+    "0": [
+     1,
+     5,
+     "CARE"
+    ]
+   }
+  },
+  {
+   "tile": "8,8:MELON@d13",
+   "fate": "harvested",
+   "harvest_age": 10,
+   "harvested_units": 4,
+   "missed_water_days_preready": [
+    13,
+    21
+   ],
+   "unwatered_window_days": [
+    21
+   ],
+   "bonus_deficit_units": 1,
+   "price_at_ref": 235,
+   "value_loss_bonus": 235,
+   "divergence_day": 13,
+   "displacement_ops_that_day": {
+    "PICKUP": 12,
+    "NORTH": 27,
+    "FEED": 9,
+    "WEST": 31,
+    "CARE": 9,
+    "COLLECT_FERTILIZER": 9,
+    "EAST": 43,
+    "PLANT": 18,
+    "SOUTH": 59,
+    "WATER": 50,
+    "HARVEST": 2,
+    "PLACE": 1
+   },
+   "unit_task_eod": {
+    "0": [
+     1,
+     5,
+     "CARE"
+    ]
+   }
+  },
+  {
+   "tile": "7,8:STRAWBERRY@d14",
+   "fate": "harvested",
+   "harvest_age": 10,
+   "harvested_units": 1,
+   "missed_water_days_preready": [
+    14,
+    22,
+    23
+   ],
+   "unwatered_window_days": [
+    22,
+    23
+   ],
+   "bonus_deficit_units": 2,
+   "price_at_ref": 230,
+   "value_loss_bonus": 460,
+   "divergence_day": 14,
+   "displacement_ops_that_day": {
+    "PICKUP": 12,
+    "NORTH": 28,
+    "FEED": 9,
+    "WEST": 40,
+    "CARE": 9,
+    "COLLECT_FERTILIZER": 9,
+    "EAST": 35,
+    "HARVEST": 10,
+    "WATER": 51,
+    "SOUTH": 60,
+    "PLACE": 2,
+    "PLANT": 5
+   },
+   "unit_task_eod": {
+    "0": [
+     1,
+     5,
+     "COLLECT_FERTILIZER"
+    ]
+   }
+  },
+  {
+   "tile": "1,9:STRAWBERRY@d14",
+   "fate": "alive_eog",
+   "harvest_age": null,
+   "harvested_units": 0,
+   "missed_water_days_preready": [
+    14,
+    15,
+    17,
+    22
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 244,
+   "value_loss_bonus": 0,
+   "divergence_day": 14,
+   "displacement_ops_that_day": {
+    "PICKUP": 12,
+    "NORTH": 28,
+    "FEED": 9,
+    "WEST": 40,
+    "CARE": 9,
+    "COLLECT_FERTILIZER": 9,
+    "EAST": 35,
+    "HARVEST": 10,
+    "WATER": 51,
+    "SOUTH": 60,
+    "PLACE": 2,
+    "PLANT": 5
+   },
+   "unit_task_eod": {
+    "0": [
+     1,
+     5,
+     "COLLECT_FERTILIZER"
+    ]
+   }
+  },
+  {
+   "tile": "2,9:STRAWBERRY@d14",
+   "fate": "harvested",
+   "harvest_age": 0,
+   "harvested_units": 0,
+   "missed_water_days_preready": [
+    14
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 182,
+   "value_loss_bonus": 0,
+   "divergence_day": 14,
+   "displacement_ops_that_day": {
+    "PICKUP": 12,
+    "NORTH": 28,
+    "FEED": 9,
+    "WEST": 40,
+    "CARE": 9,
+    "COLLECT_FERTILIZER": 9,
+    "EAST": 35,
+    "HARVEST": 10,
+    "WATER": 51,
+    "SOUTH": 60,
+    "PLACE": 2,
+    "PLANT": 5
+   },
+   "unit_task_eod": {
+    "0": [
+     1,
+     5,
+     "COLLECT_FERTILIZER"
+    ]
+   }
+  },
+  {
+   "tile": "6,8:STRAWBERRY@d15",
+   "fate": "harvested",
+   "harvest_age": 0,
+   "harvested_units": 0,
+   "missed_water_days_preready": [
+    15
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 187,
+   "value_loss_bonus": 0,
+   "divergence_day": 15,
+   "displacement_ops_that_day": {
+    "PICKUP": 12,
+    "NORTH": 26,
+    "FEED": 9,
+    "WEST": 43,
+    "CARE": 9,
+    "COLLECT_FERTILIZER": 9,
+    "EAST": 43,
+    "WATER": 51,
+    "SOUTH": 59,
+    "HARVEST": 3,
+    "PLACE": 4,
+    "PLANT": 2
+   },
+   "unit_task_eod": {
+    "0": [
+     2,
+     3,
+     "HARVEST"
+    ]
+   }
+  },
+  {
+   "tile": "3,9:STRAWBERRY@d15",
+   "fate": "harvested",
+   "harvest_age": 13,
+   "harvested_units": 1,
+   "missed_water_days_preready": [
+    15,
+    16,
+    17,
+    21,
+    22
+   ],
+   "unwatered_window_days": [
+    21,
+    22
+   ],
+   "bonus_deficit_units": 2,
+   "price_at_ref": 241,
+   "value_loss_bonus": 482,
+   "divergence_day": 15,
+   "displacement_ops_that_day": {
+    "PICKUP": 12,
+    "NORTH": 26,
+    "FEED": 9,
+    "WEST": 43,
+    "CARE": 9,
+    "COLLECT_FERTILIZER": 9,
+    "EAST": 43,
+    "WATER": 51,
+    "SOUTH": 59,
+    "HARVEST": 3,
+    "PLACE": 4,
+    "PLANT": 2
+   },
+   "unit_task_eod": {
+    "0": [
+     2,
+     3,
+     "HARVEST"
+    ]
+   }
+  },
+  {
+   "tile": "9,8:STRAWBERRY@d17",
+   "fate": "harvested",
+   "harvest_age": 11,
+   "harvested_units": 1,
+   "missed_water_days_preready": [
+    25
+   ],
+   "unwatered_window_days": [
+    25,
+    27
+   ],
+   "bonus_deficit_units": 2,
+   "price_at_ref": 241,
+   "value_loss_bonus": 482,
+   "divergence_day": 25,
+   "displacement_ops_that_day": {
+    "PICKUP": 14,
+    "NORTH": 28,
+    "FEED": 9,
+    "WEST": 53,
+    "CARE": 10,
+    "COLLECT_FERTILIZER": 10,
+    "EAST": 53,
+    "HARVEST": 13,
+    "SOUTH": 48,
+    "WATER": 28,
+    "PLANT": 2,
+    "PLACE": 2
+   },
+   "unit_task_eod": {
+    "0": [
+     1,
+     5,
+     "FEED"
+    ]
+   }
+  },
+  {
+   "tile": "7,9:STRAWBERRY@d17",
+   "fate": "harvested",
+   "harvest_age": 3,
+   "harvested_units": 0,
+   "missed_water_days_preready": [
+    19,
+    20
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 209,
+   "value_loss_bonus": 0,
+   "divergence_day": 19,
+   "displacement_ops_that_day": {
+    "PICKUP": 16,
+    "NORTH": 25,
+    "FEED": 9,
+    "WEST": 62,
+    "CARE": 9,
+    "COLLECT_FERTILIZER": 9,
+    "EAST": 54,
+    "SOUTH": 42,
+    "HARVEST": 2,
+    "WATER": 40,
+    "PLACE": 1,
+    "PLANT": 1
+   },
+   "unit_task_eod": {
+    "0": [
+     1,
+     5,
+     "CARE"
+    ]
+   }
+  },
+  {
+   "tile": "6,9:STRAWBERRY@d17",
+   "fate": "harvested",
+   "harvest_age": 0,
+   "harvested_units": 0,
+   "missed_water_days_preready": [
+    17
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 195,
+   "value_loss_bonus": 0,
+   "divergence_day": 17,
+   "displacement_ops_that_day": {
+    "PICKUP": 13,
+    "NORTH": 26,
+    "FEED": 9,
+    "WEST": 48,
+    "CARE": 9,
+    "COLLECT_FERTILIZER": 9,
+    "EAST": 47,
+    "SOUTH": 54,
+    "HARVEST": 4,
+    "WATER": 43,
+    "PLACE": 2,
+    "PLANT": 6
+   },
+   "unit_task_eod": {
+    "0": [
+     1,
+     5,
+     "CARE"
+    ]
+   }
+  },
+  {
+   "tile": "9,9:STRAWBERRY@d17",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 0,
+   "missed_water_days_preready": [
+    18,
+    19
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 204,
+   "value_loss_bonus": 0,
+   "divergence_day": 18,
+   "displacement_ops_that_day": {
+    "PICKUP": 14,
+    "NORTH": 21,
+    "FEED": 9,
+    "WEST": 54,
+    "CARE": 9,
+    "COLLECT_FERTILIZER": 9,
+    "EAST": 47,
+    "HARVEST": 4,
+    "SOUTH": 55,
+    "WATER": 42,
+    "PLACE": 6
+   },
+   "unit_task_eod": {
+    "0": [
+     1,
+     5,
+     "CARE"
+    ]
+   }
+  },
+  {
+   "tile": "5,9:STRAWBERRY@d17",
+   "fate": "harvested",
+   "harvest_age": 0,
+   "harvested_units": 0,
+   "missed_water_days_preready": [
+    17
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 195,
+   "value_loss_bonus": 0,
+   "divergence_day": 17,
+   "displacement_ops_that_day": {
+    "PICKUP": 13,
+    "NORTH": 26,
+    "FEED": 9,
+    "WEST": 48,
+    "CARE": 9,
+    "COLLECT_FERTILIZER": 9,
+    "EAST": 47,
+    "SOUTH": 54,
+    "HARVEST": 4,
+    "WATER": 43,
+    "PLACE": 2,
+    "PLANT": 6
+   },
+   "unit_task_eod": {
+    "0": [
+     1,
+     5,
+     "CARE"
+    ]
+   }
+  },
+  {
+   "tile": "4,9:STRAWBERRY@d19",
+   "fate": "harvested",
+   "harvest_age": 0,
+   "harvested_units": 0,
+   "missed_water_days_preready": [
+    19
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 204,
+   "value_loss_bonus": 0,
+   "divergence_day": 19,
+   "displacement_ops_that_day": {
+    "PICKUP": 16,
+    "NORTH": 25,
+    "FEED": 9,
+    "WEST": 62,
+    "CARE": 9,
+    "COLLECT_FERTILIZER": 9,
+    "EAST": 54,
+    "SOUTH": 42,
+    "HARVEST": 2,
+    "WATER": 40,
+    "PLACE": 1,
+    "PLANT": 1
+   },
+   "unit_task_eod": {
+    "0": [
+     1,
+     5,
+     "CARE"
+    ]
+   }
+  },
+  {
+   "tile": "6,3:WHEAT@d21",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 47,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "6,1:WHEAT@d21",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 47,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "8,3:WHEAT@d21",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 47,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "3,0:WHEAT@d21",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 47,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "3,6:WHEAT@d22",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 48,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "1,7:WHEAT@d22",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 48,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "3,7:WHEAT@d22",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 48,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "0,6:WHEAT@d22",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 48,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "0,7:WHEAT@d22",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 48,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "0,8:WHEAT@d22",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 48,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "1,8:WHEAT@d22",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 48,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "4,7:WHEAT@d22",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 48,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "6,1:WHEAT@d24",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 50,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "8,3:WHEAT@d24",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 50,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "0,6:WHEAT@d24",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 50,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "6,3:WHEAT@d24",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 50,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "3,0:WHEAT@d24",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 50,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "3,6:WHEAT@d25",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 51,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "5,6:WHEAT@d25",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 51,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "6,3:WHEAT@d26",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 51,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "0,6:WHEAT@d26",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 51,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "8,3:WHEAT@d26",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 51,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "3,0:WHEAT@d26",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [
+    26
+   ],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 51,
+   "value_loss_bonus": 0,
+   "divergence_day": 26,
+   "displacement_ops_that_day": {
+    "PICKUP": 14,
+    "NORTH": 31,
+    "FEED": 10,
+    "WEST": 50,
+    "CARE": 10,
+    "COLLECT_FERTILIZER": 10,
+    "EAST": 51,
+    "HARVEST": 21,
+    "SOUTH": 38,
+    "WATER": 28,
+    "PLANT": 5,
+    "PLACE": 2
+   },
+   "unit_task_eod": {
+    "12": [
+     5,
+     0,
+     "HARVEST"
+    ]
+   }
+  },
+  {
+   "tile": "6,1:WHEAT@d26",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 51,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "3,6:WHEAT@d27",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 52,
+   "value_loss_bonus": 0
+  },
+  {
+   "tile": "5,6:WHEAT@d27",
+   "fate": "harvested",
+   "harvest_age": 2,
+   "harvested_units": 1,
+   "missed_water_days_preready": [],
+   "unwatered_window_days": [],
+   "bonus_deficit_units": 0,
+   "price_at_ref": 52,
+   "value_loss_bonus": 0
+  }
+ ],
+ "totals": {
+  "tiles_total": 147,
+  "weed_deaths": 0,
+  "seed_value_lost_deaths": 0,
+  "bonus_deficit_tiles": 16,
+  "bonus_deficit_units": 23,
+  "value_loss_bonus": 4159,
+  "value_loss_water_total": 4159,
+  "missed_water_days_total": 75,
+  "pending_care_eod": 20,
+  "unfed_eod": 5
+ }
+}

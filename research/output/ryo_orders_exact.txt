@@ -1,0 +1,60 @@
+d0  hires=5   land=0 animals={"SHEEP": 2, "COW": 2} seeds={"MELON": 11, "WHEAT": 6}              wheatProd=8
+     sells={"WHEAT": 4}
+d1  hires=1   land=0 animals={}                     seeds={"WHEAT": 1}                           wheatProd=4
+     sells={}
+d2  hires=3   land=0 animals={}                     seeds={"WHEAT": 3}                           wheatProd=4
+     sells={"FERTILIZER": 5}
+d3  hires=4   land=0 animals={}                     seeds={}                                     wheatProd=4
+     sells={"FERTILIZER": 7}
+d4  hires=4   land=0 animals={"SHEEP": 1}           seeds={}                                     wheatProd=4
+     sells={"WHEAT": 4}
+d5  hires=3   land=0 animals={"COW": 1}             seeds={}                                     wheatProd=0
+     sells={"FERTILIZER": 5, "WHEAT": 11}
+d6  hires=7   land=1 animals={"COW": 1}             seeds={"STRAWBERRY": 16, "WHEAT": 7}         wheatProd=1
+     sells={"FERTILIZER": 5, "WOOL": 10}
+d7  hires=7   land=0 animals={}                     seeds={"STRAWBERRY": 2}                      wheatProd=0
+     sells={"FERTILIZER": 4}
+d8  hires=10  land=0 animals={"COW": 1, "SHEEP": 1} seeds={"STRAWBERRY": 3}                      wheatProd=8
+     sells={"FERTILIZER": 10, "MILK": 12}
+d9  hires=10  land=0 animals={"COW": 1, "SHEEP": 2} seeds={}                                     wheatProd=14
+     sells={"FERTILIZER": 9, "WOOL": 8}
+d10 hires=12  land=1 animals={"SHEEP": 2}           seeds={"WHEAT": 23, "STRAWBERRY": 9}         wheatProd=11
+     sells={"FERTILIZER": 5, "MELON": 66, "MILK": 4}
+d11 hires=12  land=0 animals={"SHEEP": 1}           seeds={"WHEAT": 4}                           wheatProd=12
+     sells={"FERTILIZER": 13, "WOOL": 6}
+d12 hires=12  land=0 animals={}                     seeds={}                                     wheatProd=6
+     sells={"FERTILIZER": 13, "MILK": 6, "WOOL": 8}
+d13 hires=12  land=0 animals={}                     seeds={}                                     wheatProd=15
+     sells={"FERTILIZER": 12, "MILK": 6}
+d14 hires=12  land=0 animals={}                     seeds={}                                     wheatProd=15
+     sells={"FERTILIZER": 4, "MILK": 3, "WOOL": 6}
+d15 hires=12  land=0 animals={}                     seeds={"WHEAT": 23}                          wheatProd=9
+     sells={"MILK": 9, "WOOL": 7, "FERTILIZER": 19, "WHEAT": 16}
+d16 hires=12  land=0 animals={}                     seeds={"WHEAT": 7}                           wheatProd=0
+     sells={"WOOL": 16, "WHEAT": 32, "MILK": 11, "STRAWBERRY": 8, "FERTILIZER": 4}
+d17 hires=12  land=0 animals={}                     seeds={}                                     wheatProd=0
+     sells={"WHEAT": 4, "STRAWBERRY": 16, "WOOL": 18, "MILK": 14, "FERTILIZER": 19}
+d18 hires=12  land=0 animals={}                     seeds={}                                     wheatProd=0
+     sells={"WOOL": 16, "FERTILIZER": 2, "STRAWBERRY": 24, "MILK": 3}
+d19 hires=12  land=0 animals={}                     seeds={"WHEAT": 8}                           wheatProd=11
+     sells={"MILK": 8, "STRAWBERRY": 18, "FERTILIZER": 1, "WOOL": 3}
+d20 hires=12  land=0 animals={}                     seeds={"WHEAT": 14}                          wheatProd=0
+     sells={"STRAWBERRY": 14, "WOOL": 15, "MILK": 8, "FERTILIZER": 13, "WHEAT": 25}
+d21 hires=12  land=0 animals={}                     seeds={"CARROT": 7, "WHEAT": 3}              wheatProd=0
+     sells={"STRAWBERRY": 38, "MILK": 9, "WOOL": 11, "FERTILIZER": 10, "WHEAT": 14}
+d22 hires=12  land=0 animals={}                     seeds={"WHEAT": 12}                          wheatProd=0
+     sells={"WOOL": 8, "FERTILIZER": 12, "STRAWBERRY": 14, "MILK": 6, "WHEAT": 10}
+d23 hires=12  land=0 animals={}                     seeds={"WHEAT": 11}                          wheatProd=4
+     sells={"FERTILIZER": 7, "WOOL": 11, "MILK": 12, "STRAWBERRY": 38, "WHEAT": 4}
+d24 hires=12  land=0 animals={}                     seeds={"WHEAT": 11, "CARROT": 4}             wheatProd=0
+     sells={"WOOL": 8, "FERTILIZER": 15, "MILK": 6, "STRAWBERRY": 18, "WHEAT": 20}
+d25 hires=12  land=0 animals={}                     seeds={"WHEAT": 8, "CARROT": 1}              wheatProd=0
+     sells={"WOOL": 16, "CARROT": 12, "FERTILIZER": 14, "MILK": 12, "STRAWBERRY": 10, "WHEAT": 3}
+d26 hires=12  land=0 animals={}                     seeds={"WHEAT": 15}                          wheatProd=0
+     sells={"FERTILIZER": 15, "CARROT": 3, "WHEAT": 42, "STRAWBERRY": 14, "MILK": 6, "WOOL": 4}
+d27 hires=12  land=0 animals={}                     seeds={}                                     wheatProd=0
+     sells={"MILK": 12, "WHEAT": 26, "STRAWBERRY": 14, "FERTILIZER": 17, "WOOL": 16}
+d28 hires=11  land=0 animals={}                     seeds={}                                     wheatProd=0
+     sells={"WHEAT": 43, "CARROT": 15, "MILK": 15, "STRAWBERRY": 4, "FERTILIZER": 13, "WOOL": 10}
+d29 hires=8   land=0 animals={}                     seeds={}                                     wheatProd=0
+     sells={"WHEAT": 86, "CARROT": 6, "MILK": 9, "FERTILIZER": 15, "WOOL": 26}

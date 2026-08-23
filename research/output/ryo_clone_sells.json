@@ -1,0 +1,1010 @@
+[
+ {
+  "day": 2,
+  "item": "FERTILIZER",
+  "qty": 2,
+  "price": 100,
+  "revenue": 200
+ },
+ {
+  "day": 3,
+  "item": "FERTILIZER",
+  "qty": 4,
+  "price": 99,
+  "revenue": 396
+ },
+ {
+  "day": 4,
+  "item": "FERTILIZER",
+  "qty": 4,
+  "price": 98,
+  "revenue": 392
+ },
+ {
+  "day": 5,
+  "item": "FERTILIZER",
+  "qty": 4,
+  "price": 97,
+  "revenue": 388
+ },
+ {
+  "day": 5,
+  "item": "WHEAT",
+  "qty": 17,
+  "price": 29,
+  "revenue": 493
+ },
+ {
+  "day": 5,
+  "item": "FERTILIZER",
+  "qty": 2,
+  "price": 97,
+  "revenue": 194
+ },
+ {
+  "day": 5,
+  "item": "FERTILIZER",
+  "qty": 2,
+  "price": 96,
+  "revenue": 192
+ },
+ {
+  "day": 6,
+  "item": "FERTILIZER",
+  "qty": 2,
+  "price": 96,
+  "revenue": 192
+ },
+ {
+  "day": 7,
+  "item": "WOOL",
+  "qty": 8,
+  "price": 200,
+  "revenue": 1600
+ },
+ {
+  "day": 7,
+  "item": "FERTILIZER",
+  "qty": 2,
+  "price": 96,
+  "revenue": 192
+ },
+ {
+  "day": 8,
+  "item": "FERTILIZER",
+  "qty": 3,
+  "price": 95,
+  "revenue": 285
+ },
+ {
+  "day": 8,
+  "item": "FERTILIZER",
+  "qty": 1,
+  "price": 95,
+  "revenue": 95
+ },
+ {
+  "day": 8,
+  "item": "MILK",
+  "qty": 12,
+  "price": 154,
+  "revenue": 1848
+ },
+ {
+  "day": 9,
+  "item": "FERTILIZER",
+  "qty": 3,
+  "price": 94,
+  "revenue": 282
+ },
+ {
+  "day": 9,
+  "item": "FERTILIZER",
+  "qty": 2,
+  "price": 94,
+  "revenue": 188
+ },
+ {
+  "day": 10,
+  "item": "WOOL",
+  "qty": 8,
+  "price": 220,
+  "revenue": 1760
+ },
+ {
+  "day": 10,
+  "item": "FERTILIZER",
+  "qty": 4,
+  "price": 93,
+  "revenue": 372
+ },
+ {
+  "day": 10,
+  "item": "FERTILIZER",
+  "qty": 1,
+  "price": 93,
+  "revenue": 93
+ },
+ {
+  "day": 10,
+  "item": "FERTILIZER",
+  "qty": 1,
+  "price": 93,
+  "revenue": 93
+ },
+ {
+  "day": 10,
+  "item": "FERTILIZER",
+  "qty": 1,
+  "price": 92,
+  "revenue": 92
+ },
+ {
+  "day": 10,
+  "item": "MILK",
+  "qty": 6,
+  "price": 145,
+  "revenue": 870
+ },
+ {
+  "day": 11,
+  "item": "FERTILIZER",
+  "qty": 3,
+  "price": 92,
+  "revenue": 276
+ },
+ {
+  "day": 11,
+  "item": "FERTILIZER",
+  "qty": 2,
+  "price": 91,
+  "revenue": 182
+ },
+ {
+  "day": 12,
+  "item": "FERTILIZER",
+  "qty": 4,
+  "price": 91,
+  "revenue": 364
+ },
+ {
+  "day": 12,
+  "item": "FERTILIZER",
+  "qty": 2,
+  "price": 90,
+  "revenue": 180
+ },
+ {
+  "day": 12,
+  "item": "MILK",
+  "qty": 3,
+  "price": 143,
+  "revenue": 429
+ },
+ {
+  "day": 12,
+  "item": "FERTILIZER",
+  "qty": 3,
+  "price": 90,
+  "revenue": 270
+ },
+ {
+  "day": 12,
+  "item": "MILK",
+  "qty": 3,
+  "price": 137,
+  "revenue": 411
+ },
+ {
+  "day": 12,
+  "item": "WOOL",
+  "qty": 8,
+  "price": 234,
+  "revenue": 1872
+ },
+ {
+  "day": 13,
+  "item": "FERTILIZER",
+  "qty": 3,
+  "price": 89,
+  "revenue": 267
+ },
+ {
+  "day": 13,
+  "item": "WHEAT",
+  "qty": 60,
+  "price": 37,
+  "revenue": 2220
+ },
+ {
+  "day": 13,
+  "item": "FERTILIZER",
+  "qty": 2,
+  "price": 89,
+  "revenue": 178
+ },
+ {
+  "day": 13,
+  "item": "FERTILIZER",
+  "qty": 3,
+  "price": 88,
+  "revenue": 264
+ },
+ {
+  "day": 14,
+  "item": "FERTILIZER",
+  "qty": 3,
+  "price": 87,
+  "revenue": 261
+ },
+ {
+  "day": 14,
+  "item": "WHEAT",
+  "qty": 80,
+  "price": 37,
+  "revenue": 2960
+ },
+ {
+  "day": 14,
+  "item": "FERTILIZER",
+  "qty": 2,
+  "price": 87,
+  "revenue": 174
+ },
+ {
+  "day": 14,
+  "item": "FERTILIZER",
+  "qty": 2,
+  "price": 87,
+  "revenue": 174
+ },
+ {
+  "day": 14,
+  "item": "MILK",
+  "qty": 6,
+  "price": 129,
+  "revenue": 774
+ },
+ {
+  "day": 15,
+  "item": "MILK",
+  "qty": 4,
+  "price": 122,
+  "revenue": 488
+ },
+ {
+  "day": 15,
+  "item": "FERTILIZER",
+  "qty": 4,
+  "price": 86,
+  "revenue": 344
+ },
+ {
+  "day": 15,
+  "item": "WHEAT",
+  "qty": 83,
+  "price": 39,
+  "revenue": 3237
+ },
+ {
+  "day": 15,
+  "item": "WHEAT",
+  "qty": 9,
+  "price": 39,
+  "revenue": 351
+ },
+ {
+  "day": 15,
+  "item": "WHEAT",
+  "qty": 9,
+  "price": 40,
+  "revenue": 360
+ },
+ {
+  "day": 15,
+  "item": "WHEAT",
+  "qty": 9,
+  "price": 40,
+  "revenue": 360
+ },
+ {
+  "day": 15,
+  "item": "WHEAT",
+  "qty": 9,
+  "price": 40,
+  "revenue": 360
+ },
+ {
+  "day": 15,
+  "item": "WHEAT",
+  "qty": 9,
+  "price": 40,
+  "revenue": 360
+ },
+ {
+  "day": 15,
+  "item": "WHEAT",
+  "qty": 9,
+  "price": 40,
+  "revenue": 360
+ },
+ {
+  "day": 15,
+  "item": "WHEAT",
+  "qty": 9,
+  "price": 40,
+  "revenue": 360
+ },
+ {
+  "day": 15,
+  "item": "WHEAT",
+  "qty": 9,
+  "price": 40,
+  "revenue": 360
+ },
+ {
+  "day": 15,
+  "item": "WHEAT",
+  "qty": 9,
+  "price": 40,
+  "revenue": 360
+ },
+ {
+  "day": 15,
+  "item": "WHEAT",
+  "qty": 9,
+  "price": 40,
+  "revenue": 360
+ },
+ {
+  "day": 15,
+  "item": "WHEAT",
+  "qty": 9,
+  "price": 40,
+  "revenue": 360
+ },
+ {
+  "day": 15,
+  "item": "WHEAT",
+  "qty": 9,
+  "price": 40,
+  "revenue": 360
+ },
+ {
+  "day": 15,
+  "item": "WHEAT",
+  "qty": 9,
+  "price": 40,
+  "revenue": 360
+ },
+ {
+  "day": 15,
+  "item": "WHEAT",
+  "qty": 9,
+  "price": 40,
+  "revenue": 360
+ },
+ {
+  "day": 15,
+  "item": "WHEAT",
+  "qty": 9,
+  "price": 40,
+  "revenue": 360
+ },
+ {
+  "day": 15,
+  "item": "FERTILIZER",
+  "qty": 2,
+  "price": 85,
+  "revenue": 170
+ },
+ {
+  "day": 15,
+  "item": "WHEAT",
+  "qty": 9,
+  "price": 40,
+  "revenue": 360
+ },
+ {
+  "day": 15,
+  "item": "WHEAT",
+  "qty": 9,
+  "price": 40,
+  "revenue": 360
+ },
+ {
+  "day": 15,
+  "item": "WHEAT",
+  "qty": 9,
+  "price": 40,
+  "revenue": 360
+ },
+ {
+  "day": 15,
+  "item": "WHEAT",
+  "qty": 9,
+  "price": 40,
+  "revenue": 360
+ },
+ {
+  "day": 15,
+  "item": "WHEAT",
+  "qty": 9,
+  "price": 40,
+  "revenue": 360
+ },
+ {
+  "day": 15,
+  "item": "FERTILIZER",
+  "qty": 4,
+  "price": 85,
+  "revenue": 340
+ },
+ {
+  "day": 15,
+  "item": "WHEAT",
+  "qty": 9,
+  "price": 40,
+  "revenue": 360
+ },
+ {
+  "day": 16,
+  "item": "MILK",
+  "qty": 6,
+  "price": 110,
+  "revenue": 660
+ },
+ {
+  "day": 16,
+  "item": "WHEAT",
+  "qty": 9,
+  "price": 40,
+  "revenue": 360
+ },
+ {
+  "day": 16,
+  "item": "WOOL",
+  "qty": 8,
+  "price": 241,
+  "revenue": 1928
+ },
+ {
+  "day": 16,
+  "item": "FERTILIZER",
+  "qty": 2,
+  "price": 84,
+  "revenue": 168
+ },
+ {
+  "day": 16,
+  "item": "WHEAT",
+  "qty": 41,
+  "price": 39,
+  "revenue": 1599
+ },
+ {
+  "day": 16,
+  "item": "FERTILIZER",
+  "qty": 2,
+  "price": 84,
+  "revenue": 168
+ },
+ {
+  "day": 17,
+  "item": "MILK",
+  "qty": 9,
+  "price": 95,
+  "revenue": 855
+ },
+ {
+  "day": 17,
+  "item": "WOOL",
+  "qty": 6,
+  "price": 242,
+  "revenue": 1452
+ },
+ {
+  "day": 17,
+  "item": "FERTILIZER",
+  "qty": 6,
+  "price": 83,
+  "revenue": 498
+ },
+ {
+  "day": 17,
+  "item": "WHEAT",
+  "qty": 8,
+  "price": 40,
+  "revenue": 320
+ },
+ {
+  "day": 17,
+  "item": "FERTILIZER",
+  "qty": 1,
+  "price": 82,
+  "revenue": 82
+ },
+ {
+  "day": 17,
+  "item": "FERTILIZER",
+  "qty": 3,
+  "price": 82,
+  "revenue": 246
+ },
+ {
+  "day": 18,
+  "item": "MILK",
+  "qty": 9,
+  "price": 80,
+  "revenue": 720
+ },
+ {
+  "day": 18,
+  "item": "FERTILIZER",
+  "qty": 4,
+  "price": 81,
+  "revenue": 324
+ },
+ {
+  "day": 18,
+  "item": "STRAWBERRY",
+  "qty": 11,
+  "price": 230,
+  "revenue": 2530
+ },
+ {
+  "day": 18,
+  "item": "WHEAT",
+  "qty": 6,
+  "price": 41,
+  "revenue": 246
+ },
+ {
+  "day": 19,
+  "item": "MILK",
+  "qty": 7,
+  "price": 80,
+  "revenue": 560
+ },
+ {
+  "day": 19,
+  "item": "WOOL",
+  "qty": 8,
+  "price": 245,
+  "revenue": 1960
+ },
+ {
+  "day": 19,
+  "item": "FERTILIZER",
+  "qty": 9,
+  "price": 79,
+  "revenue": 711
+ },
+ {
+  "day": 19,
+  "item": "STRAWBERRY",
+  "qty": 4,
+  "price": 235,
+  "revenue": 940
+ },
+ {
+  "day": 19,
+  "item": "WHEAT",
+  "qty": 7,
+  "price": 41,
+  "revenue": 287
+ },
+ {
+  "day": 19,
+  "item": "FERTILIZER",
+  "qty": 3,
+  "price": 79,
+  "revenue": 237
+ },
+ {
+  "day": 20,
+  "item": "MILK",
+  "qty": 6,
+  "price": 82,
+  "revenue": 492
+ },
+ {
+  "day": 20,
+  "item": "WOOL",
+  "qty": 4,
+  "price": 246,
+  "revenue": 984
+ },
+ {
+  "day": 20,
+  "item": "FERTILIZER",
+  "qty": 4,
+  "price": 78,
+  "revenue": 312
+ },
+ {
+  "day": 20,
+  "item": "STRAWBERRY",
+  "qty": 11,
+  "price": 238,
+  "revenue": 2618
+ },
+ {
+  "day": 20,
+  "item": "WHEAT",
+  "qty": 1,
+  "price": 42,
+  "revenue": 42
+ },
+ {
+  "day": 20,
+  "item": "FERTILIZER",
+  "qty": 1,
+  "price": 78,
+  "revenue": 78
+ },
+ {
+  "day": 20,
+  "item": "MILK",
+  "qty": 6,
+  "price": 78,
+  "revenue": 468
+ },
+ {
+  "day": 21,
+  "item": "STRAWBERRY",
+  "qty": 1,
+  "price": 242,
+  "revenue": 242
+ },
+ {
+  "day": 21,
+  "item": "FERTILIZER",
+  "qty": 6,
+  "price": 76,
+  "revenue": 456
+ },
+ {
+  "day": 21,
+  "item": "STRAWBERRY",
+  "qty": 6,
+  "price": 241,
+  "revenue": 1446
+ },
+ {
+  "day": 22,
+  "item": "STRAWBERRY",
+  "qty": 2,
+  "price": 245,
+  "revenue": 490
+ },
+ {
+  "day": 22,
+  "item": "MILK",
+  "qty": 4,
+  "price": 91,
+  "revenue": 364
+ },
+ {
+  "day": 22,
+  "item": "WOOL",
+  "qty": 2,
+  "price": 248,
+  "revenue": 496
+ },
+ {
+  "day": 22,
+  "item": "FERTILIZER",
+  "qty": 6,
+  "price": 75,
+  "revenue": 450
+ },
+ {
+  "day": 22,
+  "item": "STRAWBERRY",
+  "qty": 17,
+  "price": 241,
+  "revenue": 4097
+ },
+ {
+  "day": 22,
+  "item": "FERTILIZER",
+  "qty": 1,
+  "price": 75,
+  "revenue": 75
+ },
+ {
+  "day": 23,
+  "item": "MILK",
+  "qty": 1,
+  "price": 103,
+  "revenue": 103
+ },
+ {
+  "day": 23,
+  "item": "FERTILIZER",
+  "qty": 2,
+  "price": 75,
+  "revenue": 150
+ },
+ {
+  "day": 23,
+  "item": "STRAWBERRY",
+  "qty": 7,
+  "price": 245,
+  "revenue": 1715
+ },
+ {
+  "day": 23,
+  "item": "WHEAT",
+  "qty": 10,
+  "price": 43,
+  "revenue": 430
+ },
+ {
+  "day": 23,
+  "item": "FERTILIZER",
+  "qty": 1,
+  "price": 74,
+  "revenue": 74
+ },
+ {
+  "day": 23,
+  "item": "MILK",
+  "qty": 3,
+  "price": 108,
+  "revenue": 324
+ },
+ {
+  "day": 23,
+  "item": "STRAWBERRY",
+  "qty": 1,
+  "price": 248,
+  "revenue": 248
+ },
+ {
+  "day": 23,
+  "item": "STRAWBERRY",
+  "qty": 1,
+  "price": 248,
+  "revenue": 248
+ },
+ {
+  "day": 24,
+  "item": "MILK",
+  "qty": 2,
+  "price": 108,
+  "revenue": 216
+ },
+ {
+  "day": 24,
+  "item": "FERTILIZER",
+  "qty": 1,
+  "price": 74,
+  "revenue": 74
+ },
+ {
+  "day": 24,
+  "item": "STRAWBERRY",
+  "qty": 17,
+  "price": 245,
+  "revenue": 4165
+ },
+ {
+  "day": 24,
+  "item": "WHEAT",
+  "qty": 8,
+  "price": 44,
+  "revenue": 352
+ },
+ {
+  "day": 24,
+  "item": "FERTILIZER",
+  "qty": 3,
+  "price": 74,
+  "revenue": 222
+ },
+ {
+  "day": 24,
+  "item": "STRAWBERRY",
+  "qty": 1,
+  "price": 248,
+  "revenue": 248
+ },
+ {
+  "day": 25,
+  "item": "FERTILIZER",
+  "qty": 2,
+  "price": 73,
+  "revenue": 146
+ },
+ {
+  "day": 25,
+  "item": "STRAWBERRY",
+  "qty": 5,
+  "price": 248,
+  "revenue": 1240
+ },
+ {
+  "day": 25,
+  "item": "WHEAT",
+  "qty": 16,
+  "price": 44,
+  "revenue": 704
+ },
+ {
+  "day": 25,
+  "item": "FERTILIZER",
+  "qty": 1,
+  "price": 73,
+  "revenue": 73
+ },
+ {
+  "day": 26,
+  "item": "STRAWBERRY",
+  "qty": 1,
+  "price": 252,
+  "revenue": 252
+ },
+ {
+  "day": 26,
+  "item": "MILK",
+  "qty": 6,
+  "price": 124,
+  "revenue": 744
+ },
+ {
+  "day": 26,
+  "item": "FERTILIZER",
+  "qty": 2,
+  "price": 73,
+  "revenue": 146
+ },
+ {
+  "day": 26,
+  "item": "STRAWBERRY",
+  "qty": 8,
+  "price": 251,
+  "revenue": 2008
+ },
+ {
+  "day": 26,
+  "item": "WHEAT",
+  "qty": 9,
+  "price": 45,
+  "revenue": 405
+ },
+ {
+  "day": 27,
+  "item": "STRAWBERRY",
+  "qty": 1,
+  "price": 255,
+  "revenue": 255
+ },
+ {
+  "day": 27,
+  "item": "FERTILIZER",
+  "qty": 2,
+  "price": 71,
+  "revenue": 142
+ },
+ {
+  "day": 27,
+  "item": "WHEAT",
+  "qty": 19,
+  "price": 45,
+  "revenue": 855
+ },
+ {
+  "day": 27,
+  "item": "WHEAT",
+  "qty": 19,
+  "price": 45,
+  "revenue": 855
+ },
+ {
+  "day": 27,
+  "item": "FERTILIZER",
+  "qty": 6,
+  "price": 71,
+  "revenue": 426
+ },
+ {
+  "day": 27,
+  "item": "FERTILIZER",
+  "qty": 1,
+  "price": 71,
+  "revenue": 71
+ },
+ {
+  "day": 27,
+  "item": "MILK",
+  "qty": 3,
+  "price": 143,
+  "revenue": 429
+ },
+ {
+  "day": 27,
+  "item": "MILK",
+  "qty": 3,
+  "price": 143,
+  "revenue": 429
+ },
+ {
+  "day": 28,
+  "item": "MILK",
+  "qty": 3,
+  "price": 141,
+  "revenue": 423
+ },
+ {
+  "day": 28,
+  "item": "STRAWBERRY",
+  "qty": 8,
+  "price": 259,
+  "revenue": 2072
+ },
+ {
+  "day": 28,
+  "item": "WHEAT",
+  "qty": 15,
+  "price": 45,
+  "revenue": 675
+ },
+ {
+  "day": 28,
+  "item": "WHEAT",
+  "qty": 15,
+  "price": 45,
+  "revenue": 675
+ },
+ {
+  "day": 28,
+  "item": "STRAWBERRY",
+  "qty": 8,
+  "price": 259,
+  "revenue": 2072
+ },
+ {
+  "day": 28,
+  "item": "MILK",
+  "qty": 3,
+  "price": 141,
+  "revenue": 423
+ },
+ {
+  "day": 28,
+  "item": "FERTILIZER",
+  "qty": 1,
+  "price": 71,
+  "revenue": 71
+ },
+ {
+  "day": 28,
+  "item": "FERTILIZER",
+  "qty": 1,
+  "price": 71,
+  "revenue": 71
+ },
+ {
+  "day": 29,
+  "item": "WHEAT",
+  "qty": 19,
+  "price": 46,
+  "revenue": 874
+ },
+ {
+  "day": 29,
+  "item": "WHEAT",
+  "qty": 19,
+  "price": 46,
+  "revenue": 874
+ },
+ {
+  "day": 29,
+  "item": "FERTILIZER",
+  "qty": 1,
+  "price": 71,
+  "revenue": 71
+ }
+]

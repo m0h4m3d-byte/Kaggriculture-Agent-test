@@ -1,0 +1,1972 @@
+{
+ "seeds": [
+  {
+   "seed": "6",
+   "parity": {
+    "reward_eq": true,
+    "stored_eq": true,
+    "steps_eq": true,
+    "eod_eq": true,
+    "complete": true
+   },
+   "reward_plain": 80705.0,
+   "reward_inst": 80705.0,
+   "submitted_units": {
+    "FERTILIZER": 284,
+    "WOOL": 90,
+    "WHEAT": 207,
+    "MILK": 156,
+    "MELON": 107,
+    "STRAWBERRY": 173
+   },
+   "cap_cut_units": {},
+   "turns_over_cap": 0,
+   "executed": {
+    "FERTILIZER": {
+     "ok": 281,
+     "rej": 1,
+     "rev": 23573.0,
+     "avg_price": 83.89
+    },
+    "WOOL": {
+     "ok": 78,
+     "rej": 3,
+     "rev": 18938.0,
+     "avg_price": 242.79
+    },
+    "WHEAT": {
+     "ok": 130,
+     "rej": 14,
+     "rev": 5065.0,
+     "avg_price": 38.96
+    },
+    "MILK": {
+     "ok": 129,
+     "rej": 5,
+     "rev": 39148.0,
+     "avg_price": 303.47
+    },
+    "MELON": {
+     "ok": 107,
+     "rej": 0,
+     "rev": 24969.0,
+     "avg_price": 233.36
+    },
+    "STRAWBERRY": {
+     "ok": 132,
+     "rej": 6,
+     "rev": 25064.0,
+     "avg_price": 189.88
+    }
+   },
+   "melon_peak_price0": 272.0,
+   "melon_avg_vs_peak": 85.8,
+   "recon_checked_turns": 558,
+   "recon_mismatches": 0,
+   "agent_calls": 719,
+   "process_calls": 719,
+   "overflow_events": 0,
+   "overflow_units": 0,
+   "daily_sell_profile": {
+    "3": {
+     "FERTILIZER": {
+      "ok": 1,
+      "rev": 100.0
+     }
+    },
+    "4": {
+     "FERTILIZER": {
+      "ok": 2,
+      "rev": 200.0
+     }
+    },
+    "5": {
+     "FERTILIZER": {
+      "ok": 3,
+      "rev": 297.0
+     }
+    },
+    "6": {
+     "FERTILIZER": {
+      "ok": 2,
+      "rev": 198.0
+     },
+     "WOOL": {
+      "ok": 6,
+      "rev": 1334.0
+     }
+    },
+    "7": {
+     "WHEAT": {
+      "ok": 4,
+      "rev": 128.0
+     },
+     "FERTILIZER": {
+      "ok": 2,
+      "rev": 196.0
+     }
+    },
+    "8": {
+     "WHEAT": {
+      "ok": 12,
+      "rev": 395.0
+     }
+    },
+    "9": {
+     "MILK": {
+      "ok": 6,
+      "rev": 1300.0
+     },
+     "FERTILIZER": {
+      "ok": 2,
+      "rev": 196.0
+     },
+     "WHEAT": {
+      "ok": 11,
+      "rev": 363.0
+     }
+    },
+    "10": {
+     "WOOL": {
+      "ok": 4,
+      "rev": 936.0
+     },
+     "FERTILIZER": {
+      "ok": 4,
+      "rev": 389.0
+     },
+     "WHEAT": {
+      "ok": 9,
+      "rev": 301.0
+     }
+    },
+    "11": {
+     "MILK": {
+      "ok": 3,
+      "rev": 689.0
+     },
+     "FERTILIZER": {
+      "ok": 5,
+      "rev": 482.0
+     },
+     "WHEAT": {
+      "ok": 13,
+      "rev": 442.0
+     },
+     "MELON": {
+      "ok": 5,
+      "rev": 1354.0
+     }
+    },
+    "12": {
+     "FERTILIZER": {
+      "ok": 9,
+      "rev": 861.0
+     },
+     "MELON": {
+      "ok": 34,
+      "rev": 8532.0
+     },
+     "WHEAT": {
+      "ok": 2,
+      "rev": 70.0
+     },
+     "WOOL": {
+      "ok": 4,
+      "rev": 952.0
+     }
+    },
+    "13": {
+     "FERTILIZER": {
+      "ok": 14,
+      "rev": 1329.0
+     },
+     "STRAWBERRY": {
+      "ok": 20,
+      "rev": 2905.0
+     },
+     "WHEAT": {
+      "ok": 20,
+      "rev": 720.0
+     }
+    },
+    "14": {
+     "FERTILIZER": {
+      "ok": 13,
+      "rev": 1221.0
+     },
+     "WHEAT": {
+      "ok": 4,
+      "rev": 148.0
+     },
+     "STRAWBERRY": {
+      "ok": 3,
+      "rev": 447.0
+     }
+    },
+    "15": {
+     "FERTILIZER": {
+      "ok": 18,
+      "rev": 1662.0
+     },
+     "STRAWBERRY": {
+      "ok": 7,
+      "rev": 1013.0
+     },
+     "WHEAT": {
+      "ok": 2,
+      "rev": 76.0
+     },
+     "WOOL": {
+      "ok": 6,
+      "rev": 1446.0
+     }
+    },
+    "16": {
+     "WOOL": {
+      "ok": 4,
+      "rev": 964.0
+     },
+     "FERTILIZER": {
+      "ok": 11,
+      "rev": 1004.0
+     },
+     "WHEAT": {
+      "ok": 2,
+      "rev": 78.0
+     },
+     "STRAWBERRY": {
+      "ok": 3,
+      "rev": 492.0
+     }
+    },
+    "17": {
+     "WOOL": {
+      "ok": 6,
+      "rev": 1446.0
+     },
+     "FERTILIZER": {
+      "ok": 21,
+      "rev": 1872.0
+     },
+     "STRAWBERRY": {
+      "ok": 6,
+      "rev": 963.0
+     },
+     "WHEAT": {
+      "ok": 2,
+      "rev": 80.0
+     }
+    },
+    "18": {
+     "FERTILIZER": {
+      "ok": 17,
+      "rev": 1482.0
+     },
+     "STRAWBERRY": {
+      "ok": 1,
+      "rev": 168.0
+     },
+     "WHEAT": {
+      "ok": 2,
+      "rev": 82.0
+     },
+     "WOOL": {
+      "ok": 4,
+      "rev": 972.0
+     }
+    },
+    "19": {
+     "WOOL": {
+      "ok": 8,
+      "rev": 1948.0
+     },
+     "FERTILIZER": {
+      "ok": 19,
+      "rev": 1619.0
+     },
+     "WHEAT": {
+      "ok": 2,
+      "rev": 84.0
+     }
+    },
+    "20": {
+     "MILK": {
+      "ok": 39,
+      "rev": 11504.0
+     },
+     "FERTILIZER": {
+      "ok": 22,
+      "rev": 1824.0
+     },
+     "MELON": {
+      "ok": 25,
+      "rev": 5997.0
+     },
+     "WHEAT": {
+      "ok": 9,
+      "rev": 379.0
+     }
+    },
+    "21": {
+     "MILK": {
+      "ok": 9,
+      "rev": 2670.0
+     },
+     "FERTILIZER": {
+      "ok": 11,
+      "rev": 898.0
+     },
+     "WOOL": {
+      "ok": 4,
+      "rev": 984.0
+     }
+    },
+    "22": {
+     "MILK": {
+      "ok": 12,
+      "rev": 3624.0
+     },
+     "WOOL": {
+      "ok": 4,
+      "rev": 984.0
+     },
+     "FERTILIZER": {
+      "ok": 20,
+      "rev": 1592.0
+     },
+     "WHEAT": {
+      "ok": 2,
+      "rev": 88.0
+     }
+    },
+    "23": {
+     "MILK": {
+      "ok": 9,
+      "rev": 2772.0
+     },
+     "WOOL": {
+      "ok": 4,
+      "rev": 988.0
+     },
+     "FERTILIZER": {
+      "ok": 15,
+      "rev": 1169.0
+     },
+     "STRAWBERRY": {
+      "ok": 11,
+      "rev": 2217.0
+     },
+     "WHEAT": {
+      "ok": 2,
+      "rev": 90.0
+     }
+    },
+    "24": {
+     "MILK": {
+      "ok": 6,
+      "rev": 1869.0
+     },
+     "FERTILIZER": {
+      "ok": 15,
+      "rev": 1143.0
+     },
+     "MELON": {
+      "ok": 43,
+      "rev": 9086.0
+     },
+     "STRAWBERRY": {
+      "ok": 12,
+      "rev": 2437.0
+     },
+     "WHEAT": {
+      "ok": 9,
+      "rev": 414.0
+     },
+     "WOOL": {
+      "ok": 4,
+      "rev": 992.0
+     }
+    },
+    "25": {
+     "MILK": {
+      "ok": 12,
+      "rev": 3820.0
+     },
+     "WOOL": {
+      "ok": 8,
+      "rev": 1988.0
+     },
+     "FERTILIZER": {
+      "ok": 10,
+      "rev": 743.0
+     },
+     "STRAWBERRY": {
+      "ok": 12,
+      "rev": 2450.0
+     }
+    },
+    "26": {
+     "MILK": {
+      "ok": 6,
+      "rev": 1932.0
+     },
+     "FERTILIZER": {
+      "ok": 13,
+      "rev": 936.0
+     },
+     "STRAWBERRY": {
+      "ok": 12,
+      "rev": 2484.0
+     },
+     "WHEAT": {
+      "ok": 2,
+      "rev": 96.0
+     }
+    },
+    "27": {
+     "MILK": {
+      "ok": 12,
+      "rev": 3946.0
+     },
+     "FERTILIZER": {
+      "ok": 18,
+      "rev": 1240.0
+     },
+     "STRAWBERRY": {
+      "ok": 17,
+      "rev": 3556.0
+     },
+     "WHEAT": {
+      "ok": 9,
+      "rev": 437.0
+     },
+     "WOOL": {
+      "ok": 4,
+      "rev": 1000.0
+     }
+    },
+    "28": {
+     "MILK": {
+      "ok": 9,
+      "rev": 3002.0
+     },
+     "WOOL": {
+      "ok": 4,
+      "rev": 1000.0
+     },
+     "STRAWBERRY": {
+      "ok": 18,
+      "rev": 3812.0
+     },
+     "WHEAT": {
+      "ok": 6,
+      "rev": 294.0
+     },
+     "FERTILIZER": {
+      "ok": 9,
+      "rev": 596.0
+     }
+    },
+    "29": {
+     "MILK": {
+      "ok": 6,
+      "rev": 2020.0
+     },
+     "WOOL": {
+      "ok": 4,
+      "rev": 1004.0
+     },
+     "STRAWBERRY": {
+      "ok": 10,
+      "rev": 2120.0
+     },
+     "WHEAT": {
+      "ok": 6,
+      "rev": 300.0
+     },
+     "FERTILIZER": {
+      "ok": 5,
+      "rev": 324.0
+     }
+    }
+   }
+  },
+  {
+   "seed": "12",
+   "parity": {
+    "reward_eq": true,
+    "stored_eq": true,
+    "steps_eq": true,
+    "eod_eq": true,
+    "complete": true
+   },
+   "reward_plain": 76742.0,
+   "reward_inst": 76742.0,
+   "submitted_units": {
+    "FERTILIZER": 321,
+    "WOOL": 111,
+    "WHEAT": 215,
+    "MILK": 161,
+    "MELON": 64,
+    "STRAWBERRY": 194
+   },
+   "cap_cut_units": {},
+   "turns_over_cap": 0,
+   "executed": {
+    "FERTILIZER": {
+     "ok": 312,
+     "rej": 1,
+     "rev": 25368.0,
+     "avg_price": 81.31
+    },
+    "WOOL": {
+     "ok": 90,
+     "rej": 2,
+     "rev": 13163.0,
+     "avg_price": 146.26
+    },
+    "WHEAT": {
+     "ok": 135,
+     "rej": 13,
+     "rev": 5463.0,
+     "avg_price": 40.47
+    },
+    "MILK": {
+     "ok": 133,
+     "rej": 5,
+     "rev": 36680.0,
+     "avg_price": 275.79
+    },
+    "MELON": {
+     "ok": 64,
+     "rej": 0,
+     "rev": 15927.0,
+     "avg_price": 248.86
+    },
+    "STRAWBERRY": {
+     "ok": 142,
+     "rej": 4,
+     "rev": 36399.0,
+     "avg_price": 256.33
+    }
+   },
+   "melon_peak_price0": 272.0,
+   "melon_avg_vs_peak": 91.5,
+   "recon_checked_turns": 559,
+   "recon_mismatches": 0,
+   "agent_calls": 719,
+   "process_calls": 719,
+   "overflow_events": 0,
+   "overflow_units": 0,
+   "daily_sell_profile": {
+    "3": {
+     "FERTILIZER": {
+      "ok": 1,
+      "rev": 100.0
+     }
+    },
+    "4": {
+     "FERTILIZER": {
+      "ok": 2,
+      "rev": 200.0
+     }
+    },
+    "5": {
+     "FERTILIZER": {
+      "ok": 3,
+      "rev": 297.0
+     }
+    },
+    "6": {
+     "FERTILIZER": {
+      "ok": 2,
+      "rev": 198.0
+     },
+     "WOOL": {
+      "ok": 6,
+      "rev": 1285.0
+     }
+    },
+    "7": {
+     "WHEAT": {
+      "ok": 4,
+      "rev": 128.0
+     },
+     "FERTILIZER": {
+      "ok": 2,
+      "rev": 196.0
+     }
+    },
+    "8": {
+     "WHEAT": {
+      "ok": 6,
+      "rev": 197.0
+     },
+     "FERTILIZER": {
+      "ok": 1,
+      "rev": 98.0
+     },
+     "MILK": {
+      "ok": 6,
+      "rev": 1296.0
+     }
+    },
+    "9": {
+     "FERTILIZER": {
+      "ok": 1,
+      "rev": 98.0
+     },
+     "WHEAT": {
+      "ok": 15,
+      "rev": 497.0
+     }
+    },
+    "10": {
+     "WOOL": {
+      "ok": 4,
+      "rev": 841.0
+     },
+     "FERTILIZER": {
+      "ok": 4,
+      "rev": 389.0
+     },
+     "WHEAT": {
+      "ok": 5,
+      "rev": 170.0
+     },
+     "MILK": {
+      "ok": 3,
+      "rev": 668.0
+     }
+    },
+    "11": {
+     "FERTILIZER": {
+      "ok": 6,
+      "rev": 578.0
+     },
+     "WHEAT": {
+      "ok": 12,
+      "rev": 416.0
+     }
+    },
+    "12": {
+     "FERTILIZER": {
+      "ok": 10,
+      "rev": 955.0
+     },
+     "MELON": {
+      "ok": 39,
+      "rev": 9886.0
+     },
+     "WHEAT": {
+      "ok": 9,
+      "rev": 315.0
+     }
+    },
+    "13": {
+     "WOOL": {
+      "ok": 4,
+      "rev": 827.0
+     },
+     "FERTILIZER": {
+      "ok": 10,
+      "rev": 953.0
+     },
+     "STRAWBERRY": {
+      "ok": 19,
+      "rev": 3777.0
+     },
+     "WHEAT": {
+      "ok": 10,
+      "rev": 363.0
+     }
+    },
+    "14": {
+     "FERTILIZER": {
+      "ok": 15,
+      "rev": 1407.0
+     },
+     "STRAWBERRY": {
+      "ok": 2,
+      "rev": 404.0
+     },
+     "WHEAT": {
+      "ok": 10,
+      "rev": 370.0
+     }
+    },
+    "15": {
+     "FERTILIZER": {
+      "ok": 16,
+      "rev": 1478.0
+     },
+     "STRAWBERRY": {
+      "ok": 8,
+      "rev": 1627.0
+     },
+     "WHEAT": {
+      "ok": 4,
+      "rev": 152.0
+     }
+    },
+    "16": {
+     "WOOL": {
+      "ok": 10,
+      "rev": 2007.0
+     },
+     "FERTILIZER": {
+      "ok": 16,
+      "rev": 1450.0
+     },
+     "STRAWBERRY": {
+      "ok": 4,
+      "rev": 854.0
+     },
+     "WHEAT": {
+      "ok": 2,
+      "rev": 78.0
+     }
+    },
+    "17": {
+     "FERTILIZER": {
+      "ok": 21,
+      "rev": 1860.0
+     },
+     "STRAWBERRY": {
+      "ok": 6,
+      "rev": 1285.0
+     },
+     "WHEAT": {
+      "ok": 2,
+      "rev": 82.0
+     }
+    },
+    "18": {
+     "FERTILIZER": {
+      "ok": 21,
+      "rev": 1810.0
+     },
+     "STRAWBERRY": {
+      "ok": 1,
+      "rev": 220.0
+     },
+     "WHEAT": {
+      "ok": 3,
+      "rev": 126.0
+     },
+     "WOOL": {
+      "ok": 8,
+      "rev": 1564.0
+     }
+    },
+    "19": {
+     "WOOL": {
+      "ok": 6,
+      "rev": 1115.0
+     },
+     "FERTILIZER": {
+      "ok": 15,
+      "rev": 1264.0
+     },
+     "WHEAT": {
+      "ok": 2,
+      "rev": 86.0
+     }
+    },
+    "20": {
+     "MILK": {
+      "ok": 42,
+      "rev": 11260.0
+     },
+     "FERTILIZER": {
+      "ok": 20,
+      "rev": 1645.0
+     },
+     "WHEAT": {
+      "ok": 2,
+      "rev": 88.0
+     }
+    },
+    "21": {
+     "MILK": {
+      "ok": 9,
+      "rev": 2411.0
+     },
+     "FERTILIZER": {
+      "ok": 16,
+      "rev": 1285.0
+     },
+     "WHEAT": {
+      "ok": 1,
+      "rev": 45.0
+     }
+    },
+    "22": {
+     "MILK": {
+      "ok": 9,
+      "rev": 2436.0
+     },
+     "WOOL": {
+      "ok": 15,
+      "rev": 2523.0
+     },
+     "FERTILIZER": {
+      "ok": 21,
+      "rev": 1641.0
+     },
+     "WHEAT": {
+      "ok": 2,
+      "rev": 90.0
+     }
+    },
+    "23": {
+     "MILK": {
+      "ok": 12,
+      "rev": 3326.0
+     },
+     "FERTILIZER": {
+      "ok": 22,
+      "rev": 1663.0
+     },
+     "MELON": {
+      "ok": 25,
+      "rev": 6041.0
+     },
+     "STRAWBERRY": {
+      "ok": 10,
+      "rev": 2594.0
+     },
+     "WHEAT": {
+      "ok": 2,
+      "rev": 92.0
+     }
+    },
+    "24": {
+     "MILK": {
+      "ok": 6,
+      "rev": 1683.0
+     },
+     "FERTILIZER": {
+      "ok": 15,
+      "rev": 1102.0
+     },
+     "STRAWBERRY": {
+      "ok": 9,
+      "rev": 2377.0
+     },
+     "WHEAT": {
+      "ok": 2,
+      "rev": 94.0
+     }
+    },
+    "25": {
+     "MILK": {
+      "ok": 9,
+      "rev": 2574.0
+     },
+     "WOOL": {
+      "ok": 16,
+      "rev": 2011.0
+     },
+     "FERTILIZER": {
+      "ok": 15,
+      "rev": 1065.0
+     },
+     "STRAWBERRY": {
+      "ok": 15,
+      "rev": 4050.0
+     },
+     "WHEAT": {
+      "ok": 17,
+      "rev": 816.0
+     }
+    },
+    "26": {
+     "MILK": {
+      "ok": 9,
+      "rev": 2616.0
+     },
+     "FERTILIZER": {
+      "ok": 9,
+      "rev": 617.0
+     },
+     "STRAWBERRY": {
+      "ok": 16,
+      "rev": 4400.0
+     }
+    },
+    "27": {
+     "MILK": {
+      "ok": 9,
+      "rev": 2656.0
+     },
+     "WOOL": {
+      "ok": 5,
+      "rev": 438.0
+     },
+     "FERTILIZER": {
+      "ok": 24,
+      "rev": 1567.0
+     },
+     "STRAWBERRY": {
+      "ok": 17,
+      "rev": 4752.0
+     },
+     "WHEAT": {
+      "ok": 12,
+      "rev": 600.0
+     }
+    },
+    "28": {
+     "MILK": {
+      "ok": 12,
+      "rev": 3611.0
+     },
+     "WOOL": {
+      "ok": 16,
+      "rev": 552.0
+     },
+     "STRAWBERRY": {
+      "ok": 15,
+      "rev": 4263.0
+     },
+     "WHEAT": {
+      "ok": 7,
+      "rev": 352.0
+     },
+     "FERTILIZER": {
+      "ok": 11,
+      "rev": 680.0
+     }
+    },
+    "29": {
+     "MILK": {
+      "ok": 7,
+      "rev": 2143.0
+     },
+     "STRAWBERRY": {
+      "ok": 20,
+      "rev": 5796.0
+     },
+     "WHEAT": {
+      "ok": 6,
+      "rev": 306.0
+     },
+     "FERTILIZER": {
+      "ok": 13,
+      "rev": 772.0
+     }
+    }
+   }
+  },
+  {
+   "seed": "15",
+   "parity": {
+    "reward_eq": true,
+    "stored_eq": true,
+    "steps_eq": true,
+    "eod_eq": true,
+    "complete": true
+   },
+   "reward_plain": 76664.0,
+   "reward_inst": 76664.0,
+   "submitted_units": {
+    "FERTILIZER": 306,
+    "WOOL": 94,
+    "WHEAT": 213,
+    "MILK": 159,
+    "MELON": 125,
+    "STRAWBERRY": 149
+   },
+   "cap_cut_units": {},
+   "turns_over_cap": 0,
+   "executed": {
+    "FERTILIZER": {
+     "ok": 296,
+     "rej": 3,
+     "rev": 24452.0,
+     "avg_price": 82.61
+    },
+    "WOOL": {
+     "ok": 78,
+     "rej": 3,
+     "rev": 12992.0,
+     "avg_price": 166.56
+    },
+    "WHEAT": {
+     "ok": 131,
+     "rej": 13,
+     "rev": 5611.0,
+     "avg_price": 42.83
+    },
+    "MILK": {
+     "ok": 132,
+     "rej": 4,
+     "rev": 35425.0,
+     "avg_price": 268.37
+    },
+    "MELON": {
+     "ok": 125,
+     "rej": 0,
+     "rev": 27941.0,
+     "avg_price": 223.53
+    },
+    "STRAWBERRY": {
+     "ok": 115,
+     "rej": 6,
+     "rev": 25103.0,
+     "avg_price": 218.29
+    }
+   },
+   "melon_peak_price0": 272.0,
+   "melon_avg_vs_peak": 82.2,
+   "recon_checked_turns": 559,
+   "recon_mismatches": 0,
+   "agent_calls": 719,
+   "process_calls": 719,
+   "overflow_events": 1,
+   "overflow_units": 1,
+   "daily_sell_profile": {
+    "3": {
+     "FERTILIZER": {
+      "ok": 1,
+      "rev": 100.0
+     }
+    },
+    "4": {
+     "FERTILIZER": {
+      "ok": 2,
+      "rev": 200.0
+     }
+    },
+    "5": {
+     "FERTILIZER": {
+      "ok": 3,
+      "rev": 297.0
+     }
+    },
+    "6": {
+     "FERTILIZER": {
+      "ok": 2,
+      "rev": 198.0
+     },
+     "WOOL": {
+      "ok": 6,
+      "rev": 1285.0
+     }
+    },
+    "7": {
+     "WHEAT": {
+      "ok": 4,
+      "rev": 130.0
+     },
+     "FERTILIZER": {
+      "ok": 2,
+      "rev": 196.0
+     }
+    },
+    "8": {
+     "WHEAT": {
+      "ok": 6,
+      "rev": 199.0
+     },
+     "FERTILIZER": {
+      "ok": 1,
+      "rev": 98.0
+     },
+     "MILK": {
+      "ok": 6,
+      "rev": 1213.0
+     }
+    },
+    "9": {
+     "FERTILIZER": {
+      "ok": 1,
+      "rev": 98.0
+     },
+     "WHEAT": {
+      "ok": 15,
+      "rev": 512.0
+     }
+    },
+    "10": {
+     "WOOL": {
+      "ok": 4,
+      "rev": 841.0
+     },
+     "FERTILIZER": {
+      "ok": 4,
+      "rev": 389.0
+     },
+     "WHEAT": {
+      "ok": 5,
+      "rev": 175.0
+     },
+     "MILK": {
+      "ok": 3,
+      "rev": 632.0
+     }
+    },
+    "11": {
+     "FERTILIZER": {
+      "ok": 4,
+      "rev": 386.0
+     },
+     "WHEAT": {
+      "ok": 11,
+      "rev": 396.0
+     },
+     "MELON": {
+      "ok": 5,
+      "rev": 1354.0
+     }
+    },
+    "12": {
+     "FERTILIZER": {
+      "ok": 12,
+      "rev": 1146.0
+     },
+     "MELON": {
+      "ok": 30,
+      "rev": 7556.0
+     },
+     "WHEAT": {
+      "ok": 5,
+      "rev": 185.0
+     }
+    },
+    "13": {
+     "WOOL": {
+      "ok": 4,
+      "rev": 827.0
+     },
+     "FERTILIZER": {
+      "ok": 12,
+      "rev": 1140.0
+     },
+     "MELON": {
+      "ok": 4,
+      "rev": 978.0
+     },
+     "STRAWBERRY": {
+      "ok": 19,
+      "rev": 3430.0
+     },
+     "WHEAT": {
+      "ok": 7,
+      "rev": 266.0
+     }
+    },
+    "14": {
+     "FERTILIZER": {
+      "ok": 15,
+      "rev": 1404.0
+     },
+     "STRAWBERRY": {
+      "ok": 4,
+      "rev": 744.0
+     },
+     "WHEAT": {
+      "ok": 3,
+      "rev": 117.0
+     }
+    },
+    "15": {
+     "FERTILIZER": {
+      "ok": 19,
+      "rev": 1745.0
+     },
+     "STRAWBERRY": {
+      "ok": 6,
+      "rev": 1116.0
+     },
+     "WHEAT": {
+      "ok": 2,
+      "rev": 80.0
+     },
+     "WOOL": {
+      "ok": 4,
+      "rev": 815.0
+     }
+    },
+    "16": {
+     "WOOL": {
+      "ok": 6,
+      "rev": 1192.0
+     },
+     "FERTILIZER": {
+      "ok": 14,
+      "rev": 1264.0
+     },
+     "STRAWBERRY": {
+      "ok": 4,
+      "rev": 777.0
+     },
+     "WHEAT": {
+      "ok": 2,
+      "rev": 82.0
+     }
+    },
+    "17": {
+     "FERTILIZER": {
+      "ok": 20,
+      "rev": 1762.0
+     },
+     "STRAWBERRY": {
+      "ok": 7,
+      "rev": 1361.0
+     },
+     "WHEAT": {
+      "ok": 2,
+      "rev": 84.0
+     }
+    },
+    "18": {
+     "WOOL": {
+      "ok": 10,
+      "rev": 1937.0
+     },
+     "FERTILIZER": {
+      "ok": 20,
+      "rev": 1722.0
+     },
+     "WHEAT": {
+      "ok": 2,
+      "rev": 84.0
+     }
+    },
+    "19": {
+     "WOOL": {
+      "ok": 4,
+      "rev": 736.0
+     },
+     "FERTILIZER": {
+      "ok": 15,
+      "rev": 1264.0
+     },
+     "WHEAT": {
+      "ok": 2,
+      "rev": 86.0
+     }
+    },
+    "20": {
+     "MILK": {
+      "ok": 36,
+      "rev": 9426.0
+     },
+     "FERTILIZER": {
+      "ok": 19,
+      "rev": 1565.0
+     },
+     "WHEAT": {
+      "ok": 2,
+      "rev": 88.0
+     }
+    },
+    "21": {
+     "MILK": {
+      "ok": 18,
+      "rev": 4660.0
+     },
+     "WOOL": {
+      "ok": 4,
+      "rev": 720.0
+     },
+     "FERTILIZER": {
+      "ok": 17,
+      "rev": 1367.0
+     },
+     "WHEAT": {
+      "ok": 2,
+      "rev": 90.0
+     }
+    },
+    "22": {
+     "MILK": {
+      "ok": 6,
+      "rev": 1583.0
+     },
+     "WOOL": {
+      "ok": 8,
+      "rev": 1342.0
+     },
+     "FERTILIZER": {
+      "ok": 19,
+      "rev": 1491.0
+     },
+     "MELON": {
+      "ok": 23,
+      "rev": 5560.0
+     },
+     "WHEAT": {
+      "ok": 1,
+      "rev": 46.0
+     },
+     "STRAWBERRY": {
+      "ok": 1,
+      "rev": 227.0
+     }
+    },
+    "23": {
+     "MILK": {
+      "ok": 12,
+      "rev": 3234.0
+     },
+     "FERTILIZER": {
+      "ok": 18,
+      "rev": 1376.0
+     },
+     "MELON": {
+      "ok": 44,
+      "rev": 9321.0
+     },
+     "STRAWBERRY": {
+      "ok": 8,
+      "rev": 1807.0
+     },
+     "WHEAT": {
+      "ok": 10,
+      "rev": 470.0
+     }
+    },
+    "24": {
+     "MILK": {
+      "ok": 6,
+      "rev": 1649.0
+     },
+     "WOOL": {
+      "ok": 4,
+      "rev": 624.0
+     },
+     "FERTILIZER": {
+      "ok": 17,
+      "rev": 1267.0
+     },
+     "MELON": {
+      "ok": 19,
+      "rev": 3172.0
+     },
+     "STRAWBERRY": {
+      "ok": 9,
+      "rev": 2063.0
+     },
+     "WHEAT": {
+      "ok": 3,
+      "rev": 144.0
+     }
+    },
+    "25": {
+     "MILK": {
+      "ok": 12,
+      "rev": 3359.0
+     },
+     "WOOL": {
+      "ok": 8,
+      "rev": 1108.0
+     },
+     "FERTILIZER": {
+      "ok": 6,
+      "rev": 436.0
+     },
+     "STRAWBERRY": {
+      "ok": 10,
+      "rev": 2322.0
+     },
+     "WHEAT": {
+      "ok": 10,
+      "rev": 490.0
+     }
+    },
+    "26": {
+     "MILK": {
+      "ok": 6,
+      "rev": 1709.0
+     },
+     "FERTILIZER": {
+      "ok": 14,
+      "rev": 990.0
+     },
+     "STRAWBERRY": {
+      "ok": 11,
+      "rev": 2583.0
+     },
+     "WHEAT": {
+      "ok": 3,
+      "rev": 150.0
+     }
+    },
+    "27": {
+     "MILK": {
+      "ok": 13,
+      "rev": 3784.0
+     },
+     "WOOL": {
+      "ok": 12,
+      "rev": 1289.0
+     },
+     "FERTILIZER": {
+      "ok": 15,
+      "rev": 1017.0
+     },
+     "STRAWBERRY": {
+      "ok": 11,
+      "rev": 2610.0
+     },
+     "WHEAT": {
+      "ok": 15,
+      "rev": 757.0
+     }
+    },
+    "28": {
+     "MILK": {
+      "ok": 3,
+      "rev": 883.0
+     },
+     "WOOL": {
+      "ok": 4,
+      "rev": 276.0
+     },
+     "FERTILIZER": {
+      "ok": 9,
+      "rev": 589.0
+     },
+     "STRAWBERRY": {
+      "ok": 8,
+      "rev": 1926.0
+     },
+     "WHEAT": {
+      "ok": 8,
+      "rev": 408.0
+     }
+    },
+    "29": {
+     "MILK": {
+      "ok": 11,
+      "rev": 3293.0
+     },
+     "FERTILIZER": {
+      "ok": 15,
+      "rev": 945.0
+     },
+     "STRAWBERRY": {
+      "ok": 17,
+      "rev": 4137.0
+     },
+     "WHEAT": {
+      "ok": 11,
+      "rev": 572.0
+     }
+    }
+   }
+  },
+  {
+   "seed": "17",
+   "parity": {
+    "reward_eq": true,
+    "stored_eq": true,
+    "steps_eq": true,
+    "eod_eq": true,
+    "complete": true
+   },
+   "reward_plain": 58883.0,
+   "reward_inst": 58883.0,
+   "submitted_units": {
+    "FERTILIZER": 283,
+    "WOOL": 137,
+    "WHEAT": 203,
+    "MILK": 105,
+    "MELON": 60,
+    "STRAWBERRY": 194
+   },
+   "cap_cut_units": {},
+   "turns_over_cap": 0,
+   "executed": {
+    "FERTILIZER": {
+     "ok": 280,
+     "rej": 1,
+     "rev": 23495.0,
+     "avg_price": 83.91
+    },
+    "WOOL": {
+     "ok": 117,
+     "rej": 4,
+     "rev": 27422.0,
+     "avg_price": 234.38
+    },
+    "WHEAT": {
+     "ok": 132,
+     "rej": 13,
+     "rev": 5114.0,
+     "avg_price": 38.74
+    },
+    "MILK": {
+     "ok": 87,
+     "rej": 4,
+     "rev": 13887.0,
+     "avg_price": 159.62
+    },
+    "MELON": {
+     "ok": 60,
+     "rej": 0,
+     "rev": 15005.0,
+     "avg_price": 250.08
+    },
+    "STRAWBERRY": {
+     "ok": 145,
+     "rej": 6,
+     "rev": 28442.0,
+     "avg_price": 196.15
+    }
+   },
+   "melon_peak_price0": 272.0,
+   "melon_avg_vs_peak": 91.9,
+   "recon_checked_turns": 557,
+   "recon_mismatches": 0,
+   "agent_calls": 719,
+   "process_calls": 719,
+   "overflow_events": 0,
+   "overflow_units": 0,
+   "daily_sell_profile": {
+    "3": {
+     "FERTILIZER": {
+      "ok": 1,
+      "rev": 100.0
+     }
+    },
+    "4": {
+     "FERTILIZER": {
+      "ok": 2,
+      "rev": 200.0
+     }
+    },
+    "5": {
+     "FERTILIZER": {
+      "ok": 3,
+      "rev": 297.0
+     }
+    },
+    "6": {
+     "FERTILIZER": {
+      "ok": 2,
+      "rev": 198.0
+     },
+     "WOOL": {
+      "ok": 6,
+      "rev": 1285.0
+     }
+    },
+    "7": {
+     "WHEAT": {
+      "ok": 4,
+      "rev": 128.0
+     },
+     "FERTILIZER": {
+      "ok": 2,
+      "rev": 196.0
+     }
+    },
+    "8": {
+     "WHEAT": {
+      "ok": 6,
+      "rev": 197.0
+     },
+     "FERTILIZER": {
+      "ok": 1,
+      "rev": 98.0
+     },
+     "MILK": {
+      "ok": 6,
+      "rev": 1091.0
+     }
+    },
+    "9": {
+     "FERTILIZER": {
+      "ok": 3,
+      "rev": 293.0
+     },
+     "WHEAT": {
+      "ok": 15,
+      "rev": 497.0
+     }
+    },
+    "10": {
+     "WOOL": {
+      "ok": 4,
+      "rev": 841.0
+     },
+     "WHEAT": {
+      "ok": 10,
+      "rev": 336.0
+     },
+     "FERTILIZER": {
+      "ok": 2,
+      "rev": 194.0
+     }
+    },
+    "11": {
+     "MILK": {
+      "ok": 3,
+      "rev": 531.0
+     },
+     "FERTILIZER": {
+      "ok": 6,
+      "rev": 578.0
+     },
+     "WHEAT": {
+      "ok": 9,
+      "rev": 306.0
+     }
+    },
+    "12": {
+     "FERTILIZER": {
+      "ok": 8,
+      "rev": 765.0
+     },
+     "MELON": {
+      "ok": 30,
+      "rev": 7680.0
+     },
+     "WHEAT": {
+      "ok": 10,
+      "rev": 350.0
+     }
+    },
+    "13": {
+     "MILK": {
+      "ok": 3,
+      "rev": 524.0
+     },
+     "WOOL": {
+      "ok": 4,
+      "rev": 892.0
+     },
+     "FERTILIZER": {
+      "ok": 12,
+      "rev": 1142.0
+     },
+     "MELON": {
+      "ok": 5,
+      "rev": 1232.0
+     },
+     "STRAWBERRY": {
+      "ok": 19,
+      "rev": 3125.0
+     },
+     "WHEAT": {
+      "ok": 8,
+      "rev": 286.0
+     }
+    },
+    "14": {
+     "FERTILIZER": {
+      "ok": 12,
+      "rev": 1131.0
+     },
+     "WHEAT": {
+      "ok": 8,
+      "rev": 288.0
+     }
+    },
+    "15": {
+     "MILK": {
+      "ok": 3,
+      "rev": 516.0
+     },
+     "FERTILIZER": {
+      "ok": 17,
+      "rev": 1576.0
+     },
+     "STRAWBERRY": {
+      "ok": 8,
+      "rev": 1319.0
+     },
+     "WHEAT": {
+      "ok": 7,
+      "rev": 259.0
+     }
+    },
+    "16": {
+     "WOOL": {
+      "ok": 16,
+      "rev": 3717.0
+     },
+     "FERTILIZER": {
+      "ok": 14,
+      "rev": 1278.0
+     },
+     "STRAWBERRY": {
+      "ok": 2,
+      "rev": 337.0
+     },
+     "WHEAT": {
+      "ok": 2,
+      "rev": 76.0
+     }
+    },
+    "17": {
+     "MILK": {
+      "ok": 3,
+      "rev": 501.0
+     },
+     "WOOL": {
+      "ok": 6,
+      "rev": 1396.0
+     },
+     "FERTILIZER": {
+      "ok": 26,
+      "rev": 2309.0
+     },
+     "STRAWBERRY": {
+      "ok": 7,
+      "rev": 1178.0
+     },
+     "WHEAT": {
+      "ok": 2,
+      "rev": 78.0
+     }
+    },
+    "18": {
+     "FERTILIZER": {
+      "ok": 11,
+      "rev": 960.0
+     },
+     "STRAWBERRY": {
+      "ok": 1,
+      "rev": 170.0
+     },
+     "WHEAT": {
+      "ok": 4,
+      "rev": 156.0
+     },
+     "WOOL": {
+      "ok": 4,
+      "rev": 942.0
+     }
+    },
+    "19": {
+     "MILK": {
+      "ok": 9,
+      "rev": 1391.0
+     },
+     "WOOL": {
+      "ok": 13,
+      "rev": 3053.0
+     },
+     "FERTILIZER": {
+      "ok": 21,
+      "rev": 1790.0
+     },
+     "WHEAT": {
+      "ok": 2,
+      "rev": 80.0
+     }
+    },
+    "20": {
+     "WOOL": {
+      "ok": 4,
+      "rev": 942.0
+     },
+     "FERTILIZER": {
+      "ok": 15,
+      "rev": 1252.0
+     },
+     "WHEAT": {
+      "ok": 2,
+      "rev": 82.0
+     },
+     "MILK": {
+      "ok": 6,
+      "rev": 852.0
+     }
+    },
+    "21": {
+     "MILK": {
+      "ok": 6,
+      "rev": 778.0
+     },
+     "FERTILIZER": {
+      "ok": 17,
+      "rev": 1390.0
+     },
+     "WHEAT": {
+      "ok": 2,
+      "rev": 84.0
+     },
+     "WOOL": {
+      "ok": 8,
+      "rev": 1901.0
+     }
+    },
+    "22": {
+     "MILK": {
+      "ok": 9,
+      "rev": 1202.0
+     },
+     "WOOL": {
+      "ok": 8,
+      "rev": 1896.0
+     },
+     "FERTILIZER": {
+      "ok": 19,
+      "rev": 1516.0
+     },
+     "WHEAT": {
+      "ok": 2,
+      "rev": 86.0
+     }
+    },
+    "23": {
+     "MILK": {
+      "ok": 6,
+      "rev": 765.0
+     },
+     "WOOL": {
+      "ok": 4,
+      "rev": 952.0
+     },
+     "FERTILIZER": {
+      "ok": 19,
+      "rev": 1477.0
+     },
+     "MELON": {
+      "ok": 25,
+      "rev": 6093.0
+     },
+     "STRAWBERRY": {
+      "ok": 11,
+      "rev": 2225.0
+     },
+     "WHEAT": {
+      "ok": 2,
+      "rev": 88.0
+     }
+    },
+    "24": {
+     "MILK": {
+      "ok": 3,
+      "rev": 399.0
+     },
+     "FERTILIZER": {
+      "ok": 10,
+      "rev": 765.0
+     },
+     "STRAWBERRY": {
+      "ok": 8,
+      "rev": 1627.0
+     },
+     "WHEAT": {
+      "ok": 2,
+      "rev": 90.0
+     }
+    },
+    "25": {
+     "MILK": {
+      "ok": 9,
+      "rev": 1327.0
+     },
+     "WOOL": {
+      "ok": 16,
+      "rev": 3830.0
+     },
+     "FERTILIZER": {
+      "ok": 10,
+      "rev": 747.0
+     },
+     "STRAWBERRY": {
+      "ok": 20,
+      "rev": 4107.0
+     },
+     "WHEAT": {
+      "ok": 14,
+      "rev": 642.0
+     }
+    },
+    "26": {
+     "MILK": {
+      "ok": 3,
+      "rev": 501.0
+     },
+     "WOOL": {
+      "ok": 4,
+      "rev": 959.0
+     },
+     "FERTILIZER": {
+      "ok": 13,
+      "rev": 941.0
+     },
+     "STRAWBERRY": {
+      "ok": 12,
+      "rev": 2479.0
+     }
+    },
+    "27": {
+     "MILK": {
+      "ok": 7,
+      "rev": 1301.0
+     },
+     "FERTILIZER": {
+      "ok": 19,
+      "rev": 1315.0
+     },
+     "STRAWBERRY": {
+      "ok": 23,
+      "rev": 4780.0
+     },
+     "WHEAT": {
+      "ok": 9,
+      "rev": 423.0
+     },
+     "WOOL": {
+      "ok": 12,
+      "rev": 2892.0
+     }
+    },
+    "28": {
+     "MILK": {
+      "ok": 5,
+      "rev": 995.0
+     },
+     "WOOL": {
+      "ok": 4,
+      "rev": 960.0
+     },
+     "STRAWBERRY": {
+      "ok": 19,
+      "rev": 3974.0
+     },
+     "WHEAT": {
+      "ok": 6,
+      "rev": 288.0
+     },
+     "FERTILIZER": {
+      "ok": 9,
+      "rev": 598.0
+     }
+    },
+    "29": {
+     "MILK": {
+      "ok": 6,
+      "rev": 1213.0
+     },
+     "WOOL": {
+      "ok": 4,
+      "rev": 964.0
+     },
+     "STRAWBERRY": {
+      "ok": 15,
+      "rev": 3121.0
+     },
+     "WHEAT": {
+      "ok": 6,
+      "rev": 294.0
+     },
+     "FERTILIZER": {
+      "ok": 6,
+      "rev": 389.0
+     }
+    }
+   }
+  }
+ ]
+}

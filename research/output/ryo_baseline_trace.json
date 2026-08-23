@@ -1,0 +1,418 @@
+[
+ {
+  "day": 0,
+  "money": 3000.0,
+  "hands": 0,
+  "plants": {},
+  "pastures_empty": 0,
+  "pastures_occupied": 0,
+  "weeds": 0,
+  "animals_in_shed": 0,
+  "quadrants": 1
+ },
+ {
+  "day": 1,
+  "money": 143.0,
+  "hands": 0,
+  "plants": {
+   "MELON": 6,
+   "WHEAT": 1
+  },
+  "pastures_empty": 2,
+  "pastures_occupied": 0,
+  "weeds": 5,
+  "animals_in_shed": 4,
+  "quadrants": 1
+ },
+ {
+  "day": 2,
+  "money": 21.0,
+  "hands": 0,
+  "plants": {
+   "MELON": 6,
+   "WHEAT": 1
+  },
+  "pastures_empty": 2,
+  "pastures_occupied": 0,
+  "weeds": 5,
+  "animals_in_shed": 4,
+  "quadrants": 1
+ },
+ {
+  "day": 3,
+  "money": 7.0,
+  "hands": 0,
+  "plants": {
+   "MELON": 6,
+   "WHEAT": 1
+  },
+  "pastures_empty": 2,
+  "pastures_occupied": 0,
+  "weeds": 5,
+  "animals_in_shed": 4,
+  "quadrants": 1
+ },
+ {
+  "day": 4,
+  "money": 0.0,
+  "hands": 0,
+  "plants": {
+   "MELON": 6
+  },
+  "pastures_empty": 2,
+  "pastures_occupied": 0,
+  "weeds": 5,
+  "animals_in_shed": 4,
+  "quadrants": 1
+ },
+ {
+  "day": 5,
+  "money": 294.0,
+  "hands": 0,
+  "plants": {
+   "MELON": 6
+  },
+  "pastures_empty": 1,
+  "pastures_occupied": 1,
+  "weeds": 5,
+  "animals_in_shed": 3,
+  "quadrants": 1
+ },
+ {
+  "day": 6,
+  "money": 390.0,
+  "hands": 0,
+  "plants": {
+   "MELON": 6
+  },
+  "pastures_empty": 0,
+  "pastures_occupied": 2,
+  "weeds": 5,
+  "animals_in_shed": 2,
+  "quadrants": 1
+ },
+ {
+  "day": 7,
+  "money": 207.0,
+  "hands": 0,
+  "plants": {
+   "MELON": 8
+  },
+  "pastures_empty": 1,
+  "pastures_occupied": 1,
+  "weeds": 7,
+  "animals_in_shed": 2,
+  "quadrants": 1
+ },
+ {
+  "day": 8,
+  "money": 173.0,
+  "hands": 0,
+  "plants": {
+   "MELON": 8,
+   "STRAWBERRY": 1
+  },
+  "pastures_empty": 2,
+  "pastures_occupied": 0,
+  "weeds": 8,
+  "animals_in_shed": 2,
+  "quadrants": 1
+ },
+ {
+  "day": 9,
+  "money": 30.0,
+  "hands": 0,
+  "plants": {
+   "WHEAT": 2,
+   "MELON": 8,
+   "STRAWBERRY": 1
+  },
+  "pastures_empty": 0,
+  "pastures_occupied": 2,
+  "weeds": 9,
+  "animals_in_shed": 0,
+  "quadrants": 1
+ },
+ {
+  "day": 10,
+  "money": 208.0,
+  "hands": 0,
+  "plants": {
+   "WHEAT": 2,
+   "MELON": 8,
+   "STRAWBERRY": 1
+  },
+  "pastures_empty": 3,
+  "pastures_occupied": 0,
+  "weeds": 9,
+  "animals_in_shed": 0,
+  "quadrants": 1
+ },
+ {
+  "day": 11,
+  "money": 4680.0,
+  "hands": 0,
+  "plants": {
+   "WHEAT": 2,
+   "MELON": 2,
+   "STRAWBERRY": 1
+  },
+  "pastures_empty": 3,
+  "pastures_occupied": 0,
+  "weeds": 9,
+  "animals_in_shed": 0,
+  "quadrants": 1
+ },
+ {
+  "day": 12,
+  "money": 3344.0,
+  "hands": 0,
+  "plants": {
+   "MELON": 2,
+   "STRAWBERRY": 1,
+   "WHEAT": 7
+  },
+  "pastures_empty": 3,
+  "pastures_occupied": 0,
+  "weeds": 10,
+  "animals_in_shed": 1,
+  "quadrants": 1
+ },
+ {
+  "day": 13,
+  "money": 2752.0,
+  "hands": 0,
+  "plants": {
+   "WHEAT": 8,
+   "MELON": 2,
+   "STRAWBERRY": 1
+  },
+  "pastures_empty": 3,
+  "pastures_occupied": 0,
+  "weeds": 11,
+  "animals_in_shed": 1,
+  "quadrants": 1
+ },
+ {
+  "day": 14,
+  "money": 1821.0,
+  "hands": 0,
+  "plants": {
+   "WHEAT": 8,
+   "MELON": 2,
+   "STRAWBERRY": 1
+  },
+  "pastures_empty": 3,
+  "pastures_occupied": 0,
+  "weeds": 11,
+  "animals_in_shed": 1,
+  "quadrants": 1
+ },
+ {
+  "day": 15,
+  "money": 867.0,
+  "hands": 0,
+  "plants": {
+   "WHEAT": 1,
+   "MELON": 2,
+   "STRAWBERRY": 1
+  },
+  "pastures_empty": 3,
+  "pastures_occupied": 0,
+  "weeds": 11,
+  "animals_in_shed": 1,
+  "quadrants": 1
+ },
+ {
+  "day": 16,
+  "money": 3166.0,
+  "hands": 0,
+  "plants": {
+   "MELON": 2,
+   "STRAWBERRY": 1,
+   "WHEAT": 4
+  },
+  "pastures_empty": 3,
+  "pastures_occupied": 0,
+  "weeds": 14,
+  "animals_in_shed": 1,
+  "quadrants": 1
+ },
+ {
+  "day": 17,
+  "money": 2720.0,
+  "hands": 0,
+  "plants": {
+   "WHEAT": 5,
+   "STRAWBERRY": 1
+  },
+  "pastures_empty": 3,
+  "pastures_occupied": 0,
+  "weeds": 0,
+  "animals_in_shed": 1,
+  "quadrants": 1
+ },
+ {
+  "day": 18,
+  "money": 2587.0,
+  "hands": 0,
+  "plants": {
+   "WHEAT": 18,
+   "STRAWBERRY": 1
+  },
+  "pastures_empty": 3,
+  "pastures_occupied": 0,
+  "weeds": 3,
+  "animals_in_shed": 1,
+  "quadrants": 1
+ },
+ {
+  "day": 19,
+  "money": 2691.0,
+  "hands": 0,
+  "plants": {
+   "WHEAT": 14,
+   "STRAWBERRY": 1
+  },
+  "pastures_empty": 3,
+  "pastures_occupied": 0,
+  "weeds": 3,
+  "animals_in_shed": 1,
+  "quadrants": 1
+ },
+ {
+  "day": 20,
+  "money": 2488.0,
+  "hands": 0,
+  "plants": {
+   "WHEAT": 14,
+   "STRAWBERRY": 1
+  },
+  "pastures_empty": 3,
+  "pastures_occupied": 0,
+  "weeds": 6,
+  "animals_in_shed": 1,
+  "quadrants": 1
+ },
+ {
+  "day": 21,
+  "money": 3211.0,
+  "hands": 0,
+  "plants": {
+   "WHEAT": 2,
+   "STRAWBERRY": 1
+  },
+  "pastures_empty": 3,
+  "pastures_occupied": 0,
+  "weeds": 6,
+  "animals_in_shed": 1,
+  "quadrants": 1
+ },
+ {
+  "day": 22,
+  "money": 3429.0,
+  "hands": 0,
+  "plants": {
+   "WHEAT": 11,
+   "STRAWBERRY": 1
+  },
+  "pastures_empty": 3,
+  "pastures_occupied": 0,
+  "weeds": 4,
+  "animals_in_shed": 1,
+  "quadrants": 1
+ },
+ {
+  "day": 23,
+  "money": 3059.0,
+  "hands": 0,
+  "plants": {
+   "WHEAT": 13,
+   "STRAWBERRY": 1
+  },
+  "pastures_empty": 3,
+  "pastures_occupied": 0,
+  "weeds": 7,
+  "animals_in_shed": 1,
+  "quadrants": 1
+ },
+ {
+  "day": 24,
+  "money": 2844.0,
+  "hands": 0,
+  "plants": {
+   "WHEAT": 13,
+   "STRAWBERRY": 1
+  },
+  "pastures_empty": 3,
+  "pastures_occupied": 0,
+  "weeds": 7,
+  "animals_in_shed": 1,
+  "quadrants": 1
+ },
+ {
+  "day": 25,
+  "money": 3457.0,
+  "hands": 0,
+  "plants": {
+   "WHEAT": 4
+  },
+  "pastures_empty": 3,
+  "pastures_occupied": 0,
+  "weeds": 9,
+  "animals_in_shed": 1,
+  "quadrants": 1
+ },
+ {
+  "day": 26,
+  "money": 3509.0,
+  "hands": 0,
+  "plants": {
+   "WHEAT": 5
+  },
+  "pastures_empty": 3,
+  "pastures_occupied": 0,
+  "weeds": 5,
+  "animals_in_shed": 1,
+  "quadrants": 1
+ },
+ {
+  "day": 27,
+  "money": 3118.0,
+  "hands": 0,
+  "plants": {
+   "WHEAT": 15
+  },
+  "pastures_empty": 3,
+  "pastures_occupied": 0,
+  "weeds": 1,
+  "animals_in_shed": 1,
+  "quadrants": 1
+ },
+ {
+  "day": 28,
+  "money": 2742.0,
+  "hands": 0,
+  "plants": {
+   "WHEAT": 19
+  },
+  "pastures_empty": 3,
+  "pastures_occupied": 0,
+  "weeds": 3,
+  "animals_in_shed": 1,
+  "quadrants": 1
+ },
+ {
+  "day": 29,
+  "money": 2924.0,
+  "hands": 0,
+  "plants": {
+   "WHEAT": 15
+  },
+  "pastures_empty": 3,
+  "pastures_occupied": 0,
+  "weeds": 3,
+  "animals_in_shed": 1,
+  "quadrants": 1
+ }
+]

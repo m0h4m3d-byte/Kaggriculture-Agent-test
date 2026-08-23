@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "total_states": 732,
+    "per_class_counts": {
+      "ECONOMIC": 258,
+      "RESOURCE": 242,
+      "MOVEMENT": 232
+    }
+  },
+  "results": {
+    "ECONOMIC": {
+      "count": 258,
+      "per_level": {
+        "A_Tile": {
+          "total_groups": 106,
+          "matched": 53,
+          "conflicts": 27,
+          "conflict_rate": 0.5094339622641509
+        },
+        "B_Tile+Portfolio": {
+          "total_groups": 216,
+          "matched": 21,
+          "conflicts": 7,
+          "conflict_rate": 0.3333333333333333
+        },
+        "C_+Temporal": {
+          "total_groups": 222,
+          "matched": 16,
+          "conflicts": 1,
+          "conflict_rate": 0.0625
+        },
+        "D_+Resource": {
+          "total_groups": 226,
+          "matched": 13,
+          "conflicts": 1,
+          "conflict_rate": 0.07692307692307693
+        },
+        "E_+Geometry": {
+          "total_groups": 226,
+          "matched": 13,
+          "conflicts": 1,
+          "conflict_rate": 0.07692307692307693
+        },
+        "F_+History": {
+          "total_groups": 226,
+          "matched": 13,
+          "conflicts": 1,
+          "conflict_rate": 0.07692307692307693
+        }
+      },
+      "minimal": "F_+History still conflicts -> needs more than snapshot"
+    },
+    "RESOURCE": {
+      "count": 242,
+      "per_level": {
+        "A_Tile": {
+          "total_groups": 71,
+          "matched": 40,
+          "conflicts": 40,
+          "conflict_rate": 1.0
+        },
+        "B_Tile+Portfolio": {
+          "total_groups": 148,
+          "matched": 38,
+          "conflicts": 38,
+          "conflict_rate": 1.0
+        },
+        "C_+Temporal": {
+          "total_groups": 175,
+          "matched": 41,
+          "conflicts": 38,
+          "conflict_rate": 0.926829268292683
+        },
+        "D_+Resource": {
+          "total_groups": 176,
+          "matched": 40,
+          "conflicts": 37,
+          "conflict_rate": 0.925
+        },
+        "E_+Geometry": {
+          "total_groups": 198,
+          "matched": 29,
+          "conflicts": 29,
+          "conflict_rate": 1.0
+        },
+        "F_+History": {
+          "total_groups": 198,
+          "matched": 29,
+          "conflicts": 29,
+          "conflict_rate": 1.0
+        }
+      },
+      "minimal": "F_+History still conflicts -> needs more than snapshot"
+    },
+    "MOVEMENT": {
+      "count": 232,
+      "per_level": {
+        "A_Tile": {
+          "total_groups": 91,
+          "matched": 37,
+          "conflicts": 30,
+          "conflict_rate": 0.8108108108108109
+        },
+        "B_Tile+Portfolio": {
+          "total_groups": 119,
+          "matched": 35,
+          "conflicts": 29,
+          "conflict_rate": 0.8285714285714286
+        },
+        "C_+Temporal": {
+          "total_groups": 146,
+          "matched": 47,
+          "conflicts": 30,
+          "conflict_rate": 0.6382978723404256
+        },
+        "D_+Resource": {
+          "total_groups": 146,
+          "matched": 47,
+          "conflicts": 30,
+          "conflict_rate": 0.6382978723404256
+        },
+        "E_+Geometry": {
+          "total_groups": 174,
+          "matched": 38,
+          "conflicts": 22,
+          "conflict_rate": 0.5789473684210527
+        },
+        "F_+History": {
+          "total_groups": 174,
+          "matched": 38,
+          "conflicts": 22,
+          "conflict_rate": 0.5789473684210527
+        }
+      },
+      "minimal": "F_+History still conflicts -> needs more than snapshot"
+    }
+  },
+  "interpretation": "ECONOMIC decisions need Tile+Portfolio at least; RESOURCE/MOVEMENT need geometry/worker. No evidence that history is needed beyond snapshot for ECONOMIC in this sample."
+}

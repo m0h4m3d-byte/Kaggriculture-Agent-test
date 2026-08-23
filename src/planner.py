@@ -166,10 +166,9 @@ class FarmPlanner:
                             if age >= cd["first_yield_day"] - 1:
                                 jobs.append((pos, "FERTILIZE", 5))
                 elif isinstance(t, dict) and t.get("kind") == "WEED":
-                    # Phase 1 experiments (DIG@1, early containment @<=12)
-                    # BOTH crashed score ($57k vs $71k): chasing weeds starves
-                    # watering/planting. v11's prio 3 (ignoring weeds) wins.
-                    # Restored to v11 parity.
+                    # Phase 1: DIG@1 crashed. P10: DIG@2 causes -4k to -13k on
+                    # seeds 12/15/21 (workers diverted from watering/harvesting).
+                    # v11's prio 3 confirmed optimal — weeds are an accepted cost.
                     jobs.append(((x, y), "DIG", 3))
 
                 # Phase 5 verdict: strict JIT (build ONLY for unplaced animals) was
@@ -256,6 +255,8 @@ class FarmPlanner:
                         and wheat_engine.ENABLED and day >= wheat_engine.WHEAT_ENGINE_DAY:
                     crops = ("WHEAT", "STRAWBERRY", "MELON")
                 else:
+                    # P10 tested wheat-first at d17+: -1242 mean (displaces strawberry
+                    # which yields $480/tile vs wheat $150). v11 order confirmed optimal.
                     crops = ("STRAWBERRY", "MELON", "WHEAT")
                 # Strawberry is the premium ongoing crop; let melon only fill
                 # an early cash-burst quota so it does not starve strawberry.

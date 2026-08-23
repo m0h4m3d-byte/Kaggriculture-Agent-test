@@ -1,0 +1,125 @@
+{
+  "question": "Is M2.1 failure in per-tile valuation or in PLANT-vs-CONTINUE comparison?",
+  "diagnostic_summary": {
+    "total_plant_states": 17,
+    "failures_analyzed": 6,
+    "successes_sampled": 5,
+    "valuation_error_count": 6,
+    "comparison_error_count": 0,
+    "key_insight": "DOMINANT: Valuation error. Per-tile future production estimates don't match what actually materializes. Existing crop survival, watering compliance, or harvest timing assumptions may be wrong."
+  },
+  "failure_decomposition": [
+    {
+      "seed": "17",
+      "day": 9,
+      "true": "CONTINUE > PLANT",
+      "pred": "PLANT > CONTINUE",
+      "cont_future": 12200,
+      "plant_future": 12340,
+      "delta_wheat": 140,
+      "counterfactual_delta": 9961,
+      "classification": "A_valuation_error",
+      "reason": "wheat delta 140 too small to be meaningful — per-tile valuation may underestimate"
+    },
+    {
+      "seed": "15",
+      "day": 12,
+      "true": "CONTINUE > PLANT",
+      "pred": "PLANT > CONTINUE",
+      "cont_future": 9675,
+      "plant_future": 9815,
+      "delta_wheat": 140,
+      "counterfactual_delta": 2076,
+      "classification": "A_valuation_error",
+      "reason": "wheat delta 140 too small to be meaningful — per-tile valuation may underestimate"
+    },
+    {
+      "seed": "21",
+      "day": 12,
+      "true": "CONTINUE > PLANT",
+      "pred": "PLANT > CONTINUE",
+      "cont_future": 4475,
+      "plant_future": 4615,
+      "delta_wheat": 140,
+      "counterfactual_delta": -4529,
+      "classification": "A_valuation_error",
+      "reason": "wheat delta 140 too small to be meaningful — per-tile valuation may underestimate"
+    },
+    {
+      "seed": "15",
+      "day": 13,
+      "true": "CONTINUE > PLANT",
+      "pred": "PLANT > CONTINUE",
+      "cont_future": 18620,
+      "plant_future": 18760,
+      "delta_wheat": 140,
+      "counterfactual_delta": -3107,
+      "classification": "A_valuation_error",
+      "reason": "wheat delta 140 too small to be meaningful — per-tile valuation may underestimate"
+    },
+    {
+      "seed": "15",
+      "day": 13,
+      "true": "CONTINUE > PLANT",
+      "pred": "PLANT > CONTINUE",
+      "cont_future": 18620,
+      "plant_future": 18760,
+      "delta_wheat": 140,
+      "counterfactual_delta": 3107,
+      "classification": "A_valuation_error",
+      "reason": "wheat delta 140 too small to be meaningful — per-tile valuation may underestimate"
+    },
+    {
+      "seed": "6",
+      "day": 16,
+      "true": "CONTINUE > PLANT",
+      "pred": "PLANT > CONTINUE",
+      "cont_future": 26340,
+      "plant_future": 26480,
+      "delta_wheat": 140,
+      "counterfactual_delta": 1286,
+      "classification": "A_valuation_error",
+      "reason": "wheat delta 140 too small to be meaningful — per-tile valuation may underestimate"
+    }
+  ],
+  "success_calibration": [
+    {
+      "seed": "17",
+      "true": "PLANT > CONTINUE",
+      "delta_wheat": 140,
+      "counterfactual_delta": 3081
+    },
+    {
+      "seed": "21",
+      "true": "PLANT > CONTINUE",
+      "delta_wheat": 140,
+      "counterfactual_delta": 3168
+    },
+    {
+      "seed": "21",
+      "true": "PLANT > CONTINUE",
+      "delta_wheat": 140,
+      "counterfactual_delta": 7120
+    },
+    {
+      "seed": "21",
+      "true": "PLANT > CONTINUE",
+      "delta_wheat": 140,
+      "counterfactual_delta": -1601
+    },
+    {
+      "seed": "21",
+      "true": "PLANT > CONTINUE",
+      "delta_wheat": 140,
+      "counterfactual_delta": 4786
+    }
+  ],
+  "structural_issue": {
+    "observation": "V(PLANT) = V(CONTINUE) + Δwheat means the comparison reduces to 'is wheat profitable?'",
+    "implication": "The comparison cannot capture execution-dependent outcomes (worker availability, timing, competition for resources between old and new crops)",
+    "evidence": "Confidence gate test showed forcing M2.1 decisions causes -45% regression, confirming the comparison misses critical context"
+  },
+  "verdict": "A_VALUATION_DOMINANT",
+  "recommended_correction": "If A dominant: M2.1 per-tile estimates need calibration against actual survival rates. This requires targeted investigation beyond this diagnostic.",
+  "limitations": "7 failures, small sample, no forced-run verification of individual valuations"
+}

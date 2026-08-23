@@ -1,0 +1,286 @@
+{
+ "n_states": 270,
+ "n_candidates": 1016,
+ "rate_w3": {
+  "n": 270,
+  "mean": 0.3113,
+  "median": 0.1699,
+  "min": 0.0,
+  "max": 1.4756
+ },
+ "rate_w1": {
+  "n": 270,
+  "mean": 0.0,
+  "median": 0.0,
+  "min": 0.0,
+  "max": 0.0
+ },
+ "rate_w5": {
+  "n": 270,
+  "mean": 0.2464,
+  "median": 0.1961,
+  "min": 0.0,
+  "max": 1.1769
+ },
+ "step_value": {
+  "n": 270,
+  "mean": 152.685,
+  "median": 20.6745,
+  "min": 0.0,
+  "max": 1005.498
+ },
+ "saturation": {
+  "n": 270,
+  "mean": 0.1289,
+  "median": 0.12,
+  "min": 0.0,
+  "max": 0.32
+ },
+ "shadow": {
+  "n": 270,
+  "mean": 0.0,
+  "median": 0.0,
+  "min": 0.0,
+  "max": 0.0
+ },
+ "money": {
+  "n": 270,
+  "mean": 13033.5259,
+  "median": 3031.5,
+  "min": 2.0,
+  "max": 76063.0
+ },
+ "rate_by_phase": {},
+ "rate_w3_early": {
+  "n": 70,
+  "mean": 0.2835,
+  "median": 0.0,
+  "min": 0.0,
+  "max": 0.9169
+ },
+ "step_value_early": {
+  "n": 70,
+  "mean": 2.5941,
+  "median": 0.0,
+  "min": 0.0,
+  "max": 12.561
+ },
+ "money_early": {
+  "n": 70,
+  "mean": 112.8286,
+  "median": 111.0,
+  "min": 3.0,
+  "max": 357.0
+ },
+ "rate_w3_mid": {
+  "n": 100,
+  "mean": 0.3861,
+  "median": 0.211,
+  "min": 0.0,
+  "max": 1.4756
+ },
+ "step_value_mid": {
+  "n": 100,
+  "mean": 54.1408,
+  "median": 5.71,
+  "min": 0.0,
+  "max": 475.243
+ },
+ "money_mid": {
+  "n": 100,
+  "mean": 2223.67,
+  "median": 2067.0,
+  "min": 2.0,
+  "max": 7537.0
+ },
+ "rate_w3_late": {
+  "n": 100,
+  "mean": 0.2561,
+  "median": 0.1822,
+  "min": 0.0,
+  "max": 0.9905
+ },
+ "step_value_late": {
+  "n": 100,
+  "mean": 356.2928,
+  "median": 375.3135,
+  "min": 0.0,
+  "max": 1005.498
+ },
+ "money_late": {
+  "n": 100,
+  "mean": 32887.87,
+  "median": 31900.5,
+  "min": 3017.0,
+  "max": 76063.0
+ },
+ "rate_by_money_bucket": {},
+ "rate_bucket_<2000": {
+  "n": 120,
+  "mean": 0.3043,
+  "median": 0.0,
+  "min": 0.0,
+  "max": 1.4756
+ },
+ "n_bucket_<2000": {
+  "n": 120,
+  "mean": 1.0,
+  "median": 1.0,
+  "min": 1.0,
+  "max": 1.0
+ },
+ "rate_bucket_2000-5000": {
+  "n": 45,
+  "mean": 0.3114,
+  "median": 0.2047,
+  "min": 0.0,
+  "max": 1.3036
+ },
+ "n_bucket_2000-5000": {
+  "n": 45,
+  "mean": 1.0,
+  "median": 1.0,
+  "min": 1.0,
+  "max": 1.0
+ },
+ "rate_bucket_5000-10000": {
+  "n": 17,
+  "mean": 0.5442,
+  "median": 0.2886,
+  "min": 0.0322,
+  "max": 1.4686
+ },
+ "n_bucket_5000-10000": {
+  "n": 17,
+  "mean": 1.0,
+  "median": 1.0,
+  "min": 1.0,
+  "max": 1.0
+ },
+ "rate_bucket_10000-20000": {
+  "n": 20,
+  "mean": 0.4367,
+  "median": 0.4326,
+  "min": 0.0354,
+  "max": 0.8341
+ },
+ "n_bucket_10000-20000": {
+  "n": 20,
+  "mean": 1.0,
+  "median": 1.0,
+  "min": 1.0,
+  "max": 1.0
+ },
+ "rate_bucket_>=20000": {
+  "n": 68,
+  "mean": 0.2286,
+  "median": 0.1649,
+  "min": 0.0918,
+  "max": 0.9905
+ },
+ "n_bucket_>=20000": {
+  "n": 68,
+  "mean": 1.0,
+  "median": 1.0,
+  "min": 1.0,
+  "max": 1.0
+ },
+ "verdict_counts": {
+  "BUY": 21,
+  "DO_NOTHING": 366,
+  "AMBIGUOUS": 107,
+  "total_legal": 494
+ },
+ "dn_with_2d_rebuy": 348,
+ "dn_fraction_rebuy": 0.9508,
+ "dn_rebuy_by_kind": {
+  "BUY_SEED:WHEAT": 162,
+  "BUY_ANIMAL:COW": 14,
+  "BUY_ANIMAL:SHEEP": 50,
+  "BUY_FERT:FERTILIZER": 52,
+  "BUY_SEED:STRAWBERRY": 61,
+  "BUY_FEED:WHEAT": 7,
+  "BUY_SEED:MELON": 2
+ },
+ "dn_total_by_kind": {
+  "BUY_SEED:WHEAT": 168,
+  "BUY_ANIMAL:COW": 14,
+  "BUY_ANIMAL:SHEEP": 50,
+  "BUY_FERT:FERTILIZER": 56,
+  "BUY_SEED:STRAWBERRY": 65,
+  "BUY_FEED:WHEAT": 7,
+  "BUY_SEED:MELON": 6
+ },
+ "rebuy_branch_diff": {
+  "n": 462,
+  "mean": 496.7892,
+  "median": 288.11,
+  "min": -3353.74,
+  "max": 6480.0
+ },
+ "rebuy_capital": {
+  "n": 462,
+  "mean": 1838.8852,
+  "median": 236.305,
+  "min": 0.0,
+  "max": 25085.93
+ },
+ "rebuy_direct": {
+  "n": 462,
+  "mean": 441.1775,
+  "median": 500.0,
+  "min": 20,
+  "max": 1000
+ },
+ "rebuy_labor": {
+  "n": 462,
+  "mean": 1122.349,
+  "median": 96.33,
+  "min": 0.0,
+  "max": 26142.45
+ },
+ "rebuy_net": {
+  "n": 462,
+  "mean": -2905.6343,
+  "median": -865.975,
+  "min": -34529.41,
+  "max": 4831.83
+ },
+ "rebuy_delta_cash": {
+  "n": 462,
+  "mean": 29.8087,
+  "median": 0.0,
+  "min": -2650.56,
+  "max": 6000.0
+ },
+ "rebuy_delta_feed": {
+  "n": 462,
+  "mean": -0.1688,
+  "median": 0.0,
+  "min": -9,
+  "max": 0
+ },
+ "rebuy_delta_animals": {
+  "n": 462,
+  "mean": -0.1667,
+  "median": 0.0,
+  "min": -1,
+  "max": 0
+ },
+ "rebuy_delta_seeds": {
+  "n": 462,
+  "mean": -3.2727,
+  "median": 0.0,
+  "min": -21,
+  "max": 8
+ },
+ "rebuy_delta_cash_frac": {
+  "equal": 204,
+  "near": 317,
+  "n": 462
+ },
+ "rebuy_delta_shed": {
+  "mean": 25.8,
+  "n": 462
+ }
+}

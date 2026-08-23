@@ -1,0 +1,87 @@
+{
+  "number_of_states": 12,
+  "seeds": [
+    3,
+    6,
+    12,
+    17,
+    21
+  ],
+  "sell_opportunities": 12,
+  "sell_now_vs_hold_comparisons": 12,
+  "b1_cap_effects": "6/12 with qty>10",
+  "current_price_evidence": "used current price, no forecast",
+  "future_price_evidence": "FUTURE_PRICE_UNCERTAIN — used current price as proxy, no leakage",
+  "terminal_counterfactual_outcomes": [
+    {
+      "seed": 17,
+      "delta": -14160.0,
+      "true": "HOLD > SELL"
+    },
+    {
+      "seed": 6,
+      "delta": -219.0,
+      "true": "HOLD > SELL"
+    },
+    {
+      "seed": 3,
+      "delta": -5283.0,
+      "true": "HOLD > SELL"
+    },
+    {
+      "seed": 21,
+      "delta": -98.0,
+      "true": "HOLD > SELL"
+    },
+    {
+      "seed": 3,
+      "delta": -1.0,
+      "true": "HOLD > SELL"
+    },
+    {
+      "seed": 21,
+      "delta": 5986.0,
+      "true": "SELL > HOLD"
+    },
+    {
+      "seed": 6,
+      "delta": -916.0,
+      "true": "HOLD > SELL"
+    },
+    {
+      "seed": 3,
+      "delta": 2927.0,
+      "true": "SELL > HOLD"
+    },
+    {
+      "seed": 6,
+      "delta": -42.0,
+      "true": "HOLD > SELL"
+    },
+    {
+      "seed": 17,
+      "delta": -152.0,
+      "true": "HOLD > SELL"
+    },
+    {
+      "seed": 12,
+      "delta": 2600.0,
+      "true": "SELL > HOLD"
+    },
+    {
+      "seed": 3,
+      "delta": 811.0,
+      "true": "SELL > HOLD"
+    }
+  ],
+  "prediction_accuracy": {
+    "model_a": "4/12",
+    "model_b": "3/12"
+  },
+  "changed_decisions": 12,
+  "false_positives": 0,
+  "false_negatives": 3,
+  "uncertainty": "future price uncertain, used current price proxy",
+  "leakage_audit": "PASS — no future outcome used in models",
+  "verdict": "SELL_TIMING_HYPOTHESIS_NOT_SUPPORTED"
+}

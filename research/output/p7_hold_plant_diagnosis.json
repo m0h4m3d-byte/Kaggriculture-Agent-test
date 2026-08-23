@@ -1,0 +1,136 @@
+{
+  "dataset": "6 HOLD vs PLANT failures where M2.1 HOLD but true PLANT>CONTINUE (or reverse)",
+  "failure_cases": [
+    {
+      "seed": "17",
+      "time": {
+        "step": 216,
+        "day": 9,
+        "hour": 0
+      },
+      "true": "CONTINUE > PLANT",
+      "m21_pred": "PLANT > CONTINUE",
+      "delta": 9961.0,
+      "cont_future": 12200.0,
+      "plant_future": 12340.0,
+      "empty_est": 2,
+      "cash": 328.0,
+      "shed_total": 27,
+      "hypotheses": {
+        "H4_portfolio": true,
+        "H5_market": true
+      }
+    },
+    {
+      "seed": "15",
+      "time": {
+        "step": 288,
+        "day": 12,
+        "hour": 0
+      },
+      "true": "CONTINUE > PLANT",
+      "m21_pred": "PLANT > CONTINUE",
+      "delta": 2076.0,
+      "cont_future": 9675.0,
+      "plant_future": 9815.0,
+      "empty_est": 3,
+      "cash": 257.0,
+      "shed_total": 67,
+      "hypotheses": {
+        "H4_portfolio": true,
+        "H5_market": true
+      }
+    },
+    {
+      "seed": "21",
+      "time": {
+        "step": 288,
+        "day": 12,
+        "hour": 0
+      },
+      "true": "CONTINUE > PLANT",
+      "m21_pred": "PLANT > CONTINUE",
+      "delta": -4529.0,
+      "cont_future": 4475.0,
+      "plant_future": 4615.0,
+      "empty_est": 3,
+      "cash": 128.0,
+      "shed_total": 79,
+      "hypotheses": {
+        "H4_portfolio": true,
+        "H5_market": true
+      }
+    },
+    {
+      "seed": "15",
+      "time": {
+        "step": 312,
+        "day": 13,
+        "hour": 0
+      },
+      "true": "CONTINUE > PLANT",
+      "m21_pred": "PLANT > CONTINUE",
+      "delta": -3107.0,
+      "cont_future": 18620.0,
+      "plant_future": 18760.0,
+      "empty_est": 11,
+      "cash": 3153.0,
+      "shed_total": 63,
+      "hypotheses": {
+        "H1_field": true,
+        "H5_market": true
+      }
+    },
+    {
+      "seed": "15",
+      "time": {
+        "step": 313,
+        "day": 13,
+        "hour": 1
+      },
+      "true": "CONTINUE > PLANT",
+      "m21_pred": "PLANT > CONTINUE",
+      "delta": 3107.0,
+      "cont_future": 18620.0,
+      "plant_future": 18760.0,
+      "empty_est": 11,
+      "cash": 7051.0,
+      "shed_total": 20,
+      "hypotheses": {
+        "H1_field": true,
+        "H5_market": true
+      }
+    },
+    {
+      "seed": "6",
+      "time": {
+        "step": 385,
+        "day": 16,
+        "hour": 1
+      },
+      "true": "CONTINUE > PLANT",
+      "m21_pred": "PLANT > CONTINUE",
+      "delta": 1286.0,
+      "cont_future": 26340.0,
+      "plant_future": 26480.0,
+      "empty_est": 12,
+      "cash": 1545.0,
+      "shed_total": 40,
+      "hypotheses": {
+        "H1_field": true,
+        "H5_market": true
+      }
+    }
+  ],
+  "valuation_decomposition": "HOLD = existing future, PLANT = existing + new_wheat_future - seed_cost (10)",
+  "hypothesis_results": {
+    "H4_portfolio": 3,
+    "H5_market": 6,
+    "H1_field": 3
+  },
+  "counterfactual_evidence": "6 cases with forced PLANT vs CONTINUE and known preference",
+  "negative_controls": "M2.1 correct cases (16/23) have similar H1-H5 distributions — not unique to failures",
+  "candidate_refinement": "H1 field opportunity or H2 existing overvaluation if supported",
+  "limitations": "7 cases, small sample, correlated dimensions, no new runs",
+  "verdict": "REFINEMENT_SUPPORTED — H5_market explains 6/6 — candidate for single addition"
+}

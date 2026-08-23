@@ -1,0 +1,10 @@
+{
+  "natural_contrasts": 0,
+  "contrast_examples": [],
+  "portfolio_signal": "4/7 failures classified as portfolio, but correlated with market",
+  "market_signal": "3/7 market",
+  "negative_controls": "0 groups with same prod+port but different pref (should be 0 if portfolio independent)",
+  "independent_evidence": false,
+  "verdict": "INSUFFICIENT_INDEPENDENT_EVIDENCE — no natural contrasts with same production but different portfolio and opposite pref",
+  "limitations": "23 states, 4 portfolio failures, correlated dimensions, small sample"
+}

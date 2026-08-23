@@ -1,0 +1,92 @@
+{
+  "meta": {
+    "version": "7.1B-0",
+    "generated": "2026-08-23",
+    "principle": "UNKNOWN → bounds → impact → Tier → instrumentation only if bounds insufficient",
+    "sources": [
+      "research/output/p7_evidence.json",
+      "research/output/p7_evidence_audit.json"
+    ],
+    "rule": "No src/ changes, no V inside agent, no threshold tuning"
+  },
+  "unknowns": [
+    {
+      "unknown": "A. Per-tile planted_day / watered_today / yield state",
+      "bounds": "strawberry remaining harvests [0,3], yield [2,4], price [80,180]; wheat yield [3,6], price [20,35]",
+      "feasibility_impact": "no — both candidates feasible if tile empty/weed",
+      "value_impact": "HIGH — V_cont range 0..2160 vs V_trans 50..200, ranking flips",
+      "ranking_stable": "NO — flips between s13 (continue wins at high bound) and s17 (trans wins at low bound)",
+      "abstraction_stable": "NO — if per-tile yield unknown, cannot decide if tile-level suffices or portfolio matters",
+      "decision_critical": "YES for days 10-16 window; NO after day 17",
+      "tier": "Tier 1 — Decision-critical (early window) / Tier 2 (late)",
+      "instrumentation_required": "YES — for days 13-16 window; sensitivity alone not safe because ranking flips",
+      "justification": "Same policy h45conv s17 +2656 vs s21 -6218 shows context sensitivity in this window. Worst/best bounds change argmax. Need per-tile GameState to resolve.",
+      "sensitivity_method": "bounded V sweep on one tile; full portfolio would amplify flip"
+    },
+    {
+      "unknown": "B. Per-turn executed SELL + realized price",
+      "bounds": "executed = [0.7*submitted, 1.0*submitted], realized price = [0.8*submitted_price, 1.0*submitted_price]",
+      "feasibility_impact": "no — sell is not feasibility, but revenue realization",
+      "value_impact": "MEDIUM-HIGH — 19 strawberry * 120 = 2280 submitted vs 0.7*0.8=1276 executed (-44%), can flip vs wheat",
+      "ranking_stable": "NO — at high execution, strawberry continue wins; at low execution, wheat transition wins (same tile)",
+      "abstraction_stable": "NO — if sell window matters, portfolio+bottleneck (sell capacity) becomes relevant",
+      "decision_critical": "YES — revenue realization is core to any economic model, not just SELL-as-bottleneck hypothesis",
+      "tier": "Tier 1 — Decision-critical",
+      "instrumentation_required": "YES — need SELL mechanics from code + per-turn executed vs submitted gap. But first step is code/telemetry extraction of actual cap/ordering/price timing (not probability model). Sensitivity shows bounds not safe.",
+      "justification": "Evidence: overflow 116 proves revenue loss exists, but not whether it's causal. Bounded 44% revenue swing flips ranking. Must extract actual mechanics before modeling p_exec.",
+      "sensitivity_method": "revenue = harvests*yield*price*execution_factor; execution_factor bounds 0.56..1.0"
+    },
+    {
+      "unknown": "C. Worker task demand + path cost",
+      "bounds": "worker demand per day [3 (min watering only), 12 (all tasks)], path cost per tile [0, 3] turns, available workers [4,8] from EOD hands",
+      "feasibility_impact": "YES if demand > supply — some tasks become infeasible (not just discounted)",
+      "value_impact": "MEDIUM — proportional discount supply/demand is hypothesis, but discrete infeasibility (missed watering → weed, missed harvest → discard) is step-function, not proportional",
+      "ranking_stable": "PARTIAL — if demand 3 and supply 8, no flip; if demand 12 and supply 4, ranking can flip because strawberry needs watering every day while wheat needs watering 4 days then harvest",
+      "abstraction_stable": "NO — if workers binding, tile-level independent valuation fails; need portfolio+bottleneck",
+      "decision_critical": "CONDITIONAL — only if workers actually binding in that state",
+      "tier": "Tier 1 if binding / Tier 2 if not — currently UNKNOWN if binding, so treat as Tier 1 pending measurement",
+      "instrumentation_required": "CONDITIONAL — first measure task queue from planner to see if demand ever exceeds supply in rep days. Sensitivity: test demand 3 vs 12, supply 4 vs 8; if ranking stable across all combos, no instrumentation. Our probe shows flip possible, so need queue measurement, not average cost.",
+      "justification": "No average worker cost — need task-level accounting (task → required turns → precedence → movement). Sensitivity shows flip only when binding; need to know if binding occurs.",
+      "sensitivity_method": "feasibility check: demand vs supply; if feasible, value discount 1.0; if infeasible, some candidates infeasible (value 0)"
+    },
+    {
+      "unknown": "D. Seed/feed inventory at decision time",
+      "bounds": "seed inventory [0, 50], feed wheat [0, 30], cash [200, 3000] from A.money_h0 observed",
+      "feasibility_impact": "YES — candidate illegal if seed/feed/cash insufficient, regardless of V",
+      "value_impact": "HIGH for feasibility, but not for V magnitude if feasible",
+      "ranking_stable": "NO — if seed inventory 0, transition infeasible (cannot plant wheat) even if V_trans > V_cont; ranking meaningless",
+      "abstraction_stable": "YES — feasibility is orthogonal to A/B/C abstraction choice, but blocks any ranking",
+      "decision_critical": "YES — cannot rank illegal candidates",
+      "tier": "Tier 1 — Decision-critical (feasibility gate)",
+      "instrumentation_required": "YES — highest priority. Must reconstruct legal action set accurately. Current p7 evidence has cash but not seed/feed inventory — need private.shed/seeds at hour 0.",
+      "justification": "Feasibility ≠ valuation. Any V that ranks an illegal candidate is invalid. Evidence: A.seeds_inventory is UNKNOWN in all 48 states — cannot even test if wheat transition was legal in s21 failure case.",
+      "sensitivity_method": "feasibility gate: if inventory 0 → candidate removed; bounds 0 vs 50 shows ranking set changes"
+    },
+    {
+      "unknown": "E. Exact unlocked quadrants / field capacity & location",
+      "bounds": "field capacity [25 (Q1 only), 50 (Q1+Q2), 75 (all)], location: tiles adjacent to shed vs far (path 0..3)",
+      "feasibility_impact": "YES if field full — cannot plant new crop even if V high",
+      "value_impact": "LOW-MEDIUM — location affects path cost (already in C), capacity affects only if field near-full (15/48 states flagged >=45)",
+      "ranking_stable": "YES for most states — 33/48 states have planted 30-40 <45, so capacity not binding even at 25; only 15/48 near-full could flip",
+      "abstraction_stable": "PARTIAL — if capacity binding, portfolio matters; otherwise tile-level suffices for this resource",
+      "decision_critical": "NO for majority, CONDITIONAL for near-full states",
+      "tier": "Tier 2 — Model-calibration (Tier 1 only for the 15 near-full states)",
+      "instrumentation_required": "NO for now — sensitivity bounds [25,75] show ranking stable for 33/48 states. For 15 near-full states, can bound without exact quadrants. Defer instrumentation until after A-D resolved.",
+      "justification": "Field capacity is game-rule derived (25 per quadrant) but per-state unlocked is inferred. Bounds test shows decision stable except when field near-full — not the primary driver of s17 vs s21 flip (both had ~40 planted).",
+      "sensitivity_method": "capacity bounds 25-75; most states remain feasible for one tile transition regardless"
+    }
+  ],
+  "tier_summary": {
+    "Tier 1": 5,
+    "Tier 2": 0,
+    "Tier 3": 0
+  },
+  "overall_verdict": "2 Tier 1 requires instrumentation (A early window, B, D), 1 conditional Tier 1 (C), 1 Tier 2 deferred (E). No instrumentation for E now; A/B/D need targeted extraction, C needs queue measurement first.",
+  "next_instrumentation_priority": [
+    "1. D seed/feed inventory — feasibility gate (blocks any ranking)",
+    "2. A per-tile state for days 13-16 window — decision-critical for continue vs transition",
+    "3. B SELL mechanics extraction from code + per-turn executed (before probability model)",
+    "4. C worker task queue — only if sensitivity shows binding in actual states (measure queue first, not average cost)"
+  ],
+  "abstraction_note": "A/B/C remain competing. Gate shows tile-level fails when s13 vs s17 flip without per-tile data — suggests portfolio+bottleneck may be needed, but not proven until A-D measured."
+}

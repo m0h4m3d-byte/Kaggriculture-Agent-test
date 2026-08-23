@@ -1,0 +1,566 @@
+{
+ "reward": 76664.0,
+ "plain_reward": 76664.0,
+ "parity": true,
+ "errors": [],
+ "missing_cases": [
+  [
+   6,
+   13
+  ],
+  [
+   6,
+   14
+  ],
+  [
+   12,
+   15
+  ],
+  [
+   17,
+   13
+  ],
+  [
+   17,
+   14
+  ],
+  [
+   17,
+   16
+  ],
+  [
+   17,
+   17
+  ],
+  [
+   17,
+   18
+  ],
+  [
+   17,
+   19
+  ],
+  [
+   17,
+   20
+  ],
+  [
+   17,
+   21
+  ],
+  [
+   17,
+   22
+  ]
+ ],
+ "prices_by_day": {
+  "10": {
+   "WHEAT": 35,
+   "CARROT": 37,
+   "TOMATO": 61,
+   "STRAWBERRY": 169,
+   "MELON": 271,
+   "EGG": 53,
+   "MILK": 206,
+   "WOOL": 214,
+   "FERTILIZER": 98
+  },
+  "11": {
+   "WHEAT": 36,
+   "CARROT": 37,
+   "TOMATO": 61,
+   "STRAWBERRY": 174,
+   "MELON": 272,
+   "EGG": 54,
+   "MILK": 209,
+   "WOOL": 206,
+   "FERTILIZER": 97
+  },
+  "12": {
+   "WHEAT": 37,
+   "CARROT": 37,
+   "TOMATO": 61,
+   "STRAWBERRY": 178,
+   "MELON": 268,
+   "EGG": 55,
+   "MILK": 214,
+   "WOOL": 209,
+   "FERTILIZER": 96
+  },
+  "13": {
+   "WHEAT": 38,
+   "CARROT": 37,
+   "TOMATO": 62,
+   "STRAWBERRY": 186,
+   "MELON": 245,
+   "EGG": 56,
+   "MILK": 223,
+   "WOOL": 212,
+   "FERTILIZER": 95
+  },
+  "14": {
+   "WHEAT": 39,
+   "CARROT": 37,
+   "TOMATO": 62,
+   "STRAWBERRY": 182,
+   "MELON": 244,
+   "EGG": 57,
+   "MILK": 230,
+   "WOOL": 200,
+   "FERTILIZER": 94
+  },
+  "15": {
+   "WHEAT": 40,
+   "CARROT": 37,
+   "TOMATO": 62,
+   "STRAWBERRY": 187,
+   "MELON": 244,
+   "EGG": 57,
+   "MILK": 237,
+   "WOOL": 206,
+   "FERTILIZER": 93
+  },
+  "16": {
+   "WHEAT": 41,
+   "CARROT": 38,
+   "TOMATO": 62,
+   "STRAWBERRY": 191,
+   "MELON": 245,
+   "EGG": 58,
+   "MILK": 243,
+   "WOOL": 200,
+   "FERTILIZER": 91
+  },
+  "17": {
+   "WHEAT": 42,
+   "CARROT": 39,
+   "TOMATO": 62,
+   "STRAWBERRY": 195,
+   "MELON": 245,
+   "EGG": 59,
+   "MILK": 249,
+   "WOOL": 197,
+   "FERTILIZER": 89
+  },
+  "18": {
+   "WHEAT": 42,
+   "CARROT": 39,
+   "TOMATO": 62,
+   "STRAWBERRY": 198,
+   "MELON": 246,
+   "EGG": 60,
+   "MILK": 254,
+   "WOOL": 198,
+   "FERTILIZER": 87
+  },
+  "19": {
+   "WHEAT": 43,
+   "CARROT": 40,
+   "TOMATO": 63,
+   "STRAWBERRY": 204,
+   "MELON": 246,
+   "EGG": 61,
+   "MILK": 261,
+   "WOOL": 187,
+   "FERTILIZER": 85
+  },
+  "20": {
+   "WHEAT": 44,
+   "CARROT": 40,
+   "TOMATO": 64,
+   "STRAWBERRY": 209,
+   "MELON": 246,
+   "EGG": 61,
+   "MILK": 268,
+   "WOOL": 181,
+   "FERTILIZER": 83
+  },
+  "21": {
+   "WHEAT": 45,
+   "CARROT": 40,
+   "TOMATO": 65,
+   "STRAWBERRY": 214,
+   "MELON": 247,
+   "EGG": 62,
+   "MILK": 262,
+   "WOOL": 183,
+   "FERTILIZER": 81
+  },
+  "22": {
+   "WHEAT": 46,
+   "CARROT": 40,
+   "TOMATO": 66,
+   "STRAWBERRY": 221,
+   "MELON": 247,
+   "EGG": 63,
+   "MILK": 265,
+   "WOOL": 177,
+   "FERTILIZER": 79
+  },
+  "23": {
+   "WHEAT": 47,
+   "CARROT": 40,
+   "TOMATO": 66,
+   "STRAWBERRY": 227,
+   "MELON": 235,
+   "EGG": 64,
+   "MILK": 271,
+   "WOOL": 158,
+   "FERTILIZER": 77
+  },
+  "24": {
+   "WHEAT": 48,
+   "CARROT": 40,
+   "TOMATO": 67,
+   "STRAWBERRY": 230,
+   "MELON": 183,
+   "EGG": 64,
+   "MILK": 276,
+   "WOOL": 161,
+   "FERTILIZER": 75
+  },
+  "25": {
+   "WHEAT": 49,
+   "CARROT": 41,
+   "TOMATO": 68,
+   "STRAWBERRY": 234,
+   "MELON": 150,
+   "EGG": 66,
+   "MILK": 282,
+   "WOOL": 151,
+   "FERTILIZER": 73
+  },
+  "26": {
+   "WHEAT": 50,
+   "CARROT": 41,
+   "TOMATO": 69,
+   "STRAWBERRY": 236,
+   "MELON": 152,
+   "EGG": 67,
+   "MILK": 286,
+   "WOOL": 125,
+   "FERTILIZER": 72
+  },
+  "27": {
+   "WHEAT": 51,
+   "CARROT": 41,
+   "TOMATO": 70,
+   "STRAWBERRY": 239,
+   "MELON": 154,
+   "EGG": 68,
+   "MILK": 291,
+   "WOOL": 129,
+   "FERTILIZER": 69
+  },
+  "28": {
+   "WHEAT": 51,
+   "CARROT": 41,
+   "TOMATO": 71,
+   "STRAWBERRY": 241,
+   "MELON": 156,
+   "EGG": 69,
+   "MILK": 295,
+   "WOOL": 77,
+   "FERTILIZER": 66
+  },
+  "29": {
+   "WHEAT": 52,
+   "CARROT": 41,
+   "TOMATO": 71,
+   "STRAWBERRY": 244,
+   "MELON": 158,
+   "EGG": 70,
+   "MILK": 301,
+   "WOOL": 61,
+   "FERTILIZER": 64
+  }
+ },
+ "cases": [
+  {
+   "seed": 15,
+   "day": 14,
+   "qty": 8,
+   "rec_o": "DO_NOTHING",
+   "rec_s": "DO_NOTHING",
+   "net_o": -100.0,
+   "net_s": -80.0,
+   "band_o": 0.0,
+   "band_s": 0.0,
+   "bdiff_o": -20.0,
+   "bdiff_s": 0.0,
+   "direct_o": 80,
+   "direct_s": 80,
+   "capital_o": 0.0,
+   "capital_s": 0.0,
+   "labor_o": 0.0,
+   "labor_s": 0.0,
+   "cap_o": 0.0,
+   "cap_s": 0.0,
+   "down_o": 0.0,
+   "down_s": 0.0,
+   "units_o": 0,
+   "units_s": 8,
+   "events_o": [
+    [
+     16,
+     "WHEAT",
+     0
+    ],
+    [
+     16,
+     "WHEAT",
+     0
+    ],
+    [
+     16,
+     "WHEAT",
+     0
+    ],
+    [
+     16,
+     "WHEAT",
+     0
+    ],
+    [
+     16,
+     "WHEAT",
+     0
+    ],
+    [
+     16,
+     "WHEAT",
+     0
+    ],
+    [
+     16,
+     "WHEAT",
+     0
+    ],
+    [
+     16,
+     "WHEAT",
+     0
+    ]
+   ],
+   "events_s": [
+    [
+     16,
+     "WHEAT",
+     1
+    ],
+    [
+     16,
+     "WHEAT",
+     1
+    ],
+    [
+     16,
+     "WHEAT",
+     1
+    ],
+    [
+     16,
+     "WHEAT",
+     1
+    ],
+    [
+     16,
+     "WHEAT",
+     1
+    ],
+    [
+     16,
+     "WHEAT",
+     1
+    ],
+    [
+     16,
+     "WHEAT",
+     1
+    ],
+    [
+     16,
+     "WHEAT",
+     1
+    ]
+   ],
+   "steps_o": 64.0,
+   "steps_s": 64.0,
+   "legal_o": true,
+   "legal_s": true,
+   "provenance_ok": true,
+   "harvest_day": 16,
+   "price_harvest": 41,
+   "feasible": true,
+   "realized_marginal": 248.0,
+   "class": "UNCHANGED_DN"
+  },
+  {
+   "seed": 15,
+   "day": 25,
+   "qty": 8,
+   "rec_o": "DO_NOTHING",
+   "rec_s": "DO_NOTHING",
+   "net_o": -50.0,
+   "net_s": -50.0,
+   "band_o": 0.0,
+   "band_s": 0.0,
+   "bdiff_o": 30.0,
+   "bdiff_s": 30.0,
+   "direct_o": 80,
+   "direct_s": 80,
+   "capital_o": 0.0,
+   "capital_s": 0.0,
+   "labor_o": 0.0,
+   "labor_s": 0.0,
+   "cap_o": 0.0,
+   "cap_s": 0.0,
+   "down_o": 0.0,
+   "down_s": 0.0,
+   "units_o": 0,
+   "units_s": 3,
+   "events_o": [
+    [
+     27,
+     "WHEAT",
+     0
+    ],
+    [
+     27,
+     "WHEAT",
+     0
+    ],
+    [
+     27,
+     "WHEAT",
+     0
+    ]
+   ],
+   "events_s": [
+    [
+     27,
+     "WHEAT",
+     1
+    ],
+    [
+     27,
+     "WHEAT",
+     1
+    ],
+    [
+     27,
+     "WHEAT",
+     1
+    ]
+   ],
+   "steps_o": 24.0,
+   "steps_s": 24.0,
+   "legal_o": true,
+   "legal_s": true,
+   "provenance_ok": true,
+   "harvest_day": 27,
+   "price_harvest": 51,
+   "feasible": true,
+   "realized_marginal": 328.0,
+   "class": "UNCHANGED_DN"
+  },
+  {
+   "seed": 15,
+   "day": 26,
+   "qty": 8,
+   "rec_o": "DO_NOTHING",
+   "rec_s": "DO_NOTHING",
+   "net_o": -50.0,
+   "net_s": -50.0,
+   "band_o": 0.0,
+   "band_s": 0.0,
+   "bdiff_o": 30.0,
+   "bdiff_s": 30.0,
+   "direct_o": 80,
+   "direct_s": 80,
+   "capital_o": 0.0,
+   "capital_s": 0.0,
+   "labor_o": 0.0,
+   "labor_s": 0.0,
+   "cap_o": 0.0,
+   "cap_s": 0.0,
+   "down_o": 0.0,
+   "down_s": 0.0,
+   "units_o": 0,
+   "units_s": 1,
+   "events_o": [
+    [
+     28,
+     "WHEAT",
+     0
+    ]
+   ],
+   "events_s": [
+    [
+     28,
+     "WHEAT",
+     1
+    ]
+   ],
+   "steps_o": 8.0,
+   "steps_s": 8.0,
+   "legal_o": true,
+   "legal_s": true,
+   "provenance_ok": true,
+   "harvest_day": 28,
+   "price_harvest": 51,
+   "feasible": true,
+   "realized_marginal": 328.0,
+   "class": "UNCHANGED_DN"
+  },
+  {
+   "seed": 15,
+   "day": 27,
+   "qty": 8,
+   "rec_o": "DO_NOTHING",
+   "rec_s": "DO_NOTHING",
+   "net_o": -80.0,
+   "net_s": -80.0,
+   "band_o": 0.0,
+   "band_s": 0.0,
+   "bdiff_o": 0.0,
+   "bdiff_s": 0.0,
+   "direct_o": 80,
+   "direct_s": 80,
+   "capital_o": 0.0,
+   "capital_s": 0.0,
+   "labor_o": 0.0,
+   "labor_s": 0.0,
+   "cap_o": 0.0,
+   "cap_s": 0.0,
+   "down_o": 0.0,
+   "down_s": 0.0,
+   "units_o": 0,
+   "units_s": 1,
+   "events_o": [
+    [
+     29,
+     "WHEAT",
+     0
+    ]
+   ],
+   "events_s": [
+    [
+     29,
+     "WHEAT",
+     1
+    ]
+   ],
+   "steps_o": 8.0,
+   "steps_s": 8.0,
+   "legal_o": true,
+   "legal_s": true,
+   "provenance_ok": true,
+   "harvest_day": 29,
+   "price_harvest": 52,
+   "feasible": true,
+   "realized_marginal": 336.0,
+   "class": "UNCHANGED_DN"
+  }
+ ]
+}

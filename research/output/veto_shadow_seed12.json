@@ -1,0 +1,5042 @@
+{
+ "reward": 76742.0,
+ "plain_reward": 76742.0,
+ "parity": true,
+ "errors": [],
+ "days": [
+  {
+   "day": 10,
+   "money": 17.0,
+   "shed": {
+    "WHEAT": 14,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 0,
+    "MELON": 0,
+    "EGG": 0,
+    "MILK": 0,
+    "WOOL": 4,
+    "FERTILIZER": 6,
+    "GOOSE": 0,
+    "COW": 0,
+    "SHEEP": 0
+   },
+   "seeds": {
+    "WHEAT": 26,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 0,
+    "MELON": 0
+   },
+   "placed_herd": {
+    "SHEEP": 2,
+    "COW": 3
+   },
+   "market_prices": {
+    "WHEAT": 34,
+    "CARROT": 40,
+    "TOMATO": 62,
+    "STRAWBERRY": 184,
+    "MELON": 271,
+    "EGG": 51,
+    "MILK": 219,
+    "WOOL": 214,
+    "FERTILIZER": 98
+   },
+   "n_crop_tiles": 31,
+   "candidates": [
+    {
+     "candidate": {
+      "kind": "BUY_ANIMAL",
+      "item": "COW",
+      "qty": 1
+     },
+     "legal": false,
+     "recommend": "DO_NOTHING",
+     "reason": "illegal: not affordable or not available",
+     "net_value": 0.0,
+     "risk_band": 0.0,
+     "branch_buy": 0.0,
+     "branch_nothing": 0.0,
+     "branch_diff": 0.0,
+     "direct_cost": 0.0,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        19,
+        "MILK",
+        6
+       ],
+       [
+        21,
+        "MILK",
+        6
+       ],
+       [
+        23,
+        "MILK",
+        6
+       ],
+       [
+        25,
+        "MILK",
+        6
+       ],
+       [
+        27,
+        "MILK",
+        6
+       ],
+       [
+        29,
+        "MILK",
+        6
+       ]
+      ],
+      "labor_steps_total": 56,
+      "labor_steps_per_day": 3.0,
+      "shed_units": 1,
+      "direct_cost": 400
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_ANIMAL",
+      "item": "SHEEP",
+      "qty": 1
+     },
+     "legal": false,
+     "recommend": "DO_NOTHING",
+     "reason": "illegal: not affordable or not available",
+     "net_value": 0.0,
+     "risk_band": 0.0,
+     "branch_buy": 0.0,
+     "branch_nothing": 0.0,
+     "branch_diff": 0.0,
+     "direct_cost": 0.0,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        17,
+        "WOOL",
+        6
+       ],
+       [
+        20,
+        "WOOL",
+        6
+       ],
+       [
+        23,
+        "WOOL",
+        6
+       ],
+       [
+        26,
+        "WOOL",
+        6
+       ],
+       [
+        29,
+        "WOOL",
+        6
+       ]
+      ],
+      "labor_steps_total": 56,
+      "labor_steps_per_day": 3.0,
+      "shed_units": 1,
+      "direct_cost": 500
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_FERT",
+      "item": "FERTILIZER",
+      "qty": 4
+     },
+     "legal": false,
+     "recommend": "DO_NOTHING",
+     "reason": "illegal: not affordable or not available",
+     "net_value": 0.0,
+     "risk_band": 0.0,
+     "branch_buy": 0.0,
+     "branch_nothing": 0.0,
+     "branch_diff": 0.0,
+     "direct_cost": 0.0,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        12,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        14,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        16,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        12,
+        "STRAWBERRY",
+        1
+       ]
+      ],
+      "labor_steps_total": 24,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 4,
+      "direct_cost": 392
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_SEED",
+      "item": "STRAWBERRY",
+      "qty": 10
+     },
+     "legal": false,
+     "recommend": "DO_NOTHING",
+     "reason": "illegal: not affordable or not available",
+     "net_value": 0.0,
+     "risk_band": 0.0,
+     "branch_buy": 0.0,
+     "branch_nothing": 0.0,
+     "branch_diff": 0.0,
+     "direct_cost": 0.0,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [],
+      "labor_steps_total": 0.0,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 0,
+      "direct_cost": 1000
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_SEED",
+      "item": "MELON",
+      "qty": 6
+     },
+     "legal": false,
+     "recommend": "DO_NOTHING",
+     "reason": "illegal: not affordable or not available",
+     "net_value": 0.0,
+     "risk_band": 0.0,
+     "branch_buy": 0.0,
+     "branch_nothing": 0.0,
+     "branch_diff": 0.0,
+     "direct_cost": 0.0,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [],
+      "labor_steps_total": 0.0,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 0,
+      "direct_cost": 480
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_SEED",
+      "item": "WHEAT",
+      "qty": 8
+     },
+     "legal": false,
+     "recommend": "DO_NOTHING",
+     "reason": "illegal: not affordable or not available",
+     "net_value": 0.0,
+     "risk_band": 0.0,
+     "branch_buy": 0.0,
+     "branch_nothing": 0.0,
+     "branch_diff": 0.0,
+     "direct_cost": 0.0,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [],
+      "labor_steps_total": 0.0,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 0,
+      "direct_cost": 80
+     }
+    }
+   ]
+  },
+  {
+   "day": 11,
+   "money": 315.0,
+   "shed": {
+    "WHEAT": 22,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 9,
+    "MELON": 0,
+    "EGG": 0,
+    "MILK": 0,
+    "WOOL": 0,
+    "FERTILIZER": 7,
+    "GOOSE": 0,
+    "COW": 0,
+    "SHEEP": 1
+   },
+   "seeds": {
+    "WHEAT": 29,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 0,
+    "MELON": 0
+   },
+   "placed_herd": {
+    "SHEEP": 2,
+    "COW": 4
+   },
+   "market_prices": {
+    "WHEAT": 35,
+    "CARROT": 40,
+    "TOMATO": 63,
+    "STRAWBERRY": 191,
+    "MELON": 272,
+    "EGG": 51,
+    "MILK": 221,
+    "WOOL": 206,
+    "FERTILIZER": 97
+   },
+   "n_crop_tiles": 28,
+   "candidates": [
+    {
+     "candidate": {
+      "kind": "BUY_ANIMAL",
+      "item": "COW",
+      "qty": 1
+     },
+     "legal": false,
+     "recommend": "DO_NOTHING",
+     "reason": "illegal: not affordable or not available",
+     "net_value": 0.0,
+     "risk_band": 0.0,
+     "branch_buy": 0.0,
+     "branch_nothing": 0.0,
+     "branch_diff": 0.0,
+     "direct_cost": 0.0,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        21,
+        "MILK",
+        6
+       ],
+       [
+        23,
+        "MILK",
+        6
+       ],
+       [
+        25,
+        "MILK",
+        6
+       ],
+       [
+        27,
+        "MILK",
+        6
+       ],
+       [
+        29,
+        "MILK",
+        6
+       ]
+      ],
+      "labor_steps_total": 50,
+      "labor_steps_per_day": 3.0,
+      "shed_units": 1,
+      "direct_cost": 400
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_ANIMAL",
+      "item": "SHEEP",
+      "qty": 1
+     },
+     "legal": false,
+     "recommend": "DO_NOTHING",
+     "reason": "illegal: not affordable or not available",
+     "net_value": 0.0,
+     "risk_band": 0.0,
+     "branch_buy": 0.0,
+     "branch_nothing": 0.0,
+     "branch_diff": 0.0,
+     "direct_cost": 0.0,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        19,
+        "WOOL",
+        6
+       ],
+       [
+        22,
+        "WOOL",
+        6
+       ],
+       [
+        25,
+        "WOOL",
+        6
+       ],
+       [
+        28,
+        "WOOL",
+        6
+       ]
+      ],
+      "labor_steps_total": 50,
+      "labor_steps_per_day": 3.0,
+      "shed_units": 1,
+      "direct_cost": 500
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_FERT",
+      "item": "FERTILIZER",
+      "qty": 3
+     },
+     "legal": true,
+     "recommend": "AMBIGUOUS",
+     "reason": "branch_buy 69140.5 (gross of upfront) vs branch_nothing 68850.5 (diff 290.0) | direct 291.0 | capital 0.00 (rate 0.0000 x 1.0 days) | labor 0.00 (18.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (3 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 1.8 | net -1.0 -> AMBIGUOUS",
+     "net_value": -1.0,
+     "risk_band": 1.7999999999999998,
+     "branch_buy": 69140.53333333333,
+     "branch_nothing": 68850.53333333333,
+     "branch_diff": 290.0,
+     "direct_cost": 291,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        12,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        14,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        16,
+        "STRAWBERRY",
+        1
+       ]
+      ],
+      "labor_steps_total": 18,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 3,
+      "direct_cost": 291
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_SEED",
+      "item": "STRAWBERRY",
+      "qty": 10
+     },
+     "legal": false,
+     "recommend": "DO_NOTHING",
+     "reason": "illegal: not affordable or not available",
+     "net_value": 0.0,
+     "risk_band": 0.0,
+     "branch_buy": 0.0,
+     "branch_nothing": 0.0,
+     "branch_diff": 0.0,
+     "direct_cost": 0.0,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [],
+      "labor_steps_total": 0.0,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 0,
+      "direct_cost": 1000
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_SEED",
+      "item": "MELON",
+      "qty": 6
+     },
+     "legal": false,
+     "recommend": "DO_NOTHING",
+     "reason": "illegal: not affordable or not available",
+     "net_value": 0.0,
+     "risk_band": 0.0,
+     "branch_buy": 0.0,
+     "branch_nothing": 0.0,
+     "branch_diff": 0.0,
+     "direct_cost": 0.0,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [],
+      "labor_steps_total": 0.0,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 0,
+      "direct_cost": 480
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_SEED",
+      "item": "WHEAT",
+      "qty": 8
+     },
+     "legal": true,
+     "recommend": "DO_NOTHING",
+     "reason": "branch_buy 68850.5 (gross of upfront) vs branch_nothing 68850.5 (diff 0.0) | direct 80.0 | capital 0.00 (rate 0.0000 x 18.0 days) | labor 0.00 (0.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (0 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 0.0 | net -80.0 -> DO_NOTHING",
+     "net_value": -80.0,
+     "risk_band": 0.0,
+     "branch_buy": 68850.53333333333,
+     "branch_nothing": 68850.53333333333,
+     "branch_diff": 0.0,
+     "direct_cost": 80,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [],
+      "labor_steps_total": 0.0,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 0,
+      "direct_cost": 80
+     }
+    }
+   ]
+  },
+  {
+   "day": 12,
+   "money": 292.0,
+   "shed": {
+    "WHEAT": 19,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 10,
+    "MELON": 39,
+    "EGG": 0,
+    "MILK": 0,
+    "WOOL": 0,
+    "FERTILIZER": 7,
+    "GOOSE": 0,
+    "COW": 0,
+    "SHEEP": 2
+   },
+   "seeds": {
+    "WHEAT": 26,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 0,
+    "MELON": 0
+   },
+   "placed_herd": {
+    "SHEEP": 2,
+    "COW": 4
+   },
+   "market_prices": {
+    "WHEAT": 35,
+    "CARROT": 40,
+    "TOMATO": 64,
+    "STRAWBERRY": 197,
+    "MELON": 272,
+    "EGG": 51,
+    "MILK": 226,
+    "WOOL": 209,
+    "FERTILIZER": 96
+   },
+   "n_crop_tiles": 26,
+   "candidates": [
+    {
+     "candidate": {
+      "kind": "BUY_ANIMAL",
+      "item": "COW",
+      "qty": 1
+     },
+     "legal": false,
+     "recommend": "DO_NOTHING",
+     "reason": "illegal: not affordable or not available",
+     "net_value": 0.0,
+     "risk_band": 0.0,
+     "branch_buy": 0.0,
+     "branch_nothing": 0.0,
+     "branch_diff": 0.0,
+     "direct_cost": 0.0,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        23,
+        "MILK",
+        6
+       ],
+       [
+        25,
+        "MILK",
+        6
+       ],
+       [
+        27,
+        "MILK",
+        6
+       ],
+       [
+        29,
+        "MILK",
+        6
+       ]
+      ],
+      "labor_steps_total": 44,
+      "labor_steps_per_day": 3.0,
+      "shed_units": 1,
+      "direct_cost": 400
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_ANIMAL",
+      "item": "SHEEP",
+      "qty": 1
+     },
+     "legal": false,
+     "recommend": "DO_NOTHING",
+     "reason": "illegal: not affordable or not available",
+     "net_value": 0.0,
+     "risk_band": 0.0,
+     "branch_buy": 0.0,
+     "branch_nothing": 0.0,
+     "branch_diff": 0.0,
+     "direct_cost": 0.0,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        21,
+        "WOOL",
+        6
+       ],
+       [
+        24,
+        "WOOL",
+        6
+       ],
+       [
+        27,
+        "WOOL",
+        6
+       ]
+      ],
+      "labor_steps_total": 44,
+      "labor_steps_per_day": 3.0,
+      "shed_units": 1,
+      "direct_cost": 500
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_FERT",
+      "item": "FERTILIZER",
+      "qty": 3
+     },
+     "legal": true,
+     "recommend": "DO_NOTHING",
+     "reason": "branch_buy 79486.9 (gross of upfront) vs branch_nothing 79200.4 (diff 286.5) | direct 288.0 | capital 0.00 (rate 0.0000 x 2.0 days) | labor 0.00 (18.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (3 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 1.2 | net -1.5 -> DO_NOTHING",
+     "net_value": -1.5,
+     "risk_band": 1.2129602861529327,
+     "branch_buy": 79486.92422842735,
+     "branch_nothing": 79200.42422842735,
+     "branch_diff": 286.5,
+     "direct_cost": 288,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        14,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        16,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        14,
+        "STRAWBERRY",
+        1
+       ]
+      ],
+      "labor_steps_total": 18,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 3,
+      "direct_cost": 288
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_SEED",
+      "item": "STRAWBERRY",
+      "qty": 10
+     },
+     "legal": false,
+     "recommend": "DO_NOTHING",
+     "reason": "illegal: not affordable or not available",
+     "net_value": 0.0,
+     "risk_band": 0.0,
+     "branch_buy": 0.0,
+     "branch_nothing": 0.0,
+     "branch_diff": 0.0,
+     "direct_cost": 0.0,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [],
+      "labor_steps_total": 0.0,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 0,
+      "direct_cost": 1000
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_SEED",
+      "item": "MELON",
+      "qty": 6
+     },
+     "legal": false,
+     "recommend": "DO_NOTHING",
+     "reason": "illegal: not affordable or not available",
+     "net_value": 0.0,
+     "risk_band": 0.0,
+     "branch_buy": 0.0,
+     "branch_nothing": 0.0,
+     "branch_diff": 0.0,
+     "direct_cost": 0.0,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [],
+      "labor_steps_total": 0.0,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 0,
+      "direct_cost": 480
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_SEED",
+      "item": "WHEAT",
+      "qty": 8
+     },
+     "legal": true,
+     "recommend": "AMBIGUOUS",
+     "reason": "branch_buy 79280.4 (gross of upfront) vs branch_nothing 79200.4 (diff 80.0) | direct 80.0 | capital 0.00 (rate 0.0000 x 17.0 days) | labor 0.00 (0.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (0 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 0.0 | net 0.0 -> AMBIGUOUS",
+     "net_value": 0.0,
+     "risk_band": 0.0,
+     "branch_buy": 79280.42422842735,
+     "branch_nothing": 79200.42422842735,
+     "branch_diff": 80.0,
+     "direct_cost": 80,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [],
+      "labor_steps_total": 0.0,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 0,
+      "direct_cost": 80
+     }
+    }
+   ]
+  },
+  {
+   "day": 13,
+   "money": 5468.0,
+   "shed": {
+    "WHEAT": 23,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 19,
+    "MELON": 0,
+    "EGG": 0,
+    "MILK": 3,
+    "WOOL": 4,
+    "FERTILIZER": 9,
+    "GOOSE": 0,
+    "COW": 0,
+    "SHEEP": 1
+   },
+   "seeds": {
+    "WHEAT": 34,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 0,
+    "MELON": 1
+   },
+   "placed_herd": {
+    "SHEEP": 4,
+    "COW": 5
+   },
+   "market_prices": {
+    "WHEAT": 37,
+    "CARROT": 40,
+    "TOMATO": 65,
+    "STRAWBERRY": 203,
+    "MELON": 243,
+    "EGG": 51,
+    "MILK": 233,
+    "WOOL": 212,
+    "FERTILIZER": 95
+   },
+   "n_crop_tiles": 36,
+   "candidates": [
+    {
+     "candidate": {
+      "kind": "BUY_ANIMAL",
+      "item": "COW",
+      "qty": 1
+     },
+     "legal": true,
+     "recommend": "DO_NOTHING",
+     "reason": "branch_buy 104363.6 (gross of upfront) vs branch_nothing 104001.2 (diff 362.4) | direct 400.0 | capital 0.00 (rate 0.0000 x 10.0 days) | labor 0.00 (92.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (1 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 5.8 | net -37.6 -> DO_NOTHING",
+     "net_value": -37.588140280742664,
+     "risk_band": 5.773371781828235,
+     "branch_buy": 104363.61693550523,
+     "branch_nothing": 104001.20507578597,
+     "branch_diff": 362.41185971925734,
+     "direct_cost": 400,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        23,
+        "MILK",
+        6
+       ],
+       [
+        25,
+        "MILK",
+        6
+       ],
+       [
+        27,
+        "MILK",
+        6
+       ],
+       [
+        29,
+        "MILK",
+        6
+       ]
+      ],
+      "labor_steps_total": 44,
+      "labor_steps_per_day": 3.0,
+      "shed_units": 1,
+      "direct_cost": 400
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_ANIMAL",
+      "item": "SHEEP",
+      "qty": 1
+     },
+     "legal": true,
+     "recommend": "AMBIGUOUS",
+     "reason": "branch_buy 104501.2 (gross of upfront) vs branch_nothing 104001.2 (diff 500.0) | direct 500.0 | capital 0.00 (rate 0.0000 x 8.0 days) | labor 0.00 (92.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (1 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 3.6 | net 0.0 -> AMBIGUOUS",
+     "net_value": 2.9103830456733704e-11,
+     "risk_band": 3.599999999999999,
+     "branch_buy": 104501.205075786,
+     "branch_nothing": 104001.20507578597,
+     "branch_diff": 500.0000000000291,
+     "direct_cost": 500,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        21,
+        "WOOL",
+        6
+       ],
+       [
+        24,
+        "WOOL",
+        6
+       ],
+       [
+        27,
+        "WOOL",
+        6
+       ]
+      ],
+      "labor_steps_total": 44,
+      "labor_steps_per_day": 3.0,
+      "shed_units": 1,
+      "direct_cost": 500
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_FERT",
+      "item": "FERTILIZER",
+      "qty": 8
+     },
+     "legal": true,
+     "recommend": "DO_NOTHING",
+     "reason": "branch_buy 104755.9 (gross of upfront) vs branch_nothing 104001.2 (diff 754.7) | direct 760.0 | capital 0.00 (rate 0.0000 x 1.0 days) | labor 0.00 (48.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (8 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 1.7 | net -5.3 -> DO_NOTHING",
+     "net_value": -5.333333333313931,
+     "risk_band": 1.6551620770494324,
+     "branch_buy": 104755.87174245265,
+     "branch_nothing": 104001.20507578597,
+     "branch_diff": 754.6666666666861,
+     "direct_cost": 760,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        14,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        16,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        22,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        24,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        26,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        28,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        14,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        16,
+        "STRAWBERRY",
+        1
+       ]
+      ],
+      "labor_steps_total": 48,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 8,
+      "direct_cost": 760
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_SEED",
+      "item": "STRAWBERRY",
+      "qty": 10
+     },
+     "legal": true,
+     "recommend": "BUY",
+     "reason": "branch_buy 113952.8 (gross of upfront) vs branch_nothing 104001.2 (diff 9951.6) | direct 1000.0 | capital 0.00 (rate 0.0000 x 10.0 days) | labor 0.00 (300.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (0 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 8.3 | net 8951.6 -> BUY",
+     "net_value": 8951.636649707129,
+     "risk_band": 8.275810385247162,
+     "branch_buy": 113952.8417254931,
+     "branch_nothing": 104001.20507578597,
+     "branch_diff": 9951.636649707129,
+     "direct_cost": 1000,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        23,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        25,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        23,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        25,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        23,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        25,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        23,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        25,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        23,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        25,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        23,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        25,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        23,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        25,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        23,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        25,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        23,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        25,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        23,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        25,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ]
+      ],
+      "labor_steps_total": 300.0,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 0,
+      "direct_cost": 1000
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_SEED",
+      "item": "MELON",
+      "qty": 6
+     },
+     "legal": true,
+     "recommend": "BUY",
+     "reason": "branch_buy 109769.0 (gross of upfront) vs branch_nothing 104001.2 (diff 5767.8) | direct 480.0 | capital 0.00 (rate 0.0000 x 10.0 days) | labor 0.00 (144.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (0 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 7.9 | net 5287.8 -> BUY",
+     "net_value": 5287.770863751677,
+     "risk_band": 7.912898273888411,
+     "branch_buy": 109768.97593953765,
+     "branch_nothing": 104001.20507578597,
+     "branch_diff": 5767.770863751677,
+     "direct_cost": 480,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        23,
+        "MELON",
+        4
+       ],
+       [
+        23,
+        "MELON",
+        4
+       ],
+       [
+        23,
+        "MELON",
+        4
+       ],
+       [
+        23,
+        "MELON",
+        4
+       ],
+       [
+        23,
+        "MELON",
+        4
+       ],
+       [
+        23,
+        "MELON",
+        4
+       ]
+      ],
+      "labor_steps_total": 144.0,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 0,
+      "direct_cost": 480
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_SEED",
+      "item": "WHEAT",
+      "qty": 8
+     },
+     "legal": true,
+     "recommend": "AMBIGUOUS",
+     "reason": "branch_buy 104081.2 (gross of upfront) vs branch_nothing 104001.2 (diff 80.0) | direct 80.0 | capital 0.00 (rate 0.0000 x 2.0 days) | labor 0.00 (64.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (0 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 0.0 | net 0.0 -> AMBIGUOUS",
+     "net_value": 0.0,
+     "risk_band": 0.0,
+     "branch_buy": 104081.20507578597,
+     "branch_nothing": 104001.20507578597,
+     "branch_diff": 80.0,
+     "direct_cost": 80,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        15,
+        "WHEAT",
+        0
+       ],
+       [
+        15,
+        "WHEAT",
+        0
+       ],
+       [
+        15,
+        "WHEAT",
+        0
+       ],
+       [
+        15,
+        "WHEAT",
+        0
+       ],
+       [
+        15,
+        "WHEAT",
+        0
+       ],
+       [
+        15,
+        "WHEAT",
+        0
+       ],
+       [
+        15,
+        "WHEAT",
+        0
+       ],
+       [
+        15,
+        "WHEAT",
+        0
+       ]
+      ],
+      "labor_steps_total": 64.0,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 0,
+      "direct_cost": 80
+     }
+    }
+   ]
+  },
+  {
+   "day": 14,
+   "money": 3385.0,
+   "shed": {
+    "WHEAT": 24,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 1,
+    "MELON": 0,
+    "EGG": 0,
+    "MILK": 3,
+    "WOOL": 0,
+    "FERTILIZER": 16,
+    "GOOSE": 0,
+    "COW": 0,
+    "SHEEP": 2
+   },
+   "seeds": {
+    "WHEAT": 42,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 1,
+    "MELON": 7
+   },
+   "placed_herd": {
+    "SHEEP": 4,
+    "COW": 6
+   },
+   "market_prices": {
+    "WHEAT": 37,
+    "CARROT": 41,
+    "TOMATO": 67,
+    "STRAWBERRY": 200,
+    "MELON": 244,
+    "EGG": 51,
+    "MILK": 239,
+    "WOOL": 200,
+    "FERTILIZER": 94
+   },
+   "n_crop_tiles": 36,
+   "candidates": [
+    {
+     "candidate": {
+      "kind": "BUY_ANIMAL",
+      "item": "SHEEP",
+      "qty": 1
+     },
+     "legal": true,
+     "recommend": "BUY",
+     "reason": "branch_buy 103730.7 (gross of upfront) vs branch_nothing 103189.9 (diff 540.8) | direct 500.0 | capital 0.00 (rate 0.0000 x 9.0 days) | labor 0.00 (83.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (1 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 4.6 | net 40.8 -> BUY",
+     "net_value": 40.83333333331393,
+     "risk_band": 4.626374245037938,
+     "branch_buy": 103730.70987891994,
+     "branch_nothing": 103189.87654558662,
+     "branch_diff": 540.8333333333139,
+     "direct_cost": 500,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        23,
+        "WOOL",
+        6
+       ],
+       [
+        26,
+        "WOOL",
+        6
+       ],
+       [
+        29,
+        "WOOL",
+        6
+       ]
+      ],
+      "labor_steps_total": 38,
+      "labor_steps_per_day": 3.0,
+      "shed_units": 1,
+      "direct_cost": 500
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_FERT",
+      "item": "FERTILIZER",
+      "qty": 8
+     },
+     "legal": true,
+     "recommend": "DO_NOTHING",
+     "reason": "branch_buy 103935.2 (gross of upfront) vs branch_nothing 103189.9 (diff 745.3) | direct 752.0 | capital 0.00 (rate 0.0000 x 2.0 days) | labor 0.00 (48.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (8 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 0.9 | net -6.7 -> DO_NOTHING",
+     "net_value": -6.666666666686069,
+     "risk_band": 0.8739594777348714,
+     "branch_buy": 103935.20987891994,
+     "branch_nothing": 103189.87654558662,
+     "branch_diff": 745.3333333333139,
+     "direct_cost": 752,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        23,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        25,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        16,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        22,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        24,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        26,
+        "STRAWBERRY",
+        1
+       ]
+      ],
+      "labor_steps_total": 48,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 8,
+      "direct_cost": 752
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_SEED",
+      "item": "STRAWBERRY",
+      "qty": 10
+     },
+     "legal": true,
+     "recommend": "BUY",
+     "reason": "branch_buy 108722.5 (gross of upfront) vs branch_nothing 103189.9 (diff 5532.6) | direct 1000.0 | capital 0.00 (rate 0.0000 x 10.0 days) | labor 0.00 (300.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (0 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 4.4 | net 4532.6 -> BUY",
+     "net_value": 4532.614681955893,
+     "risk_band": 4.369797388674357,
+     "branch_buy": 108722.49122754252,
+     "branch_nothing": 103189.87654558662,
+     "branch_diff": 5532.614681955893,
+     "direct_cost": 1000,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        24,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        26,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        28,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        30,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        24,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        26,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        28,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        30,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        24,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        26,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        28,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        30,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        24,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        26,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        28,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        30,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        24,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        26,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        28,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        30,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        24,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        26,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        28,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        30,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        24,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        26,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        28,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        30,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        24,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        26,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        28,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        30,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        24,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        26,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        28,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        30,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        24,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        26,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        28,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        30,
+        "STRAWBERRY",
+        1
+       ]
+      ],
+      "labor_steps_total": 300.0,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 0,
+      "direct_cost": 1000
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_SEED",
+      "item": "WHEAT",
+      "qty": 8
+     },
+     "legal": true,
+     "recommend": "AMBIGUOUS",
+     "reason": "branch_buy 103269.9 (gross of upfront) vs branch_nothing 103189.9 (diff 80.0) | direct 80.0 | capital 0.00 (rate 0.0000 x 2.0 days) | labor 0.00 (64.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (0 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 0.0 | net 0.0 -> AMBIGUOUS",
+     "net_value": 0.0,
+     "risk_band": 0.0,
+     "branch_buy": 103269.87654558662,
+     "branch_nothing": 103189.87654558662,
+     "branch_diff": 80.0,
+     "direct_cost": 80,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        16,
+        "WHEAT",
+        0
+       ],
+       [
+        16,
+        "WHEAT",
+        0
+       ],
+       [
+        16,
+        "WHEAT",
+        0
+       ],
+       [
+        16,
+        "WHEAT",
+        0
+       ],
+       [
+        16,
+        "WHEAT",
+        0
+       ],
+       [
+        16,
+        "WHEAT",
+        0
+       ],
+       [
+        16,
+        "WHEAT",
+        0
+       ],
+       [
+        16,
+        "WHEAT",
+        0
+       ]
+      ],
+      "labor_steps_total": 64.0,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 0,
+      "direct_cost": 80
+     }
+    }
+   ]
+  },
+  {
+   "day": 15,
+   "money": 2410.0,
+   "shed": {
+    "WHEAT": 18,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 8,
+    "MELON": 0,
+    "EGG": 0,
+    "MILK": 6,
+    "WOOL": 0,
+    "FERTILIZER": 19,
+    "GOOSE": 0,
+    "COW": 0,
+    "SHEEP": 3
+   },
+   "seeds": {
+    "WHEAT": 50,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 2,
+    "MELON": 7
+   },
+   "placed_herd": {
+    "SHEEP": 4,
+    "COW": 6
+   },
+   "market_prices": {
+    "WHEAT": 38,
+    "CARROT": 41,
+    "TOMATO": 68,
+    "STRAWBERRY": 205,
+    "MELON": 244,
+    "EGG": 51,
+    "MILK": 245,
+    "WOOL": 206,
+    "FERTILIZER": 93
+   },
+   "n_crop_tiles": 43,
+   "candidates": [
+    {
+     "candidate": {
+      "kind": "BUY_ANIMAL",
+      "item": "SHEEP",
+      "qty": 1
+     },
+     "legal": true,
+     "recommend": "BUY",
+     "reason": "branch_buy 112946.0 (gross of upfront) vs branch_nothing 112435.5 (diff 510.5) | direct 500.0 | capital 0.00 (rate 0.0000 x 10.0 days) | labor 0.00 (74.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (1 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 5.5 | net 10.5 -> BUY",
+     "net_value": 10.5,
+     "risk_band": 5.471118152175764,
+     "branch_buy": 112945.97587346644,
+     "branch_nothing": 112435.47587346644,
+     "branch_diff": 510.5,
+     "direct_cost": 500,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        25,
+        "WOOL",
+        6
+       ],
+       [
+        28,
+        "WOOL",
+        6
+       ]
+      ],
+      "labor_steps_total": 32,
+      "labor_steps_per_day": 3.0,
+      "shed_units": 1,
+      "direct_cost": 500
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_FERT",
+      "item": "FERTILIZER",
+      "qty": 8
+     },
+     "legal": true,
+     "recommend": "BUY",
+     "reason": "branch_buy 113182.8 (gross of upfront) vs branch_nothing 112435.5 (diff 747.3) | direct 744.0 | capital 0.00 (rate 0.0000 x 1.0 days) | labor 0.00 (48.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (8 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 1.0 | net 3.3 -> BUY",
+     "net_value": 3.333333333313931,
+     "risk_band": 1.0032883156647463,
+     "branch_buy": 113182.80920679975,
+     "branch_nothing": 112435.47587346644,
+     "branch_diff": 747.3333333333139,
+     "direct_cost": 744,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        23,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        25,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        16,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        22,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        24,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        26,
+        "STRAWBERRY",
+        1
+       ]
+      ],
+      "labor_steps_total": 48,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 8,
+      "direct_cost": 744
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_SEED",
+      "item": "STRAWBERRY",
+      "qty": 10
+     },
+     "legal": true,
+     "recommend": "BUY",
+     "reason": "branch_buy 120001.1 (gross of upfront) vs branch_nothing 112435.5 (diff 7565.6) | direct 1000.0 | capital 0.00 (rate 0.0000 x 10.0 days) | labor 0.00 (300.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (0 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 5.0 | net 6565.6 -> BUY",
+     "net_value": 6565.622577767994,
+     "risk_band": 5.0164415783237315,
+     "branch_buy": 120001.09845123443,
+     "branch_nothing": 112435.47587346644,
+     "branch_diff": 7565.622577767994,
+     "direct_cost": 1000,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        25,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        31,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        25,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        31,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        25,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        31,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        25,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        31,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        25,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        31,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        25,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        31,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        25,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        31,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        25,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        31,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        25,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        31,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        25,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        31,
+        "STRAWBERRY",
+        1
+       ]
+      ],
+      "labor_steps_total": 300.0,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 0,
+      "direct_cost": 1000
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_SEED",
+      "item": "WHEAT",
+      "qty": 8
+     },
+     "legal": true,
+     "recommend": "DO_NOTHING",
+     "reason": "branch_buy 112415.5 (gross of upfront) vs branch_nothing 112435.5 (diff -20.0) | direct 80.0 | capital 0.00 (rate 0.0000 x 2.0 days) | labor 0.00 (64.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (0 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 0.0 | net -100.0 -> DO_NOTHING",
+     "net_value": -100.0,
+     "risk_band": 0.0,
+     "branch_buy": 112415.47587346644,
+     "branch_nothing": 112435.47587346644,
+     "branch_diff": -20.0,
+     "direct_cost": 80,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        17,
+        "WHEAT",
+        0
+       ],
+       [
+        17,
+        "WHEAT",
+        0
+       ],
+       [
+        17,
+        "WHEAT",
+        0
+       ],
+       [
+        17,
+        "WHEAT",
+        0
+       ],
+       [
+        17,
+        "WHEAT",
+        0
+       ],
+       [
+        17,
+        "WHEAT",
+        0
+       ],
+       [
+        17,
+        "WHEAT",
+        0
+       ],
+       [
+        17,
+        "WHEAT",
+        0
+       ]
+      ],
+      "labor_steps_total": 64.0,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 0,
+      "direct_cost": 80
+     }
+    }
+   ]
+  },
+  {
+   "day": 16,
+   "money": 2509.0,
+   "shed": {
+    "WHEAT": 16,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 1,
+    "MELON": 0,
+    "EGG": 0,
+    "MILK": 6,
+    "WOOL": 10,
+    "FERTILIZER": 21,
+    "GOOSE": 0,
+    "COW": 0,
+    "SHEEP": 4
+   },
+   "seeds": {
+    "WHEAT": 58,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 5,
+    "MELON": 7
+   },
+   "placed_herd": {
+    "SHEEP": 4,
+    "COW": 6
+   },
+   "market_prices": {
+    "WHEAT": 39,
+    "CARROT": 41,
+    "TOMATO": 70,
+    "STRAWBERRY": 209,
+    "MELON": 245,
+    "EGG": 51,
+    "MILK": 251,
+    "WOOL": 209,
+    "FERTILIZER": 91
+   },
+   "n_crop_tiles": 49,
+   "candidates": [
+    {
+     "candidate": {
+      "kind": "BUY_ANIMAL",
+      "item": "SHEEP",
+      "qty": 1
+     },
+     "legal": true,
+     "recommend": "BUY",
+     "reason": "branch_buy 118865.4 (gross of upfront) vs branch_nothing 118335.4 (diff 530.0) | direct 500.0 | capital 0.00 (rate 0.0000 x 11.0 days) | labor 0.00 (65.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (1 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 0.2 | net 30.0 -> BUY",
+     "net_value": 30.0,
+     "risk_band": 0.18281644183921664,
+     "branch_buy": 118865.37556986323,
+     "branch_nothing": 118335.37556986323,
+     "branch_diff": 530.0,
+     "direct_cost": 500,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        27,
+        "WOOL",
+        6
+       ]
+      ],
+      "labor_steps_total": 26,
+      "labor_steps_per_day": 3.0,
+      "shed_units": 1,
+      "direct_cost": 500
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_FERT",
+      "item": "FERTILIZER",
+      "qty": 8
+     },
+     "legal": true,
+     "recommend": "DO_NOTHING",
+     "reason": "branch_buy 119058.9 (gross of upfront) vs branch_nothing 118335.4 (diff 723.6) | direct 728.0 | capital 0.00 (rate 0.0000 x 6.0 days) | labor 0.00 (48.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (8 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 1.0 | net -4.4 -> DO_NOTHING",
+     "net_value": -4.439853836331167,
+     "risk_band": 0.9988600187624463,
+     "branch_buy": 119058.9357160269,
+     "branch_nothing": 118335.37556986323,
+     "branch_diff": 723.5601461636688,
+     "direct_cost": 728,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        23,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        25,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        22,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        24,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        26,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        28,
+        "STRAWBERRY",
+        1
+       ]
+      ],
+      "labor_steps_total": 48,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 8,
+      "direct_cost": 728
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_SEED",
+      "item": "STRAWBERRY",
+      "qty": 10
+     },
+     "legal": true,
+     "recommend": "BUY",
+     "reason": "branch_buy 122904.9 (gross of upfront) vs branch_nothing 118335.4 (diff 4569.6) | direct 1000.0 | capital 0.00 (rate 0.0000 x 10.0 days) | labor 0.00 (300.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (0 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 5.0 | net 3569.6 -> BUY",
+     "net_value": 3569.551824111375,
+     "risk_band": 4.994300093812232,
+     "branch_buy": 122904.9273939746,
+     "branch_nothing": 118335.37556986323,
+     "branch_diff": 4569.551824111375,
+     "direct_cost": 1000,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        26,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        28,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        30,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        32,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        26,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        28,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        30,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        32,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        26,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        28,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        30,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        32,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        26,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        28,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        30,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        32,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        26,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        28,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        30,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        32,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        26,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        28,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        30,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        32,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        26,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        28,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        30,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        32,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        26,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        28,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        30,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        32,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        26,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        28,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        30,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        32,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        26,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        28,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        30,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        32,
+        "STRAWBERRY",
+        1
+       ]
+      ],
+      "labor_steps_total": 300.0,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 0,
+      "direct_cost": 1000
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_SEED",
+      "item": "WHEAT",
+      "qty": 8
+     },
+     "legal": true,
+     "recommend": "AMBIGUOUS",
+     "reason": "branch_buy 118415.4 (gross of upfront) vs branch_nothing 118335.4 (diff 80.0) | direct 80.0 | capital 0.00 (rate 0.0000 x 2.0 days) | labor 0.00 (64.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (0 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 0.0 | net 0.0 -> AMBIGUOUS",
+     "net_value": 0.0,
+     "risk_band": 0.0,
+     "branch_buy": 118415.37556986323,
+     "branch_nothing": 118335.37556986323,
+     "branch_diff": 80.0,
+     "direct_cost": 80,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        18,
+        "WHEAT",
+        0
+       ],
+       [
+        18,
+        "WHEAT",
+        0
+       ],
+       [
+        18,
+        "WHEAT",
+        0
+       ],
+       [
+        18,
+        "WHEAT",
+        0
+       ],
+       [
+        18,
+        "WHEAT",
+        0
+       ],
+       [
+        18,
+        "WHEAT",
+        0
+       ],
+       [
+        18,
+        "WHEAT",
+        0
+       ],
+       [
+        18,
+        "WHEAT",
+        0
+       ]
+      ],
+      "labor_steps_total": 64.0,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 0,
+      "direct_cost": 80
+     }
+    }
+   ]
+  },
+  {
+   "day": 17,
+   "money": 3737.0,
+   "shed": {
+    "WHEAT": 16,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 6,
+    "MELON": 0,
+    "EGG": 0,
+    "MILK": 9,
+    "WOOL": 0,
+    "FERTILIZER": 23,
+    "GOOSE": 0,
+    "COW": 0,
+    "SHEEP": 5
+   },
+   "seeds": {
+    "WHEAT": 66,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 11,
+    "MELON": 7
+   },
+   "placed_herd": {
+    "SHEEP": 4,
+    "COW": 6
+   },
+   "market_prices": {
+    "WHEAT": 41,
+    "CARROT": 41,
+    "TOMATO": 71,
+    "STRAWBERRY": 215,
+    "MELON": 245,
+    "EGG": 52,
+    "MILK": 256,
+    "WOOL": 197,
+    "FERTILIZER": 90
+   },
+   "n_crop_tiles": 48,
+   "candidates": [
+    {
+     "candidate": {
+      "kind": "BUY_ANIMAL",
+      "item": "SHEEP",
+      "qty": 1
+     },
+     "legal": true,
+     "recommend": "AMBIGUOUS",
+     "reason": "branch_buy 114081.7 (gross of upfront) vs branch_nothing 113581.7 (diff 500.0) | direct 500.0 | capital 0.00 (rate 0.0000 x 12.0 days) | labor 0.00 (56.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (1 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 1.9 | net 0.0 -> AMBIGUOUS",
+     "net_value": 0.0,
+     "risk_band": 1.8567122570839691,
+     "branch_buy": 114081.72915086703,
+     "branch_nothing": 113581.72915086703,
+     "branch_diff": 500.0,
+     "direct_cost": 500,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        29,
+        "WOOL",
+        6
+       ]
+      ],
+      "labor_steps_total": 20,
+      "labor_steps_per_day": 3.0,
+      "shed_units": 1,
+      "direct_cost": 500
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_FERT",
+      "item": "FERTILIZER",
+      "qty": 8
+     },
+     "legal": true,
+     "recommend": "DO_NOTHING",
+     "reason": "branch_buy 114293.4 (gross of upfront) vs branch_nothing 113581.7 (diff 711.6) | direct 720.0 | capital 0.00 (rate 0.0000 x 5.0 days) | labor 0.00 (48.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (8 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 1.0 | net -8.4 -> DO_NOTHING",
+     "net_value": -8.35192876153451,
+     "risk_band": 0.976283405547564,
+     "branch_buy": 114293.3772221055,
+     "branch_nothing": 113581.72915086703,
+     "branch_diff": 711.6480712384655,
+     "direct_cost": 720,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        23,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        25,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        22,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        24,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        26,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        28,
+        "STRAWBERRY",
+        1
+       ]
+      ],
+      "labor_steps_total": 48,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 8,
+      "direct_cost": 720
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_SEED",
+      "item": "STRAWBERRY",
+      "qty": 10
+     },
+     "legal": true,
+     "recommend": "DO_NOTHING",
+     "reason": "branch_buy 114360.5 (gross of upfront) vs branch_nothing 113581.7 (diff 778.7) | direct 1000.0 | capital 0.00 (rate 0.0000 x 10.0 days) | labor 0.00 (300.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (0 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 4.9 | net -221.3 -> DO_NOTHING",
+     "net_value": -221.2661022201355,
+     "risk_band": 4.88141702773782,
+     "branch_buy": 114360.4630486469,
+     "branch_nothing": 113581.72915086703,
+     "branch_diff": 778.7338977798645,
+     "direct_cost": 1000,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        31,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        33,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        31,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        33,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        31,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        33,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        31,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        33,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        31,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        33,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        31,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        33,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        31,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        33,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        31,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        33,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        31,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        33,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        31,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        33,
+        "STRAWBERRY",
+        1
+       ]
+      ],
+      "labor_steps_total": 300.0,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 0,
+      "direct_cost": 1000
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_SEED",
+      "item": "WHEAT",
+      "qty": 8
+     },
+     "legal": true,
+     "recommend": "AMBIGUOUS",
+     "reason": "branch_buy 113661.7 (gross of upfront) vs branch_nothing 113581.7 (diff 80.0) | direct 80.0 | capital 0.00 (rate 0.0000 x 2.0 days) | labor 0.00 (64.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (0 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 0.0 | net 0.0 -> AMBIGUOUS",
+     "net_value": 0.0,
+     "risk_band": 0.0,
+     "branch_buy": 113661.72915086703,
+     "branch_nothing": 113581.72915086703,
+     "branch_diff": 80.0,
+     "direct_cost": 80,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        19,
+        "WHEAT",
+        0
+       ],
+       [
+        19,
+        "WHEAT",
+        0
+       ],
+       [
+        19,
+        "WHEAT",
+        0
+       ],
+       [
+        19,
+        "WHEAT",
+        0
+       ],
+       [
+        19,
+        "WHEAT",
+        0
+       ],
+       [
+        19,
+        "WHEAT",
+        0
+       ],
+       [
+        19,
+        "WHEAT",
+        0
+       ],
+       [
+        19,
+        "WHEAT",
+        0
+       ]
+      ],
+      "labor_steps_total": 64.0,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 0,
+      "direct_cost": 80
+     }
+    }
+   ]
+  },
+  {
+   "day": 18,
+   "money": 3808.0,
+   "shed": {
+    "WHEAT": 17,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 1,
+    "MELON": 0,
+    "EGG": 0,
+    "MILK": 21,
+    "WOOL": 0,
+    "FERTILIZER": 19,
+    "GOOSE": 0,
+    "COW": 0,
+    "SHEEP": 6
+   },
+   "seeds": {
+    "WHEAT": 74,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 15,
+    "MELON": 7
+   },
+   "placed_herd": {
+    "SHEEP": 4,
+    "COW": 6
+   },
+   "market_prices": {
+    "WHEAT": 42,
+    "CARROT": 41,
+    "TOMATO": 73,
+    "STRAWBERRY": 220,
+    "MELON": 246,
+    "EGG": 52,
+    "MILK": 261,
+    "WOOL": 198,
+    "FERTILIZER": 87
+   },
+   "n_crop_tiles": 44,
+   "candidates": [
+    {
+     "candidate": {
+      "kind": "BUY_ANIMAL",
+      "item": "SHEEP",
+      "qty": 1
+     },
+     "legal": true,
+     "recommend": "AMBIGUOUS",
+     "reason": "branch_buy 111660.5 (gross of upfront) vs branch_nothing 111160.5 (diff 500.0) | direct 500.0 | capital 0.00 (rate 0.0000 x 11.0 days) | labor 0.00 (47.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (1 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 0.0 | net 0.0 -> AMBIGUOUS",
+     "net_value": 0.0,
+     "risk_band": 0.0,
+     "branch_buy": 111660.49618827143,
+     "branch_nothing": 111160.49618827143,
+     "branch_diff": 500.0,
+     "direct_cost": 500,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [],
+      "labor_steps_total": 14,
+      "labor_steps_per_day": 3.0,
+      "shed_units": 1,
+      "direct_cost": 500
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_FERT",
+      "item": "FERTILIZER",
+      "qty": 8
+     },
+     "legal": true,
+     "recommend": "DO_NOTHING",
+     "reason": "branch_buy 111850.6 (gross of upfront) vs branch_nothing 111160.5 (diff 690.1) | direct 696.0 | capital 0.00 (rate 0.0000 x 4.0 days) | labor 0.00 (48.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (8 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 0.1 | net -5.9 -> DO_NOTHING",
+     "net_value": -5.940649657743052,
+     "risk_band": 0.1259842519685037,
+     "branch_buy": 111850.55553861368,
+     "branch_nothing": 111160.49618827143,
+     "branch_diff": 690.059350342257,
+     "direct_cost": 696,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        23,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        25,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        22,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        24,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        26,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        28,
+        "STRAWBERRY",
+        1
+       ]
+      ],
+      "labor_steps_total": 48,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 8,
+      "direct_cost": 696
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_SEED",
+      "item": "STRAWBERRY",
+      "qty": 10
+     },
+     "legal": true,
+     "recommend": "AMBIGUOUS",
+     "reason": "branch_buy 112160.5 (gross of upfront) vs branch_nothing 111160.5 (diff 1000.0) | direct 1000.0 | capital 0.00 (rate 0.0000 x 10.0 days) | labor 0.00 (240.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (0 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 0.5 | net 0.0 -> AMBIGUOUS",
+     "net_value": 0.0,
+     "risk_band": 0.5039370078740149,
+     "branch_buy": 112160.49618827143,
+     "branch_nothing": 111160.49618827143,
+     "branch_diff": 1000.0,
+     "direct_cost": 1000,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        28,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        30,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        32,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        34,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        28,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        30,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        32,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        34,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        28,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        30,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        32,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        34,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        28,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        30,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        32,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        34,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        28,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        30,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        32,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        34,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        28,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        30,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        32,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        34,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        28,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        30,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        32,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        34,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        28,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        30,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        32,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        34,
+        "STRAWBERRY",
+        1
+       ]
+      ],
+      "labor_steps_total": 240.0,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 0,
+      "direct_cost": 1000
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_SEED",
+      "item": "WHEAT",
+      "qty": 8
+     },
+     "legal": true,
+     "recommend": "AMBIGUOUS",
+     "reason": "branch_buy 111240.5 (gross of upfront) vs branch_nothing 111160.5 (diff 80.0) | direct 80.0 | capital 0.00 (rate 0.0000 x 2.0 days) | labor 0.00 (64.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (0 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 0.0 | net 0.0 -> AMBIGUOUS",
+     "net_value": 0.0,
+     "risk_band": 0.0,
+     "branch_buy": 111240.49618827143,
+     "branch_nothing": 111160.49618827143,
+     "branch_diff": 80.0,
+     "direct_cost": 80,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        20,
+        "WHEAT",
+        0
+       ],
+       [
+        20,
+        "WHEAT",
+        0
+       ],
+       [
+        20,
+        "WHEAT",
+        0
+       ],
+       [
+        20,
+        "WHEAT",
+        0
+       ],
+       [
+        20,
+        "WHEAT",
+        0
+       ],
+       [
+        20,
+        "WHEAT",
+        0
+       ],
+       [
+        20,
+        "WHEAT",
+        0
+       ],
+       [
+        20,
+        "WHEAT",
+        0
+       ]
+      ],
+      "labor_steps_total": 64.0,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 0,
+      "direct_cost": 80
+     }
+    }
+   ]
+  },
+  {
+   "day": 19,
+   "money": 4376.0,
+   "shed": {
+    "WHEAT": 16,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 0,
+    "MELON": 0,
+    "EGG": 0,
+    "MILK": 30,
+    "WOOL": 6,
+    "FERTILIZER": 16,
+    "GOOSE": 0,
+    "COW": 0,
+    "SHEEP": 7
+   },
+   "seeds": {
+    "WHEAT": 82,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 24,
+    "MELON": 7
+   },
+   "placed_herd": {
+    "SHEEP": 4,
+    "COW": 6
+   },
+   "market_prices": {
+    "WHEAT": 43,
+    "CARROT": 41,
+    "TOMATO": 75,
+    "STRAWBERRY": 228,
+    "MELON": 246,
+    "EGG": 53,
+    "MILK": 268,
+    "WOOL": 190,
+    "FERTILIZER": 85
+   },
+   "n_crop_tiles": 44,
+   "candidates": [
+    {
+     "candidate": {
+      "kind": "BUY_ANIMAL",
+      "item": "SHEEP",
+      "qty": 1
+     },
+     "legal": true,
+     "recommend": "AMBIGUOUS",
+     "reason": "branch_buy 113989.7 (gross of upfront) vs branch_nothing 113489.7 (diff 500.0) | direct 500.0 | capital 0.00 (rate 0.0000 x 10.0 days) | labor 0.00 (38.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (1 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 0.0 | net 0.0 -> AMBIGUOUS",
+     "net_value": 0.0,
+     "risk_band": 0.0,
+     "branch_buy": 113989.74051193698,
+     "branch_nothing": 113489.74051193698,
+     "branch_diff": 500.0,
+     "direct_cost": 500,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [],
+      "labor_steps_total": 8,
+      "labor_steps_per_day": 3.0,
+      "shed_units": 1,
+      "direct_cost": 500
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_FERT",
+      "item": "FERTILIZER",
+      "qty": 8
+     },
+     "legal": true,
+     "recommend": "DO_NOTHING",
+     "reason": "branch_buy 114158.5 (gross of upfront) vs branch_nothing 113489.7 (diff 668.8) | direct 680.0 | capital 0.00 (rate 0.0000 x 3.0 days) | labor 0.00 (48.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (8 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 0.3 | net -11.2 -> DO_NOTHING",
+     "net_value": -11.220512820509612,
+     "risk_band": 0.25210872909119164,
+     "branch_buy": 114158.51999911647,
+     "branch_nothing": 113489.74051193698,
+     "branch_diff": 668.7794871794904,
+     "direct_cost": 680,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        23,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        25,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        22,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        24,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        26,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        28,
+        "STRAWBERRY",
+        1
+       ]
+      ],
+      "labor_steps_total": 48,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 8,
+      "direct_cost": 680
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_SEED",
+      "item": "STRAWBERRY",
+      "qty": 10
+     },
+     "legal": true,
+     "recommend": "AMBIGUOUS",
+     "reason": "branch_buy 114489.7 (gross of upfront) vs branch_nothing 113489.7 (diff 1000.0) | direct 1000.0 | capital 0.00 (rate 0.0000 x 10.0 days) | labor 0.00 (210.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (0 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 0.9 | net 0.0 -> AMBIGUOUS",
+     "net_value": 0.0,
+     "risk_band": 0.8823805518191707,
+     "branch_buy": 114489.74051193698,
+     "branch_nothing": 113489.74051193698,
+     "branch_diff": 1000.0,
+     "direct_cost": 1000,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        31,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        33,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        35,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        31,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        33,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        35,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        31,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        33,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        35,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        31,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        33,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        35,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        31,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        33,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        35,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        31,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        33,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        35,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        31,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        33,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        35,
+        "STRAWBERRY",
+        1
+       ]
+      ],
+      "labor_steps_total": 210.0,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 0,
+      "direct_cost": 1000
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_SEED",
+      "item": "WHEAT",
+      "qty": 8
+     },
+     "legal": true,
+     "recommend": "AMBIGUOUS",
+     "reason": "branch_buy 113569.7 (gross of upfront) vs branch_nothing 113489.7 (diff 80.0) | direct 80.0 | capital 0.00 (rate 0.0000 x 2.0 days) | labor 0.00 (56.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (0 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 0.0 | net 0.0 -> AMBIGUOUS",
+     "net_value": 0.0,
+     "risk_band": 0.0,
+     "branch_buy": 113569.74051193698,
+     "branch_nothing": 113489.74051193698,
+     "branch_diff": 80.0,
+     "direct_cost": 80,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        21,
+        "WHEAT",
+        0
+       ],
+       [
+        21,
+        "WHEAT",
+        0
+       ],
+       [
+        21,
+        "WHEAT",
+        0
+       ],
+       [
+        21,
+        "WHEAT",
+        0
+       ],
+       [
+        21,
+        "WHEAT",
+        0
+       ],
+       [
+        21,
+        "WHEAT",
+        0
+       ],
+       [
+        21,
+        "WHEAT",
+        0
+       ]
+      ],
+      "labor_steps_total": 56.0,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 0,
+      "direct_cost": 80
+     }
+    }
+   ]
+  },
+  {
+   "day": 20,
+   "money": 3693.0,
+   "shed": {
+    "WHEAT": 16,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 0,
+    "MELON": 0,
+    "EGG": 0,
+    "MILK": 36,
+    "WOOL": 0,
+    "FERTILIZER": 19,
+    "GOOSE": 0,
+    "COW": 0,
+    "SHEEP": 8
+   },
+   "seeds": {
+    "WHEAT": 90,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 34,
+    "MELON": 7
+   },
+   "placed_herd": {
+    "SHEEP": 4,
+    "COW": 6
+   },
+   "market_prices": {
+    "WHEAT": 44,
+    "CARROT": 41,
+    "TOMATO": 76,
+    "STRAWBERRY": 236,
+    "MELON": 246,
+    "EGG": 53,
+    "MILK": 274,
+    "WOOL": 181,
+    "FERTILIZER": 83
+   },
+   "n_crop_tiles": 43,
+   "candidates": [
+    {
+     "candidate": {
+      "kind": "BUY_FERT",
+      "item": "FERTILIZER",
+      "qty": 8
+     },
+     "legal": true,
+     "recommend": "DO_NOTHING",
+     "reason": "branch_buy 107541.1 (gross of upfront) vs branch_nothing 106890.6 (diff 650.5) | direct 664.0 | capital 0.00 (rate 0.0000 x 2.0 days) | labor 0.00 (48.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (8 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 0.2 | net -13.5 -> DO_NOTHING",
+     "net_value": -13.518278416260728,
+     "risk_band": 0.21549414180551363,
+     "branch_buy": 107541.06784192956,
+     "branch_nothing": 106890.58612034582,
+     "branch_diff": 650.4817215837393,
+     "direct_cost": 664,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        23,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        25,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        22,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        24,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        26,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        28,
+        "STRAWBERRY",
+        1
+       ]
+      ],
+      "labor_steps_total": 48,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 8,
+      "direct_cost": 664
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_SEED",
+      "item": "STRAWBERRY",
+      "qty": 10
+     },
+     "legal": true,
+     "recommend": "AMBIGUOUS",
+     "reason": "branch_buy 107890.6 (gross of upfront) vs branch_nothing 106890.6 (diff 1000.0) | direct 1000.0 | capital 0.00 (rate 0.0000 x 9.0 days) | labor 0.00 (0.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (0 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 0.0 | net 0.0 -> AMBIGUOUS",
+     "net_value": 0.0,
+     "risk_band": 0.0,
+     "branch_buy": 107890.58612034582,
+     "branch_nothing": 106890.58612034582,
+     "branch_diff": 1000.0,
+     "direct_cost": 1000,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [],
+      "labor_steps_total": 0.0,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 0,
+      "direct_cost": 1000
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_SEED",
+      "item": "WHEAT",
+      "qty": 8
+     },
+     "legal": true,
+     "recommend": "AMBIGUOUS",
+     "reason": "branch_buy 106970.6 (gross of upfront) vs branch_nothing 106890.6 (diff 80.0) | direct 80.0 | capital 0.00 (rate 0.0000 x 2.0 days) | labor 0.00 (56.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (0 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 0.0 | net 0.0 -> AMBIGUOUS",
+     "net_value": 0.0,
+     "risk_band": 0.0,
+     "branch_buy": 106970.58612034582,
+     "branch_nothing": 106890.58612034582,
+     "branch_diff": 80.0,
+     "direct_cost": 80,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        22,
+        "WHEAT",
+        0
+       ],
+       [
+        22,
+        "WHEAT",
+        0
+       ],
+       [
+        22,
+        "WHEAT",
+        0
+       ],
+       [
+        22,
+        "WHEAT",
+        0
+       ],
+       [
+        22,
+        "WHEAT",
+        0
+       ],
+       [
+        22,
+        "WHEAT",
+        0
+       ],
+       [
+        22,
+        "WHEAT",
+        0
+       ]
+      ],
+      "labor_steps_total": 56.0,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 0,
+      "direct_cost": 80
+     }
+    }
+   ]
+  },
+  {
+   "day": 21,
+   "money": 14042.0,
+   "shed": {
+    "WHEAT": 16,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 0,
+    "MELON": 0,
+    "EGG": 0,
+    "MILK": 6,
+    "WOOL": 0,
+    "FERTILIZER": 17,
+    "GOOSE": 0,
+    "COW": 0,
+    "SHEEP": 7
+   },
+   "seeds": {
+    "WHEAT": 98,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 44,
+    "MELON": 7
+   },
+   "placed_herd": {
+    "SHEEP": 5,
+    "COW": 6
+   },
+   "market_prices": {
+    "WHEAT": 45,
+    "CARROT": 41,
+    "TOMATO": 78,
+    "STRAWBERRY": 243,
+    "MELON": 247,
+    "EGG": 53,
+    "MILK": 266,
+    "WOOL": 183,
+    "FERTILIZER": 81
+   },
+   "n_crop_tiles": 42,
+   "candidates": [
+    {
+     "candidate": {
+      "kind": "BUY_FERT",
+      "item": "FERTILIZER",
+      "qty": 8
+     },
+     "legal": true,
+     "recommend": "DO_NOTHING",
+     "reason": "branch_buy 98258.6 (gross of upfront) vs branch_nothing 97626.5 (diff 632.1) | direct 648.0 | capital 0.00 (rate 0.0000 x 1.0 days) | labor 0.00 (48.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (8 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 0.2 | net -15.9 -> DO_NOTHING",
+     "net_value": -15.898996932286536,
+     "risk_band": 0.1629094867212535,
+     "branch_buy": 98258.62671476573,
+     "branch_nothing": 97626.52571169802,
+     "branch_diff": 632.1010030677135,
+     "direct_cost": 648,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        23,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        25,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        22,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        24,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        26,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        28,
+        "STRAWBERRY",
+        1
+       ]
+      ],
+      "labor_steps_total": 48,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 8,
+      "direct_cost": 648
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_SEED",
+      "item": "STRAWBERRY",
+      "qty": 1
+     },
+     "legal": true,
+     "recommend": "AMBIGUOUS",
+     "reason": "branch_buy 97726.5 (gross of upfront) vs branch_nothing 97626.5 (diff 100.0) | direct 100.0 | capital 0.00 (rate 0.0000 x 8.0 days) | labor 0.00 (0.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (0 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 0.0 | net 0.0 -> AMBIGUOUS",
+     "net_value": 0.0,
+     "risk_band": 0.0,
+     "branch_buy": 97726.52571169802,
+     "branch_nothing": 97626.52571169802,
+     "branch_diff": 100.0,
+     "direct_cost": 100,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [],
+      "labor_steps_total": 0.0,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 0,
+      "direct_cost": 100
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_SEED",
+      "item": "WHEAT",
+      "qty": 8
+     },
+     "legal": true,
+     "recommend": "AMBIGUOUS",
+     "reason": "branch_buy 97706.5 (gross of upfront) vs branch_nothing 97626.5 (diff 80.0) | direct 80.0 | capital 0.00 (rate 0.0000 x 2.0 days) | labor 0.00 (48.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (0 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 0.0 | net 0.0 -> AMBIGUOUS",
+     "net_value": 0.0,
+     "risk_band": 0.0,
+     "branch_buy": 97706.52571169802,
+     "branch_nothing": 97626.52571169802,
+     "branch_diff": 80.0,
+     "direct_cost": 80,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        23,
+        "WHEAT",
+        0
+       ],
+       [
+        23,
+        "WHEAT",
+        0
+       ],
+       [
+        23,
+        "WHEAT",
+        0
+       ],
+       [
+        23,
+        "WHEAT",
+        0
+       ],
+       [
+        23,
+        "WHEAT",
+        0
+       ],
+       [
+        23,
+        "WHEAT",
+        0
+       ]
+      ],
+      "labor_steps_total": 48.0,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 0,
+      "direct_cost": 80
+     }
+    }
+   ]
+  },
+  {
+   "day": 22,
+   "money": 15998.0,
+   "shed": {
+    "WHEAT": 17,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 0,
+    "MELON": 0,
+    "EGG": 0,
+    "MILK": 9,
+    "WOOL": 15,
+    "FERTILIZER": 20,
+    "GOOSE": 0,
+    "COW": 0,
+    "SHEEP": 7
+   },
+   "seeds": {
+    "WHEAT": 105,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 45,
+    "MELON": 7
+   },
+   "placed_herd": {
+    "SHEEP": 5,
+    "COW": 6
+   },
+   "market_prices": {
+    "WHEAT": 45,
+    "CARROT": 41,
+    "TOMATO": 79,
+    "STRAWBERRY": 252,
+    "MELON": 247,
+    "EGG": 54,
+    "MILK": 272,
+    "WOOL": 185,
+    "FERTILIZER": 79
+   },
+   "n_crop_tiles": 41,
+   "candidates": [
+    {
+     "candidate": {
+      "kind": "BUY_FERT",
+      "item": "FERTILIZER",
+      "qty": 8
+     },
+     "legal": true,
+     "recommend": "DO_NOTHING",
+     "reason": "branch_buy 91469.7 (gross of upfront) vs branch_nothing 90851.1 (diff 618.7) | direct 632.0 | capital 0.00 (rate 0.0000 x 1.0 days) | labor 0.00 (48.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (8 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 0.1 | net -13.3 -> DO_NOTHING",
+     "net_value": -13.33333333331393,
+     "risk_band": 0.07506930499904207,
+     "branch_buy": 91469.72176820564,
+     "branch_nothing": 90851.05510153895,
+     "branch_diff": 618.6666666666861,
+     "direct_cost": 632,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        23,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        25,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        24,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        26,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        28,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        23,
+        "STRAWBERRY",
+        1
+       ]
+      ],
+      "labor_steps_total": 48,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 8,
+      "direct_cost": 632
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_SEED",
+      "item": "WHEAT",
+      "qty": 8
+     },
+     "legal": true,
+     "recommend": "AMBIGUOUS",
+     "reason": "branch_buy 90931.1 (gross of upfront) vs branch_nothing 90851.1 (diff 80.0) | direct 80.0 | capital 0.00 (rate 0.0000 x 2.0 days) | labor 0.00 (40.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (0 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 0.0 | net 0.0 -> AMBIGUOUS",
+     "net_value": 0.0,
+     "risk_band": 0.0,
+     "branch_buy": 90931.05510153895,
+     "branch_nothing": 90851.05510153895,
+     "branch_diff": 80.0,
+     "direct_cost": 80,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        24,
+        "WHEAT",
+        0
+       ],
+       [
+        24,
+        "WHEAT",
+        0
+       ],
+       [
+        24,
+        "WHEAT",
+        0
+       ],
+       [
+        24,
+        "WHEAT",
+        0
+       ],
+       [
+        24,
+        "WHEAT",
+        0
+       ]
+      ],
+      "labor_steps_total": 40.0,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 0,
+      "direct_cost": 80
+     }
+    }
+   ]
+  },
+  {
+   "day": 23,
+   "money": 21007.0,
+   "shed": {
+    "WHEAT": 17,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 9,
+    "MELON": 25,
+    "EGG": 0,
+    "MILK": 9,
+    "WOOL": 0,
+    "FERTILIZER": 18,
+    "GOOSE": 0,
+    "COW": 0,
+    "SHEEP": 7
+   },
+   "seeds": {
+    "WHEAT": 107,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 45,
+    "MELON": 7
+   },
+   "placed_herd": {
+    "SHEEP": 5,
+    "COW": 6
+   },
+   "market_prices": {
+    "WHEAT": 46,
+    "CARROT": 42,
+    "TOMATO": 81,
+    "STRAWBERRY": 260,
+    "MELON": 247,
+    "EGG": 54,
+    "MILK": 277,
+    "WOOL": 148,
+    "FERTILIZER": 77
+   },
+   "n_crop_tiles": 42,
+   "candidates": [
+    {
+     "candidate": {
+      "kind": "BUY_FERT",
+      "item": "FERTILIZER",
+      "qty": 8
+     },
+     "legal": true,
+     "recommend": "DO_NOTHING",
+     "reason": "branch_buy 92669.3 (gross of upfront) vs branch_nothing 92066.7 (diff 602.7) | direct 616.0 | capital 0.00 (rate 0.0000 x 1.0 days) | labor 0.00 (48.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (8 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 0.1 | net -13.3 -> DO_NOTHING",
+     "net_value": -13.333333333343035,
+     "risk_band": 0.07920792079207928,
+     "branch_buy": 92669.34534898073,
+     "branch_nothing": 92066.67868231407,
+     "branch_diff": 602.666666666657,
+     "direct_cost": 616,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        25,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        24,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        26,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        28,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        25,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ]
+      ],
+      "labor_steps_total": 48,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 8,
+      "direct_cost": 616
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_SEED",
+      "item": "WHEAT",
+      "qty": 8
+     },
+     "legal": true,
+     "recommend": "AMBIGUOUS",
+     "reason": "branch_buy 92146.7 (gross of upfront) vs branch_nothing 92066.7 (diff 80.0) | direct 80.0 | capital 0.00 (rate 0.0000 x 6.0 days) | labor 0.00 (0.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (0 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 0.0 | net 0.0 -> AMBIGUOUS",
+     "net_value": 0.0,
+     "risk_band": 0.0,
+     "branch_buy": 92146.67868231407,
+     "branch_nothing": 92066.67868231407,
+     "branch_diff": 80.0,
+     "direct_cost": 80,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [],
+      "labor_steps_total": 0.0,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 0,
+      "direct_cost": 80
+     }
+    }
+   ]
+  },
+  {
+   "day": 24,
+   "money": 33050.0,
+   "shed": {
+    "WHEAT": 17,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 9,
+    "MELON": 0,
+    "EGG": 0,
+    "MILK": 6,
+    "WOOL": 0,
+    "FERTILIZER": 15,
+    "GOOSE": 0,
+    "COW": 0,
+    "SHEEP": 7
+   },
+   "seeds": {
+    "WHEAT": 115,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 45,
+    "MELON": 7
+   },
+   "placed_herd": {
+    "SHEEP": 5,
+    "COW": 6
+   },
+   "market_prices": {
+    "WHEAT": 47,
+    "CARROT": 42,
+    "TOMATO": 82,
+    "STRAWBERRY": 265,
+    "MELON": 234,
+    "EGG": 55,
+    "MILK": 281,
+    "WOOL": 151,
+    "FERTILIZER": 74
+   },
+   "n_crop_tiles": 41,
+   "candidates": [
+    {
+     "candidate": {
+      "kind": "BUY_FERT",
+      "item": "FERTILIZER",
+      "qty": 8
+     },
+     "legal": true,
+     "recommend": "DO_NOTHING",
+     "reason": "branch_buy 83140.3 (gross of upfront) vs branch_nothing 82559.4 (diff 580.9) | direct 592.0 | capital 0.00 (rate 0.0000 x 1.0 days) | labor 0.00 (48.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (8 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 0.2 | net -11.1 -> DO_NOTHING",
+     "net_value": -11.09899693231273,
+     "risk_band": 0.1930628187655179,
+     "branch_buy": 83140.3382057939,
+     "branch_nothing": 82559.43720272621,
+     "branch_diff": 580.9010030676873,
+     "direct_cost": 592,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [
+       [
+        25,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        26,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        28,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        25,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        27,
+        "STRAWBERRY",
+        1
+       ],
+       [
+        29,
+        "STRAWBERRY",
+        1
+       ]
+      ],
+      "labor_steps_total": 48,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 8,
+      "direct_cost": 592
+     }
+    },
+    {
+     "candidate": {
+      "kind": "BUY_SEED",
+      "item": "WHEAT",
+      "qty": 8
+     },
+     "legal": true,
+     "recommend": "AMBIGUOUS",
+     "reason": "branch_buy 82639.4 (gross of upfront) vs branch_nothing 82559.4 (diff 80.0) | direct 80.0 | capital 0.00 (rate 0.0000 x 5.0 days) | labor 0.00 (0.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (0 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 0.0 | net 0.0 -> AMBIGUOUS",
+     "net_value": 0.0,
+     "risk_band": 0.0,
+     "branch_buy": 82639.43720272621,
+     "branch_nothing": 82559.43720272621,
+     "branch_diff": 80.0,
+     "direct_cost": 80,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [],
+      "labor_steps_total": 0.0,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 0,
+      "direct_cost": 80
+     }
+    }
+   ]
+  },
+  {
+   "day": 25,
+   "money": 36647.0,
+   "shed": {
+    "WHEAT": 23,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 15,
+    "MELON": 0,
+    "EGG": 0,
+    "MILK": 9,
+    "WOOL": 16,
+    "FERTILIZER": 19,
+    "GOOSE": 0,
+    "COW": 0,
+    "SHEEP": 6
+   },
+   "seeds": {
+    "WHEAT": 123,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 45,
+    "MELON": 7
+   },
+   "placed_herd": {
+    "SHEEP": 6,
+    "COW": 6
+   },
+   "market_prices": {
+    "WHEAT": 48,
+    "CARROT": 42,
+    "TOMATO": 85,
+    "STRAWBERRY": 272,
+    "MELON": 235,
+    "EGG": 55,
+    "MILK": 287,
+    "WOOL": 154,
+    "FERTILIZER": 72
+   },
+   "n_crop_tiles": 35,
+   "candidates": [
+    {
+     "candidate": {
+      "kind": "BUY_SEED",
+      "item": "WHEAT",
+      "qty": 8
+     },
+     "legal": true,
+     "recommend": "AMBIGUOUS",
+     "reason": "branch_buy 84881.3 (gross of upfront) vs branch_nothing 84801.3 (diff 80.0) | direct 80.0 | capital 0.00 (rate 0.0000 x 4.0 days) | labor 0.00 (0.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (0 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 0.0 | net 0.0 -> AMBIGUOUS",
+     "net_value": 0.0,
+     "risk_band": 0.0,
+     "branch_buy": 84881.3496429777,
+     "branch_nothing": 84801.3496429777,
+     "branch_diff": 80.0,
+     "direct_cost": 80,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [],
+      "labor_steps_total": 0.0,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 0,
+      "direct_cost": 80
+     }
+    }
+   ]
+  },
+  {
+   "day": 26,
+   "money": 45843.0,
+   "shed": {
+    "WHEAT": 12,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 16,
+    "MELON": 0,
+    "EGG": 0,
+    "MILK": 9,
+    "WOOL": 0,
+    "FERTILIZER": 16,
+    "GOOSE": 0,
+    "COW": 0,
+    "SHEEP": 6
+   },
+   "seeds": {
+    "WHEAT": 131,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 45,
+    "MELON": 7
+   },
+   "placed_herd": {
+    "SHEEP": 6,
+    "COW": 6
+   },
+   "market_prices": {
+    "WHEAT": 49,
+    "CARROT": 42,
+    "TOMATO": 87,
+    "STRAWBERRY": 277,
+    "MELON": 236,
+    "EGG": 56,
+    "MILK": 292,
+    "WOOL": 93,
+    "FERTILIZER": 69
+   },
+   "n_crop_tiles": 34,
+   "candidates": [
+    {
+     "candidate": {
+      "kind": "BUY_SEED",
+      "item": "WHEAT",
+      "qty": 8
+     },
+     "legal": true,
+     "recommend": "AMBIGUOUS",
+     "reason": "branch_buy 78987.5 (gross of upfront) vs branch_nothing 78907.5 (diff 80.0) | direct 80.0 | capital 0.00 (rate 0.0000 x 3.0 days) | labor 0.00 (0.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (0 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 0.0 | net 0.0 -> AMBIGUOUS",
+     "net_value": 0.0,
+     "risk_band": 0.0,
+     "branch_buy": 78987.52019325255,
+     "branch_nothing": 78907.52019325255,
+     "branch_diff": 80.0,
+     "direct_cost": 80,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [],
+      "labor_steps_total": 0.0,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 0,
+      "direct_cost": 80
+     }
+    }
+   ]
+  },
+  {
+   "day": 27,
+   "money": 52138.0,
+   "shed": {
+    "WHEAT": 18,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 17,
+    "MELON": 0,
+    "EGG": 0,
+    "MILK": 9,
+    "WOOL": 5,
+    "FERTILIZER": 19,
+    "GOOSE": 0,
+    "COW": 0,
+    "SHEEP": 6
+   },
+   "seeds": {
+    "WHEAT": 139,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 45,
+    "MELON": 7
+   },
+   "placed_herd": {
+    "SHEEP": 6,
+    "COW": 6
+   },
+   "market_prices": {
+    "WHEAT": 50,
+    "CARROT": 42,
+    "TOMATO": 89,
+    "STRAWBERRY": 281,
+    "MELON": 236,
+    "EGG": 56,
+    "MILK": 296,
+    "WOOL": 98,
+    "FERTILIZER": 68
+   },
+   "n_crop_tiles": 34,
+   "candidates": [
+    {
+     "candidate": {
+      "kind": "BUY_SEED",
+      "item": "WHEAT",
+      "qty": 1
+     },
+     "legal": true,
+     "recommend": "AMBIGUOUS",
+     "reason": "branch_buy 76652.1 (gross of upfront) vs branch_nothing 76642.1 (diff 10.0) | direct 10.0 | capital 0.00 (rate 0.0000 x 2.0 days) | labor 0.00 (0.0 steps x stepval 0.000 x sat 0.15) | capacity 0.00 (0 shed x shadow 0.00) | downstream 0.00 (extra feed/fert/animal buys) | band 0.0 | net 0.0 -> AMBIGUOUS",
+     "net_value": 0.0,
+     "risk_band": 0.0,
+     "branch_buy": 76652.12669918893,
+     "branch_nothing": 76642.12669918893,
+     "branch_diff": 10.0,
+     "direct_cost": 10,
+     "capital_cost": 0.0,
+     "labor_cost": 0.0,
+     "capacity_cost": 0.0,
+     "downstream_effects": 0.0,
+     "effects": {
+      "production": [],
+      "labor_steps_total": 0.0,
+      "labor_steps_per_day": 0.0,
+      "shed_units": 0,
+      "direct_cost": 10
+     }
+    }
+   ]
+  },
+  {
+   "day": 28,
+   "money": 60865.0,
+   "shed": {
+    "WHEAT": 13,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 15,
+    "MELON": 0,
+    "EGG": 0,
+    "MILK": 9,
+    "WOOL": 16,
+    "FERTILIZER": 7,
+    "GOOSE": 0,
+    "COW": 0,
+    "SHEEP": 6
+   },
+   "seeds": {
+    "WHEAT": 140,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 45,
+    "MELON": 7
+   },
+   "placed_herd": {
+    "SHEEP": 6,
+    "COW": 6
+   },
+   "market_prices": {
+    "WHEAT": 51,
+    "CARROT": 42,
+    "TOMATO": 91,
+    "STRAWBERRY": 286,
+    "MELON": 237,
+    "EGG": 56,
+    "MILK": 301,
+    "WOOL": 77,
+    "FERTILIZER": 63
+   },
+   "n_crop_tiles": 34,
+   "candidates": []
+  },
+  {
+   "day": 29,
+   "money": 69029.0,
+   "shed": {
+    "WHEAT": 12,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 16,
+    "MELON": 0,
+    "EGG": 0,
+    "MILK": 4,
+    "WOOL": 0,
+    "FERTILIZER": 8,
+    "GOOSE": 0,
+    "COW": 0,
+    "SHEEP": 6
+   },
+   "seeds": {
+    "WHEAT": 140,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 45,
+    "MELON": 7
+   },
+   "placed_herd": {
+    "SHEEP": 6,
+    "COW": 6
+   },
+   "market_prices": {
+    "WHEAT": 51,
+    "CARROT": 42,
+    "TOMATO": 94,
+    "STRAWBERRY": 290,
+    "MELON": 238,
+    "EGG": 57,
+    "MILK": 304,
+    "WOOL": 5,
+    "FERTILIZER": 61
+   },
+   "n_crop_tiles": 32,
+   "candidates": []
+  }
+ ]
+}
