@@ -39,6 +39,9 @@ __pycache__/
 !requirements.txt
 !research/output/*.json
 !research/output/*.md
+# Large intermediate telemetry (>1MB, regenerable)
+research/output/p7_decision_state.json
+research/output/wh_*_trace_traces.json
 *.csv
 *.log
 *.pkl
