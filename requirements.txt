@@ -1,2 +1,0 @@
-﻿kaggle-environments>=1.32.0
-kaggle>=2.0.0
