@@ -1,0 +1,151 @@
+{
+ "arm": "GOLDEN_BASELINE",
+ "arm_dir": "C:\\Users\\muham\\OneDrive\\Desktop\\test-kaggriculture\\GOLDEN_BASELINE",
+ "seed_range": [
+  1,
+  10
+ ],
+ "parity_pass": true,
+ "rows": [
+  {
+   "seed": 1,
+   "run_a": {
+    "traj": "66b7de3b141855782c2e70d36705bdfb",
+    "score": 95940,
+    "n_steps": 720
+   },
+   "run_b": {
+    "traj": "66b7de3b141855782c2e70d36705bdfb",
+    "score": 95940,
+    "n_steps": 720
+   },
+   "match": true
+  },
+  {
+   "seed": 2,
+   "run_a": {
+    "traj": "2b44a57b2ec92ead165d9eabe76336bb",
+    "score": 88785,
+    "n_steps": 720
+   },
+   "run_b": {
+    "traj": "2b44a57b2ec92ead165d9eabe76336bb",
+    "score": 88785,
+    "n_steps": 720
+   },
+   "match": true
+  },
+  {
+   "seed": 3,
+   "run_a": {
+    "traj": "c1cb50a2e7e1f3a10e012c023a946b78",
+    "score": 100710,
+    "n_steps": 720
+   },
+   "run_b": {
+    "traj": "c1cb50a2e7e1f3a10e012c023a946b78",
+    "score": 100710,
+    "n_steps": 720
+   },
+   "match": true
+  },
+  {
+   "seed": 4,
+   "run_a": {
+    "traj": "784a079bd1f6cc15322e068972da1a78",
+    "score": 102336,
+    "n_steps": 720
+   },
+   "run_b": {
+    "traj": "784a079bd1f6cc15322e068972da1a78",
+    "score": 102336,
+    "n_steps": 720
+   },
+   "match": true
+  },
+  {
+   "seed": 5,
+   "run_a": {
+    "traj": "e7cd48f54c271ac0e2d5a220a28f5035",
+    "score": 94893,
+    "n_steps": 720
+   },
+   "run_b": {
+    "traj": "e7cd48f54c271ac0e2d5a220a28f5035",
+    "score": 94893,
+    "n_steps": 720
+   },
+   "match": true
+  },
+  {
+   "seed": 6,
+   "run_a": {
+    "traj": "09c2bc6adff82df972c6bed592333d67",
+    "score": 108290,
+    "n_steps": 720
+   },
+   "run_b": {
+    "traj": "09c2bc6adff82df972c6bed592333d67",
+    "score": 108290,
+    "n_steps": 720
+   },
+   "match": true
+  },
+  {
+   "seed": 7,
+   "run_a": {
+    "traj": "e89be6b53e4ee06487295e97903be72a",
+    "score": 77300,
+    "n_steps": 720
+   },
+   "run_b": {
+    "traj": "e89be6b53e4ee06487295e97903be72a",
+    "score": 77300,
+    "n_steps": 720
+   },
+   "match": true
+  },
+  {
+   "seed": 8,
+   "run_a": {
+    "traj": "cf612725a8b7fbc4cce45fc7c4e33f08",
+    "score": 61982,
+    "n_steps": 720
+   },
+   "run_b": {
+    "traj": "cf612725a8b7fbc4cce45fc7c4e33f08",
+    "score": 61982,
+    "n_steps": 720
+   },
+   "match": true
+  },
+  {
+   "seed": 9,
+   "run_a": {
+    "traj": "1cac240955c98b88a8a3a1e79adc204d",
+    "score": 93458,
+    "n_steps": 720
+   },
+   "run_b": {
+    "traj": "1cac240955c98b88a8a3a1e79adc204d",
+    "score": 93458,
+    "n_steps": 720
+   },
+   "match": true
+  },
+  {
+   "seed": 10,
+   "run_a": {
+    "traj": "a621e722360d2a344b927ec758344db2",
+    "score": 84395,
+    "n_steps": 720
+   },
+   "run_b": {
+    "traj": "a621e722360d2a344b927ec758344db2",
+    "score": 84395,
+    "n_steps": 720
+   },
+   "match": true
+  }
+ ]
+}
