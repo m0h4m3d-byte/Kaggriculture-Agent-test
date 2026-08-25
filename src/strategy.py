@@ -23,7 +23,7 @@ from src.economy import HIRE_TARGET, HIRE_RAMP, PLAN, LAND_DAYS
 # ============================================================
 WHEAT_LAST_DAY = 28          # main.py:156 seed_plan last_day
 MELON_LAST_DAY = 13          # main.py:156/281
-STRAWBERRY_START_DAY = 3     # main.py:156 seed_plan start_day
+STRAWBERRY_START_DAY = 8     # P8 FIX: delay strawberry so wheat fills field first
 STRAWBERRY_LAST_DAY = 22     # main.py:156/281
 MELON_DAY0_CAP = 12          # main.py:156 12 if day == 0 else 6
 MELON_REGULAR_CAP = 6        # main.py:156
@@ -34,8 +34,8 @@ MILK_SELL_DAY = 8            # Phase 7 (ladder #1 replay): milk gluts after ~d15
 WOOL_SELL_DAY = 6            # and crashes 199->1 / 217->1; the winner sells
 EGG_SELL_DAY = 16            # from d8/d6 at the peak. Egg rises (50->59): stays.
 LIQUIDATE_DAY = 27           # main.py:218
-PLANT_TARGET_FULL = 75       # main.py:284 (Phase 1 raised to 88, reverted: never binding)
-PLANT_TARGET_LATE = 30       # main.py:284
+PLANT_TARGET_FULL = 95       # P8 FIX: fill every available tile (was 75)
+PLANT_TARGET_LATE = 60       # P8 FIX: keep planting late (was 30)
 
 
 class Strategy:

@@ -167,7 +167,9 @@ RESERVE = 15
 # combined-3-run avg >= $85,517 + 100% wins.
 SHED_CAPACITY = 100
 SHED_DUMP_AT = 80
-SELL_HOLD_DAY = {"MILK": 8, "WOOL": 6, "EGG": 16, "STRAWBERRY": 20}
+# P8 FIX: sell EVERYTHING immediately — in competitive play, holding inventory
+# means losing market share. Convert to cash instantly for reinvestment.
+SELL_HOLD_DAY = {"MILK": 0, "WOOL": 0, "EGG": 0, "STRAWBERRY": 0}
 MILK_BULL_D12 = 180
 MILK_BULL_HOLD_DAY = 20
 MILK_BAIL_FROM_DAY = 16

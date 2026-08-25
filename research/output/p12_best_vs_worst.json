@@ -1,0 +1,1158 @@
+{
+  "best_seed_6": {
+    "seed": 6,
+    "reward": 108290,
+    "daily_field": {
+      "0": {
+        "strawberry": 0,
+        "wheat": 0,
+        "melon": 0,
+        "empty": 25,
+        "weeds": 0,
+        "animals": 0,
+        "money": 3000
+      },
+      "1": {
+        "strawberry": 0,
+        "wheat": 0,
+        "melon": 5,
+        "empty": 14,
+        "weeds": 0,
+        "animals": 4,
+        "money": 23
+      },
+      "2": {
+        "strawberry": 0,
+        "wheat": 6,
+        "melon": 12,
+        "empty": 1,
+        "weeds": 0,
+        "animals": 4,
+        "money": 16
+      },
+      "3": {
+        "strawberry": 0,
+        "wheat": 6,
+        "melon": 12,
+        "empty": 1,
+        "weeds": 0,
+        "animals": 4,
+        "money": 34
+      },
+      "4": {
+        "strawberry": 0,
+        "wheat": 6,
+        "melon": 12,
+        "empty": 1,
+        "weeds": 0,
+        "animals": 4,
+        "money": 195
+      },
+      "5": {
+        "strawberry": 0,
+        "wheat": 6,
+        "melon": 12,
+        "empty": 1,
+        "weeds": 0,
+        "animals": 5,
+        "money": 247
+      },
+      "6": {
+        "strawberry": 0,
+        "wheat": 5,
+        "melon": 12,
+        "empty": 1,
+        "weeds": 0,
+        "animals": 5,
+        "money": 29
+      },
+      "7": {
+        "strawberry": 0,
+        "wheat": 5,
+        "melon": 12,
+        "empty": 1,
+        "weeds": 0,
+        "animals": 6,
+        "money": 2241
+      },
+      "8": {
+        "strawberry": 0,
+        "wheat": 5,
+        "melon": 18,
+        "empty": 15,
+        "weeds": 2,
+        "animals": 8,
+        "money": 17
+      },
+      "9": {
+        "strawberry": 0,
+        "wheat": 14,
+        "melon": 18,
+        "empty": 4,
+        "weeds": 4,
+        "animals": 8,
+        "money": 105
+      },
+      "10": {
+        "strawberry": 0,
+        "wheat": 14,
+        "melon": 23,
+        "empty": 18,
+        "weeds": 9,
+        "animals": 9,
+        "money": 66
+      },
+      "11": {
+        "strawberry": 5,
+        "wheat": 9,
+        "melon": 18,
+        "empty": 14,
+        "weeds": 16,
+        "animals": 10,
+        "money": 692
+      },
+      "12": {
+        "strawberry": 16,
+        "wheat": 0,
+        "melon": 18,
+        "empty": 6,
+        "weeds": 21,
+        "animals": 10,
+        "money": 6728
+      },
+      "13": {
+        "strawberry": 25,
+        "wheat": 0,
+        "melon": 18,
+        "empty": 19,
+        "weeds": 23,
+        "animals": 13,
+        "money": 7216
+      },
+      "14": {
+        "strawberry": 25,
+        "wheat": 0,
+        "melon": 17,
+        "empty": 19,
+        "weeds": 24,
+        "animals": 13,
+        "money": 6657
+      },
+      "15": {
+        "strawberry": 20,
+        "wheat": 0,
+        "melon": 16,
+        "empty": 18,
+        "weeds": 31,
+        "animals": 13,
+        "money": 6374
+      },
+      "16": {
+        "strawberry": 19,
+        "wheat": 0,
+        "melon": 16,
+        "empty": 16,
+        "weeds": 34,
+        "animals": 13,
+        "money": 8569
+      },
+      "17": {
+        "strawberry": 18,
+        "wheat": 0,
+        "melon": 16,
+        "empty": 16,
+        "weeds": 35,
+        "animals": 13,
+        "money": 7356
+      },
+      "18": {
+        "strawberry": 20,
+        "wheat": 0,
+        "melon": 11,
+        "empty": 15,
+        "weeds": 37,
+        "animals": 13,
+        "money": 6526
+      },
+      "19": {
+        "strawberry": 22,
+        "wheat": 0,
+        "melon": 11,
+        "empty": 12,
+        "weeds": 38,
+        "animals": 13,
+        "money": 25591
+      },
+      "20": {
+        "strawberry": 24,
+        "wheat": 0,
+        "melon": 5,
+        "empty": 13,
+        "weeds": 40,
+        "animals": 14,
+        "money": 29662
+      },
+      "21": {
+        "strawberry": 22,
+        "wheat": 1,
+        "melon": 5,
+        "empty": 12,
+        "weeds": 42,
+        "animals": 13,
+        "money": 43723
+      },
+      "22": {
+        "strawberry": 22,
+        "wheat": 7,
+        "melon": 0,
+        "empty": 10,
+        "weeds": 43,
+        "animals": 14,
+        "money": 47418
+      },
+      "23": {
+        "strawberry": 22,
+        "wheat": 8,
+        "melon": 0,
+        "empty": 9,
+        "weeds": 43,
+        "animals": 14,
+        "money": 60528
+      },
+      "24": {
+        "strawberry": 20,
+        "wheat": 3,
+        "melon": 0,
+        "empty": 10,
+        "weeds": 49,
+        "animals": 14,
+        "money": 65929
+      },
+      "25": {
+        "strawberry": 20,
+        "wheat": 4,
+        "melon": 0,
+        "empty": 7,
+        "weeds": 51,
+        "animals": 14,
+        "money": 70642
+      },
+      "26": {
+        "strawberry": 20,
+        "wheat": 3,
+        "melon": 0,
+        "empty": 7,
+        "weeds": 52,
+        "animals": 14,
+        "money": 81539
+      },
+      "27": {
+        "strawberry": 20,
+        "wheat": 2,
+        "melon": 0,
+        "empty": 7,
+        "weeds": 53,
+        "animals": 14,
+        "money": 85728
+      },
+      "28": {
+        "strawberry": 15,
+        "wheat": 2,
+        "melon": 0,
+        "empty": 7,
+        "weeds": 58,
+        "animals": 14,
+        "money": 91541
+      },
+      "29": {
+        "strawberry": 5,
+        "wheat": 1,
+        "melon": 0,
+        "empty": 8,
+        "weeds": 68,
+        "animals": 16,
+        "money": 101022
+      }
+    },
+    "daily_actions": {
+      "0": {
+        "PLANT": 0,
+        "HARVEST": 0,
+        "WATER": 1,
+        "FEED": 3,
+        "CARE": 3,
+        "SELL": 0,
+        "BUY_SEED": 2,
+        "HIRE": 3
+      },
+      "1": {
+        "PLANT": 3,
+        "HARVEST": 0,
+        "WATER": 3,
+        "FEED": 1,
+        "CARE": 2,
+        "SELL": 0,
+        "BUY_SEED": 0,
+        "HIRE": 4
+      },
+      "2": {
+        "PLANT": 0,
+        "HARVEST": 0,
+        "WATER": 4,
+        "FEED": 0,
+        "CARE": 3,
+        "SELL": 1,
+        "BUY_SEED": 0,
+        "HIRE": 5
+      },
+      "3": {
+        "PLANT": 1,
+        "HARVEST": 0,
+        "WATER": 4,
+        "FEED": 2,
+        "CARE": 2,
+        "SELL": 2,
+        "BUY_SEED": 1,
+        "HIRE": 6
+      },
+      "4": {
+        "PLANT": 0,
+        "HARVEST": 0,
+        "WATER": 0,
+        "FEED": 2,
+        "CARE": 3,
+        "SELL": 4,
+        "BUY_SEED": 1,
+        "HIRE": 7
+      },
+      "5": {
+        "PLANT": 0,
+        "HARVEST": 0,
+        "WATER": 1,
+        "FEED": 2,
+        "CARE": 3,
+        "SELL": 2,
+        "BUY_SEED": 1,
+        "HIRE": 8
+      },
+      "6": {
+        "PLANT": 0,
+        "HARVEST": 2,
+        "WATER": 0,
+        "FEED": 3,
+        "CARE": 3,
+        "SELL": 4,
+        "BUY_SEED": 1,
+        "HIRE": 8
+      },
+      "7": {
+        "PLANT": 1,
+        "HARVEST": 0,
+        "WATER": 1,
+        "FEED": 5,
+        "CARE": 5,
+        "SELL": 2,
+        "BUY_SEED": 2,
+        "HIRE": 6
+      },
+      "8": {
+        "PLANT": 0,
+        "HARVEST": 2,
+        "WATER": 1,
+        "FEED": 3,
+        "CARE": 2,
+        "SELL": 3,
+        "BUY_SEED": 1,
+        "HIRE": 10
+      },
+      "9": {
+        "PLANT": 1,
+        "HARVEST": 2,
+        "WATER": 0,
+        "FEED": 2,
+        "CARE": 2,
+        "SELL": 3,
+        "BUY_SEED": 2,
+        "HIRE": 10
+      },
+      "10": {
+        "PLANT": 0,
+        "HARVEST": 2,
+        "WATER": 1,
+        "FEED": 4,
+        "CARE": 1,
+        "SELL": 5,
+        "BUY_SEED": 3,
+        "HIRE": 12
+      },
+      "11": {
+        "PLANT": 0,
+        "HARVEST": 0,
+        "WATER": 0,
+        "FEED": 4,
+        "CARE": 4,
+        "SELL": 6,
+        "BUY_SEED": 3,
+        "HIRE": 12
+      },
+      "12": {
+        "PLANT": 0,
+        "HARVEST": 3,
+        "WATER": 0,
+        "FEED": 2,
+        "CARE": 4,
+        "SELL": 5,
+        "BUY_SEED": 3,
+        "HIRE": 12
+      },
+      "13": {
+        "PLANT": 0,
+        "HARVEST": 0,
+        "WATER": 0,
+        "FEED": 5,
+        "CARE": 3,
+        "SELL": 5,
+        "BUY_SEED": 3,
+        "HIRE": 12
+      },
+      "14": {
+        "PLANT": 0,
+        "HARVEST": 2,
+        "WATER": 0,
+        "FEED": 4,
+        "CARE": 4,
+        "SELL": 5,
+        "BUY_SEED": 2,
+        "HIRE": 12
+      },
+      "15": {
+        "PLANT": 0,
+        "HARVEST": 0,
+        "WATER": 0,
+        "FEED": 3,
+        "CARE": 5,
+        "SELL": 7,
+        "BUY_SEED": 2,
+        "HIRE": 12
+      },
+      "16": {
+        "PLANT": 0,
+        "HARVEST": 2,
+        "WATER": 0,
+        "FEED": 4,
+        "CARE": 3,
+        "SELL": 4,
+        "BUY_SEED": 2,
+        "HIRE": 12
+      },
+      "17": {
+        "PLANT": 0,
+        "HARVEST": 0,
+        "WATER": 0,
+        "FEED": 5,
+        "CARE": 5,
+        "SELL": 5,
+        "BUY_SEED": 5,
+        "HIRE": 12
+      },
+      "18": {
+        "PLANT": 0,
+        "HARVEST": 5,
+        "WATER": 0,
+        "FEED": 3,
+        "CARE": 4,
+        "SELL": 6,
+        "BUY_SEED": 5,
+        "HIRE": 12
+      },
+      "19": {
+        "PLANT": 0,
+        "HARVEST": 0,
+        "WATER": 0,
+        "FEED": 4,
+        "CARE": 4,
+        "SELL": 4,
+        "BUY_SEED": 4,
+        "HIRE": 12
+      },
+      "20": {
+        "PLANT": 0,
+        "HARVEST": 4,
+        "WATER": 1,
+        "FEED": 3,
+        "CARE": 3,
+        "SELL": 9,
+        "BUY_SEED": 2,
+        "HIRE": 12
+      },
+      "21": {
+        "PLANT": 0,
+        "HARVEST": 2,
+        "WATER": 0,
+        "FEED": 4,
+        "CARE": 4,
+        "SELL": 4,
+        "BUY_SEED": 1,
+        "HIRE": 12
+      },
+      "22": {
+        "PLANT": 0,
+        "HARVEST": 4,
+        "WATER": 1,
+        "FEED": 3,
+        "CARE": 3,
+        "SELL": 11,
+        "BUY_SEED": 1,
+        "HIRE": 12
+      },
+      "23": {
+        "PLANT": 0,
+        "HARVEST": 0,
+        "WATER": 0,
+        "FEED": 6,
+        "CARE": 3,
+        "SELL": 8,
+        "BUY_SEED": 1,
+        "HIRE": 12
+      },
+      "24": {
+        "PLANT": 0,
+        "HARVEST": 4,
+        "WATER": 0,
+        "FEED": 4,
+        "CARE": 4,
+        "SELL": 7,
+        "BUY_SEED": 1,
+        "HIRE": 12
+      },
+      "25": {
+        "PLANT": 0,
+        "HARVEST": 0,
+        "WATER": 0,
+        "FEED": 4,
+        "CARE": 4,
+        "SELL": 10,
+        "BUY_SEED": 1,
+        "HIRE": 12
+      },
+      "26": {
+        "PLANT": 0,
+        "HARVEST": 4,
+        "WATER": 2,
+        "FEED": 3,
+        "CARE": 2,
+        "SELL": 8,
+        "BUY_SEED": 1,
+        "HIRE": 12
+      },
+      "27": {
+        "PLANT": 0,
+        "HARVEST": 2,
+        "WATER": 1,
+        "FEED": 4,
+        "CARE": 3,
+        "SELL": 14,
+        "BUY_SEED": 2,
+        "HIRE": 12
+      },
+      "28": {
+        "PLANT": 0,
+        "HARVEST": 2,
+        "WATER": 0,
+        "FEED": 6,
+        "CARE": 3,
+        "SELL": 17,
+        "BUY_SEED": 0,
+        "HIRE": 12
+      },
+      "29": {
+        "PLANT": 0,
+        "HARVEST": 0,
+        "WATER": 0,
+        "FEED": 6,
+        "CARE": 4,
+        "SELL": 15,
+        "BUY_SEED": 0,
+        "HIRE": 12
+      }
+    }
+  },
+  "worst_seed_13": {
+    "seed": 13,
+    "reward": 60011,
+    "daily_field": {
+      "0": {
+        "strawberry": 0,
+        "wheat": 0,
+        "melon": 0,
+        "empty": 25,
+        "weeds": 0,
+        "animals": 0,
+        "money": 3000
+      },
+      "1": {
+        "strawberry": 0,
+        "wheat": 0,
+        "melon": 5,
+        "empty": 14,
+        "weeds": 0,
+        "animals": 4,
+        "money": 23
+      },
+      "2": {
+        "strawberry": 0,
+        "wheat": 6,
+        "melon": 12,
+        "empty": 1,
+        "weeds": 0,
+        "animals": 4,
+        "money": 16
+      },
+      "3": {
+        "strawberry": 0,
+        "wheat": 6,
+        "melon": 12,
+        "empty": 1,
+        "weeds": 0,
+        "animals": 4,
+        "money": 34
+      },
+      "4": {
+        "strawberry": 0,
+        "wheat": 6,
+        "melon": 12,
+        "empty": 1,
+        "weeds": 0,
+        "animals": 4,
+        "money": 194
+      },
+      "5": {
+        "strawberry": 0,
+        "wheat": 6,
+        "melon": 12,
+        "empty": 1,
+        "weeds": 0,
+        "animals": 5,
+        "money": 242
+      },
+      "6": {
+        "strawberry": 0,
+        "wheat": 5,
+        "melon": 12,
+        "empty": 1,
+        "weeds": 0,
+        "animals": 5,
+        "money": 14
+      },
+      "7": {
+        "strawberry": 0,
+        "wheat": 5,
+        "melon": 12,
+        "empty": 1,
+        "weeds": 0,
+        "animals": 6,
+        "money": 2277
+      },
+      "8": {
+        "strawberry": 0,
+        "wheat": 15,
+        "melon": 18,
+        "empty": 4,
+        "weeds": 3,
+        "animals": 7,
+        "money": 204
+      },
+      "9": {
+        "strawberry": 0,
+        "wheat": 16,
+        "melon": 18,
+        "empty": 3,
+        "weeds": 3,
+        "animals": 8,
+        "money": 28
+      },
+      "10": {
+        "strawberry": 0,
+        "wheat": 28,
+        "melon": 18,
+        "empty": 11,
+        "weeds": 7,
+        "animals": 9,
+        "money": 25
+      },
+      "11": {
+        "strawberry": 7,
+        "wheat": 18,
+        "melon": 13,
+        "empty": 10,
+        "weeds": 15,
+        "animals": 10,
+        "money": 123
+      },
+      "12": {
+        "strawberry": 17,
+        "wheat": 7,
+        "melon": 14,
+        "empty": 8,
+        "weeds": 16,
+        "animals": 10,
+        "money": 6655
+      },
+      "13": {
+        "strawberry": 26,
+        "wheat": 0,
+        "melon": 16,
+        "empty": 24,
+        "weeds": 20,
+        "animals": 11,
+        "money": 8173
+      },
+      "14": {
+        "strawberry": 30,
+        "wheat": 0,
+        "melon": 16,
+        "empty": 17,
+        "weeds": 23,
+        "animals": 11,
+        "money": 9614
+      },
+      "15": {
+        "strawberry": 30,
+        "wheat": 0,
+        "melon": 16,
+        "empty": 12,
+        "weeds": 28,
+        "animals": 11,
+        "money": 11076
+      },
+      "16": {
+        "strawberry": 29,
+        "wheat": 0,
+        "melon": 16,
+        "empty": 11,
+        "weeds": 30,
+        "animals": 11,
+        "money": 10984
+      },
+      "17": {
+        "strawberry": 29,
+        "wheat": 0,
+        "melon": 16,
+        "empty": 9,
+        "weeds": 32,
+        "animals": 11,
+        "money": 12437
+      },
+      "18": {
+        "strawberry": 33,
+        "wheat": 0,
+        "melon": 10,
+        "empty": 9,
+        "weeds": 33,
+        "animals": 12,
+        "money": 14176
+      },
+      "19": {
+        "strawberry": 32,
+        "wheat": 0,
+        "melon": 10,
+        "empty": 7,
+        "weeds": 36,
+        "animals": 12,
+        "money": 22324
+      },
+      "20": {
+        "strawberry": 32,
+        "wheat": 0,
+        "melon": 10,
+        "empty": 7,
+        "weeds": 36,
+        "animals": 12,
+        "money": 23928
+      },
+      "21": {
+        "strawberry": 32,
+        "wheat": 0,
+        "melon": 10,
+        "empty": 7,
+        "weeds": 36,
+        "animals": 12,
+        "money": 22944
+      },
+      "22": {
+        "strawberry": 32,
+        "wheat": 5,
+        "melon": 3,
+        "empty": 7,
+        "weeds": 37,
+        "animals": 12,
+        "money": 26818
+      },
+      "23": {
+        "strawberry": 32,
+        "wheat": 7,
+        "melon": 1,
+        "empty": 7,
+        "weeds": 37,
+        "animals": 12,
+        "money": 33692
+      },
+      "24": {
+        "strawberry": 31,
+        "wheat": 2,
+        "melon": 0,
+        "empty": 11,
+        "weeds": 40,
+        "animals": 12,
+        "money": 39986
+      },
+      "25": {
+        "strawberry": 31,
+        "wheat": 0,
+        "melon": 0,
+        "empty": 13,
+        "weeds": 40,
+        "animals": 12,
+        "money": 43241
+      },
+      "26": {
+        "strawberry": 30,
+        "wheat": 0,
+        "melon": 0,
+        "empty": 13,
+        "weeds": 41,
+        "animals": 12,
+        "money": 47070
+      },
+      "27": {
+        "strawberry": 30,
+        "wheat": 0,
+        "melon": 0,
+        "empty": 13,
+        "weeds": 41,
+        "animals": 13,
+        "money": 51371
+      },
+      "28": {
+        "strawberry": 24,
+        "wheat": 4,
+        "melon": 0,
+        "empty": 9,
+        "weeds": 47,
+        "animals": 13,
+        "money": 53879
+      },
+      "29": {
+        "strawberry": 15,
+        "wheat": 4,
+        "melon": 0,
+        "empty": 17,
+        "weeds": 48,
+        "animals": 13,
+        "money": 57176
+      }
+    },
+    "daily_actions": {
+      "0": {
+        "PLANT": 0,
+        "HARVEST": 0,
+        "WATER": 1,
+        "FEED": 3,
+        "CARE": 3,
+        "SELL": 0,
+        "BUY_SEED": 2,
+        "HIRE": 3
+      },
+      "1": {
+        "PLANT": 3,
+        "HARVEST": 0,
+        "WATER": 3,
+        "FEED": 1,
+        "CARE": 2,
+        "SELL": 0,
+        "BUY_SEED": 0,
+        "HIRE": 4
+      },
+      "2": {
+        "PLANT": 0,
+        "HARVEST": 0,
+        "WATER": 4,
+        "FEED": 0,
+        "CARE": 3,
+        "SELL": 1,
+        "BUY_SEED": 0,
+        "HIRE": 5
+      },
+      "3": {
+        "PLANT": 1,
+        "HARVEST": 0,
+        "WATER": 4,
+        "FEED": 2,
+        "CARE": 2,
+        "SELL": 2,
+        "BUY_SEED": 1,
+        "HIRE": 6
+      },
+      "4": {
+        "PLANT": 0,
+        "HARVEST": 0,
+        "WATER": 0,
+        "FEED": 2,
+        "CARE": 3,
+        "SELL": 4,
+        "BUY_SEED": 1,
+        "HIRE": 7
+      },
+      "5": {
+        "PLANT": 0,
+        "HARVEST": 0,
+        "WATER": 1,
+        "FEED": 2,
+        "CARE": 3,
+        "SELL": 2,
+        "BUY_SEED": 1,
+        "HIRE": 8
+      },
+      "6": {
+        "PLANT": 0,
+        "HARVEST": 2,
+        "WATER": 0,
+        "FEED": 3,
+        "CARE": 3,
+        "SELL": 4,
+        "BUY_SEED": 1,
+        "HIRE": 8
+      },
+      "7": {
+        "PLANT": 0,
+        "HARVEST": 0,
+        "WATER": 0,
+        "FEED": 4,
+        "CARE": 4,
+        "SELL": 3,
+        "BUY_SEED": 2,
+        "HIRE": 10
+      },
+      "8": {
+        "PLANT": 0,
+        "HARVEST": 2,
+        "WATER": 1,
+        "FEED": 3,
+        "CARE": 3,
+        "SELL": 2,
+        "BUY_SEED": 1,
+        "HIRE": 9
+      },
+      "9": {
+        "PLANT": 2,
+        "HARVEST": 2,
+        "WATER": 1,
+        "FEED": 3,
+        "CARE": 4,
+        "SELL": 2,
+        "BUY_SEED": 1,
+        "HIRE": 8
+      },
+      "10": {
+        "PLANT": 0,
+        "HARVEST": 2,
+        "WATER": 1,
+        "FEED": 4,
+        "CARE": 3,
+        "SELL": 4,
+        "BUY_SEED": 3,
+        "HIRE": 11
+      },
+      "11": {
+        "PLANT": 1,
+        "HARVEST": 1,
+        "WATER": 0,
+        "FEED": 3,
+        "CARE": 3,
+        "SELL": 6,
+        "BUY_SEED": 3,
+        "HIRE": 12
+      },
+      "12": {
+        "PLANT": 0,
+        "HARVEST": 2,
+        "WATER": 0,
+        "FEED": 4,
+        "CARE": 4,
+        "SELL": 7,
+        "BUY_SEED": 3,
+        "HIRE": 12
+      },
+      "13": {
+        "PLANT": 0,
+        "HARVEST": 0,
+        "WATER": 0,
+        "FEED": 4,
+        "CARE": 3,
+        "SELL": 7,
+        "BUY_SEED": 3,
+        "HIRE": 12
+      },
+      "14": {
+        "PLANT": 0,
+        "HARVEST": 3,
+        "WATER": 0,
+        "FEED": 3,
+        "CARE": 3,
+        "SELL": 6,
+        "BUY_SEED": 2,
+        "HIRE": 12
+      },
+      "15": {
+        "PLANT": 0,
+        "HARVEST": 0,
+        "WATER": 2,
+        "FEED": 3,
+        "CARE": 3,
+        "SELL": 6,
+        "BUY_SEED": 2,
+        "HIRE": 12
+      },
+      "16": {
+        "PLANT": 0,
+        "HARVEST": 3,
+        "WATER": 0,
+        "FEED": 4,
+        "CARE": 4,
+        "SELL": 7,
+        "BUY_SEED": 2,
+        "HIRE": 12
+      },
+      "17": {
+        "PLANT": 0,
+        "HARVEST": 0,
+        "WATER": 0,
+        "FEED": 4,
+        "CARE": 3,
+        "SELL": 7,
+        "BUY_SEED": 2,
+        "HIRE": 12
+      },
+      "18": {
+        "PLANT": 0,
+        "HARVEST": 3,
+        "WATER": 0,
+        "FEED": 4,
+        "CARE": 2,
+        "SELL": 13,
+        "BUY_SEED": 2,
+        "HIRE": 12
+      },
+      "19": {
+        "PLANT": 0,
+        "HARVEST": 1,
+        "WATER": 0,
+        "FEED": 3,
+        "CARE": 3,
+        "SELL": 11,
+        "BUY_SEED": 2,
+        "HIRE": 12
+      },
+      "20": {
+        "PLANT": 0,
+        "HARVEST": 2,
+        "WATER": 0,
+        "FEED": 4,
+        "CARE": 3,
+        "SELL": 1,
+        "BUY_SEED": 1,
+        "HIRE": 12
+      },
+      "21": {
+        "PLANT": 0,
+        "HARVEST": 1,
+        "WATER": 3,
+        "FEED": 3,
+        "CARE": 3,
+        "SELL": 6,
+        "BUY_SEED": 1,
+        "HIRE": 12
+      },
+      "22": {
+        "PLANT": 0,
+        "HARVEST": 4,
+        "WATER": 1,
+        "FEED": 3,
+        "CARE": 3,
+        "SELL": 8,
+        "BUY_SEED": 1,
+        "HIRE": 12
+      },
+      "23": {
+        "PLANT": 0,
+        "HARVEST": 0,
+        "WATER": 2,
+        "FEED": 4,
+        "CARE": 4,
+        "SELL": 11,
+        "BUY_SEED": 1,
+        "HIRE": 12
+      },
+      "24": {
+        "PLANT": 0,
+        "HARVEST": 4,
+        "WATER": 1,
+        "FEED": 3,
+        "CARE": 2,
+        "SELL": 11,
+        "BUY_SEED": 1,
+        "HIRE": 12
+      },
+      "25": {
+        "PLANT": 0,
+        "HARVEST": 2,
+        "WATER": 1,
+        "FEED": 4,
+        "CARE": 3,
+        "SELL": 11,
+        "BUY_SEED": 1,
+        "HIRE": 12
+      },
+      "26": {
+        "PLANT": 0,
+        "HARVEST": 2,
+        "WATER": 0,
+        "FEED": 3,
+        "CARE": 3,
+        "SELL": 10,
+        "BUY_SEED": 1,
+        "HIRE": 12
+      },
+      "27": {
+        "PLANT": 0,
+        "HARVEST": 2,
+        "WATER": 1,
+        "FEED": 3,
+        "CARE": 3,
+        "SELL": 22,
+        "BUY_SEED": 4,
+        "HIRE": 12
+      },
+      "28": {
+        "PLANT": 0,
+        "HARVEST": 2,
+        "WATER": 0,
+        "FEED": 5,
+        "CARE": 3,
+        "SELL": 19,
+        "BUY_SEED": 1,
+        "HIRE": 12
+      },
+      "29": {
+        "PLANT": 0,
+        "HARVEST": 0,
+        "WATER": 0,
+        "FEED": 5,
+        "CARE": 3,
+        "SELL": 21,
+        "BUY_SEED": 0,
+        "HIRE": 12
+      }
+    }
+  }
+}
