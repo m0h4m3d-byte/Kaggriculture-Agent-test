@@ -11,7 +11,7 @@ import sys
 import statistics
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "research", "output")
+OUT = os.path.join(ROOT, "tools", "out")  # FIX: research/output was archived away
 
 TEMPLATE = r'''
 import sys, os, json
@@ -132,6 +132,7 @@ def main():
     print(f"  {'Win rate':<20s} {k['wins']}/{k['total']:<12d} {r['wins']}/{r['total']:<12d}")
     print(f"  {'Our worst':<20s} ${k['our_worst']:>12,}   ${r['our_worst']:>12,}")
 
+    os.makedirs(OUT, exist_ok=True)
     out_path = os.path.join(OUT, "p11_leader_clone_matches.json")
     with open(out_path, "w") as f:
         json.dump(report, f, indent=2, ensure_ascii=False)

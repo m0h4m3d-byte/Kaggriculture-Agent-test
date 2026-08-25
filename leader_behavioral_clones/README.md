@@ -42,14 +42,17 @@ root cause, without touching `src/` or root `tests/`.
 ## Usage
 
 ```bash
-# KAWASHIGI (two-replay provenance)
+# KAWASHIGI (two-replay provenance; encoder/validation layers exist HERE only)
 python -m leader_behavioral_clones.KAWASHIGI.tests.test_encoder
 python -m leader_behavioral_clones.KAWASHIGI.validation.decision_trace
 
-# Ryo_Hasegawa (single-replay provenance)
-python -m leader_behavioral_clones.Ryo_Hasegawa.tests.test_encoder
-python -m leader_behavioral_clones.Ryo_Hasegawa.validation.decision_trace
-
-# local smoke episode (clone vs env starter; research output only)
-python research/smoke_ryo_clone.py
+# Ryo_Hasegawa - REBUILT on the proven production architecture
+#   (agent.py + ryo_engine.py + ryo_planner.py, MarketEngine/FarmPlanner
+#    pattern; NO encoder/validation layers. See
+#    docs/reports/active/RYO_FIDELITY_CLOSURE_REPORT.md.)
+# 2026-08-25 audit: removed stale commands that referenced modules deleted
+# by that rebuild (Ryo tests/test_encoder, Ryo validation/decision_trace,
+# research/smoke_ryo_clone.py) - none exist in the tree.
+python tools/run_m30_vs_clones.py     # both clones vs our agent, dev seeds
+python tools/leader_clone_sim.py      # subprocess-isolated matches -> tools/out/
 ```

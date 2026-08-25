@@ -35,9 +35,11 @@ def run_one():
         me = s[0]
         ob = me["observation"]
         d = ob["day"]
-        rec = days.setdefault(d, {"prices": {}, "shed": {}})
+        rec = days.setdefault(d, {"prices": {}, "shed": {}, "money": 0})
         rec["prices"] = daily_prices(s)
         rec["shed"] = ob["private"]["shed"]
+        # FIX: money lives on the farm object, not in the price dict
+        rec["money"] = ob["farms"][ob["player"]].get("money", 0)
     return days, steps[-1][0]["reward"]
 
 
@@ -60,4 +62,4 @@ for g in range(GAMES):
               f"{p.get('EGG', 0):>5} {p.get('STRAWBERRY', 0):>5} | "
               f"{sh.get('MILK', 0):>4}/{sh.get('WOOL', 0):>4}/"
               f"{sh.get('EGG', 0):>3}/{sh.get('STRAWBERRY', 0):>3}/"
-              f"{sh.get('WHEAT', 0):>3} | ${days[d]['prices'].get('money', '')}")
+              f"{sh.get('WHEAT', 0):>3} | ${days[d].get('money', 0)}")

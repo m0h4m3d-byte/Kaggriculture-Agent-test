@@ -16,6 +16,7 @@ for seed in range(1, 31):
     opp = int(env.steps[-1][1].reward or 0)
     results[seed] = r
     won = "W" if r > opp else "L"
+    wins += 1 if r > opp else 0  # FIX: counter was dead (always printed 0/30)
     print(f"seed {seed:>3}: ${r:>8,} [{won}]")
 
 scores = list(results.values())
