@@ -10,7 +10,7 @@ pinned by tests/test_market_parity.py.
 Design notes:
   * Jobs and actions keep the monolith's RAW formats (job tuples, action
     lists) - no Task wrapper - to keep the port line-for-line.
-  * _step is the monolith's x-first stepper (main.py:388-395). The separate
+  * _step is the monolith's x-first stepper (monolith_ref.py:388-395). The separate
     navigation.get_direction (axis-dominant) is intentionally NOT used here.
   * Crop readiness uses CROP_CONFIG (constants.py) whose "first_yield_day" /
     "is_ongoing" match the monolith's CROPS["fy"] / ["ongoing"] exactly.

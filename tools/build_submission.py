@@ -2,9 +2,11 @@
 """Build the Kaggle submission tarball from the unified production sources.
 
 Layout mirrors the proven v15_fixed artifact exactly: main.py at the archive
-root plus the nine src/ modules (no src/__init__.py - the shipped agent ran
-as a PEP-420 namespace package on Kaggle, and we keep byte-level layout
+root plus the seven live src/ modules (no src/__init__.py - the shipped agent
+ran as a PEP-420 namespace package on Kaggle, and we keep byte-level layout
 parity with an artifact the platform already accepted).
+(2026-08-25 audit: dead orphan modules src/actions.py + src/task.py were
+dropped from MEMBERS and deleted from the tree - zero importers repo-wide.)
 
 Safety pins:
   * REFUSES to build unless main.py is byte-identical to src/main.py
@@ -24,7 +26,6 @@ import tarfile
 
 MEMBERS = [
     "main.py",
-    "src/actions.py",
     "src/constants.py",
     "src/economy.py",
     "src/gamestate.py",
@@ -32,7 +33,6 @@ MEMBERS = [
     "src/navigation.py",
     "src/planner.py",
     "src/strategy.py",
-    "src/task.py",
 ]
 
 
