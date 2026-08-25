@@ -17,10 +17,10 @@ Pinned findings (documented behavior):
   * find_nearest_empty's ring cap of 7 (navigation.py:23) misses far corner
     tiles only for farmers near board edges (e.g. farmer (0,0) -> tile
     (9,9), Manhattan 18). The monolith does NOT use nearest-empty at all
-    (it plants row-major, main.py:285-303), so this only matters for the
+    (it plants row-major, monolith_ref.py:285-303), so this only matters for the
     WIP planner, not for deployed parity.
   * get_direction moves along the LARGER axis first; the monolith's _step
-    (main.py:388-395) moves along X first whenever dx != 0. They agree when
+    (monolith_ref.py:388-395) moves along X first whenever dx != 0. They agree when
     |dx| >= |dy| and differ when |dx| < |dy| (both still shortest-path).
 
 Usage:
@@ -43,12 +43,10 @@ from src.navigation import (
 )
 import tests.monolith_ref as monolith
 
-FAILURES = []
-
-
 def check(name, got, expected):
-    if got != expected:
-        FAILURES.append(f"{name}: got {got!r}, expected {expected!r}")
+    """Assert immediately (see test_strategy_parity.py: the old FAILURES
+    accumulation reported green under pytest despite real mismatches)."""
+    assert got == expected, f"{name}: got {got!r}, expected {expected!r}"
 
 
 def make_board(farmer=(4, 4), size=10):
@@ -284,11 +282,7 @@ def main():
     test_direction()
     test_random_boards()
 
-    if FAILURES:
-        print(f"FAIL: {len(FAILURES)} mismatches")
-        for f in FAILURES[:20]:
-            print(" ", f)
-        sys.exit(1)
+    # All asserts already passed if we reach this line.
     print("NAVIGATION PARITY OK - all functions match reference behavior.")
 
 

@@ -48,12 +48,10 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from src.planner import FarmPlanner
 from src.constants import PASTURE_POS
 
-FAILURES = []
-
-
 def check(name, got, expected):
-    if got != expected:
-        FAILURES.append(f"{name}: got {got!r}, expected {expected!r}")
+    """Assert immediately (see test_strategy_parity.py: the old FAILURES
+    accumulation reported green under pytest despite real mismatches)."""
+    assert got == expected, f"{name}: got {got!r}, expected {expected!r}"
 
 
 def planner_on(day=0):
@@ -268,11 +266,7 @@ def main():
     test_maturity_tracker_gates_late_planting()
     test_pasture_build_capped_by_ordered_plus_buffer()
 
-    if FAILURES:
-        print(f"FAIL: {len(FAILURES)} mismatches")
-        for f in FAILURES[:20]:
-            print(" ", f)
-        sys.exit(1)
+    # All asserts already passed if we reach this line.
     print("PLANNER BEHAVIOR OK - v11 rules restored after Phase 1/2 reverts.")
 
 

@@ -52,12 +52,12 @@ from src.strategy import (
     MILK_SELL_DAY, WOOL_SELL_DAY, EGG_SELL_DAY,
 )
 
-FAILURES = []
-
-
 def check(name, got, expected):
-    if got != expected:
-        FAILURES.append(f"{name}: got {got!r}, expected {expected!r}")
+    """Assert immediately: a mismatch fails loudly under BOTH pytest and a
+    direct python run. (The old accumulate-in-FAILURES pattern reported
+    green under pytest while real divergences sat in the list - audit
+    2026-08-25 proved it live: strawberry d3-d7 failures, '6 passed'.)"""
+    assert got == expected, f"{name}: got {got!r}, expected {expected!r}"
 
 
 def test_tunables_match_monolith():
@@ -142,11 +142,8 @@ def main():
     test_legacy_phase_mapping()
     test_update_tracks_state()
 
-    if FAILURES:
-        print(f"FAIL: {len(FAILURES)} mismatches")
-        for f in FAILURES[:20]:
-            print(" ", f)
-        sys.exit(1)
+    # Any check() mismatch has already raised via assert - reaching this
+    # line means every gate matched.
     print("STRATEGY PARITY OK - all gates match monolith (full v11) for days 0..29, land 0..4.")
 
 

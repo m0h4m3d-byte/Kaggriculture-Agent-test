@@ -6,7 +6,7 @@ below are the monolith's inline day thresholds. tests/test_strategy_parity.py
 asserts each gate against the monolith's values across all 30 days, so any
 drift fails loudly.
 
-Source lines in main.py:
+Source lines in monolith_ref.py:
     seed windows / melon cap : _market_orders (156-166)
     land due                : _market_orders (141-145)
     hire target             : _market_orders (124-127)
@@ -21,19 +21,19 @@ from src.economy import HIRE_TARGET, HIRE_RAMP, PLAN, LAND_DAYS
 # ============================================================
 # Day gates (ported from main.py)
 # ============================================================
-WHEAT_LAST_DAY = 28          # main.py:156 seed_plan last_day
-MELON_LAST_DAY = 13          # main.py:156/281
-STRAWBERRY_START_DAY = 8     # P8 FIX: delay strawberry so wheat fills field first
-STRAWBERRY_LAST_DAY = 22     # main.py:156/281
-MELON_DAY0_CAP = 12          # main.py:156 12 if day == 0 else 6
-MELON_REGULAR_CAP = 6        # main.py:156
-ANIMAL_LAST_BUY_DAY = 24     # main.py:168
-MELON_SELL_DAY = 12          # main.py:202
-STRAWBERRY_SELL_DAY = 20     # main.py:206 was 14; Phase 3: hold for rising prices
+WHEAT_LAST_DAY = 28          # monolith_ref.py:156 seed_plan last_day
+MELON_LAST_DAY = 13          # monolith_ref.py:156/281
+STRAWBERRY_START_DAY = 3     # aligned to the PRODUCTION buyer (economy seed_plan start_day=3) and the parity pin below; the old P8 "=8" lived only on this dead gate and failed its own parity test (audit 2026-08-25)
+STRAWBERRY_LAST_DAY = 22     # monolith_ref.py:156/281
+MELON_DAY0_CAP = 12          # monolith_ref.py:156 12 if day == 0 else 6
+MELON_REGULAR_CAP = 6        # monolith_ref.py:156
+ANIMAL_LAST_BUY_DAY = 24     # monolith_ref.py:168
+MELON_SELL_DAY = 12          # monolith_ref.py:202
+STRAWBERRY_SELL_DAY = 20     # monolith_ref.py:206 was 14; Phase 3: hold for rising prices
 MILK_SELL_DAY = 8            # Phase 7 (ladder #1 replay): milk gluts after ~d15
 WOOL_SELL_DAY = 6            # and crashes 199->1 / 217->1; the winner sells
 EGG_SELL_DAY = 16            # from d8/d6 at the peak. Egg rises (50->59): stays.
-LIQUIDATE_DAY = 27           # main.py:218
+LIQUIDATE_DAY = 27           # monolith_ref.py:218
 PLANT_TARGET_FULL = 75       # baseline optimal: matches worker watering capacity
 PLANT_TARGET_LATE = 30       # baseline optimal
 
@@ -69,15 +69,15 @@ class Strategy:
         return self.day if day is None else day
 
     def is_melon_season(self, day=None) -> bool:
-        """main.py:281 active MELON = day <= 13."""
+        """monolith_ref.py:281 active MELON = day <= 13."""
         return self._d(day) <= MELON_LAST_DAY
 
     def is_strawberry_season(self, day=None) -> bool:
-        """main.py:281 active STRAWBERRY = day <= 22."""
+        """monolith_ref.py:281 active STRAWBERRY = day <= 22."""
         return self._d(day) <= STRAWBERRY_LAST_DAY
 
     def seed_buy_open(self, crop: str, day=None) -> bool:
-        """main.py:156-159 seed_plan window (start_day <= day <= last_day)."""
+        """monolith_ref.py:156-159 seed_plan window (start_day <= day <= last_day)."""
         d = self._d(day)
         if crop == "WHEAT":
             return d <= WHEAT_LAST_DAY
@@ -88,23 +88,23 @@ class Strategy:
         return False  # CARROT (Phase 6.2) reverted: seed-rebuy flood crashed
 
     def melon_buy_cap(self, day=None) -> int:
-        """main.py:156 12 if day == 0 else 6."""
+        """monolith_ref.py:156 12 if day == 0 else 6."""
         return MELON_DAY0_CAP if self._d(day) == 0 else MELON_REGULAR_CAP
 
     def buy_animals_open(self, day=None) -> bool:
-        """main.py:168 animal buying only on day <= 24."""
+        """monolith_ref.py:168 animal buying only on day <= 24."""
         return self._d(day) <= ANIMAL_LAST_BUY_DAY
 
     def plant_target(self, day=None) -> int:
-        """main.py:284 75 if day <= 22 else 30."""
+        """monolith_ref.py:284 75 if day <= 22 else 30."""
         return PLANT_TARGET_FULL if self._d(day) <= STRAWBERRY_LAST_DAY else PLANT_TARGET_LATE
 
     def is_liquidating(self, day=None) -> bool:
-        """main.py:218 full liquidation starts day >= 27."""
+        """monolith_ref.py:218 full liquidation starts day >= 27."""
         return self._d(day) >= LIQUIDATE_DAY
 
     def sell_melon_open(self, day=None) -> bool:
-        """main.py:202 melon sells unconditionally from day >= 12 (melon
+        """monolith_ref.py:202 melon sells unconditionally from day >= 12 (melon
         prices FALL after mid-season - sell early)."""
         return self._d(day) >= MELON_SELL_DAY
 
@@ -121,19 +121,19 @@ class Strategy:
         return self._d(day) >= MILK_SELL_DAY
 
     def hire_target(self, day=None) -> int:
-        """main.py:126 min(HIRE_TARGET, HIRE_RAMP + day). baseline kept: the game
+        """monolith_ref.py:126 min(HIRE_TARGET, HIRE_RAMP + day). baseline kept: the game
         resets hired hands to zero every day, so the daily ramp is required.
         (Phases 6/6.1/6.3 hire variants all benchmarked and reverted - the
         hire lever is closed until a non-labor bottleneck is addressed.)"""
         return min(HIRE_TARGET, HIRE_RAMP + self._d(day))
 
     def land_due(self, unlocked: int, day=None) -> bool:
-        """main.py:144 0 < unlocked < 4 and day >= land_days[unlocked-1]."""
+        """monolith_ref.py:144 0 < unlocked < 4 and day >= land_days[unlocked-1]."""
         d = self._d(day)
         return 0 < unlocked < len(LAND_DAYS) + 1 and d >= LAND_DAYS[unlocked - 1]
 
     def seed_target(self, crop: str) -> int:
-        """main.py:32 PLAN seed target per crop."""
+        """monolith_ref.py:32 PLAN seed target per crop."""
         return PLAN.get(crop, 0)
 
     # ---------------- legacy API (WIP planner compatibility) ----------------
