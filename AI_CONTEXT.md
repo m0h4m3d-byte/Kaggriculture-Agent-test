@@ -127,7 +127,8 @@ Leaders:               $99,000+
 # 8. FILE STRUCTURE
 
 ```
-main.py                    <- Kaggle entry point (KNOWN GAP: omits unlocked_shops arg vs src/main.py)
+main.py                    <- Kaggle entry point: byte-identical twin of src/main.py,
+                              drift pinned shut by tests/test_entrypoint_parity.py
 src/
   economy.py               <- MarketEngine (core logic)
   planner.py               <- FarmPlanner (job queue + dispatch)
@@ -148,7 +149,9 @@ tests/
 leader_behavioral_clones/  <- KAWASHIGI + Ryo clones (research only)
 sandbox/wheat_trading/     <- ONLY divergent fork left (WHEAT TRADING FIX in economy.py);
                               merge-or-abandon decision pending
-submissions/v15_fixed.tar.gz <- current submission (rebuild after entry-point unification)
+submissions/v16_unified.tar.gz <- CURRENT submission candidate (V2A fires on shipped path;
+                                  root==src unified 2026-08-25, see docs/reports/active/)
+submissions/v15_fixed.tar.gz   <- rollback anchor (pre-unification; V2A DEAD on Kaggle path)
 GOLDEN_BASELINE-V15        <- git tag marking production release
 
 REMOVED 2026-08-25 (structure cleanup):
