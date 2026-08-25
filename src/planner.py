@@ -1,10 +1,10 @@
 """
-planner.py - Farm planner ported VERBATIM from src/main.py (v11 monolith).
+planner.py - Farm planner ported VERBATIM from src/main.py (production baseline).
 
 Ports Agent._collect_jobs + Agent._unit_action + Agent._go_to_shed_and_pickup
 + Agent._step + Agent._count_structs. Deliberate divergences from the frozen
 monolith are documented below (Phase 3 maturity gate, Phase 4 layout); the
-market side (hiring/seeds/land/sell) stays step-identical to v11 and is
+market side (hiring/seeds/land/sell) stays step-identical to baseline and is
 pinned by tests/test_market_parity.py.
 
 Design notes:
@@ -15,25 +15,25 @@ Design notes:
   * Crop readiness uses CROP_CONFIG (constants.py) whose "first_yield_day" /
     "is_ongoing" match the monolith's CROPS["fy"] / ["ongoing"] exactly.
 
-Phase 1 & 2 experiments (all benchmarked, ALL reverted to v11):
+Phase 1 & 2 experiments (all benchmarked, ALL reverted to baseline):
   * Row-by-row planting          : peak plants 49 vs 60, no score gain  -> REVERTED
   * DIG priority 1 / containment : -$14k (chasing weeds starves watering) -> REVERTED
   * Hire law 2+day/3             : hands reset daily -> -$45k           -> REVERTED
   * Worker specialization (x2)   : -$11k..-$20k (locked-in animal units,
                                    half the planting/watering)          -> REVERTED
-v11's global priority pool is the empirically best allocator.
+baseline's global priority pool is the empirically best allocator.
 
 Phase 4 (competitor-replay-driven, benchmark-gated):
   * Pasture reduction     : build buffer 4 -> 2 (PASTURE_BUFFER) and the
-    v11 cap fixed (it never incremented while emitting, so all 28 pasture
+    baseline cap fixed (it never incremented while emitting, so all 28 pasture
     positions were built, burning ~10 tiles of permanent crop capacity).
     Peak herd measured 11-12 vs the 18-tile plan - every freed tile is
     crop capacity.
   * Center-outward emission TRIED and REVERTED: sorted plant emission
     flooded the field with melons (short season 0-13), peak plants
-    59.0 -> 53.8 and avg $72,722 -> $71,767. v11 row-major + nearest-tie
+    59.0 -> 53.8 and avg $72,722 -> $71,767. baseline row-major + nearest-tie
     stays as the empirically best field order.
-  * Hiring stays v11 (min(12, 3+day)) - already >= 5 workers by day 3 vs
+  * Hiring stays baseline (min(12, 3+day)) - already >= 5 workers by day 3 vs
     the observed competitor pattern of 5 by day 6; the 2+day/3 law crashed.
 
 Phase 5 (leaderboard-driven efficiency, benchmark-gated):
@@ -45,7 +45,7 @@ Phase 5 (leaderboard-driven efficiency, benchmark-gated):
     the pipeline cannot stall (pens = ordered+2 > animals >= placed).
   * Dead-end task clear    : clearing stale unit_task was tried with the
     JIT run ($78,272 avg) and REVERTED - mid-approach redirection costs
-    more trips than it saves; v11's approach affinity stays.
+    more trips than it saves; baseline's approach affinity stays.
 """
 
 from typing import Dict, List, Optional, Set, Tuple
@@ -61,7 +61,7 @@ from src.strategy import strategy
 # ============================================================
 # The season is 30 days (obs day 0..29). A crop planted on day d can first
 # be harvested from day d + first_yield_day, so any planting with
-# d + first_yield_day > LAST_PLAYABLE_DAY can never yield (v11 wasted seeds,
+# d + first_yield_day > LAST_PLAYABLE_DAY can never yield (baseline wasted seeds,
 # tiles and labor: wheat planted day 28, strawberry planted days 20-22).
 LAST_PLAYABLE_DAY = 29
 
@@ -134,8 +134,8 @@ class FarmPlanner:
                 elif isinstance(t, dict) and t.get("kind") == "WEED":
                     # Phase 1 experiments (DIG@1, early containment @<=12)
                     # BOTH crashed score ($57k vs $71k): chasing weeds starves
-                    # watering/planting. v11's prio 3 (ignoring weeds) wins.
-                    # Restored to v11 parity.
+                    # watering/planting. baseline's prio 3 (ignoring weeds) wins.
+                    # Restored to baseline parity.
                     jobs.append(((x, y), "DIG", 3))
 
                 # Phase 5 verdict: strict JIT (build ONLY for unplaced animals) was
@@ -150,7 +150,7 @@ class FarmPlanner:
         build_target = min(PLAN["COW"] + PLAN["SHEEP"],
                            sum(animals_ordered.get(k, 0) for k in ("COW", "SHEEP")) + PASTURE_BUFFER)
         total_pastures = self._count_structs(tiles, "PASTURE")
-        # Phase 4 fix: v11's cap counted only EXISTING pastures and never
+        # Phase 4 fix: baseline's cap counted only EXISTING pastures and never
         # incremented while emitting, so every PASTURE_POS got a build job
         # (up to 28 pastures!) - ~10 tiles of permanent crop capacity burned.
         # pasture_jobs = existing + queued builds, so the cap actually binds.
@@ -185,7 +185,7 @@ class FarmPlanner:
         plant_target = strategy.plant_target(day)
         # Phase 4 verdict: center-outward plant emission (distance-sorted)
         # was benchmarked and REVERTED - it flipped the crop mix to melon
-        # (peak plants 59.0 -> 53.8, avg $72,722 -> $71,767). v11's row-major
+        # (peak plants 59.0 -> 53.8, avg $72,722 -> $71,767). baseline's row-major
         # emission + nearest-tie dispatch is the empirically best order;
         # the pasture cap fix (28 -> ordered+2) is kept separately.
         # Phase 6.4 verdict: center-out emission was gauged AGAIN (user
@@ -193,7 +193,7 @@ class FarmPlanner:
         # loss exactly: avg $72,018 vs $81,607, strawberry plantings
         # 183 -> 60, day-15 cash $323, peak plants 55.1. Near-first put
         # day-0-13 melons on the best tiles and froze strawberry's field.
-        # v11 row-major stays - the shed-adjacent ring belongs to the
+        # baseline row-major stays - the shed-adjacent ring belongs to the
         # fixed pasture positions already (the hierarchy IS implemented).
         for y in range(10):
             for x in range(10):
@@ -238,7 +238,7 @@ class FarmPlanner:
         # stops emitting was benchmarked and REVERTED with the strict JIT
         # run (avg $78,272 vs the $81,479 Phase-4 baseline): redirecting a
         # worker mid-approach costs more trips than it saves (it abandons
-        # near-complete walks for far jobs). v11's approach affinity stays.
+        # near-complete walks for far jobs). baseline's approach affinity stays.
         task = self.unit_task.get(u_idx)
         task_tile = (task[0], task[1]) if task else None
         task_op = task[2] if task else None
@@ -301,7 +301,7 @@ class FarmPlanner:
         return [op]
 
     def _prefer_tie(self, j, pick, pos) -> bool:
-        """v11 tie-break between two equal-priority jobs: nearest distance."""
+        """baseline tie-break between two equal-priority jobs: nearest distance."""
         return (abs(j[0][0] - pos[0]) + abs(j[0][1] - pos[1]) <
                 abs(pick[0][0] - pos[0]) + abs(pick[0][1] - pos[1]))
 

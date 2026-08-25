@@ -152,7 +152,7 @@ DEFAULT_SHED_CAPACITY = 100
 DEFAULT_MAX_MARKET_ORDERS = 10
 
 # ============================================================
-# Board layout (ported verbatim from src/main.py v11)
+# Board layout (ported verbatim from src/main.py baseline)
 # ============================================================
 SHED_TILES = [(4, 4), (5, 4), (4, 5), (5, 5)]
 

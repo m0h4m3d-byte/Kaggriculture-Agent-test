@@ -1,7 +1,7 @@
 """
 strategy.py - Day-phase gates for the Kaggriculture agent.
 
-Every gate is ported VERBATIM from src/main.py (v11 monolith) - the numbers
+Every gate is ported VERBATIM from src/main.py (production baseline) - the numbers
 below are the monolith's inline day thresholds. tests/test_strategy_parity.py
 asserts each gate against the monolith's values across all 30 days, so any
 drift fails loudly.
@@ -34,8 +34,8 @@ MILK_SELL_DAY = 8            # Phase 7 (ladder #1 replay): milk gluts after ~d15
 WOOL_SELL_DAY = 6            # and crashes 199->1 / 217->1; the winner sells
 EGG_SELL_DAY = 16            # from d8/d6 at the peak. Egg rises (50->59): stays.
 LIQUIDATE_DAY = 27           # main.py:218
-PLANT_TARGET_FULL = 95       # P8 FIX: fill every available tile (was 75)
-PLANT_TARGET_LATE = 60       # P8 FIX: keep planting late (was 30)
+PLANT_TARGET_FULL = 75       # baseline optimal: matches worker watering capacity
+PLANT_TARGET_LATE = 30       # baseline optimal
 
 
 class Strategy:
@@ -121,7 +121,7 @@ class Strategy:
         return self._d(day) >= MILK_SELL_DAY
 
     def hire_target(self, day=None) -> int:
-        """main.py:126 min(HIRE_TARGET, HIRE_RAMP + day). v11 kept: the game
+        """main.py:126 min(HIRE_TARGET, HIRE_RAMP + day). baseline kept: the game
         resets hired hands to zero every day, so the daily ramp is required.
         (Phases 6/6.1/6.3 hire variants all benchmarked and reverted - the
         hire lever is closed until a non-labor bottleneck is addressed.)"""

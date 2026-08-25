@@ -10,7 +10,7 @@
 
 - **اسم المشروع:** Kaggriculture Agent
 - **طبيعة المشروع:** وكيل منافسة لمسابقة Kaggriculture على Kaggle (موسم 30 يومًا / 720 خطوة).
-- **الإنتاج الحالي:** GOLDEN_BASELINE-derived agent (~$86,355 متوسط على 30 seeds، 100% win rate).
+- **الإنتاج الحالي:** V15_FIXED production agent (~$86,355 متوسط على 30 seeds، 100% win rate).
 
 ---
 
@@ -92,7 +92,7 @@ src/constants.py          <- Game constants (P3 corrected max_yield_day values)
 2. **Confidence gate T500 هو الأمثل**: خفضه إلى T100/T25 يسبب -45% regression لأن M2.1 غير دقيق كفاية.
 3. **Tile-level abstraction غير كافية**: portfolio state + temporal/resource constraints ضرورية لتفسير القرار.
 4. **SELL timing لا يعتمد على price prediction ولا capacity opportunity** — كلا الفرضيتين رفضتا بالأدلة.
-5. **v11 baseline parameters هي الأمثل** ضمن هذا النطاق — كل تعديل مقترح فشل بالاختبار المضبط.
+5. **previous baseline parameters هي الأمثل** ضمن هذا النطاق — كل تعديل مقترح فشل بالاختبار المضبط.
 
 ---
 
@@ -138,7 +138,7 @@ leader_behavioral_clones/   <- KAWASHIGI + Ryo clones (research only)
 # 9. CURRENT POSITION
 
 ```
-GOLDEN_BASELINE-derived agent FROZEN as production candidate
+V15_FIXED production agent FROZEN as production candidate
 wool_gate bug FIXED (+$22k to +$28k per seed)
 Performance: ~$86k-108k per seed depending on market conditions
 8+ hypotheses tested and rejected with controlled experiments

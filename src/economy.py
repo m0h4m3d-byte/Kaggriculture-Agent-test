@@ -1,6 +1,6 @@
 """
 economy.py - Economic engine for the Kaggriculture agent.
-Contains the market order logic ported verbatim from main.py (v11 monolith).
+Contains the market order logic V15_FIXED production agent.
 
 Parity guarantee: tests/test_market_parity.py replays the monolith agent and
 asserts this engine produces IDENTICAL market orders at every step. Any
@@ -11,7 +11,7 @@ from typing import Dict, List
 import os
 
 # ============================================================
-# Economy tunables (ported verbatim from src/main.py v11)
+# Economy tunables (ported verbatim from src/main.py baseline)
 # ============================================================
 PLAN = {"COW": 6, "SHEEP": 12, "GOOSE": 0, "MELON": 12, "STRAWBERRY": 45, "WHEAT": 140}
 # Phase 6.2 verdict: CARROT burst (days 0..5, PLAN 12) was benchmarked and
@@ -20,7 +20,7 @@ PLAN = {"COW": 6, "SHEEP": 12, "GOOSE": 0, "MELON": 12, "STRAWBERRY": 45, "WHEAT
 # seed budget. The field locked into melon/carrot (land buys starved while
 # money floated ~$0 until day 12), strawberry plantings fell 183 -> 102 and
 # shed clogging blocked deposits (day-15 cash $7,340 -> $994). Avg collapsed
-# $81,607 -> $70,053. Carrot flavor stays OUT: v11 wheat/melon/strawberry.
+# $81,607 -> $70,053. Carrot flavor stays OUT: baseline wheat/melon/strawberry.
 FEED_RESERVE = 4
 FERT_RESERVE = 0
 # Phase 5 verdict: strict just-in-time pastures (build ONLY for unplaced
@@ -29,16 +29,16 @@ FERT_RESERVE = 0
 # score fell $81,479 -> $74,982. The empirically best policy stays the
 # Phase-4 one: build pens at ordered + PASTURE_BUFFER - purchases arrive in
 # a continuous stream, so pens are ready just before animals, and the 2-tile
-# buffer is the ONLY empty-pen waste (vs v11's unbounded empty pens).
+# buffer is the ONLY empty-pen waste (vs baseline's unbounded empty pens).
 PASTURE_BUFFER = 2
 # NOTE: the Phase-2 hire law (workers = 2 + day//3) was tried and REVERTED:
-# the game RESETS hired hands to zero every day, so v11's aggressive daily
+# the game RESETS hired hands to zero every day, so baseline's aggressive daily
 # ramp (min(HIRE_TARGET, HIRE_RAMP + day)) is required - the slow law left
 # the farm with ~37% fewer worker-days and crashed the score to $25.5k
-# (vs v11's $71k). Worker specialization (planner) stays; hiring is v11.
-HIRE_TARGET = 12  # v11 baseline
+# (vs baseline's $71k). Worker specialization (planner) stays; hiring is baseline.
+HIRE_TARGET = 12  # baseline baseline
 HIRE_RAMP = 3
-# Phase 6/6.1/6.3 verdicts (all benchmarked, ALL REVERTED to v11's 12):
+# Phase 6/6.1/6.3 verdicts (all benchmarked, ALL REVERTED to baseline's 12):
 #   - flat 14        : cost doubled, avg $74,000
 #   - surge 14 18-22 : cost +$3.1k, avg $78,808
 #   - surge 13 18-22 : avg $80,244 then $79,360 (2 runs) vs baseline
@@ -63,8 +63,8 @@ RESERVE = 15
 # needs a day>=12-ish floor so expansion capital keeps flowing.
 # Market prices RISE as the season drains the shared market inventory
 # (strawberry 128->256 over a game), so holding premium products until
-# SELL_HOLD_DAY captures +30-40% vs v11's sell-on-sight. Melon prices FALL
-# after ~day 15 (256->176), so melon keeps v11's early sell. The shed holds
+# SELL_HOLD_DAY captures +30-40% vs baseline's sell-on-sight. Melon prices FALL
+# after ~day 15 (256->176), so melon keeps baseline's early sell. The shed holds
 # at most SHED_CAPACITY items - overflow at end-of-day is DISCARDED - so
 # once sellable inventory reaches SHED_DUMP_AT (80%), everything is
 # force-sold regardless of price or hold windows.
@@ -78,24 +78,24 @@ RESERVE = 15
 #
 # Phase 8 (surplus-only wheat bank, 2026-08) tried and REVERTED: banking
 # wheat from day 12 until price >= 42 (winner-replay trick, 807u @ $44-51)
-# lost consistently - avg $79,949 / $81,470 (both below v13's $84,837, r2
-# even under v12's $81,607). The banked wheat fills the 100-cap shed
+# lost consistently - avg $79,949 / $81,470 (both below earlier's $84,837, r2
+# even under previous's $81,607). The banked wheat fills the 100-cap shed
 # (d15 usage 52/100 vs 37): it collides with our standing stock (strawberry
 # hold to 20, egg to 16, fert) and forces sub-peak force-dumps, throttling
 # strawberry plantings 136 -> 101-110. The winner could bank because their
 # shed was otherwise empty (everything else sold from d6-8). Lever CLOSED
 # until shed capacity stops being the binding constraint.
 #
-# V14 BASELINE (2026-08): Phase 9 (pyramidal pens, constants.PASTURE_POS)
+# Phase 9 (2026-08): Phase 9 (pyramidal pens, constants.PASTURE_POS)
 # adopted - NINE 83-game runs: $86,266 / $84,703 / $84,156 / $84,291 /
 # $87,948 / $87,857 / $82,519 / $83,717 / $85,454 (9-run combined $85,212,
-# 100% wins x9, median avg $86,941). Confirmed structural gains vs v13:
+# 100% wins x9, median avg $86,941). Confirmed structural gains vs earlier:
 # wool +37%, milk +4%, strawberry plantings +9-36%, day-15 cash +$2.2k,
 # travel -8%. BUT the last 3-set averaged $83,897 (< $85k bar; 2 of 3 runs
-# below) - the score delta vs v13 is WITHIN run noise (~$1.6k combined) and
-# the tail stays heavier (worst $39.1k-57.4k vs v13's $59.2k).
-# CAVEAT: v13 (identical sell gates) rose to 828.7 on the real Kaggle
-# leaderboard vs v12's 664.5 - but the starter benchmark does NOT predict
+# below) - the score delta vs earlier is WITHIN run noise (~$1.6k combined) and
+# the tail stays heavier (worst $39.1k-57.4k vs earlier's $59.2k).
+# CAVEAT: earlier (identical sell gates) rose to 828.7 on the real Kaggle
+# leaderboard vs previous's 664.5 - but the starter benchmark does NOT predict
 # real opponents. Reference: 9-run combined >= $85,212 + 100% wins.
 # Phase 10 (2026-08): adaptive milk hold. Per-day price traces across 24
 # games show milk is IDENTICAL through d8 (169->186) in every seed, so
@@ -109,9 +109,9 @@ RESERVE = 15
 # separate bull/bear (195 in both) and wool crashes late in ~3/16 games -
 # holding wool adds variance without mean: unchanged.
 #
-# V15 BASELINE (2026-08): Phase 10 adopted - three 83-game runs $83,750 /
+# Phase 10 (2026-08): Phase 10 adopted - three 83-game runs $83,750 /
 # $87,074 / $85,726 (combined $85,517, 100% wins x3, median avg $86,504).
-# Volatility is the headline: std $11,755 vs v14's $15,676 (-25%), p5
+# Volatility is the headline: std $11,755 vs prior's $15,676 (-25%), p5
 # $66,611 vs $49,961 (+$16.6k), worst $36.7-52.6k vs $39.1-57.4k (highest
 # floor ever at $52,553). Milk corr fell 0.79 -> 0.64 (bull upside now
 # captured: sold at 235-268 instead of 195-226). Known cost: day-15 cash
@@ -127,23 +127,23 @@ RESERVE = 15
 # Rule: in bull games, if milk falls >=15% below its d12 value on days
 # 16-19, dump the whole herd output immediately. Never fires in true bulls
 # (milk rises monotonically 250-356 there, verified across 24 local games
-# and 6 Kaggle bull wins), so the v15 baseline is untouched in expectation.
+# and 6 Kaggle bull wins), so the current baseline is untouched in expectation.
 # Strawberry/melon are already sold daily (price gates always true), so
 # the late strawberry crash (120->1-24 at d25-29) is unavoidable market
 # luck for everyone; winners there just held fewer late strawberry seeds
 # (26 vs our 40) - Phase 12 candidate: stop strawberry expansion after d16.
 #
-# V16 BASELINE (2026-08): Phase 11 adopted - four 83-game runs $84,168 /
+# Phase 11 (2026-08): Phase 11 adopted - four 83-game runs $84,168 /
 # $85,025 / $83,992 / $82,442 (combined $83,907, 100% wins x4, worst floor
 # $44.8-56.1k - the highest floor ever seen at $56,109). Honest caveat:
-# the bail fired ZERO times in 30 instrumented live games - locally v16 is
-# behaviorally identical to v15, so the benchmark means differ only by
-# sampling noise (run-mean SE ~+/-1.7k; v15's $85,517 reference was itself
+# the bail fired ZERO times in 30 instrumented live games - locally stable is
+# behaviorally identical to current, so the benchmark means differ only by
+# sampling noise (run-mean SE ~+/-1.7k; current's $85,517 reference was itself
 # a lucky 3-run sample - its own r1 was $83,750; pooled mean of all 7 runs
 # ~$84.5k). The bail exists purely for the real-ladder late-crash profile
 # (93000233/93001169-class games: +5-8k, flipping losses to wins), which
 # the starter benchmark cannot generate. Reference for future phases:
-# combined-3-run avg >= $85,517 + 100% wins (unchanged from v15).
+# combined-3-run avg >= $85,517 + 100% wins (unchanged from current).
 #
 # Phase 12 (2026-08): fertilizer price floor removed. Leader replay
 # (leader-1 vs leader-2, $99,105 vs $89,434 - a mid-bull game: milk
@@ -163,7 +163,7 @@ RESERVE = 15
 # rates (10.2 vs 9.2 COLLF/day) is NOT explained by the data (fert piles
 # spawn off-tiles); likely map-luck - not replicated blind.
 #
-# V17 (2026-08): Phase 12 adopted - reference for future phases:
+# Phase 12 (2026-08): Phase 12 adopted - reference for future phases:
 # combined-3-run avg >= $85,517 + 100% wins.
 SHED_CAPACITY = 100
 SHED_DUMP_AT = 80
@@ -203,7 +203,7 @@ BASE = {"WHEAT": 25, "CARROT": 35, "TOMATO": 60, "STRAWBERRY": 120, "MELON": 250
 # FERT_BUY_LAST_DAY because later applications cannot pay back within the
 # season.
 #
-# TOGGLE: default OFF = bit-exact v11/GOLDEN_BASELINE behaviour (the OFF
+# TOGGLE: default OFF = bit-exact baseline/GOLDEN_BASELINE behaviour (the OFF
 # path is guarded by G0 toggle-off parity). Local benchmark arms flip it
 # via KAGG_FERT_BUY_V1=1 WITHOUT any source divergence between arms.
 FERT_BUY_ENGINE_V1 = os.environ.get("KAGG_FERT_BUY_V1", "").strip().lower() in ("1", "true", "on")
@@ -348,7 +348,7 @@ class MarketEngine:
     """
     Builds the market orders (sell / hire / land / feed / seeds / animals).
 
-    Ported verbatim from Agent._market_orders + Agent._sell in src/main.py (v11).
+    Ported verbatim from Agent._market_orders + Agent._sell in src/main.py (baseline).
     Accepts the same raw observation slices the monolith passes around,
     so the port is a line-for-line move with no number changes.
 
@@ -435,7 +435,7 @@ class MarketEngine:
 
         if day < 30:
             hired = me.get("hires_today", 0)
-            target = min(HIRE_TARGET, HIRE_RAMP + day)  # v11: hands reset daily
+            target = min(HIRE_TARGET, HIRE_RAMP + day)  # baseline: hands reset daily
             if hired < target:
                 # Pace hiring across the day (a few per turn) so the 10-order
                 # market cap is not exhausted on the first hour.
@@ -628,7 +628,7 @@ class MarketEngine:
         # starter benchmark (shed stays ~2 units either way).
         # BATCH-2 (P1) engine #2: when ON, the reserve becomes the working
         # stock (collected surplus above it is still sold); OFF keeps the
-        # exact v11 reserve of 2.
+        # exact baseline reserve of 2.
         fert_reserve = FERT_STOCK_TARGET if FERT_BUY_ENGINE_V1 else 2
         if fert > fert_reserve:
             sell_capped("FERTILIZER", fert - fert_reserve, 80)

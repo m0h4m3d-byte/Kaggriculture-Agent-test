@@ -1,13 +1,13 @@
 """
 main.py - Kaggriculture agent: thin wiring layer over the modular port.
 
-The v11 monolith logic now lives in the src/ modules:
+Production agent modules:
     src/constants.py - game constants + board layout
     src/economy.py   - MarketEngine (all market orders) + tunables
     src/strategy.py  - day-phase gates
     src/planner.py   - FarmPlanner (job queue + per-unit dispatch)
 
-Equivalence with the proven v11 behavior is enforced at runtime by the
+Equivalence with the proven baseline behavior is enforced at runtime by the
 parity suites in tests/ (frozen oracle: tests/monolith_ref.py):
     market, strategy, navigation, and the full-pipeline planner replay.
 Any drift of the modules vs the oracle fails those tests loudly.
