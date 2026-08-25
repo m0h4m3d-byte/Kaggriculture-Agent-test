@@ -232,4 +232,29 @@ REMOVED 2026-08-25 (structure cleanup):
 
 ---
 
-*AI_CONTEXT.md — Updated after Phase 9 closure, GOLDEN_BASELINE integration, full Kaggle analysis, and the 2026-08-25 structure/truth audit. Rule added by that audit: any deletion MUST update this file in the same batch.*
+# 12. LADDER INTELLIGENCE PIPELINE (2026-08-25 — first real-ladder data)
+
+Kaggle CLI access confirmed (`dev3mohamed` / team **M0h4m3d-Byte**). Tools built:
+
+- `tools/ladder_replay_harvest.py <id>...` — download→extract→delete replay per episode;
+  appends to `tools/out/replays_v16/harvest.csv`; idempotent. Run as background job
+  (Start-Process) — foreground long loops get killed by the next terminal command.
+- `tools/ladder_batch_report.py` — aggregates harvest.csv into `_batch_report.txt`.
+- Episode logs API returns 403 (forbidden) — replays fully compensate.
+- v16 submission 55772776: publicScore snapshot 697.4 (best ever); live rating converges (~14 eps/hour).
+
+### First batch findings (18 completed episodes, day-of-upload):
+- **Record 10W/8L (56%)** | avg margin +$3,954 | win margins avg +$23.5k (bimodal field)
+- **CRUSHER SIGNATURE (all 5 losses >10%): opponent moves LESS, places MORE market orders**
+  (Baligh 1744 orders vs our 590; field average 828 vs our 637 → elite trades ~30-180% more)
+- Narrow losses (≤$3.4k) have mixed signatures — noise zone.
+- **Ladder ceiling proof: Team Rot-Weiß scored $120,246 in a real game** — above our all-time
+  local best ($108,147). Elite operates beyond anything we have reached locally.
+- Standing: #3738/6327 (40.9 pct), live 635.6 vs median 764.9, top 3082.1.
+- Strategic implication: §11's "market/SELL under competitive pressure" (listed Not-Validated ❌)
+  now has first-field EVIDENCE as the differentiator vs elites; worker-movement reduction matters
+  vs median field (blowout wins correlate with move advantage, corr=+0.54).
+
+---
+
+*AI_CONTEXT.md — Updated after Phase 9 closure, GOLDEN_BASELINE integration, full Kaggle analysis, the 2026-08-25 structure/truth audit, and the 2026-08-25 ladder-intelligence bootstrap. Rule added by that audit: any deletion MUST update this file in the same batch.*
