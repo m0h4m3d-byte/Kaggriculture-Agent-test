@@ -1,6 +1,6 @@
 # test-kaggriculture
 
-Kaggriculture competition agent. Full documentation in [docs/README.md](docs/README.md).
+Kaggriculture competition agent. Current state & architecture: [AI_CONTEXT.md](../AI_CONTEXT.md).
 
 ## Layout
 

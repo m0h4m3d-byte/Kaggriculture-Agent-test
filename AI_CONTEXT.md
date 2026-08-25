@@ -127,32 +127,35 @@ Leaders:               $99,000+
 # 8. FILE STRUCTURE
 
 ```
-main.py                    <- entry point
+main.py                    <- Kaggle entry point (KNOWN GAP: omits unlocked_shops arg vs src/main.py)
 src/
   economy.py               <- MarketEngine (core logic)
   planner.py               <- FarmPlanner (job queue + dispatch)
   strategy.py              <- day-phase gates
   constants.py             <- game constants
-  navigation.py            <- unused (planner has own _step)
-  gamestate.py             <- Tile/GameState helpers
-  actions.py, task.py      <- helpers
-research/
-  output/                  <- evidence artifacts (100+ JSON/MD files)
-  *.py                     <- diagnostic scripts
+  navigation.py            <- unused by runtime path (kept: parity-suite oracle target)
+  gamestate.py             <- Tile/GameState helpers (parity-suite oracle target)
+  actions.py, task.py      <- orphaned helpers (deletion rides with entry-point unification)
 docs/
   overview.txt             <- game specification (MANDATORY READ)
-  reference/               <- competition rules, setup guide
-  active/                  <- GOLDEN_BASELINE batch reports (P0-P7)
-  reports/active/          <- key research reports
+  reference/               <- competition rules, agent-doc pointer
+  reports/active/          <- current reference reports
+  reports/history/         <- closed-phase reports incl. GOLDEN_BASELINE batches (P0-P7)
 tests/
   test_*_parity.py         <- baseline parity suites
   monolith_ref.py          <- frozen oracle reference
   opponents.py             <- scripted test opponents
 leader_behavioral_clones/  <- KAWASHIGI + Ryo clones (research only)
-replays/OUR DATA/          <- 5 Kaggle loss replays
-sandbox/M30/               <- M30 experimental data (5 replays + reference)
-submissions/v15_fixed.tar.gz <- current submission
+sandbox/wheat_trading/     <- ONLY divergent fork left (WHEAT TRADING FIX in economy.py);
+                              merge-or-abandon decision pending
+submissions/v15_fixed.tar.gz <- current submission (rebuild after entry-point unification)
 GOLDEN_BASELINE-V15        <- git tag marking production release
+
+REMOVED 2026-08-25 (structure cleanup):
+- research/ (211 scripts+evidence -> external zip ../kaggriculture_archive/, recoverable from git history)
+- replays/ (9 episode JSONs -> external ../kaggriculture_archive/replays/)
+- sandbox/{baseline,M30,g0_parity.py,phase0_ab_runner.py,run_ab.py,results} (MD5-verified duplicates)
+- docs/active/ (folded into docs/reports/history/), docs/archive/, caches, stale submission.zip
 ```
 
 ---

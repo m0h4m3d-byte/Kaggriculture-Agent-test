@@ -1,6 +1,6 @@
 # HISTORY REPORTS — INDEX
 
-Archived / closed-phase / superseded reports (kept for provenance, no longer the current reference). Last verified: 2026-08-21.
+Archived / closed-phase / superseded reports (kept for provenance, no longer the current reference). Last verified: 2026-08-25.
 
 | Report | Phase | Purpose | Status | Reference |
 |---|---|---|---|---|
@@ -37,3 +37,15 @@ Archived / closed-phase / superseded reports (kept for provenance, no longer the
 | `WP_SHEEP_PURCHASE_VALIDATION_REPORT.md` | WP-SHEEP | Sheep purchase validation. | CLOSED | HISTORICAL |
 | `WP1_ENTRY_CONTROL_EVIDENCE_REPORT.md` | WP1 | Entry-control evidence. | CLOSED | HISTORICAL |
 | `WP3_INTRADAY_SELL_WINDOW_VALIDATION_REPORT.md` | WP3 | Intraday sell-window validation (rejected). | CLOSED | HISTORICAL |
+| `WP3_INTRADAY_SELL_WINDOW_VALIDATION_REPORT.md` | WP3 | Intraday sell-window validation (rejected). | CLOSED | HISTORICAL |
+| `PHASE0_REPORT.md` | Phase 0 | Phase-0 gate report (baseline verification before batch ladder). | CLOSED | HISTORICAL |
+| `P1_BATCH2_REPORT.md` | Batch 2 | P1 batch-gate report. | CLOSED | HISTORICAL |
+| `P3_BATCH1_REPORT.md` | Batch 1 | P3 batch-gate report. | CLOSED | HISTORICAL |
+| `P4_BATCH4_REPORT.md` | Batch 4 | P4 batch-gate report. | CLOSED | HISTORICAL |
+| `P4V2_BATCH5_REPORT.md` | Batch 5 | P4-v2 adaptive-floor batch report. | CLOSED | HISTORICAL |
+| `P5_BATCH3_REPORT.md` | Batch 3 | P5 batch-gate report. | CLOSED | HISTORICAL |
+| `NAV_ASSESSMENT.md` | Batch 6 (pre-P6) | Read-only navigation probe assessment (motion healthy/cheap; no rework scheduled). | CLOSED | HISTORICAL |
+| `PROMOTION_BATCH6A_REPORT.md` | Batch 6A | V2A promotion report (unlocked_shops advisory activation). | CLOSED | HISTORICAL |
+
+> 2026-08-25: the former top-level `docs/active/` batch-report system was folded into this
+> index during the repository cleanup (single report system remains: `docs/reports/`).
