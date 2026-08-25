@@ -43,7 +43,9 @@ src/planner.py             <- FarmPlanner: job queue + per-unit dispatch
                              - pasture buffer optimization
 src/strategy.py            <- Day-phase gates
                              - crop seasons, land purchase timing, hire schedule
-                             - STRAWBERRY_START_DAY = 8 (P8 fix: wheat fills field first)
+                             - STRAWBERRY_START_DAY = 3 (2026-08-25 audit: the old "=8"
+                               lived only on this gate, which NO production code calls;
+                               real buyer = economy seed_plan start_day 3 - unchanged)
                              - PLANT_TARGET_FULL = 75 / LATE = 30
 src/constants.py           <- P3 corrected max_yield_day values
                              - TOMATO: 8 (was 11), STRAWBERRY: 10 (was 16), MELON: 12 (was 10)
@@ -54,7 +56,11 @@ src/constants.py           <- P3 corrected max_yield_day values
 | # | Fix | File |
 |---|---|---|
 | 1 | SELL_HOLD_DAY = all 0 (sell everything immediately) | economy.py |
-| 2 | STRAWBERRY_START_DAY = 8 (wheat fills field first) | strategy.py |
+| 2 | STRAWBERRY_START_DAY = 8 (wheat fills field first)* | strategy.py |
+
+\* *2026-08-25 audit: "=8" existed ONLY on strategy.seed_buy_open — a gate no
+production code calls (real buyer: economy seed_plan, start_day=3 since forever,
+pinned by test at d3..d22). Constant re-aligned to 3; zero behavior change.*
 | 3 | PLANT_TARGET_FULL = 75 (matches worker watering capacity) | strategy.py |
 
 ---
@@ -136,7 +142,6 @@ src/
   constants.py             <- game constants
   navigation.py            <- unused by runtime path (kept: parity-suite oracle target)
   gamestate.py             <- Tile/GameState helpers (parity-suite oracle target)
-  actions.py, task.py      <- orphaned helpers (deletion rides with entry-point unification)
 docs/
   overview.txt             <- game specification (MANDATORY READ)
   reference/               <- competition rules, agent-doc pointer
@@ -147,8 +152,6 @@ tests/
   monolith_ref.py          <- frozen oracle reference
   opponents.py             <- scripted test opponents
 leader_behavioral_clones/  <- KAWASHIGI + Ryo clones (research only)
-sandbox/wheat_trading/     <- ONLY divergent fork left (WHEAT TRADING FIX in economy.py);
-                              merge-or-abandon decision pending
 submissions/v16_unified.tar.gz <- CURRENT submission candidate (V2A fires on shipped path;
                                   root==src unified 2026-08-25, see docs/reports/active/)
 submissions/v15_fixed.tar.gz   <- rollback anchor (pre-unification; V2A DEAD on Kaggle path)
@@ -158,8 +161,23 @@ REMOVED 2026-08-25 (structure cleanup):
 - research/ (211 scripts+evidence -> external zip ../kaggriculture_archive/, recoverable from git history)
 - replays/ (9 episode JSONs -> external ../kaggriculture_archive/replays/)
 - sandbox/{baseline,M30,g0_parity.py,phase0_ab_runner.py,run_ab.py,results} (MD5-verified duplicates)
+- sandbox/wheat_trading/ (LAST divergent fork -> ../kaggriculture_archive/sandbox_wheat_trading_2026-08-25/,
+  11 files MD5-verified pre-removal; WHEAT TRADING FIX never A/B-proven - decision RESOLVED: archive, not merge)
+- src/actions.py + src/task.py (zero importers repo-wide; had still been shipping inside tarballs)
+- src/economy.py EconomyEngine legacy class + module globals economy/market (zero importers/readers)
 - docs/active/ (folded into docs/reports/history/), docs/archive/, caches, stale submission.zip
 ```
+
+### AUDIT 2026-08-25 (truth pass - keep this current with every deletion!)
+- **Test suite honesty restored:** check() now asserts immediately (the old FAILURES-list
+  pattern let pytest print green over LIVE failures - proven on record). Direct-run and
+  pytest now agree; suite: 24 passed.
+- **STRAWBERRY_START_DAY 8->3** on the strategy gate (production-dead path; aligned to the
+  real buyer + its parity pin).
+- **Citation tags** `main.py:<n>` retagged `monolith_ref.py:<n>` (24x - numbers index the
+  frozen oracle file, not today's thin main.py).
+- **Tools revived:** p12 wins counter, price_curve money column, leader_clone_sim output path.
+- **v16_unified.tar.gz untouched throughout** - SHA256 pinned in submissions/v16_unified_SHA256SUMS.txt.
 
 ---
 
@@ -214,4 +232,4 @@ REMOVED 2026-08-25 (structure cleanup):
 
 ---
 
-*AI_CONTEXT.md — Updated after Phase 9 closure, GOLDEN_BASELINE integration, and full Kaggle analysis.*
+*AI_CONTEXT.md — Updated after Phase 9 closure, GOLDEN_BASELINE integration, full Kaggle analysis, and the 2026-08-25 structure/truth audit. Rule added by that audit: any deletion MUST update this file in the same batch.*
