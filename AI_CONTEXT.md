@@ -381,6 +381,23 @@ This game = CRASH melon map (peak d11 @272 -> $4 by d22) + RISING milk ALL game 
   ceiling; farm engine held the line.
 - Forensic: tools/forensic_ep99781149.py
 
+### V17 FIRST LADDER BATCH DISSECTED (2026-08-26, 11 games + validation):
+Ladder: 6W/5L (54.5%), mean $67,097/game vs v16-era mean $58,802 -> v17 is +14% BETTER,
+NOT worse. All-time: 41 games, 21W/20L (53%), avg margin +$1,699.
+- "Worst-ever" impression traced to TWO display artifacts:
+  1) VALIDATION self-play shows $32,648 - but v16's own validation was $27,192
+     (ep99320608). Mirror matches are structurally depressed: identical agents
+     double-exploit shared markets. This seed also had a MILK APOCALYPSE ($185@d8
+     -> $1-3 tail; both sides' 180+ milk units yielded only ~$5.5k each).
+  2) Fresh-rating matchmaking fed v17 a strong gauntlet first (opponents scored
+     95.6k / 91.0k / 80.6k / 73.6k against us) -> early rating dip.
+- WORST GAME (arman1o1, -$26,814) = ARCHETYPE LOSS not regression: opp is a
+  wool/fert/melon industrial (ZERO strawberries, wheat~0, 40 seeds total) who
+  out-ran us wool 178v106 (+$17.5k) and fert 311v252 (+$6.2k) ~= whole margin.
+  Our line healthy: 64,230 banked, farmActs 2278, mkt 611, wheat seeds 108
+  (T5c active, no starvation), melon seeds 44 (T1 parked as decided).
+- Forensic: tools/forensic_v17_pair.py -> tools/out/_forensic17.txt
+
 ### V18 CANDIDATE (2026-08-26, post-v17 shipment): SENTINEL_MILK_PEAK default ON
 - FLIP: KAGG_SENTINEL_MILK_PEAK now defaults ARMED (opt-out env =0), src/economy.py.
 - HONEST MECHANICS (unit-pinned in tests/test_sentinel_milk_peak.py, 4/4): bulls hold
