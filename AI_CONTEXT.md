@@ -214,6 +214,15 @@ REMOVED 2026-08-25 (structure cleanup):
 
 # 11. NEXT STEPS FOR IMPROVEMENT
 
+### D0 ECON TWIN — built 2026-08-25 (PARTIAL-PASS)
+- `tools/econ_twin.py` + gate `tools/econ_twin_validate.py` (8 real replays).
+- SERVER engine differs from local: hinge pricing (CARROT/TOMATO/EGG),
+  sells draw from HAND inventories (adjacent hands only per best model),
+  replay actions stored at DESTINATION index. See
+  `docs/reports/active/D0_ECON_TWIN_REPORT.md` before touching market code.
+- Best episodes reproduce ≥98.6% of price cells bit-exact; open gap:
+  undocumented SELL-access refusals late-game (~+250 money drift).
+
 ### Most promising direction: Worker Execution Efficiency
 - Reduce worker movement waste (58% of actions are walking)
 - Zone-based task assignment to minimize cross-field travel

@@ -1,9 +1,10 @@
 # ACTIVE REPORTS — INDEX
 
-Active reference reports for the current work. Last verified: 2026-08-22.
+Active reference reports for the current work. Last verified: 2026-08-25.
 
 | Report | Phase | Purpose | Status | Reference |
 |---|---|---|---|---|
+| `D0_ECON_TWIN_REPORT.md` | D0 Twin | Headless economy kernel + replay-validation gate; server-vs-local engine laws (hinge, hand-sell pools, action indexing). | PARTIAL-PASS | CURRENT |
 | `BUY_SIDE_PHASE5B_STATE_CORRECTION_IMPLEMENTATION.md` | Phase 5B | State-preservation correction (consecutive_unwatered, pending, unit_task, free_exact, legal). Implemented, partially effective. | PARTIALLY EFFECTIVE | CURRENT |
 | `BUY_SIDE_PHASE5B_CORRECTION_COMPLETION_REPORT.md` | Phase 5B | Feed per-animal correction completion + cash/labor/band design notes. | PARTIALLY EFFECTIVE | CURRENT |
 | `BUY_SIDE_PHASE5B1_RESIDUAL_ROOT_CAUSE_CLOSURE.md` | Phase 5B | Residual root-cause closure analysis. | PARTIALLY PROVEN | CURRENT |
