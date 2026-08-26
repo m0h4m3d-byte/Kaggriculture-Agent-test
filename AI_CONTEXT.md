@@ -255,6 +255,93 @@ Kaggle CLI access confirmed (`dev3mohamed` / team **M0h4m3d-Byte**). Tools built
   now has first-field EVIDENCE as the differentiator vs elites; worker-movement reduction matters
   vs median field (blowout wins correlate with move advantage, corr=+0.54).
 
+### Refresh 2026-08-25 evening (+4 episodes -> 21 ladder games; validation self-play excluded):
+- Record now **12W/9L (57%)** | avg margin **+$4,142** | median our money **$61,810**
+  (range $23.5k-$102.5k) | crush losses 6/9 (>10% margins dominate the loss column).
+- New wins: Chirag Bhatnagar +$1,943 | Siddharth1984 +$20,865 | Indium AI Labs +$1,158 (nail-biter).
+- New loss: Chase Martyn -$4,841 — **ANOMALY vs crusher signature**: opponent moved MORE
+  (4,314 vs our 3,642) with FEWER market orders (506 vs our 656); both scores depressed
+  ($23.5k / $28.4k). Reading: a second elite profile exists — high-mobility field execution
+  wins when the map pays poorly for trading. The "moves-less/orders-more" crusher is not unique.
+- Aggregates stable: our market orders 638/g vs field 780/g; corr(margin, moveGap)=+0.48;
+  our behavior variance across games remains tiny (moves 3.6k-3.9k) — consistency confirmed.
+
+### Night batch + replay forensics (2026-08-26 morning; +8 eps -> 29 ladder games, 30 CSV rows):
+- Record slid to **14W/15L (48%)** | night batch 2W/6L, avg margin **-$21,516/game** — rating
+  climb fed us the elite pool and exposed the architectural ceiling.
+- New ceiling witnesses: HD h Joratos **$117,053** (mkt 939) and Пётр П **$100,864**
+  (mkt 1,008; our worst-ever score $16,085 in that game).
+- **USER OBSERVATION VERIFIED TWICE**: winners run a ONE-BATCH melon calendar and dump it all
+  on d10 at peak (Joratos: SEED:MELON=7 on d0 only, S:MELON=48 on d10, melon program gone d11+)
+  while we buy 45 seeds/season and dribble sells d13-d24 into $4-25 collapses. Confirms PHASE6
+  leader consensus (7/7 dump d10-11; post-d11 collapse $270->$76-150 measured).
+- **NEW ENGINE DISCOVERED — fertilizer industrial**: Пётр П sold **1,906 FERTILIZER units**
+  (our typical 230-310) on a 10-COW dairy plus 1,138 WHEAT units. Cross-check PHASE6 table:
+  RYO#a/b submitted 1,776/1,547 fertilizer. Elite signature #1 = cow->fertilizer export at
+  5-7x our volume. Three elite profiles now documented: market-crusher / mobile-hybrid /
+  fertilizer-industrial — all share tight melon calendars.
+- Recommendation queue re-ranked: **T0** fertilizer-industrial scale-up (herd size + COLLF/S:FERT
+  cadence) | **T1** melon single-batch + d10-11 dump (user-verified; MELON_EARLY_EXIT exists OFF
+  at planner.py:71-74) | T2 real-ladder-price fixture harness (3 replays already downloaded) |
+  T3 wheat-export mode | T4 liquidity buffer. All gated by Rule #5/#7 (30-seed >= baseline+500,
+  then single-change ladder submission).
+
+### Seed-economy reform lab (2026-08-26; user-spotted pocket hoarding -> T5 family gates):
+- USER OBSERVATION VERIFIED 6/6 (5 ladder replays + fresh local sim): every game ends with a FULL
+  pocket stranded unspent - WHEAT 140 / STRAWBERRY 45 / MELON 7-12 seeds = **$6,860 dead capital
+  per game** (tools/out/_seeds_forensics.txt). Root cause: economy.py seed_plan sizes the POCKET
+  (private.seeds) not the FIELD - PLAN targets double as pocket quotas. Leaders refute the design
+  (KAWASHIGI nets field target against plants()+seeds(); RYO buys melon day-0 only). Env fact:
+  seeds bypass the shed entirely (kaggriculture.py:832) -> unsellable by design; and when plant
+  demand exceeds private.seeds the interpreter drops ALL plant jobs for that crop that turn
+  (kaggriculture.py:908-915).
+- Gate harness added: tools/exp_t51_gate.py + exp_t51_ab.py (env-var arms, paired seeds,
+  dual metric: reward + end-of-game dead-seed capital). Baseline arm reproduced p12 reference
+  EXACTLY (mean $86,355, min $60,011, 30/30 W).
+- **T5-FULL (field-targeting, pocket->0): NO PROMOTION.** Paired mean **-$7,289**
+  (median -$3,259, W/L 13/17), floor $60,011 -> $37,529 (tail collapse), despite rescuing the
+  full $6,820 dead capital every game. LAW DISCOVERED: the seed pocket is WORKING CAPITAL -
+  empty pool triggers wholesale plant-job drops, fields idle between buy cycles; replant
+  liquidity outweighs stranded-seed savings.
+- **T5B-LITE (wheat buys stop d24 + strawberry taper >d20 to 26): NO PROMOTION ALONE.**
+  Paired mean +$151, floor +$250, 30/30 W, dead $6,669. Safe but under the $500 bar. Lesson:
+  late taper cannot shrink end-strand - stock tops out BEFORE d20; target SIZE must change
+  season-long, not the late gate.
+- **T5C FRACTIONAL POCKET (refill target x0.5 for wheat/strawberry + wheat-d24 stop):
+  GREEN GATE - PROMOTE CANDIDATE for v17.** Paired vs baseline over 30 seeds:
+  mean **+$3,054**, median +$3,045, min_delta **+$100**, **W/L 30/0** (won every
+  single seed), floor $60,011 -> $63,051, dead capital $6,820 -> $3,765.
+  Freed working capital converted to score ~1:1 with ZERO tail risk.
+  Evidence: tools/out/_t51_{baseline,lite,t5c}.json + _t51_t5c_verdict.txt.
+  Promotion path (Rule #5/#7): make frac=0.5 + wheat-d24 the SOURCE DEFAULT
+  (keep KAGG_* env as off-switch for rollback A/B), then single-change ladder
+  submission. T1 melon still needs its own isolated arm.
+- T1 (melon single-batch d0) ran only bundled inside T5-full - NOT independently validated;
+  needs its own arm before any v17 claim.
+- Parity safety: 9/9 green (market + entrypoint + strategy) with all flags OFF; flags follow
+  the KAGG_* env convention; production default path byte-equivalent in behavior.
+
+### DEEP-DIVE BREAKTHROUGH (2026-08-26 evening; user prompt "the simulator misses something"):
+- User thesis VERIFIED: real-ladder win rate never exceeded ~60% because local sims
+  miss a variable. tools/ladder_deep_dive.py over 5 raw replays + local controls found it:
+  **the town market is SHARED and prices react to BOTH players' trades.** Local-vs-starter
+  price curves are near-deterministic after d12; live curves swing wildly per opponent mix.
+  PART-D evidence (ladder games outside the ENTIRE local band, same day):
+  MELON 5/5 games d12-d29; MILK 5/5 from d15; WOOL 4-5/5 from d9; FERTILIZER depressed
+  below local everywhere (elite export signature hurting our fertilizer revenue).
+- Forensic signatures: Chase-loss MILK 110@d12 -> 9@d18 (bear from d12); Pyotr-crush
+  MELON 113@d15 -> 1@d18 (early crash); Joratos-crush slow bleed d22+ AFTER the milk-bail
+  blind window closes (d16-19); Alpro-nailbiter melon stayed 250-270 until d24 (late crash).
+- REFUTED: H2 server timeouts (missing-action 0/720 everywhere, active to step 719);
+  H4 order-cap binding (ours 607-677 flat across W/L).
+- CONSEQUENCE: our sell-side rulebook is CALENDAR-calibrated on a one-player market.
+  Direction (v18 candidate "PRICE_SENTINEL"): replace day-gates for HOLD decisions
+  (milk bull-hold, wool d6 dump) with running-peak drawdown exits (dump on <~80% of peak,
+  any day), validated FIRST by an offline backtest against the recorded ladder price
+  curves + our measured output schedules (no env needed), THEN 30-pair no-harm gate.
+  NOTE: local gates cannot prove live benefit (local lacks the regimes) - they can only
+  prove no-harm; the backtest on real curves is the promotion evidence.
+
 ---
 
-*AI_CONTEXT.md — Updated after Phase 9 closure, GOLDEN_BASELINE integration, full Kaggle analysis, the 2026-08-25 structure/truth audit, and the 2026-08-25 ladder-intelligence bootstrap. Rule added by that audit: any deletion MUST update this file in the same batch.*
+*AI_CONTEXT.md — Updated after Phase 9 closure, GOLDEN_BASELINE integration, full Kaggle analysis, the 2026-08-25 structure/truth audit, the 2026-08-25 ladder-intelligence bootstrap, and the 2026-08-26 seed-economy reform lab + shared-market deep-dive. Rule added by that audit: any deletion MUST update this file in the same batch.*
