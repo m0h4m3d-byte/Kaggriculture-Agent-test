@@ -118,9 +118,9 @@ class EconTwin:
         self.shop_interval = shop_interval
         self.center_interval = center_interval
         self.hire_mult = hire_mult
-        # SERVER sell-pool toggle (sweep-decided): include shed stock or
-        # draw from adjacent hands only.
-        self.sell_include_shed = True
+        # SELL sourcing policy (configurable for the replay-lab sweep):
+        #  shed_adj (default) | shed_all | shed_main | main_only | adj_only
+        self.sell_policy = "shed_adj"
         self.last_trades = []               # (pid, op, item, units, cash) telemetry
 
     def hydrate(self, inventory=None, prices=None, money=None, sheds=None,
@@ -177,27 +177,51 @@ class EconTwin:
             return {"type": op, "item": order[1], "remaining": n}
         return None
 
+    def _sell_pool(self, item, pid):
+        """Return (avail, sources) per active sell_policy.
+
+        Policies:
+          shed_all  : shed + ALL hand inventories
+          shed_adj  : shed + adjacent hands only      (default)
+          shed_main : shed + main farmer inventory
+          main_only : main farmer inventory only
+          adj_only  : adjacent hands only, no shed
+        sources: ordered list of ('shed'|hand_index) to drain from.
+        """
+        pol = self.sell_policy
+        invs = self.inventories[pid]
+        flags = self.unit_at_shed[pid]
+        srcs = []
+        if pol.startswith("shed"):
+            srcs.append("shed")
+        if pol == "shed_all":
+            srcs.extend(range(len(invs)))
+        elif pol in ("shed_adj", "adj_only"):
+            srcs.extend(j for j in range(len(invs))
+                        if j < len(flags) and flags[j])
+        elif pol in ("shed_main", "main_only"):
+            if len(invs) > 0:
+                srcs.append(0)
+        avail = self.sheds[pid].get(item, 0) if "shed" in [
+            s for s in srcs if s == "shed"] else 0
+        for j in srcs:
+            if j != "shed":
+                avail += invs[j].get(item, 0)
+        return avail, srcs
+
     def _commit_unit(self, op, item, price, pid):
         if op == "SELL":
-            # SERVER rule (fits ALL forensic cases):
-            #   sellable = shed + inventories of ADJACENT hands only.
-            #   * t33(A): SELL FERT 999 w/ farmer away -> sold exactly the
-            #     1 shed unit, ignored 3 in far hand.  * t140(A): adjacent
-            #     main carried 4 -> sold 4.  * t699(B) morning-PICKUP case
-            #     remains partially open (documented in D0 report).
-            flags = self.unit_at_shed[pid]
-            invs = self.inventories[pid]
-            avail = self.sheds[pid].get(item, 0)
-            for j, inv in enumerate(invs):
-                if j < len(flags) and flags[j]:
-                    avail += inv.get(item, 0)
+            avail, srcs = self._sell_pool(item, pid)
             if avail <= 0:
                 return False
-            if self.sheds[pid].get(item, 0) > 0:
+            if "shed" in srcs and self.sheds[pid].get(item, 0) > 0:
                 self.sheds[pid][item] -= 1
             else:
-                for j, inv in enumerate(invs):
-                    if j < len(flags) and flags[j] and inv.get(item, 0) > 0:
+                for j in srcs:
+                    if j == "shed":
+                        continue
+                    inv = self.inventories[pid][j]
+                    if inv.get(item, 0) > 0:
                         inv[item] -= 1
                         if inv[item] == 0:
                             del inv[item]

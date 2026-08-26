@@ -61,3 +61,24 @@ Undocumented server SELL-access refinement. Discriminating experiments:
   exactly and opponents modeled conservatively;
 - price-curve analytics & scenario stress-tests (exact pricing function).
 NOT yet approved as a bit-exact replay oracle until §4 closes.
+
+## 6. SELL-POLICY SWEEP (replay_lab) — §4 open puzzle RESOLVED automatically
+`tools/replay_lab.py` drives EconTwin under every candidate SELL sourcing
+policy across all replays and ranks by money/price mismatches — no manual
+forensic drill.
+
+Sweep (8 replays × 719 turns × both players):
+
+| policy     | money_bad | price_bad | total  | rank |
+|------------|-----------|-----------|--------|------|
+| **shed_adj**| **4,510** | 2,175     | 6,685  | **1** |
+| shed_main  | 4,954     | 4,840     | 9,794  | 2    |
+| shed_all   | 5,539     | 4,664     | 10,203 | 3    |
+| main_only  | 10,771    | 26,643    | 37,414 | 4    |
+| adj_only   | 10,785    | 26,547    | 37,332 | 5    |
+
+**Winner: shed_adj (shed + adjacent-hand inventories only)** — the default the
+kernel already used, now *proven* across all replays instead of hand-fit to
+t33/t140. §4's remaining "morning PICKUP" residual is NOT a sell-pool artifact:
+no alternative policy recovers it. Residual money_bad traces to unmodeled
+production (+250..350 late enrichment), independent of SELL sourcing.

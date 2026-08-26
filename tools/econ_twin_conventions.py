@@ -55,8 +55,17 @@ def run_combo(steps, src_off, pool_off, mode):
             twin.unit_at_shed[p] = (
                 [tuple(farm["farmer"]) in acc]
                 + [tuple(h) in acc for h in farm.get("hands", [])])
+            # map legacy modes to sell_policy values:
+            #  shed_all -> shed_all | shed_hands0 -> shed_main |
+            #  noshed_all -> adj_only | noshed_hands0 -> main_only
+            mode_map = {
+                "shed_all": "shed_all",
+                "shed_hands0": "shed_main",
+                "noshed_all": "adj_only",
+                "noshed_hands0": "main_only",
+            }
+            twin.sell_policy = mode_map.get(mode, "shed_adj")
             hands_all = mode.endswith("all")
-            twin.sell_include_shed = mode.startswith("shed")
             if hands_all:
                 twin.inventories[p] = [dict(d) for d in invs]
             else:
