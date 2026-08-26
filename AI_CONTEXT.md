@@ -1,14 +1,14 @@
-# AI_CONTEXT.md — Kaggriculture Agent Operation Context
+﻿# AI_CONTEXT.md â€” Kaggriculture Agent Operation Context
 
 > **Read this file FIRST before any work in this project.**
-> **Also read `docs/overview.txt` — mandatory reference for game rules and specs.**
+> **Also read `docs/overview.txt` â€” mandatory reference for game rules and specs.**
 > Purpose: prevent repeated investigations, prevent regression, transfer exact state losslessly.
 
 ---
 
 # 1. PROJECT_IDENTITY
 
-- **Project:** Kaggressive — competition agent for **Kaggriculture** on Kaggle
+- **Project:** Kaggressive â€” competition agent for **Kaggriculture** on Kaggle
 - **Game:** 2-player farming simulation, 30-day season (720 turns), dynamic market
 - **Current production agent:** V15_FIXED (GOLDEN_BASELINE-derived)
 - **Performance:** Mean $86,481 (30 seeds) | Best $108,147 | 30/30 wins vs starter locally
@@ -19,11 +19,11 @@
 
 **The single most impactful change discovered during the entire project.**
 
-**Bug:** `wool_gate` was only assigned inside a conditional block (`if wool_season_max is None or w > season_max`). On subsequent calls to `_sell()` when wool price dropped below season max, the variable was never assigned → `UnboundLocalError` → kaggle_environments silently swallowed the exception → **agent stopped producing any actions for the rest of the game**.
+**Bug:** `wool_gate` was only assigned inside a conditional block (`if wool_season_max is None or w > season_max`). On subsequent calls to `_sell()` when wool price dropped below season max, the variable was never assigned â†’ `UnboundLocalError` â†’ kaggle_environments silently swallowed the exception â†’ **agent stopped producing any actions for the rest of the game**.
 
 **Fix:** Initialize `wool_gate = SELL_HOLD_DAY["WOOL"]` unconditionally BEFORE the conditional block.
 
-**Impact:** seed 3: $78,430 → $100,710 (+$22,280). This one line doubled agent performance.
+**Impact:** seed 3: $78,430 â†’ $100,710 (+$22,280). This one line doubled agent performance.
 
 ---
 
@@ -58,7 +58,7 @@ src/constants.py           <- P3 corrected max_yield_day values
 | 1 | SELL_HOLD_DAY = all 0 (sell everything immediately) | economy.py |
 | 2 | STRAWBERRY_START_DAY = 8 (wheat fills field first)* | strategy.py |
 
-\* *2026-08-25 audit: "=8" existed ONLY on strategy.seed_buy_open — a gate no
+\* *2026-08-25 audit: "=8" existed ONLY on strategy.seed_buy_open â€” a gate no
 production code calls (real buyer: economy seed_plan, start_day=3 since forever,
 pinned by test at d3..d22). Constant re-aligned to 3; zero behavior change.*
 | 3 | PLANT_TARGET_FULL = 75 (matches worker watering capacity) | strategy.py |
@@ -89,11 +89,11 @@ pinned by test at d3..d22). Constant re-aligned to 3; zero behavior change.*
 | B3 | Strawberry harvest priority boost | REJECTED (-12k to -15k) | P9_STRAWBERRY_TEST.md |
 | B4 | Wheat endgame sprint (d17+) | REJECTED (-1242 mean) | P10_EXECUTION_DIFF.md |
 | B5 | Weed clearing (DIG 3->2) | REJECTED (-4306 mean) | P10_EXECUTION_DIFF.md |
-| B6 | Market-adaptive seeds ±15% | NO_EFFECT locally | P8_MECHANISM_PROBE.md |
+| B6 | Market-adaptive seeds Â±15% | NO_EFFECT locally | P8_MECHANISM_PROBE.md |
 | B7 | Price-velocity sell timing | NO_EFFECT locally | M30_PHASE2.md |
-| B8 | Sheep reduction 12→8 | REJECTED (-regression combined) | Combined test |
+| B8 | Sheep reduction 12â†’8 | REJECTED (-regression combined) | Combined test |
 
-**Engineering Principle:** Plausible ≠ Proven. Every logically sound optimization MUST be validated by controlled counterfactual experiment before integration.
+**Engineering Principle:** Plausible â‰  Proven. Every logically sound optimization MUST be validated by controlled counterfactual experiment before integration.
 
 ---
 
@@ -185,9 +185,9 @@ REMOVED 2026-08-25 (structure cleanup):
 
 1. No seed-specific hacks or day-specific hacks.
 2. No future leakage or opponent leakage.
-3. Every optimization must pass: Development → Independent Validation → Holdout.
-4. Any regression → immediate rollback.
-5. **Plausible ≠ Proven** — validate every idea with controlled experiments.
+3. Every optimization must pass: Development â†’ Independent Validation â†’ Holdout.
+4. Any regression â†’ immediate rollback.
+5. **Plausible â‰  Proven** â€” validate every idea with controlled experiments.
 6. Don't re-test rejected hypotheses without new compelling evidence.
 7. Don't modify production code without sandbox validation first.
 8. Research-only means research-only (no production activation).
@@ -196,14 +196,14 @@ REMOVED 2026-08-25 (structure cleanup):
 
 # 10. WHAT WAS VALIDATED vs WHAT WASN'T
 
-### Validated ✅
+### Validated âœ…
 - EconomicState abstraction as defensible architecture
 - M2.1 useful as advisory/research signal (16/23 accuracy)
 - Conservative fallback protects production behavior
 - No systematic regression on unseen holdout
 - B1 SELL mechanics fully documented (deterministic, cap 10, order matters)
 
-### Not Validated ❌
+### Not Validated âŒ
 - M2.1 as production valuation oracle
 - Exact SELL policy under competitive pressure
 - Individual causal contribution of economic dimensions
@@ -232,26 +232,26 @@ REMOVED 2026-08-25 (structure cleanup):
 
 ---
 
-# 12. LADDER INTELLIGENCE PIPELINE (2026-08-25 — first real-ladder data)
+# 12. LADDER INTELLIGENCE PIPELINE (2026-08-25 â€” first real-ladder data)
 
 Kaggle CLI access confirmed (`dev3mohamed` / team **M0h4m3d-Byte**). Tools built:
 
-- `tools/ladder_replay_harvest.py <id>...` — download→extract→delete replay per episode;
+- `tools/ladder_replay_harvest.py <id>...` â€” downloadâ†’extractâ†’delete replay per episode;
   appends to `tools/out/replays_v16/harvest.csv`; idempotent. Run as background job
-  (Start-Process) — foreground long loops get killed by the next terminal command.
-- `tools/ladder_batch_report.py` — aggregates harvest.csv into `_batch_report.txt`.
-- Episode logs API returns 403 (forbidden) — replays fully compensate.
+  (Start-Process) â€” foreground long loops get killed by the next terminal command.
+- `tools/ladder_batch_report.py` â€” aggregates harvest.csv into `_batch_report.txt`.
+- Episode logs API returns 403 (forbidden) â€” replays fully compensate.
 - v16 submission 55772776: publicScore snapshot 697.4 (best ever); live rating converges (~14 eps/hour).
 
 ### First batch findings (18 completed episodes, day-of-upload):
 - **Record 10W/8L (56%)** | avg margin +$3,954 | win margins avg +$23.5k (bimodal field)
 - **CRUSHER SIGNATURE (all 5 losses >10%): opponent moves LESS, places MORE market orders**
-  (Baligh 1744 orders vs our 590; field average 828 vs our 637 → elite trades ~30-180% more)
-- Narrow losses (≤$3.4k) have mixed signatures — noise zone.
-- **Ladder ceiling proof: Team Rot-Weiß scored $120,246 in a real game** — above our all-time
+  (Baligh 1744 orders vs our 590; field average 828 vs our 637 â†’ elite trades ~30-180% more)
+- Narrow losses (â‰¤$3.4k) have mixed signatures â€” noise zone.
+- **Ladder ceiling proof: Team Rot-WeiÃŸ scored $120,246 in a real game** â€” above our all-time
   local best ($108,147). Elite operates beyond anything we have reached locally.
 - Standing: #3738/6327 (40.9 pct), live 635.6 vs median 764.9, top 3082.1.
-- Strategic implication: §11's "market/SELL under competitive pressure" (listed Not-Validated ❌)
+- Strategic implication: Â§11's "market/SELL under competitive pressure" (listed Not-Validated âŒ)
   now has first-field EVIDENCE as the differentiator vs elites; worker-movement reduction matters
   vs median field (blowout wins correlate with move advantage, corr=+0.54).
 
@@ -259,27 +259,27 @@ Kaggle CLI access confirmed (`dev3mohamed` / team **M0h4m3d-Byte**). Tools built
 - Record now **12W/9L (57%)** | avg margin **+$4,142** | median our money **$61,810**
   (range $23.5k-$102.5k) | crush losses 6/9 (>10% margins dominate the loss column).
 - New wins: Chirag Bhatnagar +$1,943 | Siddharth1984 +$20,865 | Indium AI Labs +$1,158 (nail-biter).
-- New loss: Chase Martyn -$4,841 — **ANOMALY vs crusher signature**: opponent moved MORE
+- New loss: Chase Martyn -$4,841 â€” **ANOMALY vs crusher signature**: opponent moved MORE
   (4,314 vs our 3,642) with FEWER market orders (506 vs our 656); both scores depressed
-  ($23.5k / $28.4k). Reading: a second elite profile exists — high-mobility field execution
+  ($23.5k / $28.4k). Reading: a second elite profile exists â€” high-mobility field execution
   wins when the map pays poorly for trading. The "moves-less/orders-more" crusher is not unique.
 - Aggregates stable: our market orders 638/g vs field 780/g; corr(margin, moveGap)=+0.48;
-  our behavior variance across games remains tiny (moves 3.6k-3.9k) — consistency confirmed.
+  our behavior variance across games remains tiny (moves 3.6k-3.9k) â€” consistency confirmed.
 
 ### Night batch + replay forensics (2026-08-26 morning; +8 eps -> 29 ladder games, 30 CSV rows):
-- Record slid to **14W/15L (48%)** | night batch 2W/6L, avg margin **-$21,516/game** — rating
+- Record slid to **14W/15L (48%)** | night batch 2W/6L, avg margin **-$21,516/game** â€” rating
   climb fed us the elite pool and exposed the architectural ceiling.
-- New ceiling witnesses: HD h Joratos **$117,053** (mkt 939) and Пётр П **$100,864**
+- New ceiling witnesses: HD h Joratos **$117,053** (mkt 939) and ÐŸÑ‘Ñ‚Ñ€ ÐŸ **$100,864**
   (mkt 1,008; our worst-ever score $16,085 in that game).
 - **USER OBSERVATION VERIFIED TWICE**: winners run a ONE-BATCH melon calendar and dump it all
   on d10 at peak (Joratos: SEED:MELON=7 on d0 only, S:MELON=48 on d10, melon program gone d11+)
   while we buy 45 seeds/season and dribble sells d13-d24 into $4-25 collapses. Confirms PHASE6
   leader consensus (7/7 dump d10-11; post-d11 collapse $270->$76-150 measured).
-- **NEW ENGINE DISCOVERED — fertilizer industrial**: Пётр П sold **1,906 FERTILIZER units**
+- **NEW ENGINE DISCOVERED â€” fertilizer industrial**: ÐŸÑ‘Ñ‚Ñ€ ÐŸ sold **1,906 FERTILIZER units**
   (our typical 230-310) on a 10-COW dairy plus 1,138 WHEAT units. Cross-check PHASE6 table:
   RYO#a/b submitted 1,776/1,547 fertilizer. Elite signature #1 = cow->fertilizer export at
   5-7x our volume. Three elite profiles now documented: market-crusher / mobile-hybrid /
-  fertilizer-industrial — all share tight melon calendars.
+  fertilizer-industrial â€” all share tight melon calendars.
 - Recommendation queue re-ranked: **T0** fertilizer-industrial scale-up (herd size + COLLF/S:FERT
   cadence) | **T1** melon single-batch + d10-11 dump (user-verified; MELON_EARLY_EXIT exists OFF
   at planner.py:71-74) | T2 real-ladder-price fixture harness (3 replays already downloaded) |
@@ -373,8 +373,8 @@ This game = CRASH melon map (peak d11 @272 -> $4 by d22) + RISING milk ALL game 
 - NEW ARCHETYPE: pure trader - Leonid ~1,905 order submissions vs our 627, near-zero field
   expansion, still $59,429 (lost by $43 only). Trading-intensity gap remains THE structural
   ceiling; farm engine held the line.
-- Forensic: tools/out/_leonid_forensic.py + _forensic_leonid.txt
+- Forensic: tools/forensic_ep99781149.py
 
 ---
 
-*AI_CONTEXT.md — Updated after Phase 9 closure, GOLDEN_BASELINE integration, full Kaggle analysis, the 2026-08-25 structure/truth audit, the 2026-08-25 ladder-intelligence bootstrap, the 2026-08-26 seed-economy reform lab + shared-market deep-dive, the 2026-08-26 v17 build batch (T5c promoted; SENTINEL implemented+backtested, flag-OFF), and the 2026-08-26 dissection of episode 99781149 (crash-map T1 evidence +$5.5k; milk-sentinel live no-harm confirmed; pure-trader archetype logged). Rule added by that audit: any deletion MUST update this file in the same batch.*
+*AI_CONTEXT.md â€” Updated after Phase 9 closure, GOLDEN_BASELINE integration, full Kaggle analysis, the 2026-08-25 structure/truth audit, the 2026-08-25 ladder-intelligence bootstrap, the 2026-08-26 seed-economy reform lab + shared-market deep-dive, the 2026-08-26 v17 build batch (T5c promoted; SENTINEL implemented+backtested, flag-OFF), and the 2026-08-26 dissection of episode 99781149 (crash-map T1 evidence +$5.5k; milk-sentinel live no-harm confirmed; pure-trader archetype logged). Rule added by that audit: any deletion MUST update this file in the same batch.*
