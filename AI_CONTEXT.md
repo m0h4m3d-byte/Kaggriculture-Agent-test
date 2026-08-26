@@ -387,12 +387,20 @@ This game = CRASH melon map (peak d11 @272 -> $4 by d22) + RISING milk ALL game 
   to d20 in BOTH paths -> sentinel edge concentrates in d16-19 late-peak collapses
   (running peak vs legacy frozen-d12); backtest's +$17k headline is an UPPER BOUND
   (it priced post-trigger sales at trigger price).
-- WHY STILL SHIP: live no-harm x2 (riser game never fired), local no-harm pending
-  paired smoke seeds 1..6, zero regression surface elsewhere (24/24 suite green incl.
-  entrypoint parity with mirrored oracle).
+- WHY STILL SHIP: **paired smoke GREEN** - seeds 1..6 vs STARTER bit-identical except
+  seed 5 where the sentinel caught a late-peak collapse and IMPROVED +$304
+  (94,893 -> 95,197; tools/out/_smoke_scores.txt) - zero regressions;
+  suite 24/24 incl. entrypoint parity with mirrored oracle.
 - T1 MELON ARMS STAY PARKED: Phase-7 REJECTED h3oneshot (-2,236) / h3exit (-3,217)
   locally; ladder crash-map counterfactuals (+5.5k ep99781149 etc.) need the T2
   crash-fixture harness before re-promotion. MELON_FLOOR stays OFF ($0 measured).
+- **FULL 30-SEED GATE GREEN (2026-08-26):** base mean $89,410 / promo $89,413 (+$3);
+  median/min/max IDENTICAL; 30/30 wins both arms. Exactly 2 divergent seeds:
+  seed5 +$304 (sentinel catch), seed22 -$227. Local seeds barely sample the target
+  regime - value lives on the ladder (crash maps). Artifact BUILT:
+  submissions/v18_sentinel.tar.gz (SHA256 17e81125...) - staged copy in
+  C:\Users\muham\kg_staging. UPLOAD HELD until v17 (55785823) banks >=10 ladder
+  episodes (only-latest-2-tracked rule + clean A/B window).
 
 ---
 
