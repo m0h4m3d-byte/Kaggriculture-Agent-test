@@ -26,7 +26,7 @@ from kaggle_environments import make
 
 import tests.monolith_ref as monolith
 from src.economy import MarketEngine, SHED_DUMP_AT, SELL_HOLD_DAY, MILK_BULL_D12, \
-    MILK_BULL_HOLD_DAY, MILK_BAIL_FROM_DAY, MILK_BAIL_FACTOR
+    MILK_BULL_HOLD_DAY, MILK_BAIL_FROM_DAY, MILK_BAIL_FACTOR, SENTINEL_MILK_PEAK
 
 
 class Phase3Agent(monolith.Agent):
@@ -51,6 +51,7 @@ class Phase3Agent(monolith.Agent):
         super().reset()
         self.milk_bull = None
         self.milk_d12_price = None
+        self.milk_peak = None
 
     def _market_orders(self, me, shed, seeds, prices, money, invs):
         orders = []
@@ -172,9 +173,20 @@ class Phase3Agent(monolith.Agent):
             self.milk_bull = prices.get("MILK", 160) >= MILK_BULL_D12
             self.milk_d12_price = prices.get("MILK", 160)
         milk_gate = MILK_BULL_HOLD_DAY if self.milk_bull else SELL_HOLD_DAY["MILK"]
-        if (self.milk_bull and self.milk_d12_price
-                and MILK_BAIL_FROM_DAY <= day < MILK_BULL_HOLD_DAY
-                and prices.get("MILK", 160) < MILK_BAIL_FACTOR * self.milk_d12_price):
+        # BATCH-V18 mirror: running-peak anchor + unbounded window when the
+        # SENTINEL default is armed (must match MarketEngine._sell exactly).
+        if SENTINEL_MILK_PEAK and prices.get("MILK") is not None:
+            _w = prices["MILK"]
+            if self.milk_peak is None or _w > self.milk_peak:
+                self.milk_peak = _w
+        _m_anchor = self.milk_d12_price
+        _m_win = MILK_BAIL_FROM_DAY <= day < MILK_BULL_HOLD_DAY
+        if SENTINEL_MILK_PEAK:
+            _m_anchor = self.milk_peak or self.milk_d12_price
+            _m_win = MILK_BAIL_FROM_DAY <= day
+        if (self.milk_bull and _m_anchor
+                and _m_win
+                and prices.get("MILK", 160) < MILK_BAIL_FACTOR * _m_anchor):
             milk_gate = day
         for p, gate in (("MILK", milk_gate), ("WOOL", SELL_HOLD_DAY["WOOL"]),
                         ("EGG", SELL_HOLD_DAY["EGG"])):

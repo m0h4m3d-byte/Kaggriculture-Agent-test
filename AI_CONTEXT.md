@@ -360,6 +360,12 @@ Kaggle CLI access confirmed (`dev3mohamed` / team **M0h4m3d-Byte**). Tools built
   rides v18 after >=10 more ladder replays validate curves; wiring is one
   setdefault line in the twins' promo block.
 
+## SHIPMENT LOG
+| Version | Submission ID | Date | Notes |
+|---|---|---|---|
+| v16_unified | 55772776 | 2026-08-26 | unified entrypoint |
+| **v17_t5c** | **55785823** | **2026-08-26 04:51 UTC** | **PENDING -> ladder; staged copy C:\Users\muham\kg_staging (hash-verified); 3 submissions left that day** |
+
 ### LADDER DISSECTION #99781149 (2026-08-26 morning, vs Leonid Matetskiy, WON +$43):
 30 ladder games now: 15W/15L (50%), avg margin -$2,638 (11 crush losses still the mode).
 This game = CRASH melon map (peak d11 @272 -> $4 by d22) + RISING milk ALL game (160->297).
@@ -374,6 +380,19 @@ This game = CRASH melon map (peak d11 @272 -> $4 by d22) + RISING milk ALL game 
   expansion, still $59,429 (lost by $43 only). Trading-intensity gap remains THE structural
   ceiling; farm engine held the line.
 - Forensic: tools/forensic_ep99781149.py
+
+### V18 CANDIDATE (2026-08-26, post-v17 shipment): SENTINEL_MILK_PEAK default ON
+- FLIP: KAGG_SENTINEL_MILK_PEAK now defaults ARMED (opt-out env =0), src/economy.py.
+- HONEST MECHANICS (unit-pinned in tests/test_sentinel_milk_peak.py, 4/4): bulls hold
+  to d20 in BOTH paths -> sentinel edge concentrates in d16-19 late-peak collapses
+  (running peak vs legacy frozen-d12); backtest's +$17k headline is an UPPER BOUND
+  (it priced post-trigger sales at trigger price).
+- WHY STILL SHIP: live no-harm x2 (riser game never fired), local no-harm pending
+  paired smoke seeds 1..6, zero regression surface elsewhere (24/24 suite green incl.
+  entrypoint parity with mirrored oracle).
+- T1 MELON ARMS STAY PARKED: Phase-7 REJECTED h3oneshot (-2,236) / h3exit (-3,217)
+  locally; ladder crash-map counterfactuals (+5.5k ep99781149 etc.) need the T2
+  crash-fixture harness before re-promotion. MELON_FLOOR stays OFF ($0 measured).
 
 ---
 

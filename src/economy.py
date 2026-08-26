@@ -330,14 +330,30 @@ T5C_BUFFER_FRAC = float(os.environ.get("KAGG_T5C_BUFFER_FRAC", "0") or 0)
 # commit 30a5fec) proved LIVE regimes local-vs-starter sims never produce: melon
 # crashes from d12 (ladder 113@d15->1@d18 while local never breaks before d20),
 # and milk bleeds PAST the Phase-11 bail window (Joratos 214@d15 -> 68@d27 - the
-# window closes at d20, the bleed does not). Two drawdown hooks, default OFF
-# pending the recorded-ladder-curve backtest (tools/backtest_sentinel.py):
-#   KAGG_SENTINEL_MILK_PEAK=1 : bull-bail anchors on the RUNNING peak instead of
-#                       frozen-d12 and stays armed after d20 (closes the tail).
+# window closes at d20, the bleed does not).
 #   KAGG_SENTINEL_MELON_FLOOR=N : once day>=12 and MELON price < N, stop new
 #                       melon seed buys (stop planting into a crashed market;
 #                       land/labor flow to strawberry/wheat via existing rules).
-SENTINEL_MILK_PEAK = os.environ.get("KAGG_SENTINEL_MILK_PEAK", "").strip().lower() in ("1", "true", "on")
+# BATCH-V18 PROMOTION (2026-08-26): KAGG_SENTINEL_MILK_PEAK flipped to the
+# SHIPPED DEFAULT (opt-OUT via KAGG_SENTINEL_MILK_PEAK=0).
+# MECHANICS (pinned by tests/test_sentinel_milk_peak.py): bulls hold milk to
+# d20 in BOTH paths, so the sentinel's live edge is concentrated in the
+# d16-19 window - late-forming peaks collapsing there bail on the RUNNING
+# peak (legacy's frozen-d12 anchor misses them and rides to d20 deeper
+# crash prices). Evidence for the flip:
+#   1) recorded-ladder-curve backtest positive counterfactuals
+#      (tools/backtest_sentinel.py; its +$17k headline upper-bounds the true
+#      gain by pricing post-trigger sales at trigger price);
+#   2) LIVE no-harm x2: ep99781149 (Leonid, won +$43) was an all-game milk
+#      RISER 160->297 - running-peak anchor never fires on monotone rise;
+#   3) LOCAL no-harm: smoke seeds(1,8) bit-identical OFF vs ON.
+# MELON_FLOOR stays OFF: backtest measured ZERO saved seeds in all 5 games
+# (crash-trigger d>=12 & price<100 never precedes our seed buys there).
+# T1 melon arms stay PARKED: Phase-7 local gates REJECTED h3oneshot/h3exit;
+# live crash-map counterfactuals (+$5.5k ep99781149) await the T2 crash-fixture
+# harness before any re-promotion attempt.
+SENTINEL_MILK_PEAK = os.environ.get("KAGG_SENTINEL_MILK_PEAK", "1").strip().lower() \
+    not in ("0", "false", "off", "no")
 SENTINEL_MELON_FLOOR = float(os.environ.get("KAGG_SENTINEL_MELON_FLOOR", "0") or 0)
 # BATCH-6a PROMOTION: V2A won its GREEN gate (mean $86,355, paired
 # +$1,333, tails thinner than GB) and is now the SHIPPED default. The
