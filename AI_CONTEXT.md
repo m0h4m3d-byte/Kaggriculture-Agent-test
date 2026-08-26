@@ -398,26 +398,49 @@ NOT worse. All-time: 41 games, 21W/20L (53%), avg margin +$1,699.
   (T5c active, no starvation), melon seeds 44 (T1 parked as decided).
 - Forensic: tools/forensic_v17_pair.py -> tools/out/_forensic17.txt
 
-### V18 CANDIDATE (2026-08-26, post-v17 shipment): SENTINEL_MILK_PEAK default ON
+### SHIPPED: V18 (2026-08-26) = SENTINEL_MILK_PEAK default ON
+- submissions/v18_sentinel.tar.gz SHA256=266467a6..., submitted OK (log _submit_v18.log).
+- NOTE: only 1 submission slot remains TODAY after this upload.
+- Rationale: protects exactly the milk-crash regime observed in v17's mirror seed
+  ($185@d8 -> $1-3 tail).
 - FLIP: KAGG_SENTINEL_MILK_PEAK now defaults ARMED (opt-out env =0), src/economy.py.
 - HONEST MECHANICS (unit-pinned in tests/test_sentinel_milk_peak.py, 4/4): bulls hold
   to d20 in BOTH paths -> sentinel edge concentrates in d16-19 late-peak collapses
   (running peak vs legacy frozen-d12); backtest's +$17k headline is an UPPER BOUND
   (it priced post-trigger sales at trigger price).
-- WHY STILL SHIP: **paired smoke GREEN** - seeds 1..6 vs STARTER bit-identical except
+- WHY STILL SHIP: paired smoke GREEN - seeds 1..6 vs STARTER bit-identical except
   seed 5 where the sentinel caught a late-peak collapse and IMPROVED +$304
   (94,893 -> 95,197; tools/out/_smoke_scores.txt) - zero regressions;
   suite 24/24 incl. entrypoint parity with mirrored oracle.
 - T1 MELON ARMS STAY PARKED: Phase-7 REJECTED h3oneshot (-2,236) / h3exit (-3,217)
   locally; ladder crash-map counterfactuals (+5.5k ep99781149 etc.) need the T2
   crash-fixture harness before re-promotion. MELON_FLOOR stays OFF ($0 measured).
-- **FULL 30-SEED GATE GREEN (2026-08-26):** base mean $89,410 / promo $89,413 (+$3);
+- FULL 30-SEED GATE GREEN (2026-08-26): base mean $89,410 / promo $89,413 (+$3);
   median/min/max IDENTICAL; 30/30 wins both arms. Exactly 2 divergent seeds:
   seed5 +$304 (sentinel catch), seed22 -$227. Local seeds barely sample the target
-  regime - value lives on the ladder (crash maps). Artifact BUILT:
-  submissions/v18_sentinel.tar.gz (SHA256 17e81125...) - staged copy in
-  C:\Users\muham\kg_staging. UPLOAD HELD until v17 (55785823) banks >=10 ladder
-  episodes (only-latest-2-tracked rule + clean A/B window).
+  regime - value lives on the ladder (crash maps).
+- UPLOAD CONDITION MET: v17 banked 11 ladder episodes >= the 10 threshold ->
+  v18 uploaded 2026-08-26 (log tools/out/_submit_v18.log).
+
+### V19 CANDIDATE (specified from v17 forensic): WOOL-REGIME HERD SCALER
+EVIDENCE (all-time losses >=$20k are ONE archetype - wool/fert industrial):
+- arman1o1 -$26.8k: his wool 178 units vs our 106 (+$17.5k @ wool 238-242 FLAT);
+  fert 311v252 (+$6.2k). Same signature: RYO/Пётр П/Joratos crushes.
+- Our P4_V2A caps herd at 8 in no-yarn worlds (skips #9-12). B8 proved
+  UNCONDITIONAL shrink hurts; the untested direction is CONDITIONAL EXPANSION
+  when the wool regime is hot. Ryo reference runs 9 sheep frozen by d11.
+- Sheep econ @ wool ~$240: ~7-8 wool/season/sheep ~= +$1.7-1.9k net -> 4 extra
+  sheep ~= +$7k in exactly the games we currently lose by $20k+.
+SPEC:
+- Flag KAGG_WOOL_HERD_BOOST (default OFF until gated).
+- Trigger: day 4..10, WOOL day-price >= 200 on >=3 consecutive day-starts,
+  cash floor respected (existing RESERVE logic) -> lift no-yarn cap 8 -> 12.
+- YARN worlds untouched; post-d10 freeze semantics unchanged.
+VALIDATION BAR (before any default-ON):
+1) Unit tests: fire only on persistent-hot wool; cool-down reverts cap; yarn exempt.
+2) p12_full_30seed.py paired A/B: mean delta >= +$500, worst seed >= -$2k, 30/30 wins.
+3) Companion (separate gate, later): promote KAGG_FERT_BUY_V1 (stock 8) default ON
+   to close the +$6k fert gap - do NOT bundle with herd boost (no confounds).
 
 ---
 
