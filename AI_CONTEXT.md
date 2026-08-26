@@ -360,6 +360,21 @@ Kaggle CLI access confirmed (`dev3mohamed` / team **M0h4m3d-Byte**). Tools built
   rides v18 after >=10 more ladder replays validate curves; wiring is one
   setdefault line in the twins' promo block.
 
+### LADDER DISSECTION #99781149 (2026-08-26 morning, vs Leonid Matetskiy, WON +$43):
+30 ladder games now: 15W/15L (50%), avg margin -$2,638 (11 crush losses still the mode).
+This game = CRASH melon map (peak d11 @272 -> $4 by d22) + RISING milk ALL game (160->297).
+- Melon: we sold d11/d12 at peak (x58 @272/237) BUT kept replanting (36 melon seeds bought,
+  v16 behaviour) and sold d17-d21 tranche INTO the crash (191/176/115/$4) ->
+  counterfactual left on table ~= +$5,540 in THIS game alone (3rd crash-map confirmation
+  of T1 value after Pyotr/Joratos).
+- Milk: bull-hold worked perfectly on the riser (sold d18-29 @251->297); running-peak
+  SENTINEL would NOT have fired (peak kept rising) -> live no-harm confirmation for v18.
+- Wool early-exit fired correctly (d6 @217 before $1 collapse).
+- NEW ARCHETYPE: pure trader - Leonid ~1,905 order submissions vs our 627, near-zero field
+  expansion, still $59,429 (lost by $43 only). Trading-intensity gap remains THE structural
+  ceiling; farm engine held the line.
+- Forensic: tools/out/_leonid_forensic.py + _forensic_leonid.txt
+
 ---
 
-*AI_CONTEXT.md — Updated after Phase 9 closure, GOLDEN_BASELINE integration, full Kaggle analysis, the 2026-08-25 structure/truth audit, the 2026-08-25 ladder-intelligence bootstrap, the 2026-08-26 seed-economy reform lab + shared-market deep-dive, and the 2026-08-26 v17 build batch (T5c promoted; SENTINEL implemented+backtested, flag-OFF). Rule added by that audit: any deletion MUST update this file in the same batch.*
+*AI_CONTEXT.md — Updated after Phase 9 closure, GOLDEN_BASELINE integration, full Kaggle analysis, the 2026-08-25 structure/truth audit, the 2026-08-25 ladder-intelligence bootstrap, the 2026-08-26 seed-economy reform lab + shared-market deep-dive, the 2026-08-26 v17 build batch (T5c promoted; SENTINEL implemented+backtested, flag-OFF), and the 2026-08-26 dissection of episode 99781149 (crash-map T1 evidence +$5.5k; milk-sentinel live no-harm confirmed; pure-trader archetype logged). Rule added by that audit: any deletion MUST update this file in the same batch.*
