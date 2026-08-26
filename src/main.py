@@ -16,6 +16,16 @@ Kaggle packaging: a single-file submission needs this module's logic
 bundled with its src/ package (see docs/AGENTS.md).
 """
 
+import os
+
+# BATCH-T5c PROMOTION (v17 candidate): fractional seed pocket + late wheat
+# stop become the SHIPPED default through this entrypoint (30-pair gate:
+# +$3,054 mean, W/L 30/0). Set BEFORE src.economy import - its tunables are
+# read at import time. Opt-out for GB-parity harnesses: KAGG_T5C_PROMO=0.
+if os.environ.get("KAGG_T5C_PROMO", "1").strip().lower() not in ("0", "false", "off", "no"):
+    os.environ.setdefault("KAGG_T5C_BUFFER_FRAC", "0.5")
+    os.environ.setdefault("KAGG_T5B_WHEAT_D24", "1")
+
 from src.economy import MarketEngine
 from src.planner import FarmPlanner
 

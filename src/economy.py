@@ -286,6 +286,59 @@ P4_NO_YARN_SHEEP_TARGET = 4
 #   KAGG_P4_SHEEP_CAP_V1  : floor 4, no self-resume (batch-4 arm)
 P4_SHEEP_CAP_V2 = os.environ.get("KAGG_P4_SHEEP_CAP_V2", "").strip().lower() in ("1", "true", "on")
 P4_SHEEP_CAP_V2B = os.environ.get("KAGG_P4_V2B", "").strip().lower() in ("1", "true", "on")
+# BATCH-T5/T1 SEED REFORM (2026-08-25, user-spotted + forensically confirmed):
+# every measured game ends with a FULL POCKET inventory stranded unspent
+# (WHEAT 140 / STRAWBERRY 45 / MELON 7-12 seeds ~= $6.9k dead capital/game;
+# tools/out/_seeds_forensics.txt, 5 ladder replays + local sim). Root cause:
+# seed_plan sizes the POCKET (have = private.seeds only), not the FIELD.
+# Both leader clones refute the design: KAWASHIGI nets the field target
+# against plants()+seeds() (decisions.py:96-100); RYO buys melon on day 0
+# ONLY (RYO_SEED_PLAN MELON last_day=0, cap=11).
+#   KAGG_T5_FIELD_SEEDS=1 : need = target - planted_alive - stock - inflight;
+#                           wheat buys stop after d24 (a d25+ planting cannot
+#                       be harvested before the d27 liquidation -> pure waste);
+#                       in-flight orders tracked via observed landings so
+#                       re-submissions can never stack.
+#   KAGG_T1_MELON_D0=1    : melon seeds bought ONCE on day 0 (cap 12), never
+#                       again - shifts ripening ~2d earlier into the d10-13
+#                       price peak and zeroes end-of-game melon seed strand.
+T5_FIELD_SEED_TARGETING = os.environ.get("KAGG_T5_FIELD_SEEDS", "").strip().lower() in ("1", "true", "on")
+T1_MELON_DAY0_ONLY = os.environ.get("KAGG_T1_MELON_D0", "").strip().lower() in ("1", "true", "on")
+# BATCH-T5b LITE (2026-08-25): the 30-gate showed FULL pocket elimination
+# (T5) kills the replant pipeline - private.seeds==0 blocks ALL plant jobs
+# for the crop (env drops them wholesale), fields idle between buy cycles,
+# reward collapsed ~-$17..-40k on paired smoke seeds despite $0 dead seeds.
+# Lesson: the pocket is WORKING CAPITAL. Lite keeps the original refill law
+# and applies only mechanically-proven trims:
+#   KAGG_T5B_WHEAT_D24=1 : no wheat seed buys after d24 (a d25+ wheat cannot
+#                       reach harvest before the d27 liquidation - pure loss)
+#   KAGG_T5B_BERRY_LATE=1: strawberry target tapers to T5B_BERRY_LATE_TARGET
+#                       (26) after d20 - leaders hold 26 late berry seeds vs
+#                       our 45 (Phase-11 replay note + KAWASHIGI schedule).
+T5B_WHEAT_D24_STOP = os.environ.get("KAGG_T5B_WHEAT_D24", "").strip().lower() in ("1", "true", "on")
+T5B_BERRY_TAPER = os.environ.get("KAGG_T5B_BERRY_LATE", "").strip().lower() in ("1", "true", "on")
+T5B_BERRY_LATE_TARGET = 26
+# BATCH-T5c FRACTIONAL POCKET (2026-08-25): middle design between baseline
+# (pocket=target: $6.8k stranded) and T5-full (pocket=0: -$7.3k, replant
+# starvation). Refill target scales by KAGG_T5C_BUFFER_FRAC (e.g. 0.5) for
+# WHEAT/STRAWBERRY only - melon deliberately untouched for isolation.
+# Halves steady-state dead capital AND frees ~$2.2k of berry-seed cash from
+# day ~3 for land/animal expansion, while stock stays >0 so plant jobs never
+# hit the env's wholesale-drop rule.
+T5C_BUFFER_FRAC = float(os.environ.get("KAGG_T5C_BUFFER_FRAC", "0") or 0)
+# BATCH-SENTINEL (2026-08-26): the shared-market deep-dive (tools/ladder_deep_dive.py,
+# commit 30a5fec) proved LIVE regimes local-vs-starter sims never produce: melon
+# crashes from d12 (ladder 113@d15->1@d18 while local never breaks before d20),
+# and milk bleeds PAST the Phase-11 bail window (Joratos 214@d15 -> 68@d27 - the
+# window closes at d20, the bleed does not). Two drawdown hooks, default OFF
+# pending the recorded-ladder-curve backtest (tools/backtest_sentinel.py):
+#   KAGG_SENTINEL_MILK_PEAK=1 : bull-bail anchors on the RUNNING peak instead of
+#                       frozen-d12 and stays armed after d20 (closes the tail).
+#   KAGG_SENTINEL_MELON_FLOOR=N : once day>=12 and MELON price < N, stop new
+#                       melon seed buys (stop planting into a crashed market;
+#                       land/labor flow to strawberry/wheat via existing rules).
+SENTINEL_MILK_PEAK = os.environ.get("KAGG_SENTINEL_MILK_PEAK", "").strip().lower() in ("1", "true", "on")
+SENTINEL_MELON_FLOOR = float(os.environ.get("KAGG_SENTINEL_MELON_FLOOR", "0") or 0)
 # BATCH-6a PROMOTION: V2A won its GREEN gate (mean $86,355, paired
 # +$1,333, tails thinner than GB) and is now the SHIPPED default. The
 # env var flipped to an opt-OUT: KAGG_P4_V2A=0 restores pristine GB
@@ -367,6 +420,10 @@ class MarketEngine:
         self.sold_today = {}
         self.animals_ordered = {"COW": 0, "SHEEP": 0, "GOOSE": 0}
         self.milk_bull = None
+        # T5 (inert while flag off): units ordered-but-not-yet-landed per crop,
+        # reconciled each call against observed pocket-stock increases.
+        self.seed_inflight = {}
+        self.prev_seeds = {}
         self.milk_d12_price = None
         self.bail_fires = 0
         self.wool_season_max = None
@@ -463,16 +520,51 @@ class MarketEngine:
                 feed_cap = 4 if animals_now <= 2 else 2 if animals_now < 8 else 3
                 buy("feed", feed_cap, q * wheat_price, ["BUY_PRODUCT", "WHEAT", q], floor=0)
 
-        seed_plan = {"WHEAT": (PLAN["WHEAT"], 28, 8, 0), "MELON": (PLAN["MELON"], 13, 12 if day == 0 else 6, 0),
+        seed_plan = {"WHEAT": (PLAN["WHEAT"], 28, 8, 0),
+                     "MELON": (PLAN["MELON"], 0 if T1_MELON_DAY0_ONLY else 13,
+                               12 if day == 0 else 6, 0),
                      "STRAWBERRY": (PLAN["STRAWBERRY"], 22, 10, 3)}
+        # T5 bookkeeping (no-op while flag off): reconcile in-flight seed
+        # orders with observed landings so re-submissions cannot stack.
+        if T5_FIELD_SEED_TARGETING:
+            for _crop in ("WHEAT", "MELON", "STRAWBERRY"):
+                _have_now = seeds.get(_crop, 0)
+                _landed = max(0, _have_now - self.prev_seeds.get(_crop, 0))
+                self.seed_inflight[_crop] = max(0, self.seed_inflight.get(_crop, 0) - _landed)
+                self.prev_seeds[_crop] = _have_now
         for crop, (target, last_day, cap, start_day) in seed_plan.items():
             if day > last_day or day < start_day:
                 continue
+            # T5b-lite surgical trims (inert while flags off); independent of
+            # the T5 targeting mode so any future combination stays legal.
+            if T5B_WHEAT_D24_STOP and crop == "WHEAT" and day > 24:
+                continue
+            # BATCH-SENTINEL: crash-detected melon market -> no new plantings.
+            if (SENTINEL_MELON_FLOOR > 0 and crop == "MELON" and day >= 12
+                    and prices.get("MELON", 250) < SENTINEL_MELON_FLOOR):
+                continue
+            if T5B_BERRY_TAPER and crop == "STRAWBERRY" and day > 20:
+                target = min(target, T5B_BERRY_LATE_TARGET)
+            if T5C_BUFFER_FRAC > 0 and crop in ("WHEAT", "STRAWBERRY"):
+                target = max(1, int(round(target * T5C_BUFFER_FRAC)))
             have = seeds.get(crop, 0)
-            if have < target:
-                q = min(target - have, cap)
-                if q > 0:
-                    buy("seed_" + crop, cap, q * SEED_COST[crop], ["BUY_SEED", crop, q], units=q, floor=0)
+            if T5_FIELD_SEED_TARGETING:
+                if crop == "WHEAT" and day > 24:
+                    continue  # d25+ wheat can never be harvested pre-liquidation
+                planted_n = 0
+                for row in me["tiles"]:
+                    for t in row:
+                        if isinstance(t, dict) and t.get("kind") == "PLANT" \
+                                and t.get("crop") == crop:
+                            planted_n += 1
+                need = target - planted_n - have - int(self.seed_inflight.get(crop, 0))
+                q = max(0, min(need, cap))
+            else:
+                q = min(target - have, cap) if have < target else 0
+            if q > 0:
+                if T5_FIELD_SEED_TARGETING:
+                    self.seed_inflight[crop] = self.seed_inflight.get(crop, 0) + q
+                buy("seed_" + crop, cap, q * SEED_COST[crop], ["BUY_SEED", crop, q], units=q, floor=0)
 
         if day <= 24:
             day0_n = {"SHEEP": 2, "COW": 2}
@@ -564,12 +656,24 @@ class MarketEngine:
             self.milk_bull = prices.get("MILK", 160) >= MILK_BULL_D12
             self.milk_d12_price = prices.get("MILK", 160)
         milk_gate = MILK_BULL_HOLD_DAY if self.milk_bull else SELL_HOLD_DAY["MILK"]
+        # BATCH-SENTINEL: track the running peak (lazy attr, harmless when OFF).
+        if SENTINEL_MILK_PEAK and prices.get("MILK") is not None:
+            _mp = getattr(self, "milk_peak", None)
+            _w = prices["MILK"]
+            self.milk_peak = _w if _mp is None or _w > _mp else _mp
         # Phase 11: late-game bail - bulls that start sliding at d16+ (the
         # d12 check cannot see a d21-29 collapse) dump at the visible
         # -15% level instead of riding the hold to crash prices.
-        if (self.milk_bull and self.milk_d12_price
-                and MILK_BAIL_FROM_DAY <= day < MILK_BULL_HOLD_DAY
-                and prices.get("MILK", 160) < MILK_BAIL_FACTOR * self.milk_d12_price):
+        # SENTINEL variant anchors on the running peak and has NO upper
+        # day bound; OFF keeps the original window/anchor bit-exact.
+        _m_anchor = self.milk_d12_price
+        _m_win = MILK_BAIL_FROM_DAY <= day < MILK_BULL_HOLD_DAY
+        if SENTINEL_MILK_PEAK:
+            _m_anchor = getattr(self, "milk_peak", None) or self.milk_d12_price
+            _m_win = MILK_BAIL_FROM_DAY <= day
+        if (self.milk_bull and _m_anchor
+                and _m_win
+                and prices.get("MILK", 160) < MILK_BAIL_FACTOR * _m_anchor):
             milk_gate = day
             self.bail_fires += 1
         # BATCH-3 (P5): regime-adaptive wool tranche. Track season max

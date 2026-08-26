@@ -342,6 +342,24 @@ Kaggle CLI access confirmed (`dev3mohamed` / team **M0h4m3d-Byte**). Tools built
   NOTE: local gates cannot prove live benefit (local lacks the regimes) - they can only
   prove no-harm; the backtest on real curves is the promotion evidence.
 
+### V17 BUILD BATCH (2026-08-26 night):
+- PROMOTED via twin main.py pre-import setdefault (KAGG_T5C_PROMO=0 opt-out):
+  T5C_BUFFER_FRAC=0.5 + T5B_WHEAT_D24=1. Paired smoke seeds(1,8): BASE
+  [93203,72876] -> PROMO [96253,75886] (+3,050/+3,010; matches 30-pair +$3,054).
+- IMPLEMENTED flag-OFF: SENTINEL hooks (src/economy.py) - KAGG_SENTINEL_MILK_PEAK
+  (running-peak bull bail, window 16+, no upper bound) + KAGG_SENTINEL_MELON_FLOOR
+  (stop melon seed buys when price<floor from d12).
+- BACKTESTED on recorded ladder curves (tools/backtest_sentinel.py,
+  tools/out/_backtest.txt): MILK_PEAK_BAIL net +$17,245 over 4 bull games
+  (Pyotr +13,363 / Joratos +6,054 / Alpro -2,172 recovery case / Indium 0).
+  MELON_FLOOR seed-stop: ZERO value (seeds_bought_into_crash=0 in all 5 games;
+  subfloor sell leak -$12,737 comes from pre-crash plantings -> harvest-side
+  MELON_EARLY_EXIT territory, stays parked).
+- LOCAL NO-HARM: SENT smoke seeds(1,8)=[96253,75886] == PROMO exactly.
+- SHIP PLAN: v17 tarball = T5c promotion ONLY (one-change discipline). Sentinel
+  rides v18 after >=10 more ladder replays validate curves; wiring is one
+  setdefault line in the twins' promo block.
+
 ---
 
-*AI_CONTEXT.md — Updated after Phase 9 closure, GOLDEN_BASELINE integration, full Kaggle analysis, the 2026-08-25 structure/truth audit, the 2026-08-25 ladder-intelligence bootstrap, and the 2026-08-26 seed-economy reform lab + shared-market deep-dive. Rule added by that audit: any deletion MUST update this file in the same batch.*
+*AI_CONTEXT.md — Updated after Phase 9 closure, GOLDEN_BASELINE integration, full Kaggle analysis, the 2026-08-25 structure/truth audit, the 2026-08-25 ladder-intelligence bootstrap, the 2026-08-26 seed-economy reform lab + shared-market deep-dive, and the 2026-08-26 v17 build batch (T5c promoted; SENTINEL implemented+backtested, flag-OFF). Rule added by that audit: any deletion MUST update this file in the same batch.*
