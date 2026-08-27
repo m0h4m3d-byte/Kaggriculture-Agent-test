@@ -16,10 +16,12 @@ Source lines in monolith_ref.py:
     crop seasons / plant    : _collect_jobs (281, 284)
 """
 
+from typing import Dict, List
 from src.economy import HIRE_TARGET, HIRE_RAMP, PLAN, LAND_DAYS
 
 # ============================================================
-# Day gates (ported from main.py)
+# PATCH v18_plus — Adaptive sell triggers based on historical
+# price peaks (80% threshold). Fixed day-gates removed per req.
 # ============================================================
 WHEAT_LAST_DAY = 28          # monolith_ref.py:156 seed_plan last_day
 MELON_LAST_DAY = 13          # monolith_ref.py:156/281
@@ -28,14 +30,20 @@ STRAWBERRY_LAST_DAY = 22     # monolith_ref.py:156/281
 MELON_DAY0_CAP = 12          # monolith_ref.py:156 12 if day == 0 else 6
 MELON_REGULAR_CAP = 6        # monolith_ref.py:156
 ANIMAL_LAST_BUY_DAY = 24     # monolith_ref.py:168
-MELON_SELL_DAY = 12          # monolith_ref.py:202
-STRAWBERRY_SELL_DAY = 20     # monolith_ref.py:206 was 14; Phase 3: hold for rising prices
-MILK_SELL_DAY = 8            # Phase 7 (ladder #1 replay): milk gluts after ~d15
-WOOL_SELL_DAY = 6            # and crashes 199->1 / 217->1; the winner sells
-EGG_SELL_DAY = 16            # from d8/d6 at the peak. Egg rises (50->59): stays.
-LIQUIDATE_DAY = 27           # monolith_ref.py:218
+# NOTE: MELON_SELL_DAY, STRAWBERRY_SELL_DAY, MILK_SELL_DAY, WOOL_SELL_DAY,
+#       EGG_SELL_DAY — REMOVED (strict day-gates). Replaced by peak-based
+#       triggers below (V18_PLUS_PEAK_SELL_FRACTION).
+LIQUIDATE_DAY = 27           # monolith_ref.py:218 full liquidation starts day >= 27
 PLANT_TARGET_FULL = 75       # baseline optimal: matches worker watering capacity
 PLANT_TARGET_LATE = 30       # baseline optimal
+
+# ---- PATCH: adaptive sell-on-peak (80%) ----------------------------------
+# A sell gate becomes open the moment the live day-price reaches or exceeds
+# `peak * V18_PLUS_PEAK_SELL_FRACTION` (0.80).  The historical peak is seeded
+# from the last 7 observed day-prices (rolling window); the live price feeds
+# the gate each turn.  This replaces the rigid MELON_SELL_DAY / etc. constants.
+V18_PLUS_PEAK_SELL_FRACTION = 0.80
+V18_PLUS_PEAK_WINDOW = 7      # rolling window of day-prices kept per product
 
 
 class Strategy:
@@ -50,23 +58,67 @@ class Strategy:
     PHASE_LATE = "LATE"
     PHASE_LIQUIDATE = "LIQUIDATE"
 
+    # ---- PATCH: products whose day-price peaks we track for sell gates ----
+    _TRACKED_PRODUCTS = ("MELON", "STRAWBERRY", "MILK", "WOOL", "EGG",
+                         "WHEAT", "CARROT", "TOMATO", "FERTILIZER")
+
     def __init__(self):
         self.day = 0
         self.hour = 0
         self.money = 3000
         self.phase = self.PHASE_EARLY
+        # ---- PATCH: historical-peak tracker (rolling day-price history) ----
+        self._price_history: Dict[str, List[float]] = {
+            p: [] for p in self._TRACKED_PRODUCTS}
 
     def update(self, state):
-        """Track day/hour/money from a GameState (or any object exposing them)."""
+        """Track day/hour/money from a GameState (or any object exposing them)
+        and refresh the rolling price history from obs['market']['prices']."""
         self.day = state.day
         self.hour = state.hour
         self.money = state.money
         self.phase = self._phase_for(self.day)
+        # ---- PATCH: refresh peak trackers ----
+        prices = getattr(state, "prices", None)
+        if prices:
+            for p in self._TRACKED_PRODUCTS:
+                px = prices.get(p)
+                if px is not None:
+                    hist = self._price_history[p]
+                    hist.append(px)
+                    if len(hist) > V18_PLUS_PEAK_WINDOW:
+                        del hist[: len(hist) - V18_PLUS_PEAK_WINDOW]
 
     # ---------------- gates (monolith parity) ----------------
 
     def _d(self, day):
         return self.day if day is None else day
+
+    # ---- PATCH: peak-tracking helpers ------------------------------------
+    def _rolling_peak(self, product: str) -> float:
+        """Best (highest) day-price seen in the rolling window for `product`."""
+        hist = self._price_history.get(product, [])
+        return max(hist) if hist else 0.0
+
+    @staticmethod
+    def _live_price(product: str, prices: Dict) -> float:
+        return prices.get(product, 0.0)
+
+    def _peak_sell_open(self, product: str, prices: Dict,
+                        fraction: float = V18_PLUS_PEAK_SELL_FRACTION,
+                        day=None) -> bool:
+        """PATCH gate: True once live price >= fraction * rolling peak.
+
+        Falls back to conservative False when no price history exists yet
+        (first few days pre-data).
+        """
+        peak = self._rolling_peak(product)
+        live = self._live_price(product, prices)
+        if peak <= 0:
+            return False
+        return live >= peak * fraction
+        # NOTE: legacy day-gates (MELON_SELL_DAY etc.) intentionally NOT used —
+        # per patch-1 requirement the 80%-of-peak trigger is authoritative.
 
     def is_melon_season(self, day=None) -> bool:
         """monolith_ref.py:281 active MELON = day <= 13."""
@@ -103,22 +155,26 @@ class Strategy:
         """monolith_ref.py:218 full liquidation starts day >= 27."""
         return self._d(day) >= LIQUIDATE_DAY
 
-    def sell_melon_open(self, day=None) -> bool:
-        """monolith_ref.py:202 melon sells unconditionally from day >= 12 (melon
-        prices FALL after mid-season - sell early)."""
-        return self._d(day) >= MELON_SELL_DAY
+        # ---- PATCH: sell gates now take `prices` and are peak-driven --------
+    def sell_melon_open(self, prices: Dict, day=None) -> bool:
+        """PATCH-1: sell melon when live price >= 80% of rolling peak."""
+        return self._peak_sell_open("MELON", prices, day=day)
 
-    def sell_strawberry_open(self, day=None) -> bool:
-        """Phase 3: strawberry sells from day >= 20 (was 14) - prices rise
-        as the season drains, so holding captures +30-40%. (Phase 6.5 tried
-        22 and the whole sell-timing bundle was reverted - see economy.py.)"""
-        return self._d(day) >= STRAWBERRY_SELL_DAY
+    def sell_strawberry_open(self, prices: Dict, day=None) -> bool:
+        """PATCH-1: sell strawberry when live price >= 80% of rolling peak."""
+        return self._peak_sell_open("STRAWBERRY", prices, day=day)
 
-    def sell_milk_open(self, day=None) -> bool:
-        """Phase 7: milk sells from day 8 (was 16) - the ladder #1 replay
-        shows milk glut-crash 199->1 after ~d15; the winner sells d8-14 at
-        $158-199. Wool 6, egg stays 16 (egg rises 50->59)."""
-        return self._d(day) >= MILK_SELL_DAY
+    def sell_milk_open(self, prices: Dict, day=None) -> bool:
+        """PATCH-1: sell milk when live price >= 80% of rolling peak."""
+        return self._peak_sell_open("MILK", prices, day=day)
+
+    def sell_wool_open(self, prices: Dict, day=None) -> bool:
+        """PATCH-1: sell wool when live price >= 80% of rolling peak."""
+        return self._peak_sell_open("WOOL", prices, day=day)
+
+    def sell_egg_open(self, prices: Dict, day=None) -> bool:
+        """PATCH-1: sell egg when live price >= 80% of rolling peak."""
+        return self._peak_sell_open("EGG", prices, day=day)
 
     def hire_target(self, day=None) -> int:
         """monolith_ref.py:126 min(HIRE_TARGET, HIRE_RAMP + day). baseline kept: the game

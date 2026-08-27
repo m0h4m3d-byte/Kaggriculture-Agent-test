@@ -27,6 +27,7 @@ import tarfile
 MEMBERS = [
     "main.py",
     "src/constants.py",
+    "src/decision_engine.py",
     "src/economy.py",
     "src/gamestate.py",
     "src/main.py",

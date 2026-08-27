@@ -48,6 +48,7 @@ Phase 5 (leaderboard-driven efficiency, benchmark-gated):
     more trips than it saves; baseline's approach affinity stays.
 """
 
+import os
 from typing import Dict, List, Optional, Set, Tuple
 
 from src.constants import (
@@ -228,6 +229,17 @@ class FarmPlanner:
             if depositable:
                 near = min(SHED_TILES, key=lambda s: abs(s[0]) + abs(s[1]))
                 jobs.append((near, "DEPOSIT", 2, depositable[0], u_idx))
+
+        # PATCH v18_plus (req2): in the final 5 days (day>=25) the farm is
+        # winding down - only harvest, livestock care/feed, and moving goods
+        # to the shed (to be sold) are worth spending worker turns on.
+        # Gated on KAGG_V18_PLUS=1; OFF => bit-identical baseline.
+        if os.environ.get("KAGG_V18_PLUS", "").strip().lower() in ("1", "true", "on") and day > 24:
+            jobs = [
+                j for j in jobs
+                if j[1] in ("HARVEST", "FEED", "CARE", "DEPOSIT", "PLACE")
+            ]
+
         jobs.sort(key=lambda j: j[2])
         return jobs
 

@@ -1,4 +1,4 @@
-"""
+﻿"""
 economy.py - Economic engine for the Kaggriculture agent.
 Contains the market order logic V15_FIXED production agent.
 
@@ -174,6 +174,15 @@ MILK_BULL_D12 = 180
 MILK_BULL_HOLD_DAY = 20
 MILK_BAIL_FROM_DAY = 16
 MILK_BAIL_FACTOR = 0.85
+
+# ================================================================
+# PATCH v18_plus: multi-request set, gated on KAGG_V18_PLUS=1
+# (default OFF => bit-identical baseline).
+#   req1: peak-tracking sell instead of rigid day gates.
+#   req3: no new land buys after day 15.
+# ================================================================
+V18_PLUS = os.environ.get("KAGG_V18_PLUS", "").strip().lower() in ("1", "true", "on")
+V18_PK_FRACTION = 0.80
 
 ANIMALS = {
     "COW": {"cost": 400, "struct": "PASTURE", "product": "MILK"},
@@ -376,7 +385,36 @@ P4_V3_ADAPTIVE = os.environ.get("KAGG_P4_V3_ADAPTIVE", "").strip().lower() in ("
 P4V3_QUIET_WINDOW0 = 10
 P4V3_QUIET_WINDOW1 = 14
 # WOOL < this on days 10-14 (no-YARN world) -> drop floor 8 -> 4.
-P4V3_WOOL_THRESHOLD = 60
+
+# ============================================================
+# BATCH-V19 CANDIDATE (P4-family extension): conditional no-yarn
+# herd EXPANSION when the wool regime proves persistently HOT.
+# Ladder forensics (harvest.csv, 2026-08-25): every -$20k+ defeat
+# shares one signature - the opponent froze a deeper sheep herd
+# early (wool units ~1.7x ours @ flat $200+) while B8 proved
+# unconditional shrink hurts. Opposite direction, gated:
+#   d4..d10 with WOOL >= trigger on N consecutive day-starts lifts
+#   the no-yarn cap 8 -> target (default 12). Semantics:
+#   * latch forms ONLY inside the window; a non-hot day inside the
+#     window resets the streak (cool-down reverts the cap);
+#   * live YARN_STORE sighting pins/resets everything (yarn exempt);
+#   * purchase cadence/day stays baseline (1/day post-d0);
+#   * expansion units beyond the shipped 8-cap buy with the EXISTING
+#     RESERVE logic (buy floor=RESERVE); base demand keeps floor=0;
+#   * all OFF paths (default) stay byte-identical.
+# GATE before any default-ON: p12_full_30seed.py paired A/B
+# (mean +$500, worst seed >= -$2k). Synthetic-mock route CLOSED
+# (AI_CONTEXT.md V19 STEP 0).
+WOOL_HERD_BOOST = os.environ.get(
+    "KAGG_WOOL_HERD_BOOST", "").strip().lower() in ("1", "true", "on")
+WOOL_BOOST_TRIGGER_PRICE = float(
+    os.environ.get("KAGG_WOOL_BOOST_PRICE", "200") or 200)
+WOOL_BOOST_STREAK_N = int(
+    os.environ.get("KAGG_WOOL_BOOST_STREAK", "3") or 3)
+WOOL_BOOST_WINDOW0 = 4    # inclusive: first day counting toward the streak
+WOOL_BOOST_WINDOW1 = 10   # inclusive: last day the latch can form
+WOOL_BOOST_TARGET = int(
+    os.environ.get("KAGG_WOOL_BOOST_TARGET", "12") or 12)
 
 # ============================================================
 # BATCH-7 (P7): price-adaptive WOOL SELL timing gated on the
@@ -443,6 +481,11 @@ class MarketEngine:
         self.milk_d12_price = None
         self.bail_fires = 0
         self.wool_season_max = None
+        # BATCH-V19 (inert while flag off): hot-wool streak/latch state.
+        self.boost_streak = 0
+        self.boost_latched = False
+        self.boost_day_seen = None
+        self.peak_track = {}
 
     def _on_day(self, day: int):
         """Roll over day-trackers; a fresh game looks like a day reset."""
@@ -474,6 +517,32 @@ class MarketEngine:
         for inv in invs:
             total += inv.get(animal, 0)
         return total
+
+    def _wool_boost_tick(self, day, prices, unlocked_shops):
+        """BATCH-V19: once-per-day hot-wool streak evaluation + latch.
+
+        Window d[WINDOW0..WINDOW1]; a non-hot day inside the window resets
+        the streak; the latch persists after the window closes; a live
+        YARN_STORE sighting pins/resets everything (yarn worlds untouched).
+        Inert (single early return) while WOOL_HERD_BOOST is off.
+        """
+        if not WOOL_HERD_BOOST or self.boost_day_seen == day:
+            return
+        self.boost_day_seen = day
+        hot = prices.get("WOOL", 0) >= WOOL_BOOST_TRIGGER_PRICE
+        in_window = WOOL_BOOST_WINDOW0 <= day <= WOOL_BOOST_WINDOW1
+        yarn = unlocked_shops is not None and "YARN_STORE" in unlocked_shops
+        if yarn:
+            self.boost_streak = 0
+            self.boost_latched = False
+            return
+        if in_window and not hot:
+            self.boost_streak = 0
+            return
+        if in_window and hot:
+            self.boost_streak += 1
+            if self.boost_streak >= WOOL_BOOST_STREAK_N:
+                self.boost_latched = True
 
     def build_orders(self, day: int, hour: int, me, shed, seeds, prices, money, invs,
                      unlocked_shops=None) -> List[list]:
@@ -522,9 +591,13 @@ class MarketEngine:
                     pending += cost
                     planned += 1
 
-        # Land is the highest-ROI investment; finance it before feed/seeds.
+                # Land is the highest-ROI investment; finance it before feed/seeds.
+        # PATCH v18_plus: NO new land buys after day 15 — frees cash for
+        # hiring + fast production to avoid debt spirals (request #3).
         unlocked = len(me.get("unlocked_quadrants", []))
-        if 0 < unlocked < len(LAND_COSTS) + 1 and day >= LAND_DAYS[unlocked - 1]:
+        if V18_PLUS and (day <= 15
+                and 0 < unlocked < len(LAND_COSTS) + 1
+                and day >= LAND_DAYS[unlocked - 1]):
             buy("land", 1, LAND_COSTS[unlocked - 1], ["BUY_LAND"])
 
         wheat_price = prices.get("WHEAT", 25)
@@ -617,6 +690,14 @@ class MarketEngine:
                     and "YARN_STORE" not in unlocked_shops
                     and (_cap_resume is None or day < _cap_resume)):
                 sheep_target = min(sheep_target, _cap_floor)
+            # BATCH-V19: conditional EXPANSION above any P4 compression -
+            # latched persistent-hot-wool no-yarn worlds lift the target;
+            # the live YARN check keeps yarn worlds bit-identical to OFF.
+            self._wool_boost_tick(day, prices, unlocked_shops)
+            if (WOOL_HERD_BOOST and self.boost_latched
+                    and unlocked_shops is not None
+                    and "YARN_STORE" not in unlocked_shops):
+                sheep_target = max(sheep_target, WOOL_BOOST_TARGET)
             for animal, target in (("SHEEP", sheep_target), ("COW", PLAN["COW"])):
                 have = (cows if animal == "COW" else sheep if animal == "SHEEP" else geese) \
                     + self._unplaced_animal(invs, shed, animal)
@@ -627,7 +708,15 @@ class MarketEngine:
                 if self._unplaced_animal(invs, shed, animal) >= 10:
                     n = 0
                 cost = ANIMALS[animal]["cost"]
-                if n > 0 and buy("animal_" + animal, n, n * cost, ["BUY_ANIMAL", animal, n], units=n, floor=0):
+                # BATCH-V19: units beyond the shipped no-yarn 8-cap exist
+                # ONLY via the lift -> they clear the standard RESERVE like
+                # every other capital claim; base demand stays floor=0.
+                _afloor = 0
+                if (animal == "SHEEP" and WOOL_HERD_BOOST
+                        and sheep_target > P4V2_FLOOR
+                        and have >= P4V2_FLOOR):
+                    _afloor = RESERVE
+                if n > 0 and buy("animal_" + animal, n, n * cost, ["BUY_ANIMAL", animal, n], units=n, floor=_afloor):
                     self.animals_ordered[animal] = self.animals_ordered.get(animal, 0) + n
 
         # BATCH-2 (P1) ENGINE #2: refill the fertilizer working stock.
@@ -729,6 +818,19 @@ class MarketEngine:
                     < P5_WOOL_BAIL_FACTOR * self.wool_season_max):
                 wool_keep = 0
                 self.bail_fires += 1
+        if V18_PLUS:
+            for _pp in ("MILK", "WOOL", "EGG", "STRAWBERRY"):
+                _pv = prices.get(_pp)
+                if _pv is None:
+                    continue
+                _ph = self.peak_track.get(_pp, 0)
+                if _pv > _ph:
+                    self.peak_track[_pp] = _pv
+                if _ph > 0 and _pv >= V18_PK_FRACTION * _ph:
+                    if _pp == "MILK":
+                        milk_gate = 0
+                    elif _pp == "WOOL":
+                        wool_gate = 0
         for p, gate in (("MILK", milk_gate), ("WOOL", wool_gate),
                         ("EGG", SELL_HOLD_DAY["EGG"])):
             amt = shed.get(p, 0)

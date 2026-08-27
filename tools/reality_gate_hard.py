@@ -1,0 +1,162 @@
+"""HARD REALITY GATE (V19 STEP4) - KAGG_PLANT_SLOT_V1 under the WORST known
+conditions, per owner directive: REAL ladder-leader clones ONLY
+(KAWASHIGI + Ryo_Hasegawa behavioural clones), server hinge-curves patched
+ON, and the documented hostile seed cluster {8,12,13,14,20,23} (the s14/s8
+BOOST-wipeout family, -$11.5k worst).
+
+Paired A/B per seed x opponent: arm SLOTOFF (KAGG_PLANT_SLOT_V1=0) vs
+SLOTON (=1). Canonical thresholds echoed as ADVISORY context only -
+promotion needs this hard layer + p30 pass + owner approval (rule 9).
+Local-only: NO push, NO Kaggle upload without owner consent.
+"""
+
+import csv
+import io
+import json
+import os
+import statistics
+import subprocess
+import sys
+import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "tools", "out")
+
+FLAG = "KAGG_PLANT_SLOT_V1"          # overridable via --flag (argv)
+ARMS = [("flagoff", "0"), ("flagon", "1")]
+HARD_SEEDS = [8, 12, 13, 14, 20, 23]
+OPPONENTS = {
+    "KAWASHIGI": ("from leader_behavioral_clones.KAWASHIGI.agent "
+                  "import agent as clone_fn"),
+    "Ryo_Hasegawa": ("from leader_behavioral_clones.Ryo_Hasegawa.agent "
+                     "import agent_function as clone_fn"),
+}
+
+CHILD = r'''
+import os, sys, json, traceback
+ROOT = r"{root}"
+TOOLS = os.path.join(ROOT, "tools")
+for p in (ROOT, TOOLS):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+
+import engine_server_patch as esp
+esp.activate()
+
+try:
+    from src.main import agent_function as our_fn
+    import src.main as _mm
+    _ag = getattr(_mm, "agent", None)
+    hasattr(_ag, "reset") and _ag.reset()
+    {clone_import}
+    from kaggle_environments import make
+    env = make("kaggriculture",
+               configuration={{"episodeSteps": {turns}, "seed": {seed}}},
+               debug=False)
+    if hasattr(env, "info"):
+        env.info["seed"] = {seed}
+    env.run([our_fn, clone_fn])
+    us = int(env.steps[-1][0].reward or 0)
+    them = int(env.steps[-1][1].reward or 0)
+    print("@@@" + json.dumps({{"ok": True, "us": us, "them": them}}))
+except Exception:
+    print("@@@" + json.dumps(
+        {{"ok": False, "err": traceback.format_exc()[-400:]}}))
+'''
+
+
+def run_match(opp, seed, arm_val, turns, timeout_s):
+    child_env = {**os.environ,
+                 "KAGG_WOOL_HERD_BOOST": "0",     # unrelated lever pinned OFF
+                 "KAGG_PLANT_SLOT_V1": ("0" if FLAG != "KAGG_PLANT_SLOT_V1"
+                                        else arm_val),
+                 "KAGG_V18_PLUS": ("0" if FLAG != "KAGG_V18_PLUS"
+                                   else arm_val),
+                 "KAGG_ENGINE_MODE": "off",
+                 "PYTHONIOENCODING": "utf-8"}
+    tmp = os.path.join(OUT, "_hard_match_tmp.py")
+    with open(tmp, "w", encoding="utf-8") as fh:
+        fh.write(CHILD.format(root=ROOT, turns=turns, seed=seed,
+                              clone_import=OPPONENTS[opp]))
+    t0 = time.time()
+    try:
+        r = subprocess.run([sys.executable, tmp], cwd=ROOT,
+                           capture_output=True, text=True,
+                           encoding="utf-8", errors="replace",
+                           timeout=timeout_s, env=child_env)
+    except subprocess.TimeoutExpired:
+        return {"opponent": opp, "_arm": "flagon" if arm_val == "1" else "flagoff",
+                "seed": seed, "ours": None, "foe": None, "margin": None,
+                "win": None, "secs": time.time() - t0, "error": "timeout"}
+    us = them = None
+    err = ""
+    for line in (r.stdout or "").splitlines():
+        if line.startswith("@@@"):
+            payload = json.loads(line[3:])
+            if payload.get("ok"):
+                us, them = payload["us"], payload["them"]
+            else:
+                err = payload.get("err", "?")
+    margin = (us - them) if (us is not None and them is not None) else None
+    return {"opponent": opp, "_arm": "flagon" if arm_val == "1" else "flagoff",
+            "seed": seed, "ours": us, "foe": them, "margin": margin,
+            "win": (margin > 0) if margin is not None else None,
+            "secs": time.time() - t0, "error": err}
+
+
+def fmt(v):
+    return "${:+,.0f}".format(v) if v is not None else "ERR"
+
+
+def main():
+    global FLAG
+    if "--flag" in sys.argv:
+        FLAG = sys.argv[sys.argv.index("--flag") + 1]
+    seeds_arg = ""
+    if "--seeds" in sys.argv:
+        seeds_arg = sys.argv[sys.argv.index("--seeds") + 1]
+    seeds = ([int(s) for s in seeds_arg.split(",")]
+             if seeds_arg else list(HARD_SEEDS))
+    rows = []
+    print("=" * 74, flush=True)
+    print("HARD REALITY GATE | %s | seeds=%s | server-hinge ON"
+          % (FLAG, seeds), flush=True)
+    print("=" * 74, flush=True)
+    for opp in OPPONENTS:
+        deltas = []
+        for seed in seeds:
+            pair = {}
+            for arm_name, arm_val in ARMS:
+                r = run_match(opp, seed, arm_val, 720, 600)
+                r["_arm"] = arm_name
+                pair[arm_name] = r
+                rows.append(r)
+                print("  %-14s seed %2d %-6s ours=%s foe=%s (%.0fs)"
+                      % (opp, seed, arm_name, r["ours"], r["foe"], r["secs"]),
+                      flush=True)
+                if r["error"]:
+                    print("     ERR: %s" % r["error"], flush=True)
+            o, n = pair["flagoff"], pair["flagon"]
+            if o["ours"] is not None and n["ours"] is not None:
+                d = n["ours"] - o["ours"]
+                deltas.append(d)
+                print("    delta(sloton-sloto): %s" % fmt(d), flush=True)
+        if deltas:
+            print("  PAIR-SUMMARY %s: mean %s | median %s | worst %s | best %s"
+                  % (opp, fmt(statistics.mean(deltas)),
+                     fmt(statistics.median(deltas)),
+                     fmt(min(deltas)), fmt(max(deltas))), flush=True)
+    csv_path = os.path.join(OUT, "reality_%s_hard.csv"
+                            % FLAG.replace("KAGG_", "").lower())
+    print("\nFINAL CSV: %s" % csv_path)
+    cols = ["opponent", "_arm", "seed", "ours", "foe", "margin", "win",
+            "secs", "error"]
+    with io.open(csv_path, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=cols, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+    print("DONE", flush=True)
+
+
+if __name__ == "__main__":
+    main()

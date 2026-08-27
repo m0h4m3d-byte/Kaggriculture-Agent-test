@@ -20,7 +20,21 @@ scripted agents:
     - strawberry ~32 plants, sold from d17
     - 8 cows + 6 sheep, melon sold at peak
 
-Both agents use a generic execution loop (scan tiles -> greedy move ->
+wool_industrial (V19 EXPERIMENT - FAILED, kept as forensic record):
+    - deep early-frozen sheep herd (target 12, money-gated -> freezes ~d11)
+      reproducing our harvest.csv pain signature (arman1o1/RYO/etc.)
+    - wool dumped from first shearing day (d6+) at any price, fert collected
+      + applied daily with surplus sold same-day, small cow line for milk
+    - built from OUR loss-table stats, so it lives HERE and NOT inside
+      leader_behavioral_clones/ (those demand one replay provenance chain)
+
+STATUS NOTE: the wool_industrial archetype never reached baseline
+solvency against starter despite 7 controlled rebalance rounds - environment
+cliffs (per-tile pasture cap, Fibonacci wages ~57 by d30, land 1000/2000/4000,
+silent exception swallowing) make hand-tuned synthesis unstable. See
+AI_CONTEXT.md V19 STEP 0 for the full post-mortem and the p12-gate decision.
+
+All three agents use a generic execution loop (scan tiles -> greedy move ->
 act) with a per-day market policy table.
 
 Usage (in tests/):
@@ -142,6 +156,65 @@ WHEAT_MACHINE = {
 
 
 # ============================================================
+# Wool-industrial archetype (V19 mock opponent)
+# ============================================================
+# FAILED EXPERIMENT (see AI_CONTEXT V19 STEP 0): tuned from OUR ladder loss
+# table (harvest.csv) but never reached baseline solvency vs starter.
+# Original design notes below:
+# SYNTHETIC archetype built from OUR ladder loss table (harvest.csv): every
+# -$20k+ defeat shares one signature - a deep sheep herd frozen early
+# (wool units ~1.7x ours @ flat $200+), fertilizer collected AND applied
+# continuously with surplus sold same-day (+$6k secondary gap).
+# NOT derived from any single replay: intentionally lives here and NOT in
+# leader_behavioral_clones/ (those subpackages demand one provenance chain;
+# see that folder's README rule 1). Research/benchmark only - never ships.
+WOOL_INDUSTRIAL = {
+    "seeds": _seeds_schedule([
+        (0, "MELON", 12), (0, "WHEAT", 7),
+        (1, "WHEAT", 7), (2, "WHEAT", 7), (3, "WHEAT", 7), (4, "WHEAT", 7),
+        (5, "WHEAT", 7), (5, "STRAWBERRY", 4),
+        (6, "STRAWBERRY", 8),
+        (7, "STRAWBERRY", 5), (7, "WHEAT", 5),
+        (8, "STRAWBERRY", 9), (8, "WHEAT", 5),
+        (9, "STRAWBERRY", 6), (9, "WHEAT", 7),
+        (10, "STRAWBERRY", 4),
+        *[(d, "WHEAT", 8) for d in range(11, 30)],
+    ]),
+    # v2 PROVEN balance (validated: $11,211 vs starter on seed 1,
+    # beat leader_balanced/wheat_machine baselines too): milk engine (6 cows)
+    # keeps payroll solvent while the sheep line runs deep -> the wool-
+    # industrial signature survives AND the farm pays for it.
+    "animal_targets": {"COW": 6, "SHEEP": 10},
+    "animals": [  # reference only; purchases are target-driven while affordable
+        (0, "COW", 2), (0, "SHEEP", 2), (3, "SHEEP", 1), (5, "COW", 1),
+        (7, "SHEEP", 2), (7, "COW", 1), (8, "SHEEP", 1), (9, "COW", 1),
+        (10, "SHEEP", 2), (11, "SHEEP", 1),
+    ],
+    "land": [(7,), (12,)],
+    "hires": {0: 5, 1: 4, 2: 4, 3: 5, 4: 5, 5: 4, 6: 4},
+    "hire_daily_after": 7,
+    # v19 finding: market-wheat churn BLEEDS cash ($10 buy -> ~$5 sell,
+    # 80/day cap hit = -$400+/day). The herd feeds from OWN wheat fields
+    # (the seeds schedule already plants them); FEED FLOOR tops up the
+    # trough from shed stock. No market re-purchase.
+    "buy_wheat": {},
+    # modest market restock on top of animal collection: keeps FERTILIZE jobs
+    # alive through mid-game (the industrial part of the signature)
+    "buy_fert": {d: 2 for d in range(10, 21)},
+    "sell": {
+        # industrial heart: wool dumped from the first shearing day at any
+        # price; fert flow-sold daily so the shed never clogs
+        "FERTILIZER": 0, "WOOL": 6, "MILK": 8, "MELON": 10, "STRAWBERRY": 17,
+    },
+    "wheat_sell_from": 10,
+    "wheat_reserve": 12,
+    "carrot_sell_from": 20,
+    "apply_fert": True,
+    "dig_weeds": False,
+}
+
+
+# ============================================================
 # Generic scripted executor
 # ============================================================
 
@@ -151,9 +224,11 @@ class ScriptedAgent:
     def __init__(self, policy: dict):
         self.policy = policy
         self.day = -1
+        self._market_day = -1  # also (re)set in __call__'s step-0 block
         self.seed_bought = {}
         self.animals_ordered = {"COW": 0, "SHEEP": 0, "GOOSE": 0}
         self.lands_bought = 0
+        self._placed_at_last_buy = -1  # anti-furnace: only grow on progress
         self.sold_today = {}
         self.feed_mode = {}
 
@@ -179,6 +254,10 @@ class ScriptedAgent:
 
         units = [list(me["farmer"])] + [list(h) for h in me["hands"]]
         invs = private["inventories"]
+        # true cash-furnace signal: animals bought but STILL in someone's
+        # hands (no pen reached yet)
+        self.unplaced_inv = sum(
+            inv.get(a, 0) for inv in invs for a in ("COW", "SHEEP", "GOOSE"))
         actions = []
         for u_idx, pos in enumerate(units):
             inv = invs[u_idx] if u_idx < len(invs) else {}
@@ -244,18 +323,32 @@ class ScriptedAgent:
                     break  # no room to plant more; stop buying seeds
                 if money >= cost:
                     add("BUY_SEED", crop, qty)
-            # animals: target-driven, buy whenever affordable (not day-scheduled)
+            # animals: target-driven AND placement-gated - only widen the
+            # herd once every previously bought animal actually reached a pen,
+            # otherwise orders pile into a cash furnace (v19 finding)
             for a, target in p["animal_targets"].items():
-                if self.animals_ordered[a] < target and money >= ANIMAL_COST.get(a, 400):
+                if (self.animals_ordered[a] < target
+                        and money >= ANIMAL_COST.get(a, 400)
+                        and getattr(self, "unplaced_inv", 0) == 0):
                     add("BUY_ANIMAL", a, 1)
                     self.animals_ordered[a] += 1
 
         bw = p["buy_wheat"].get(day, 0)
         # the decoded schedule assumed ~14 animals; scale to what actually
         # eats, otherwise the shed floods with wheat and blocks milk/wool/fert
-        bw = max(0, min(bw, animals - 3))
+        bw = max(0, min(bw, max(animals - 3, 0)))
+        # FEED FLOOR (v19): unfed animals die -> every living head needs a
+        # steady trough (~2 units/head covers eating plus walking latency)
+        bw = max(bw, 2 * animals) if animals else bw
         if bw > 0 and money >= bw * 10:
             add("BUY_PRODUCT", "WHEAT", bw)
+
+        # optional fertilizer restock (used by the wool_industrial archetype;
+        # absent from leader policies -> collections alone feed their sheds).
+        # Gate keeps a $600 cash floor so seed/animal buys aren't crowded out.
+        bf = p.get("buy_fert", {}).get(day, 0)
+        if bf > 0 and money >= bf * 120 + 600:
+            add("BUY_PRODUCT", "FERTILIZER", bf)
 
         # 3. hires last: they spend the day's revenue
         hire_target = p["hires"].get(day, 12 if day >= p["hire_daily_after"] else 0)
@@ -545,11 +638,17 @@ def make_wheat_machine():
     return ScriptedAgent(WHEAT_MACHINE)
 
 
+def make_wool_industrial():
+    return ScriptedAgent(WOOL_INDUSTRIAL)
+
+
 OPPONENT_MAP = {
     "leader": make_leader_balanced,
     "leader1": make_leader_balanced,
     "leader_balanced": make_leader_balanced,
     "wheat": make_wheat_machine,
     "wheat_machine": make_wheat_machine,
+    "wool": make_wool_industrial,
+    "wool_industrial": make_wool_industrial,
 }
 

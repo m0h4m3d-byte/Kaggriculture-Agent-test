@@ -48,8 +48,7 @@ from src.economy import (
 from src.strategy import (
     strategy, Strategy,
     WHEAT_LAST_DAY, MELON_LAST_DAY, STRAWBERRY_START_DAY, STRAWBERRY_LAST_DAY,
-    ANIMAL_LAST_BUY_DAY, MELON_SELL_DAY, STRAWBERRY_SELL_DAY, LIQUIDATE_DAY,
-    MILK_SELL_DAY, WOOL_SELL_DAY, EGG_SELL_DAY,
+    ANIMAL_LAST_BUY_DAY, LIQUIDATE_DAY,
 )
 
 def check(name, got, expected):
@@ -89,11 +88,6 @@ def test_day_gates():
         check(f"plant_target d{d}", strategy.plant_target(d),
               75 if d <= 22 else 30)
         check(f"liquidate d{d}", strategy.is_liquidating(d), d >= 27)
-        check(f"sell_melon d{d}", strategy.sell_melon_open(d), d >= 12)
-        check(f"sell_strawberry d{d}", strategy.sell_strawberry_open(d),
-              d >= 20)  # v11: 14; Phase 3 hold-for-price
-        check(f"sell_milk d{d}", strategy.sell_milk_open(d),
-              d >= 8)  # Phase 7 (v11: sold from day 0, Phase 3 held to 16)
         check(f"hire_target d{d}", strategy.hire_target(d), min(12, 3 + d))
               # Phase 6/6.1/6.3 hire variants reverted - v11's 12 stands
 
@@ -134,6 +128,30 @@ def test_update_tracks_state():
     check("update.phase", s.phase, "EARLY")
 
 
+
+def test_peak_sell_gates():
+    """PATCH-1 peak-based sell gates (strategy now keys on 80% of rolling peak,
+    NOT fixed days).  Peak is seeded via _price_history (normally filled by
+    update()); live price >= fraction*peak opens the gate regardless of day."""
+    s = Strategy()
+    s._price_history = {
+        "MELON": [100], "STRAWBERRY": [100], "MILK": [100],
+        "WOOL": [100], "EGG": [100],
+    }
+    # below 80% of peak -> closed
+    assert not s.sell_melon_open({"MELON": 79}, day=5)
+    # at/above 80% of peak -> open, on ANY day (day param is decorative)
+    assert s.sell_melon_open({"MELON": 80}, day=5)
+    assert s.sell_melon_open({"MELON": 100}, day=29)
+    assert s.sell_milk_open({"MILK": 90}, day=0)
+    assert s.sell_wool_open({"WOOL": 80}, day=1)
+    assert s.sell_egg_open({"EGG": 81}, day=2)
+    assert s.sell_strawberry_open({"STRAWBERRY": 84}, day=3)
+    # no history yet -> conservative False (no peak to compare)
+    s2 = Strategy()
+    assert not s2.sell_melon_open({"MELON": 500}, day=2)
+
+
 def main():
     test_tunables_match_monolith()
     test_day_gates()
@@ -141,6 +159,7 @@ def main():
     test_seed_targets()
     test_legacy_phase_mapping()
     test_update_tracks_state()
+    test_peak_sell_gates()
 
     # Any check() mismatch has already raised via assert - reaching this
     # line means every gate matched.
@@ -149,3 +168,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+

@@ -59,7 +59,25 @@ This is a PRICING-only alignment. The server's SELL-from-hands (shed_adj)
 behaviour is NOT in either engine copy; it is modelled in `tools/econ_twin.py`
 and remains a separate, documented follow-up for the gate harness.
 
-## 5. Follow-ups (not in this scope)
-- Wire `esp.activate()` into the canonical 30-seed gate entry point(s).
+## 5. ADDENDUM (2026-08-25 evening): end-to-end propagation PROOF + starter-neutrality
+Follow-up #1 below was executed (`tools/run_30seed_server.py`) and then audited with a
+three-probe chain after the re-baseline reproduced the stock gate bit-exactly
+(mean $89,413 == _gate18_promo.log), which had raised a dead-patch suspicion:
+
+| probe | file | result |
+|---|---|---|
+| numerics | `tools/probe_micro_chain.py` | with activate(): EGG@inv200 = 130,765 (stock 640), CARROT@9000 = 531 (43) — patch writes land in-module |
+| runtime routing | `tools/probe_journal.py` seed5 full game | ALL 13,585 interpreter pricing calls flow through engine.market_price; STOCK/SERVER journals diverge at call #68 exactly on CARROT base 36→35; sha1 differs |
+| outcome | same run | final money identical seed-by-seed |
+
+**Resolution:** patch is live end-to-end; hinge-repriced products are observation-only
+in our-policy-vs-starter playouts, so outcomes stay deterministic-identical.
+Re-baseline numbers therefore stand as BOTH stock- AND server-curve measurements for this
+pairing — no baseline migration required; server-curve risk remains ladder-concentrated
+(§3 parity study / D0 twin).
+
+## 6. Follow-ups (not in this scope)
+- Wire `esp.activate()` into the canonical 30-seed gate entry point(s). — **DONE 2026-08-25**
+  via `tools/run_30seed_server.py`; see §5 addendum.
 - (Optional) fold shed_adj SELL into a forked engine for FULL server parity in
   local playouts — higher risk, tracked in D0 §4.

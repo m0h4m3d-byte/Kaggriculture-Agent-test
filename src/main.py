@@ -26,6 +26,7 @@ if os.environ.get("KAGG_T5C_PROMO", "1").strip().lower() not in ("0", "false", "
     os.environ.setdefault("KAGG_T5C_BUFFER_FRAC", "0.5")
     os.environ.setdefault("KAGG_T5B_WHEAT_D24", "1")
 
+from src.decision_engine import ENGINE_ENABLED, DecisionEngine
 from src.economy import MarketEngine
 from src.planner import FarmPlanner
 
@@ -41,6 +42,12 @@ class Agent:
         self.hour = 0
         self.market = MarketEngine()
         self.planner = FarmPlanner()
+        # BATCH-V19 STEP 3: default-OFF governor. With KAGG_ENGINE_MODE unset
+        # ENGINE_ENABLED is False and self.engine stays None -> the legacy
+        # code path below is allocation-free and byte-exact (all parity
+        # suites pin this). When enabled the engine SIGNS OFF on every
+        # returned action dict (see end of __call__).
+        self.engine = DecisionEngine() if ENGINE_ENABLED else None
 
     # Live views kept for introspection / regression tests.
     @property
@@ -86,6 +93,12 @@ class Agent:
         for u_idx, pos in enumerate(units):
             inv = invs[u_idx] if u_idx < len(invs) else {}
             actions.append(self.planner.unit_action(pos, u_idx, jobs, used_jobs, inv, shed))
+        # Sign-off through the governor when enabled; otherwise the exact
+        # legacy return (byte-parity pinned by tests/test_entrypoint_parity.py).
+        if self.engine is not None:
+            return self.engine.decide(
+                day, self.hour, obs,
+                {"farmer": actions[0], "hands": actions[1:], "market": orders})
         return {"farmer": actions[0], "hands": actions[1:], "market": orders}
 
 

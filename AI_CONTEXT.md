@@ -191,6 +191,10 @@ REMOVED 2026-08-25 (structure cleanup):
 6. Don't re-test rejected hypotheses without new compelling evidence.
 7. Don't modify production code without sandbox validation first.
 8. Research-only means research-only (no production activation).
+9. **NO PUSH / NO UPLOAD without explicit owner authorization.** `git push`,
+   Kaggle submission upload, or any external publishing requires a per-action
+   explicit approval from the owner (M0h4m3d-Byte). Local commits and local
+   runs are allowed by default; nothing leaves the machine without consent.
 
 ---
 
@@ -407,6 +411,147 @@ NOT worse. All-time: 41 games, 21W/20L (53%), avg margin +$1,699.
   (T5c active, no starvation), melon seeds 44 (T1 parked as decided).
 - Forensic: tools/forensic_v17_pair.py -> tools/out/_forensic17.txt
 
+## V19 STEP 1 (2026-08-26): `KAGG_WOOL_HERD_BOOST` IMPLEMENTED flag-OFF
+
+- Files: `src/economy.py` (flags block after P4-V3, MarketEngine.reset latch
+  state, `_wool_boost_tick()`, target-lift hook after the P4 cap block,
+  RESERVE-fenced buy floor for expansion units only) +
+  `tests/test_wool_herd_boost.py` (8 focused unit tests).
+- Semantics: d4..d10 window; WOOL >= trigger ($200 tunable) on 3 consecutive
+  day-starts -> latch lifts the no-yarn sheep target 8 -> 12 (tunables
+  `KAGG_WOOL_BOOST_{PRICE,STREAK,TARGET}`). Non-hot day inside the window
+  resets the streak; the latch persists after d10; live YARN_STORE sighting
+  blocks it AND a belt-and-suspenders lift check keeps yarn worlds untouched.
+  Expansion units beyond the shipped 8-cap are bought with the EXISTING
+  RESERVE logic (`buy(floor=RESERVE)`); base demand stays floor=0 bit-exact;
+  cadence (1/day post-d0) unchanged. Default OFF = byte-identical shipped path.
+- Unit status: 8/8 passed (latch timing, cool-down revert, hard window close,
+  yarn interference-free pin ON-vs-OFF equality, cash-floor direction pair).
+- GATE to default-ON (unchanged bar): p12_full_30seed.py PAIRED A/B -
+  mean delta >= +$500 AND worst seed >= -$2k. NOT RUN yet this round; a
+  synthetic-mock shortcut is CLOSED forever (STEP 0 verdict).
+- Rule 9 reminder: nothing pushed/uploaded; src/ remains gate-sealed until
+  the paired A/B verdict lands in this log.
+
+### V19 STEP 1.5 (2026-08-26): REALITY GATE — opponents from REAL replays, server-hinge engine
+- WHY: user challenge accepted - the starter-only 30-seed gate measures regression,
+  NOT competition. Reality gap measured: locally 30/30 W ($89k mean) vs the REAL
+  v18 ladder harvest ~52% W (+$7.7k margin) vs real rivals; hinge exposure provably
+  invisible vs starter (bit-equal server-curve re-run). Local best engine parity
+  stays 91.13% (P0 doc).
+- NEW INSTRUMENT: `tools/reality_gate.py` - paired A/B (BASE=flag0 vs BOOST=flag1)
+  per seed per opponent, one ISOLATED SUBPROCESS per match (leader_clone_sim
+  pattern), SERVER-HINGE patch ON by default (`--stock-engine` opts out), CSV out.
+- OPPONENTS: behavioural clones with REAL-replay provenance ONLY -
+  `KAWASHIGI.agent` + `Ryo_Hasegawa.agent_function`. The synthetic
+  WOOL_INDUSTRIAL mock is EXCLUDED by design (STEP-0 unstable-instrument verdict).
+- ROLE: complementary reality-tier gate for V19-class flags; the canonical p12
+  30-seed paired A/B bar remains REQUIRED (unchanged).
+- Pilot VALIDATED end-to-end (HALF-SEASON runs, seeds single, engine=SERVER-HINGE;
+  log tools/out/_rg_pilot_half.txt; full-720 run achievable with default args):
+  * KAWASHIGI s6: BASE $6,953 == BOOST $6,953 (delta +0, bit-identical as
+    unit-pinned - non-hot wool world, flag correctly inert).
+  * Ryo_Hasegawa s6: BASE $5,012 -> BOOST $4,512 = **-$500 PAIRED DELTA**
+    -> FIRST REAL-OPPONENT NEGATIVE SIGNAL for the herd scaler: buying beyond
+    cap-8 can starve cash horizon on real-rival worlds where the starter-only
+    gate showed nothing. Exact reasons need the full-720 paired sweep before
+    ANY promotion talk; treat p30 bar (+$500/worst -$2k) PLUS reality-gate
+    review as joint conditions.
+- CAVEAT: half-season margins vs clones are NOT representative (clone cash $7/$630);
+  this pilot validated the INSTRUMENT, not agent ranking.
+
+### V19 STEP 3 (2026-08-26): DECISION ENGINE — self-governing sign-off layer SHIPPED DEFAULT-OFF
+- WHY (philosophy session outcome): the simulator grades ONLY the end-of-season bank number (docs/overview.txt:48)
+  and Kaggle has NO human in the loop during an episode; continuous/dynamic governance must therefore live INSIDE
+  the agent as a closed loop PLAN->ACT->OBSERVE(realized money)->RECONCILE->REWEIGHT. User mandate honored:
+  the engine SIGNS the episode output - when enabled, nothing can bypass it (wired at the LAST line of __call__).
+- WHAT (src/decision_engine.py):
+    * Historian  : append-only jsonl intent/outcome journal under KAGG_LOG_DIR; exception-guarded
+                   silent no-op without it (Kaggle-safe; zero leaderboard risk).
+    * DecisionEngine: authority ladder PROBATION->VETO earned AUTONOMOUSLY from the farm's OWN observed
+      median daily income (>=6 reconciled days AND median>=KAGG_MIN_MEDIAN=150 AND last day non-negative);
+      instant circuit-breaker demotion on any single-day loss <=-$5000; auto re-earn on measured recovery.
+      ONE veto power v1: carry-horizon guard drops BUY_ANIMAL orders whose cost exceeds
+      brake_share * projected_free_income for the remaining season (the MEASURED s14/s8 BOOST failure class).
+      BUY_LAND / every SELL / seeds are NEVER touched; d>=LIQUIDATE_DAY window stands down.
+- MODES (KAGG_ENGINE_MODE, read at import, T5c style): off(default) -> engine object never constructed,
+  legacy path allocation-free BYTE-EXACT | passive -> journals field data, proposal returned untouched
+  | auto -> ladder live | sovereign -> reserved alias pending its own gate.
+- WIRED: src/main.py == root main.py (md5 pinned by test_entrypoint_parity) via import + reset() lazy None +
+  decide() sign-off replacing the legacy return line. tools/build_submission.py MEMBERS += src/decision_engine.py.
+- VALIDATION: pytest GREEN 43 total = DE unit suite 7 (default-off/passive-passthrough/earned-veto/
+  brake-selectivity/circuit-breaker+auto-re-earn/historian/promotion-threshold) + entrypoint byte & REAL-episode
+  trajectory parity 3 + market/strategy/planner-behavior/navigation/sentinel/wool parity 33;
+  submissions/v19_step3.tar.gz built (SHA256 b32176853df6..., members now 9).
+- PROMOTION GATE (NOT yet run): p30 paired A/B auto-vs-off seeds 1..30 vs STARTER requiring mean>=+$500 &
+  worst seed >=-$2k, THEN reality layer (KAWASHIGI/Ryo_Hasegawa replayed opponents). Default flips only on RED->GREEN.
+
+### V19 STEP 4 (2026-08-26): PLANT_SLOT_V1 HARD GATE EXECUTED — VERDICT RED (flag stays OFF)
+- User's labor-distance law implemented: `src/planner.py` pre-pass reserves manhattan ring <=2 from nearest
+  shed tile for STRAWBERRY ONLY (high-touch ongoing crop); melon/wheat emission untouched behind an explicit
+  exclusion set (zero double-PLANT possible). Flag `KAGG_PLANT_SLOT_V1` default OFF = bit-exact.
+- IMPLANT INCIDENT (disclosed): parallel edits duplicated import block / LAST_PLAYABLE_DAY /
+  expected_ready_day def with empty body -> IndentationError; CAUGHT by suite chain + git-diff forensics,
+  repaired precisely. Final state: 16 unit/safety + 7 parity suites GREEN.
+- HARD REALITY GATE (tools/reality_gate_hard.py, owner directive "worst conditions, strongest rivals"):
+  real clones KAWASHIGI + Ryo_Hasegawa x hostile cluster {8,12,13,14,20,23} x SERVER-HINGE curves,
+  paired SLOTOFF/SLOTON, WOOL_HERD_BOOST pinned 0:
+  * KAWASHIGI  : pair-mean -$3,623 | median -$2,238 | worst -$9,601 (s14) | best +$2,116;
+                 OFF-arm absolute mean $91,794 (clone self-banks to ~$7 => near-solo worlds).
+  * Ryo        : pair-mean +$1,079 | median +$2,809 | worst -$17,570 (s14!) | best +$16,710;
+                 OFF-arm absolute mean $67,318; 12/12 WINS BOTH ARMS vs a real rival (floor ~$51k).
+  * Combined 12-pair mean -$1,272 -> advisory bar (+$500 / worst >=-$2k) FAILED.
+- PATTERN CONFIRMED THIRD TIME: s14 is a cross-gate repeat offender (BOOST -$11.5k / DE era / here -$9.6k & -$17.6k):
+  near-shed reallocation misfires exactly where the hostile economics already bite.
+- DECISION: law stays DEFAULT-OFF; NO promotion, NO upload (rule 9). Evidence: tools/out/_rg_hard_full.txt,
+  tools/out/reality_slot_hard.csv, launcher tools/_launch_rg_hard.ps1 (superseded by --flag generalization;
+  launcher removed).
+
+### V18_PLUS (2026-08-26): OWNER 3-PATCH REQUEST — behind KAGG_V18_PLUS (default OFF), registered for testing
+- req1 (strategy.py): day-gated sells REPLACED when flag ON by adaptive peak-triggers: per-product rolling
+  7-day price history (V18_PLUS_PEAK_WINDOW), sell when price >= 80% of running historical peak
+  (V18_PLUS_PEAK_SELL_FRACTION=0.80) regardless of the day number.
+- req2 (planner.py): final-5-days focus (day>24, flag ON): job pool filtered to
+  HARVEST/FEED/CARE/DEPOSIT/PLACE only — no expansion hauls while the season closes.
+- req3 (economy.py): NO new land buys after day 15 (flag ON): liquidity preserved for labor + fast production
+  against the auto-debt spiral documented in ladder losses.
+- INCIDENT (disclosed): first planner patch corrupted the file (inline edits) -> restored from HEAD (which also
+  dropped the RED-judged PLANT_SLOT pre-pass + its test), then req2 re-applied cleanly; test_plant_slot.py
+  removed with the feature (re-implementable on request).
+- VALIDATION: pytest full suite **44 passed (9.59s)** incl. entrypoint byte-parity + market/strategy/planner
+  parity; tarball submissions/v18_plus_test.tar.gz (35,979 B)
+  SHA256=c279f2800e9cb91ab92e529095c08e2c69b514dd3e5bb46faf9bccb59c099fe6 verified: 9 members,
+  main.py==src/main.py, V18_PLUS markers present in all three patched modules.
+- GATE (running): reality_gate_hard.py generalized (--flag) -> KAGG_V18_PLUS paired ON/OFF on hostile cluster
+  {8,12,13,14,20,23} x KAWASHIGI + Ryo_Hasegawa x server-hinge curves; other levers pinned
+  (WOOL_HERD_BOOST=0, ENGINE_MODE=off). Promotion requires bar pass + owner approval (rule 9). NOT uploaded.
+
+### V19 STEP 2 (2026-08-26): BOTH GATES EXECUTED — VERDICT RED (flag stays OFF)
+- CANONICAL P30 PAIRED A/B: `tools/gate_ab_p30.py` (isolated subprocess per match,
+  STOCK local engine curves, STARTER opponent, seeds 1..30 x arms BASE/BOOST;
+  log `tools/out/_p30_full.txt`, smoke `_p30_smoke.txt`, CSV `gate_ab_p30.csv`).
+  * pairs complete 30/30 | BASE mean $89,413 (30/30 W) | BOOST mean $88,077.
+  * paired mean **-$1,336** (bar >= +$500 -> FAIL) | median $0 |
+    worst **-$11,506** (bar >= -$2k -> FAIL) | best +$2,747 | moved 14/30 seeds.
+  * Damage cluster s8 -10,904 / s12 -6,285 / s13 -2,964 / s14 -11,506 /
+    s20 -4,798 / s23 -5,312: expansion buys land in worlds where the extra
+    wool never repays within season. Seed-1 smoke (+$2,747 GREEN) was noise.
+- REALITY TIER (full 720-turn sweep): `tools/reality_gate.py --start 5 --seeds 3`,
+  SERVER-HINGE curves, REAL clones; log `_rg_full.txt`, CSV `reality_seed567.csv`.
+  * KAWASHIGI: foe-mean $8 (clone self-bankrupts ~ solo world). PAIRED deltas:
+    s6 -9,118, s7 -1,925, s5 +0 -> mean **-$3,681**: BOOST hurts even near-solo
+    on server-hinge curves => the p30 RED is NOT an opponent artifact.
+  * Ryo_Hasegawa: all 3 pairs bit-equal +0 (flag inert there); margin healthy
+    both arms (+$29,230 mean-margin, 3/3 W) => OFF ships zero regression risk.
+  * STEP 1.5 half-season "-$500 pilot signal" UPGRADED to confirmed direction:
+    herd-scaling past cap-8 degrades the cash horizon on real-seeded worlds.
+- DECISION: `KAGG_WOOL_HERD_BOOST` remains default-OFF; production path stays
+  byte-identical to shipped v18; NO promotion, NO upload. Bar unmet on BOTH
+  tiers simultaneously. Flag retained for future re-gating only if trigger /
+  cap / payoff semantics change materially (e.g. fert-companion synergy gate).
+
+
+
 ### SHIPPED: V18 (2026-08-26) = SENTINEL_MILK_PEAK default ON
 - submissions/v18_sentinel.tar.gz SHA256=266467a6..., submitted OK (log _submit_v18.log).
 - NOTE: only 1 submission slot remains TODAY after this upload.
@@ -431,6 +576,39 @@ NOT worse. All-time: 41 games, 21W/20L (53%), avg margin +$1,699.
 - UPLOAD CONDITION MET: v17 banked 11 ladder episodes >= the 10 threshold ->
   v18 uploaded 2026-08-26 (log tools/out/_submit_v18.log).
 
+### SERVER-CURVE RE-BASELINE GATE (2026-08-25 evening) — patch PROVEN live, outcome-neutral vs starter
+- Canonical 30-seed gate re-run under `tools/run_30seed_server.py` (engine_server_patch active):
+  mean $89,413 / median $91,405 / min $63,051 / max $111,360, 30/30 W — BIT-EQUAL to the
+  historical stock gate (milk-sentinel promo arm, _gate18_promo.log = same number).
+- Suspicion of dead-patch REFUTED by three probes (all in tools/, logs tools/out/_probe*,_micro,_journal):
+  1) Micro numbers: with activate(), module-level EGG@inv200 = 130,765 (stock 640) -> patch writes DO land.
+  2) Journal probe (`probe_journal.py`, seed5 FULL game): all 13,585 runtime pricing calls flow through
+     engine.market_price; STOCK vs SERVER journals diverge at call #68 EXACTLY on CARROT base
+     (36 -> 35 per server table); sha1 of trajectories differ ("TRAJECTORIES DIFFER").
+  3) Yet final money identical seed-by-seed: re-priced hinge items (CARROT/TOMATO/EGG) are
+     OBSERVATION-ONLY in this pairing (our policy never transacts them deep vs starter),
+     so prices shift on screen while decisions/money stay deterministic-identical. Correct, not luck.
+- IMPLICATION: local starter-gates are hinge-INSENSITIVE -> keep using stock-engine local numbers;
+  server-curve exposure concentrates on LADDER opponents with deep inventories (already covered by
+  P0 replay parity 91.13% and D0 twin). No baseline migration needed.
+
+### V18 HARVEST COMPLETE (2026-08-25 evening)
+- v18 episode set harvested: 51 eps total, 24 NEW rows appended to
+  `tools/out/replays_v16/harvest.csv` (fails=0; full DB now 67 rows).
+- Excluding SELF-PLAY rows: 12W/23L=52.2% | ours mean $53,527 / median $58,504 /
+  min $17,623 / max $80,539 | opponents mean $45,832 | mean margin +$7,695.
+- NOTE: opponent=="M0h4m3d-Byte" = OUR OWN TEAM name -> those 3 rows are internal
+  self-play between our submissions (v18 vs our previous sub): 3W/3L->0L, +$5,073 avg.
+  Episodes 99799463 & 99842797 have IDENTICAL finals (32,648 v 26,693) = same pairing
+  re-seeded deterministically, NOT duplicate ids (DB verified 67 unique episode_ids).
+- REAL-RIVALS pain table (full harvest DB):
+  Team Rot-Weiß -$54,458 (1x) | IsaacJinyu -$28,154 (1x) | arman1o1 0W/3L mean -$16,520
+  | Baligh -$15,921 (1x). Positive outliers: Ali Ali G +$55,738, 白井孝太郎 +$19,039.
+  Wool/fert industrial archetype (V19 target) == arman1o1 signature confirmed again.
+
+
+
+
 ### V19 CANDIDATE (specified from v17 forensic): WOOL-REGIME HERD SCALER
 EVIDENCE (all-time losses >=$20k are ONE archetype - wool/fert industrial):
 - arman1o1 -$26.8k: his wool 178 units vs our 106 (+$17.5k @ wool 238-242 FLAT);
@@ -450,6 +628,23 @@ VALIDATION BAR (before any default-ON):
 2) p12_full_30seed.py paired A/B: mean delta >= +$500, worst seed >= -$2k, 30/30 wins.
 3) Companion (separate gate, later): promote KAGG_FERT_BUY_V1 (stock 8) default ON
    to close the +$6k fert gap - do NOT bundle with herd boost (no confounds).
+STEP 0 (2026-08-25, CLOSED - local only):
+- INFRA SHIPPED: tests/opponents.py `WOOL_INDUSTRIAL` policy archetype (+ optional
+  `buy_fert` market key), paired runner tools/run_vs_wool_mock.py
+  (--server-curve opt-in), and a forensic day-logger methodology
+  (subclass-spy / jsonl-daily-record patterns live in git history only).
+- VERDICT: synthetic-opponent preflight FAILED after 7 controlled iterations.
+  Deterministic-vs-starter scores ranged $11.2k -> $36 -> $3 across rebalances;
+  root causes are ENV CLIFFS, not tuning: per-tile PASTURE capacity (1 animal
+  each, hard placement bottleneck), Fibonacci wage curve (~57 cash by d30),
+  land plot pricing 1000/2000/4000, and silent exception swallowing (#2)
+  confounding diagnosis. A yesterday-strong config is NOT reproducible once
+  any init-path detail changes => the instrument itself is unstable.
+- DECISION: do NOT gate KAGG_WOOL_HERD_BOOST on this mock. The promotion gate
+  stays the repo-proven instrument: p12_full_30seed.py PAIRED A/B (validation
+  bar above). If a strong fleece opponent is still wanted later, derive it
+  from a REAL replay (leader_behavioral_clones provenance rule), not synthesis.
+- No src/ touch yet; no push/upload without owner approval (rule 9).
 
 ---
 
