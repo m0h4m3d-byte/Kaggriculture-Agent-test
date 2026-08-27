@@ -571,6 +571,12 @@ NOT worse. All-time: 41 games, 21W/20L (53%), avg margin +$1,699.
 - DECISION: flag remains OFF pending owner call; the honest evidence is now: Ryo ~neutral (+$700),
   KAWA bull-worlds carry all the damage. Options for owner: ship as-is for a live ladder probe (rule 9
   approval needed), or re-spec req1 (e.g. peak-sell that never breaks the bull hold). No upload.
+- CLOSED (2026-08-27, owner option 1): **FLAG REJECTED PERMANENTLY.** Code retained behind
+  KAGG_V18_PLUS (default OFF -> bit-identical shipped path) per project convention (BOOST/PLANT_SLOT
+  precedent); no entrypoint setdefault exists -> it can never activate on Kaggle (leak check: zero
+  KAGG_V18_PLUS references in main.py/src/main.py; default empty string at economy.py:184). Test
+  package archived DO-NOT-SUBMIT in its SHA256SUMS file. Chapter closed; no further gating scheduled
+  unless the owner re-specs req1 (peak-sell that never breaks the bull hold).
 
 ### V19 STEP 2 (2026-08-26): BOTH GATES EXECUTED — VERDICT RED (flag stays OFF)
 - CANONICAL P30 PAIRED A/B: `tools/gate_ab_p30.py` (isolated subprocess per match,

@@ -87,3 +87,10 @@ endgame cascade (53 stranded fertilizer units, 12 unplaced animals) is gone.
 Evidence: tools/out/_rg_hard_plus_v2_full.txt, tools/out/reality_v18_plus_hard.csv,
 tools/out/_forensic_plus.txt (+CSV). Owner options: (a) live ladder probe of the
 fixed package (rule-9 approval), (b) re-spec req1 to never break the bull hold.
+
+## FINAL: CLOSED-REJECTED (owner decision, 2026-08-27 — option 1)
+
+The flag is **rejected permanently**. `KAGG_V18_PLUS` stays default-OFF
+(bit-identical shipped path; no entrypoint activation path exists). The test
+package is archived DO-NOT-SUBMIT (marker in its SHA256SUMS file). Chapter
+closed — no further gating unless the owner re-specs req1.
