@@ -522,9 +522,21 @@ NOT worse. All-time: 41 games, 21W/20L (53%), avg margin +$1,699.
   parity; tarball submissions/v18_plus_test.tar.gz (35,979 B)
   SHA256=c279f2800e9cb91ab92e529095c08e2c69b514dd3e5bb46faf9bccb59c099fe6 verified: 9 members,
   main.py==src/main.py, V18_PLUS markers present in all three patched modules.
-- GATE (running): reality_gate_hard.py generalized (--flag) -> KAGG_V18_PLUS paired ON/OFF on hostile cluster
-  {8,12,13,14,20,23} x KAWASHIGI + Ryo_Hasegawa x server-hinge curves; other levers pinned
-  (WOOL_HERD_BOOST=0, ENGINE_MODE=off). Promotion requires bar pass + owner approval (rule 9). NOT uploaded.
+- GATE EXECUTED (reality_gate_hard.py generalized with --flag; 24/24 matches, 0 errors, server-hinge ON,
+  WOOL_HERD_BOOST=0 & ENGINE_MODE=off pinned in both arms):
+  * KAWASHIGI    : pair-mean **+$2,670** | median +$3,522 | worst -$9,050 (s8) | best +$21,054 (s23)
+  * Ryo_Hasegawa : pair-mean **+$2,092** | median +$1,672 | worst -$10,388 (s20) | best +$15,878 (s8)
+  * COMBINED 12-pair pooled mean **+$2,381** -> mean bar (>= +$500) GREEN on BOTH opponents — first flag in
+    project history to pass the mean bar on the hard tier (PLANT_SLOT was -$1,272; BOOST -$3,681/0).
+  * worst-pair bar (>= -$2k) RED: s20 -$10,388 / s8(KAWA) -$9,050 -> joint advisory bar NOT met; flag stays
+    default-OFF; decision escalated to owner (behavior is owner-mandated, gate is advisory evidence).
+  * All 24 matches WON vs the real clones in BOTH arms; absolute arm means: KAWA-off $77,670, Ryo-off $60,526.
+  * Damage mechanism on s8/s20 NOT identified — journal forensics required before any promotion talk.
+  Evidence: tools/out/_rg_hard_plus_full.txt, tools/out/reality_v18_plus_hard.csv,
+  durable copy docs/reports/active/V18_PLUS_GATE.md.
+- TEST PACKAGE for owner (rule 9: I do NOT upload): submissions/v18_plus_test.tar.gz (35,979 B, 9 members,
+  byte-equal to src at commit time) SHA256=c279f2800e9cb91ab92e529095c08e2c69b514dd3e5bb46faf9bccb59c099fe6.
+- LOCAL COMMIT dbd142d only; remote NOT pushed; Kaggle NOT touched.
 
 ### V19 STEP 2 (2026-08-26): BOTH GATES EXECUTED — VERDICT RED (flag stays OFF)
 - CANONICAL P30 PAIRED A/B: `tools/gate_ab_p30.py` (isolated subprocess per match,
