@@ -234,10 +234,17 @@ class FarmPlanner:
         # winding down - only harvest, livestock care/feed, and moving goods
         # to the shed (to be sold) are worth spending worker turns on.
         # Gated on KAGG_V18_PLUS=1; OFF => bit-identical baseline.
+        # FORENSIC FIX 2026-08-27: BUILD_PASTURE + PLACE must stay allowed
+        # (animals are still bought up to d24 -> they need housing or the
+        # money burns), and COLLECT_FERTILIZER stays (1/animal/day, letting
+        # it rot clogs the shed into the force-dump cascade). WATER stays
+        # allowed: crops already in the ground must finish their yield.
+        # PLANT / FERTILIZE / DIG remain excluded (true wind-down).
         if os.environ.get("KAGG_V18_PLUS", "").strip().lower() in ("1", "true", "on") and day > 24:
             jobs = [
                 j for j in jobs
-                if j[1] in ("HARVEST", "FEED", "CARE", "DEPOSIT", "PLACE")
+                if j[1] in ("HARVEST", "FEED", "CARE", "DEPOSIT", "PLACE",
+                            "BUILD_PASTURE", "COLLECT_FERTILIZER", "WATER")
             ]
 
         jobs.sort(key=lambda j: j[2])

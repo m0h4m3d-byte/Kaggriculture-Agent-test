@@ -538,6 +538,40 @@ NOT worse. All-time: 41 games, 21W/20L (53%), avg margin +$1,699.
   byte-equal to src at commit time) SHA256=c279f2800e9cb91ab92e529095c08e2c69b514dd3e5bb46faf9bccb59c099fe6.
 - LOCAL COMMIT dbd142d only; remote NOT pushed; Kaggle NOT touched.
 
+### V18_PLUS FORENSIC SESSION (2026-08-27): two patch bugs found & fixed; gate re-run VALID -> verdict RED (flag stays OFF)
+- TRIGGER: owner-facing question "why did s8/s20 lose?" -> tools/forensic_v18_plus_s8s20.py (paired per-day
+  telemetry: prices/sells/cash/land/field-ops, s8xKAWA + s20xRyo, both arms).
+- BUG #1 (economy.py land gate, CRITICAL): req3 was `if V18_PLUS and (day<=15 and ...)` -> flag OFF
+  silently disabled ALL land purchases (OFF arm bought ZERO land on s8/s20!) -> **the v1 hard-gate result
+  (+$2,381 pooled) was INVALID**: OFF was not the shipped baseline. Fixed to
+  `if (due) and (not V18_PLUS or day<=15)`; archived as *_v1_INVALID.
+- BUG #2 (planner.py endgame filter): the 5-type allow-list dropped COLLECT_FERTILIZER (53-55 units
+  stranded in d25-29), BUILD_PASTURE (PLACE then starved: 26->14 placements), WATER (18 drops) while
+  BUY_ANIMAL continued to d24 -> shed-clog force-dump cascade. Fixed allow-list: +BUILD_PASTURE,
+  +COLLECT_FERTILIZER, +WATER (PLANT/FERTILIZE/DIG still excluded = true wind-down).
+- AUDIT FINDINGS (no code change): strategy.py peak-sell code is DEAD (live path is economy.py
+  peak_track, season-max, opens-only `gate=0`); baseline SELL_HOLD_DAY is all-0 (P8) so the peak gate
+  can only break the MILK_BULL d12-20 hold; P7 wool regime is NOT default-on -> wool no-op.
+- REGRESSION TESTS: tests/test_v18_plus_gates.py (11 cases): land gate OFF=due-buys fire / ON=d16+
+  blocked; endgame OFF=full baseline / ON keeps care-chain+housing+water, drops PLANT/FERTILIZE/DIG,
+  ON subset of OFF. NOTE: test_market_parity.py is a manual CLI script (no test_ functions) -> the
+  44-test suite never covered BUY_LAND step-parity; that blind spot is why bug #1 survived the suite.
+- VALIDATION: full suite **55 passed (8.19s)**. Package rebuilt from fixed src:
+  submissions/v18_plus_test.tar.gz SHA256=c90a794a4d2d05ca67912dbc7d408e48444d89b39ec24a1f1dc625dac9d7525f
+  (9 members, byte-equal to src; v16_unified artifact restored after build_submission touched it).
+- GATE v2 (VALID, 24/24, server-hinge ON, same hostile cluster): KAWASHIGI mean **-$3,261** |
+  median -$1,714 | worst -$13,393 (s14); Ryo_Hasegawa mean **+$700** | median -$122 | worst -$1,207 (s13);
+  pooled 12-pair mean **-$1,281** -> mean bar FAIL (KAWA) AND worst-pair bar FAIL (KAWA s14/s8) ->
+  **VERDICT RED: KAGG_V18_PLUS stays default-OFF.**
+- FORENSIC v2 ATTRIBUTION: s20 delta **$0 exactly** (bit-identical both arms - non-bull world, lands all
+  <=d12: the fixed patches are provably neutral off bull-worlds). s8 (bull world, d12=$220): OFF holds
+  d12-18 then SENTINEL-dumps 60 units at the $248 peak; ON sells through the run at ~$219 -> bull-break
+  ~-$1.7-2k + minor endgame leaks (9 d25-27 wheat plants forgone). v1's catastrophic cascade (53 fert,
+  12 placements) is GONE (cfert 41 vs 40, place 35 vs 36).
+- DECISION: flag remains OFF pending owner call; the honest evidence is now: Ryo ~neutral (+$700),
+  KAWA bull-worlds carry all the damage. Options for owner: ship as-is for a live ladder probe (rule 9
+  approval needed), or re-spec req1 (e.g. peak-sell that never breaks the bull hold). No upload.
+
 ### V19 STEP 2 (2026-08-26): BOTH GATES EXECUTED — VERDICT RED (flag stays OFF)
 - CANONICAL P30 PAIRED A/B: `tools/gate_ab_p30.py` (isolated subprocess per match,
   STOCK local engine curves, STARTER opponent, seeds 1..30 x arms BASE/BOOST;

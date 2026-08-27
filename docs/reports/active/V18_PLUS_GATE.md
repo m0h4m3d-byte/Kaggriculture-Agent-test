@@ -1,4 +1,9 @@
-# V18_PLUS — HARD REALITY GATE (full results, 2026-08-26)
+# V18_PLUS — HARD REALITY GATE (full results, 2026-08-27)
+
+> **STATUS: this page's v1 table below is INVALID** (both arms ran with the
+> land-gate OFF-regression bug -> neither arm was the shipped baseline; the
+> OFF arm bought zero land). The VALID result is GATE v2 further down.
+> v1 artifacts archived as *_v1_INVALID.*
 
 Gate: `tools/reality_gate_hard.py --flag KAGG_V18_PLUS --seeds 8,12,13,14,20,23`
 Arms: `flagoff` (KAGG_V18_PLUS=0) vs `flagon` (=1) · server-hinge curves ON ·
@@ -44,3 +49,41 @@ mean **+$2,092** | median +$1,672 | worst −$10,388 (s20) | best +$15,878 (s8) 
 Evidence: tools/out/_rg_hard_plus_full.txt, tools/out/reality_v18_plus_hard.csv.
 Test package (owner-submitted only): submissions/v18_plus_test.tar.gz
 SHA256=c279f2800e9cb91ab92e529095c08e2c69b514dd3e5bb46faf9bccb59c099fe6.
+
+---
+
+# GATE v2 — VALID RE-RUN after forensic fixes (2026-08-27)
+
+Code state: land gate restored for OFF (baseline buys at d6/9/12), endgame
+allow-list completed (BUILD_PASTURE/COLLECT_FERTILIZER/WATER). Suite 55 passed.
+Package SHA256=c90a794a4d2d05ca67912dbc7d408e48444d89b39ec24a1f1dc625dac9d7525f.
+
+## Paired deltas ON−OFF (same seeds/opponents/conditions as v1)
+
+| seed | KAWASHIGI | Ryo_Hasegawa |
+|-----:|----------:|-------------:|
+| 8  | −4,494 | −243 |
+| 12 | −2,196 | +4,953 |
+| 13 | +51 | −1,207 |
+| 14 | **−13,393** | −391 |
+| 20 | −1,233 | **+0 (bit-identical)** |
+| 23 | +1,700 | +1,085 |
+
+- KAWASHIGI: mean **−$3,261** | median −$1,714 | worst −$13,393 (s14) | best +$1,700
+- Ryo_Hasegawa: mean **+$700** | median −$122 | worst −$1,207 (s13) | best +$4,953
+- Pooled 12-pair mean **−$1,281**
+- Mean bar (≥ +$500): **FAIL** (KAWA) · Worst-pair bar (≥ −$2k): **FAIL** (KAWA s14 −$13,393, s8 −$4,494)
+
+## Verdict
+
+**RED on both bars → KAGG_V18_PLUS stays default-OFF.** The v1 "green" was an
+artifact of the OFF-arm land bug. Valid evidence: Ryo worlds are ~neutral
+(+$700 mean, worst within bar); KAWASHIGI bull-worlds carry all the damage
+(s14 −$13.4k, s8 −$4.5k) via the req1 peak-gate breaking the MILK_BULL
+d12-20 hold (OFF dumps 60 units at the $248 peak; ON dribbles at ~$219),
+plus minor endgame leaks (d25-27 wheat plants forgone). The v1 catastrophic
+endgame cascade (53 stranded fertilizer units, 12 unplaced animals) is gone.
+
+Evidence: tools/out/_rg_hard_plus_v2_full.txt, tools/out/reality_v18_plus_hard.csv,
+tools/out/_forensic_plus.txt (+CSV). Owner options: (a) live ladder probe of the
+fixed package (rule-9 approval), (b) re-spec req1 to never break the bull hold.

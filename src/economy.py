@@ -594,10 +594,15 @@ class MarketEngine:
                 # Land is the highest-ROI investment; finance it before feed/seeds.
         # PATCH v18_plus: NO new land buys after day 15 — frees cash for
         # hiring + fast production to avoid debt spirals (request #3).
+        # CRITICAL GATE SHAPE: the V18_PLUS flag may only RESTRICT the
+        # baseline rule; flag OFF must stay bit-identical to shipped v18
+        # (land bought at d6/9/12 whenever due). Forensics 2026-08-27
+        # caught the earlier `V18_PLUS and (...)` wrap silently disabling
+        # land purchases on the OFF path too.
         unlocked = len(me.get("unlocked_quadrants", []))
-        if V18_PLUS and (day <= 15
-                and 0 < unlocked < len(LAND_COSTS) + 1
-                and day >= LAND_DAYS[unlocked - 1]):
+        if (0 < unlocked < len(LAND_COSTS) + 1
+                and day >= LAND_DAYS[unlocked - 1]
+                and (not V18_PLUS or day <= 15)):
             buy("land", 1, LAND_COSTS[unlocked - 1], ["BUY_LAND"])
 
         wheat_price = prices.get("WHEAT", 25)
