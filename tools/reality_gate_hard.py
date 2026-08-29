@@ -72,6 +72,8 @@ def run_match(opp, seed, arm_val, turns, timeout_s):
                                         else arm_val),
                  "KAGG_V18_PLUS": ("0" if FLAG != "KAGG_V18_PLUS"
                                    else arm_val),
+                 "KAGG_SELF_WHEAT_SUPPLY": ("0" if FLAG != "KAGG_SELF_WHEAT_SUPPLY"
+                                            else arm_val),
                  "KAGG_ENGINE_MODE": "off",
                  "PYTHONIOENCODING": "utf-8"}
     tmp = os.path.join(OUT, "_hard_match_tmp.py")

@@ -67,6 +67,31 @@ from src.strategy import strategy
 LAST_PLAYABLE_DAY = 29
 
 
+# ============================================================
+# C1 - SELF-WHEAT SUPPLY (opt-in, default OFF)
+# ============================================================
+# Grow a small wheat plot hugging the shed so the harvest feeds the
+# herd directly instead of buying wheat product. Leader forensics
+# (D1) measured a ~310-unit wheat BUY leak vs the leader's ~69
+# self-grown plants. A 4-8 plant near-shed plot yields ~24-48 feed
+# units by mid-game. Distance guard: wheat is planted ONLY within
+# Chebyshev distance 1 of the shed (the one-touch crop tolerates
+# proximity without competing for daily presence like strawberry).
+# Time guard: planting is barred whenever pending strawberry care
+# (unwatered / harvestable) exceeds KAGG_SELF_WHEAT_BERRY_LOAD, so
+# the near-shed wheat can NEVER starve our_care priority.
+# Default cap = 1: strawberry is usually unplanted until d3 and first
+# fully ripe around d5-6, so d0-d2 are a clean 100% window for the 5
+# near-shed wheat seeds with berry_pending == 0. Cap=1 adds a safe
+# margin for any residual d4 watering overlap while still forbidding
+# wheat planting once strawberry workload exceeds one unit.
+SELF_WHEAT_SUPPLY = os.environ.get("KAGG_SELF_WHEAT_SUPPLY", "").strip().lower() \
+    in ("1", "true", "on")
+SELF_WHEAT_MAX_TILES = int(os.environ.get("KAGG_SELF_WHEAT_MAX_TILES", "8") or 8)
+SELF_WHEAT_LAST_DAY = int(os.environ.get("KAGG_SELF_WHEAT_LAST_DAY", "10") or 10)
+SELF_WHEAT_BERRY_LOAD_CAP = int(os.environ.get("KAGG_SELF_WHEAT_BERRY_LOAD", "1") or 1)
+
+
 def expected_ready_day(crop: str, planted_day: int) -> int:
     """Maturity Tracker: the day a crop first becomes harvestable."""
     return planted_day + CROP_CONFIG[crop]["first_yield_day"]
@@ -196,6 +221,11 @@ class FarmPlanner:
         # day-0-13 melons on the best tiles and froze strawberry's field.
         # baseline row-major stays - the shed-adjacent ring belongs to the
         # fixed pasture positions already (the hierarchy IS implemented).
+        # C1 (SELF-WHEAT SUPPLY): when ON, WHEAT leaves the row-major
+        # rotation entirely and is planted ONLY on the near-shed plot
+        # below. OFF => identical original tuple (bit-parity).
+        _plant_crops = ("STRAWBERRY", "MELON", "WHEAT") \
+            if not SELF_WHEAT_SUPPLY else ("STRAWBERRY", "MELON")
         for y in range(10):
             for x in range(10):
                 if (x, y) in shed_tiles or tiles[y][x] == "LOCKED":
@@ -205,7 +235,7 @@ class FarmPlanner:
                         break
                     # Strawberry is the premium ongoing crop; let melon only fill
                     # an early cash-burst quota so it does not starve strawberry.
-                    for crop in ("STRAWBERRY", "MELON", "WHEAT"):
+                    for crop in _plant_crops:
                         if not active.get(crop) or seeds.get(crop, 0) <= 0:
                             continue
                         if crop == "MELON" and melon_on_field >= melon_cap:
@@ -221,6 +251,45 @@ class FarmPlanner:
                         if crop == "MELON":
                             melon_on_field += 1
                         break
+
+        # C1 (SELF-WHEAT SUPPLY): grow wheat ONLY on empty tiles within
+        # Chebyshev distance 1 of the shed, and ONLY while the core-crop
+        # care load (strawberry water/harvest pending) is at or under the
+        # cap - so wheat planting can never starve our_care. OFF => no-op.
+        if SELF_WHEAT_SUPPLY and active.get("WHEAT"):
+            berry_pending = sum(
+                1 for row in tiles for t in row
+                if isinstance(t, dict) and t.get("kind") == "PLANT"
+                and t.get("crop") == "STRAWBERRY"
+                and (not t.get("watered_today") or t.get("yield_units", 0) > 0)
+            )
+            if (berry_pending <= SELF_WHEAT_BERRY_LOAD_CAP
+                    and day <= SELF_WHEAT_LAST_DAY
+                    and seeds.get("WHEAT", 0) > 0
+                    and day + CROP_CONFIG["WHEAT"]["first_yield_day"] <= LAST_PLAYABLE_DAY):
+                near = set()
+                for (sx, sy) in SHED_TILES:
+                    for dy in (-1, 0, 1):
+                        for dx in (-1, 0, 1):
+                            px, py = sx + dx, sy + dy
+                            if 0 <= px < 10 and 0 <= py < 10:
+                                near.add((px, py))
+                near -= set(SHED_TILES)      # shed itself is never plantable
+                near -= set(PASTURE_POS)     # pasture slots are sacred
+                wheat_plants = sum(
+                    1 for row in tiles for t in row
+                    if isinstance(t, dict) and t.get("kind") == "PLANT"
+                    and t.get("crop") == "WHEAT"
+                )
+                for (px, py) in sorted(near,
+                                       key=lambda p: abs(p[0] - 4) + abs(p[1] - 4)):
+                    if wheat_plants >= SELF_WHEAT_MAX_TILES \
+                            or plant_count >= plant_target:
+                        break
+                    if tiles[py][px] is None:
+                        jobs.append(((px, py), "PLANT", 2, "WHEAT"))
+                        plant_count += 1
+                        wheat_plants += 1
 
         for u_idx, inv in enumerate(invs):
             depositable = [k for k, v in inv.items() if v > 0 and k not in ("WHEAT", "COW", "SHEEP", "GOOSE")]

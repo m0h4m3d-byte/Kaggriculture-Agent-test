@@ -701,3 +701,78 @@ STEP 0 (2026-08-25, CLOSED - local only):
 ---
 
 *AI_CONTEXT.md â€” Updated after Phase 9 closure, GOLDEN_BASELINE integration, full Kaggle analysis, the 2026-08-25 structure/truth audit, the 2026-08-25 ladder-intelligence bootstrap, the 2026-08-26 seed-economy reform lab + shared-market deep-dive, the 2026-08-26 v17 build batch (T5c promoted; SENTINEL implemented+backtested, flag-OFF), and the 2026-08-26 dissection of episode 99781149 (crash-map T1 evidence +$5.5k; milk-sentinel live no-harm confirmed; pure-trader archetype logged). Rule added by that audit: any deletion MUST update this file in the same batch.*
+---
+
+## V19 STEP 4 (2026-08-29): LEADER FORENSICS — 3 CANDIDATE FLAGS FOR OWNER DECISION
+
+Replays pulled via official `kaggle competitions replay`:
+- Leader pair `101126945` (Ryo Hasegawa 105,860 / Crop Dusta 101,181).
+- Our v20 pair `101133799` (M0h4m3d-Byte 67,675 / syunsuke 77,160).
+- Full per-day ledgers: `docs/reports/active/KG_LEADER_FORENSICS.md` +
+  `tools/out/_forensic_leader.txt` / `_forensic_ours.txt` (extractor:
+  `tools/kg_replay_forensic.py`).
+
+SCALE NOTE: replay `reward` == end money. The board score (3111.4 vs 674.0,
+4.6x) is a DIFFERENT number; this episode pair is 1.56x in money. Behavioral
+deltas below are measured pairwise, directionally informative, NOT proof of a
+4.6x money gap.
+
+MEASURED DELTAS (leader vs ours, this pair):
+1. Ready-wheat BUY_PRODUCT: WHEAT 69 vs **310** (~$9-10k leak) + own-wheat
+   seeds 144 vs 96 + fert collection 267 vs 203. Biggest single leak (~$7-9k).
+2. Herd 12 (6COW+6SHEEP) vs 9 (6COW+3SHEEP, P4_V2A no-YARN cap): wool 149 vs
+   104, milk 171 vs 162 — BUT KAGG_WOOL_HERD_BOOST is gated RED permanently;
+   the lever is financing (wheat/fert), NOT a herd flag.
+3. Sell shape: leader batch-sells 66 MELON in ONE day at the ~230-267 peak;
+   we dribble 25/30/5/25/10 across d11-19 then watch MELON crash to $4. This
+   is the re-spec of closed V18_PLUS req1 with the bull-hold lesson explicit.
+4. Endgame: BOTH leaders buy TOMATO seeds d15-16 → 51/117 units at ~$75-85
+   d25-29 (+$3-9k). Our seed_plan has NO TOMATO/CARROT and we stop planting
+   after d15 (fields idle d20-29). Our strawberry cohort is massed (65@d11)
+   vs leader's spread (2@d4..13@d11); yield 154/96 plants vs 281/36 plants.
+5. Land: we buy quadrant-4 at d12 ($4k) and never farm it; leader stays at 75
+   tiles and farms them densely. Knob, not strategy.
+
+### CANDIDATE FLAG C1 — KAGG_SELF_WHEAT_SUPPLY (default OFF)
+- Hypothesis: repair the feed/fert input chain by growing (not buying) wheat.
+- Mechanism (economy.py seed_plan + planner): d8-27 wheat last_day 28→29,
+  daily cap 8→10+ when shed WHEAT < feed+recipe demand and cash affords seeds;
+  prune BUY_PRODUCT:WHEAT when own shed wheat covers the day's feed.
+- Anchors: src/economy.py:16 PLAN / :617 seed_plan; monolith parity tests.
+- Bar: p30 paired A/B mean >= +$500, worst >= -$2k; then hard-reality gate
+  (tools/reality_gate_hard.py --flag self_wheat) on hostile cluster.
+
+### CANDIDATE FLAG C2 — KAGG_PEAK_BATCH_SELL (default OFF) — RE-SPEC of V18_PLUS req1
+- Hypothesis: one big sell at the day-peak (66 MELON pattern) beats dribbling.
+- Hard requirements learned from V18_PLUS v2 RED: (a) NEVER override a live
+  MILK bull hold (SENTINEL_MILK_PEAK and adaptive milk hold untouched);
+  (b) fire only when shed stock >= batch threshold (e.g. 40) AND live price >=
+  0.85 * rolling max(7d); (c) per-product only (MELON/STRAWBERRY), never MIlk.
+- Anchors: src/economy.py:747 _sell; strategy.py peak tracker (keep separate
+  from the rejected V18_PLUS gate code paths; new flag token).
+- Bar: same p30 + hard-reality; MUST reproduce s14-KAWASHIGI no-harm before
+  any promotion discussion.
+
+### CANDIDATE FLAG C3 — KAGG_LATE_TOMATO_SPRINT (default OFF)
+- Hypothesis: late demand-pull economy (~d25-29 rising tomato price) is real
+  and our seed_plan simply never planted it.
+- Mechanism: add TOMATO to seed_plan d14-16 (8 seeds, ~$400) + second spaced
+  STRAWBERRY wave d12-15 (cap 4-6/day, NOT a mass) when land/labor free;
+  harvest window d22-29 aligns with rising shop demand.
+- Novel angle: no prior gate touched TOMATO or cohort-spread. B3 (harvest
+  priority) stays closed; this is NOT a relaunch of B3.
+- Anchors: src/economy.py:16 PLAN / :617 seed_plan; strategy.plant_target;
+  planner maturity gate (max_yield_day 8).
+- Bar: same p30 + hard-reality; watch the planner maturity gate interaction.
+
+### OWNER DECISION REQUIRED (option 1..n)
+- Opt A: pursue C1 only (lowest risk, biggest measured leak).
+- Opt B: C1 + C2 (two independent flags, no confounds, gated separately).
+- Opt C: all three C1+C2+C3.
+- Opt D: none — park forensics; no src/ work scheduled (revert to harvest/ladder).
+Rule 9 holds: no src/ touch, no packaging, no upload until the owner picks a
+direction and the standard gates pass. All three proposed flags ship default-OFF
+behind the proven entrypoint/env pattern (KAGG_V18_PLUS precedent: no setdefault
+in main.py = unreachable on Kaggle until promoted deliberately).
+
+---
