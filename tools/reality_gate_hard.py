@@ -25,11 +25,26 @@ OUT = os.path.join(ROOT, "tools", "out")
 FLAG = "KAGG_PLANT_SLOT_V1"          # overridable via --flag (argv)
 ARMS = [("flagoff", "0"), ("flagon", "1")]
 HARD_SEEDS = [8, 12, 13, 14, 20, 23]
+# 2026-08-29: leader_behavioral_clones/ was DELETED by owner decision.
+# The clone imports below resolve at runtime; if the package is missing the
+# gate falls back to the faithful scripted policy opponents in
+# tests/opponents.py (leader_balanced = leader-1 style, wheat_machine =
+# leader-2 / ready-wheat style), so the hard gate stays runnable.
 OPPONENTS = {
-    "KAWASHIGI": ("from leader_behavioral_clones.KAWASHIGI.agent "
-                  "import agent as clone_fn"),
-    "Ryo_Hasegawa": ("from leader_behavioral_clones.Ryo_Hasegawa.agent "
-                     "import agent_function as clone_fn"),
+    "KAWASHIGI": ("try:\n"
+                  "    from leader_behavioral_clones.KAWASHIGI.agent import"
+                  " agent as clone_fn\n"
+                  "except ModuleNotFoundError:\n"
+                  "    from tests.opponents import make_leader_balanced as"
+                  " _mk\n"
+                  "    clone_fn = _mk()"),
+    "Ryo_Hasegawa": ("try:\n"
+                     "    from leader_behavioral_clones.Ryo_Hasegawa.agent"
+                     " import agent_function as clone_fn\n"
+                     "except ModuleNotFoundError:\n"
+                     "    from tests.opponents import make_wheat_machine as"
+                     " _mk\n"
+                     "    clone_fn = _mk()"),
 }
 
 CHILD = r'''
@@ -67,6 +82,7 @@ except Exception:
 
 def run_match(opp, seed, arm_val, turns, timeout_s):
     child_env = {**os.environ,
+                 FLAG: arm_val,                   # the gate flag itself (generic)
                  "KAGG_WOOL_HERD_BOOST": "0",     # unrelated lever pinned OFF
                  "KAGG_PLANT_SLOT_V1": ("0" if FLAG != "KAGG_PLANT_SLOT_V1"
                                         else arm_val),

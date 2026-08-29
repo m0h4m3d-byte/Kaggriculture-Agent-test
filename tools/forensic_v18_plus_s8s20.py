@@ -101,6 +101,9 @@ try:
     os.environ["KAGG_V18_PLUS"] = "1" if arm == "1" else "0"
     import src.main as _mm
     from kaggle_environments import make
+    # NOTE 2026-08-29: leader_behavioral_clones/ deleted by owner decision;
+    # archived tool - needs clones re-derived from replays (or swap in
+    # tests/opponents.py scripted stand-ins) before it can run again.
     if opp == "KAWA":
         from leader_behavioral_clones.KAWASHIGI.agent import agent as clone_fn
     else:

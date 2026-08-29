@@ -26,7 +26,8 @@ wool_industrial (V19 EXPERIMENT - FAILED, kept as forensic record):
     - wool dumped from first shearing day (d6+) at any price, fert collected
       + applied daily with surplus sold same-day, small cow line for milk
     - built from OUR loss-table stats, so it lives HERE and NOT inside
-      leader_behavioral_clones/ (those demand one replay provenance chain)
+      leader_behavioral_clones/ (that folder was deleted 2026-08-29 by owner
+      decision; those clones demanded one replay provenance chain each)
 
 STATUS NOTE: the wool_industrial archetype never reached baseline
 solvency against starter despite 7 controlled rebalance rounds - environment
@@ -166,8 +167,9 @@ WHEAT_MACHINE = {
 # (wool units ~1.7x ours @ flat $200+), fertilizer collected AND applied
 # continuously with surplus sold same-day (+$6k secondary gap).
 # NOT derived from any single replay: intentionally lives here and NOT in
-# leader_behavioral_clones/ (those subpackages demand one provenance chain;
-# see that folder's README rule 1). Research/benchmark only - never ships.
+# the old leader_behavioral_clones/ (deleted 2026-08-29; its subpackages
+# demanded one provenance chain each - see replay forensics instead).
+# Research/benchmark only - never ships.
 WOOL_INDUSTRIAL = {
     "seeds": _seeds_schedule([
         (0, "MELON", 12), (0, "WHEAT", 7),

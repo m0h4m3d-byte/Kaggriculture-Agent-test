@@ -46,16 +46,31 @@ import traceback
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "tools", "out")
 
-# REAL-replay-provenance clones only (see docstring)
+# 2026-08-29: leader_behavioral_clones/ was DELETED by owner decision.
+# Clone imports resolve at runtime; if the package is missing the gate falls
+# back to the faithful scripted opponents in tests/opponents.py
+# (leader_balanced = leader-1 style, wheat_machine = leader-2 style) — same
+# fallback contract as tools/reality_gate_hard.py.
 OPPONENTS = {
     "KAWASHIGI": (
-        "from leader_behavioral_clones.KAWASHIGI.agent import agent as clone_fn",
-        "behavioural clone - ladder leader KAWASHIGI",
+        "try:\n"
+        "    from leader_behavioral_clones.KAWASHIGI.agent import agent as"
+        " clone_fn\n"
+        "except ModuleNotFoundError:\n"
+        "    from tests.opponents import make_leader_balanced as _mk\n"
+        "    clone_fn = _mk()",
+        "behavioural clone - ladder leader KAWASHIGI "
+        "(fallback: scripted leader_balanced)",
     ),
     "Ryo_Hasegawa": (
-        "from leader_behavioral_clones.Ryo_Hasegawa.agent import"
-        " agent_function as clone_fn",
-        "behavioural clone - ladder rival Ryo_Hasegawa",
+        "try:\n"
+        "    from leader_behavioral_clones.Ryo_Hasegawa.agent import"
+        " agent_function as clone_fn\n"
+        "except ModuleNotFoundError:\n"
+        "    from tests.opponents import make_wheat_machine as _mk\n"
+        "    clone_fn = _mk()",
+        "behavioural clone - ladder rival Ryo_Hasegawa "
+        "(fallback: scripted wheat_machine)",
     ),
 }
 

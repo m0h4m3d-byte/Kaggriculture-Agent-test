@@ -27,6 +27,9 @@ import engine_server_patch as esp
 esp.activate()
 
 from src.main import agent_function as shipped_fn  # noqa: E402  (extracted bits)
+# NOTE 2026-08-29: leader_behavioral_clones/ was DELETED by owner decision.
+# This archived dissect tool needs the Ryo clone re-derived from a replay
+# (provenance rule) or a scripted stand-in from tests/opponents.py to run.
 from leader_behavioral_clones.Ryo_Hasegawa.agent import (  # noqa: E402
     agent_function as ryo_fn)
 

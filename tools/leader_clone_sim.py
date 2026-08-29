@@ -31,6 +31,8 @@ them = int(env.steps[-1][1].reward or 0)
 print("@@@" + json.dumps({{"us": us, "them": them, "win": us > them}}))
 '''
 
+# NOTE 2026-08-29: leader_behavioral_clones/ deleted by owner decision;
+# these imports only resolve if the clones are re-derived from replays.
 KAWA_IMPORT = """
 import leader_behavioral_clones.KAWASHIGI.agent as kawa_mod
 clone_fn = kawa_mod.agent

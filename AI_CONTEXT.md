@@ -151,7 +151,8 @@ tests/
   test_*_parity.py         <- baseline parity suites
   monolith_ref.py          <- frozen oracle reference
   opponents.py             <- scripted test opponents
-leader_behavioral_clones/  <- KAWASHIGI + Ryo clones (research only)
+leader_behavioral_clones/  <- DELETED 2026-08-29 (owner decision; replaced by
+                              scripted tests/opponents.py + replay forensics)
 submissions/v16_unified.tar.gz <- CURRENT submission candidate (V2A fires on shipped path;
                                   root==src unified 2026-08-25, see docs/reports/active/)
 submissions/v15_fixed.tar.gz   <- rollback anchor (pre-unification; V2A DEAD on Kaggle path)
@@ -733,7 +734,8 @@ STEP 0 (2026-08-25, CLOSED - local only):
 - DECISION: do NOT gate KAGG_WOOL_HERD_BOOST on this mock. The promotion gate
   stays the repo-proven instrument: p12_full_30seed.py PAIRED A/B (validation
   bar above). If a strong fleece opponent is still wanted later, derive it
-  from a REAL replay (leader_behavioral_clones provenance rule), not synthesis.
+  from a REAL replay forensics chain (leader_behavioral_clones/ deleted
+  2026-08-29), not synthesis.
 - No src/ touch yet; no push/upload without owner approval (rule 9).
 
 ---
@@ -746,14 +748,20 @@ STEP 0 (2026-08-25, CLOSED - local only):
 Replays pulled via official `kaggle competitions replay`:
 - Leader pair `101126945` (Ryo Hasegawa 105,860 / Crop Dusta 101,181).
 - Our v20 pair `101133799` (M0h4m3d-Byte 67,675 / syunsuke 77,160).
+- 2026-08-29 refresh: leaderboard #1 Crop Dusta (3021.4, sub 55829779)
+  latest episode `102161315` vs Milan Leonard (#2, 3009.5) ->
+  `tools/out/_forensic_leader2.txt` (same extractor).
 - Full per-day ledgers: `docs/reports/active/KG_LEADER_FORENSICS.md` +
   `tools/out/_forensic_leader.txt` / `_forensic_ours.txt` (extractor:
   `tools/kg_replay_forensic.py`).
 
-SCALE NOTE: replay `reward` == end money. The board score (3111.4 vs 674.0,
-4.6x) is a DIFFERENT number; this episode pair is 1.56x in money. Behavioral
-deltas below are measured pairwise, directionally informative, NOT proof of a
-4.6x money gap.
+SCALE NOTE: replay `reward` == end money. The board score is a DIFFERENT
+number; on the 2026-08-29 refresh the board reads leader Crop Dusta 3021.4 vs
+our best 682.2 (rank 3750) = 4.43x on the board, while the measured episode
+pairs are 1.56x (old pair) and 1.08x-against (new pair: Milan 93,357 vs Crop
+Dusta 86,431) in raw money. The board score is a multi-episode average;
+behavioral deltas are measured pairwise on raw money, directionally
+informative, NOT proof of a 4.43x money gap.
 
 MEASURED DELTAS (leader vs ours, this pair):
 1. Ready-wheat BUY_PRODUCT: WHEAT 69 vs **310** (~$9-10k leak) + own-wheat

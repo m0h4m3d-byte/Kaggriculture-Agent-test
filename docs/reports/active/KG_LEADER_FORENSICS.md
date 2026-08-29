@@ -16,11 +16,12 @@ Extractor: `tools/kg_replay_forensic.py` — per-day ledger of money/unlock/hire
 plants/field-ops/market-orders for BOTH seats.
 
 **Scale caveat (honesty first):** the replay `reward` field equals end-of-game
-money, and the leaderboard score is a *different* number (leader 3111.4 vs our
-best 674.0 = 4.6x on the board; this episode pair is 1.56x in money). The 4.6x
-claim in AI_CONTEXT refers to the board score; the behavioral deltas below are
-measured on raw money in these two specific episodes and are directionally
-informative, not a proof of a 4.6x money gap.
+money, and the leaderboard score is a *different* number (leader 3111.4 at
+analysis time, 3021.4 on the 2026-08-29 refresh - scores decay; our best
+674.0 ≈ 4.5-4.6x gap on the board; this episode pair is 1.56x in money). The
+4.6x claim in AI_CONTEXT refers to the board score; the behavioral deltas
+below are measured on raw money in these two specific episodes and are
+directionally informative, not a proof of a 4.6x money gap.
 
 ## 2. Head-to-head (key days)
 
@@ -116,3 +117,67 @@ gate before any promotion/upload.
 - Estimated avoidable gap this pair: **~$7-9k** (buy-vs-grow delta + fert).
 - Our P30 baseline already plants ~8 wheat/day; leader plants ~8-10/day but for
   a longer window (d16-26 continuous replant vs our stall ~d15).
+
+## 6. 2026-08-29 REFRESH — new #1 episode 102161315 (Crop Dusta vs Milan Leonard)
+
+Pulled live via `kaggle competitions team-submissions 16714457` → `episodes
+55829779` → `replay 102161315`. (`logs` returns HTTP 403 for opponent seats —
+owner-only — but the replay JSON carries every action, so nothing is lost.)
+
+| role | episode | teams | seed | final money |
+|---|---|---|---|---|
+| #1 vs #2 pair | 102161315 | Crop Dusta (86,431) vs Milan Leonard (93,357) | 1,125,041,264 | 86.4k / 93.4k |
+
+Board context at pull time: #1 Crop Dusta 3021.4 (sub 55829779, 2026-08-28),
+#2 Milan Leonard 3009.5, our M0h4m3d-Byte 682.2 (rank 3750, 2026-08-28) →
+4.43x. NOTE: Milan out-earned Crop Dusta in THIS pair; the board is a
+multi-episode average — both seats play the same archetype, which is the point.
+
+Full per-day ledger: `tools/out/_forensic_leader2.txt`; replay JSON:
+`tools/out/kg_ep102161315/episode-102161315-replay.json`.
+
+### The #1 playbook (30-day measured constants, both seats)
+1. **Hiring cadence is the engine**: HIRE total 293 (CD) / 276 (Milan) ≈
+   9-12/day sustained from d0; land ladders 25→50 (d5) →75 (d8), BUY_LAND=2
+   total, then capex STOPS — everything after d8 is labor, not land.
+2. **Wheat throughput is the #1 revenue line**: CD sells 965 WHEAT and
+   prod-buys 456 (Milan 382/124) — buy-ready-wheat is a *conversion/trading*
+   lever here (feed 14 animals → milk/eggs + shop sales), NOT the pure leak
+   D1 implied from the older pair. The constant is volume + replant to d26.
+3. **Sell every day, 6-7 lines in parallel**: from d16 the daily SELL block is
+   WHEAT + STRAWBERRY + MILK + EGG + WOOL + FERTILIZER (+CARROT at the end) —
+   inventory is never held overnight; the only "batch" is waiting for the
+   day's price peak inside a commodity's window.
+4. **Commodity windows are respected, not fought**: MELON only inside the
+   250-267 window (12 seeds, 72 sold, zero after the d12 crash to 91); WOOL
+   dumped before the d18 collapse to $1 (90 units, none after); MILK heavy at
+   the endgame V (d27 SELL MILK:40 into the 186→227 spike, 24 more on d29).
+5. **Fertilizer is a surplus business**: collect_fertilizer 313 → 152 sold
+   (Milan 299 → 282) at the 100→25 declining price; applying (161 CD / 40
+   Milan) is capped at what ready crops actually absorb.
+6. **d29 total liquidation**: no planting, no hiring, harvest 22, then
+   SELL WHEAT:86 + MILK:24 + everything else including the herd. End money IS
+   the score.
+7. **NO TOMATO in this pair** despite 60→137 price rise — the wheat engine
+   outcompeted it for labor. (D4's tomato wave was the OLD pair's leader
+   habit; treat tomato as opportunistic, not mandatory.)
+
+### Market price trajectory (day-start, this seed)
+WHEAT 25→30→40→40→42→37 · MELON 250→267→169→91→106→118 · STRAWBERRY
+120→161→188→195→76→141 · MILK 160→181→103→78→186→227 · WOOL 200→217→137→5→1→1
+· FERTILIZER 100→91→74→55→39→25 · EGG 50→51→56→61→65→68 · TOMATO 60→…→137.
+Shops: BRUNCH_SPOT+BAKERY (d6) → +PIZZA_SHOP (d12) → +SMOOTHIE_SHOP (d18).
+
+### What this changes in the gap math
+- The board gap (4.43x) still decomposes into the D1/D3/D4 families, but the
+  NEW pair revises D1: ready-wheat BUY is neutral-to-positive when converted
+  (animals/shops) — our leak was buying WITHOUT conversion+volume. Our v20
+  sold a fraction of the leaders' 965/382 wheat volume.
+- Our hire cadence and d29 liquidation remain the two cheapest behavioral
+  copies: 9-12 hires/day sustained, and a hard "sell everything on d29" rule
+  (our agent historically holds herd+inventory to the whistle).
+- C2 PEAK BATCH SELL (`src/economy.py`, default OFF) is directly validated by
+  rules 3+4; its hard-gate CSV is `tools/out/reality_peak_batch_sell_hard.csv`.
+
+Artifact note: `tools/out/_forensic_leader2.txt` is UTF-8 (regenerated with
+`python tools/kg_replay_forensic.py <replay.json> | Out-File ... -Encoding utf8`).
