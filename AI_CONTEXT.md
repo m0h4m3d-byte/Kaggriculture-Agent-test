@@ -597,7 +597,7 @@ NOT worse. All-time: 41 games, 21W/20L (53%), avg margin +$1,699.
   (BOOST -> PLANT_SLOT -> V18_PLUS -> C1). Code retained behind KAGG_SELF_WHEAT_SUPPLY
   (default OFF => shipped v18 path bit-identical). No upload (rule 9).
 
-### C2 (PEAK BATCH SELL) — BUILT UNDER FLAG, AWAITING REALITY GATE (2026-08-27)
+### C2 (PEAK BATCH SELL) — HARD GATE VERDICT RED (2026-08-29) — REJECTED, flag stays OFF
 - MOTIVATION (leader forensics D3): Ryo batch-sells ~66 melons in ONE day at the
   d10-d11 peak (~$13k), while we dribble 25/30/5/25/10 and ride MELON down to $4.
   PHASE5B C2 proved the melon gate is non-binding (price sits >=30 in every measured
@@ -616,6 +616,21 @@ NOT worse. All-time: 41 games, 21W/20L (53%), avg margin +$1,699.
 - NEXT GATE: reality_gate_hard on the hostile cluster {8,12,13,14,20,23} against
   KAWASHIGI + Ryo_Hasegawa real clones, paired KAGG_PEAK_BATCH_SELL ON/OFF, before any
   promotion talk. NO upload until owner approval (rule 9).
+- GATE EXECUTED (2026-08-29, `tools/reality_gate_hard.py --flag KAGG_PEAK_BATCH_SELL`,
+  24/24 paired matches, ~5.5min; opponents = scripted fallbacks after the clone-package
+  deletion - paired same-seed deltas remain internally valid):
+  * KAWASHIGI arm : mean **-$820** | median -$2,040 | worst **-$8,910** (s12) | best +$10,070 (s14)
+  * Ryo arm       : mean **-$1,716** | median -$925 | worst **-$6,505** (s14) | best +$1,575 (s20)
+  * POOLED (12)   : mean **-$1,268** vs bar >= +$500 -> FAIL; worst -$8,910 vs >= -$2k
+    -> FAIL on BOTH opponents.
+  * VERDICT: **RED / REJECTED** - 6th closed line (BOOST -> PLANT_SLOT -> V18_PLUS ->
+    C1 -> C2). The >=15%-retreat trigger by construction sells after the peak gave back
+    15%, and the day-12 force-sell can fire into a local dip (s12/s20 wipeouts);
+    variance is seed-dominated (+$10,070..-$8,910) with negative central tendency.
+    Note: the s14-KAWASHIGI no-harm bar PASSED (+$10,070 - it fixed s14) but created
+    new s12/s20 losses -> the flag is a per-seed coin-flip, not an edge.
+    `KAGG_PEAK_BATCH_SELL` stays default-OFF (code retained, DO-NOT-SUBMIT).
+    Full report: docs/reports/active/C2_PEAK_BATCH_GATE.md. No upload (rule 9).
 
 ### V19 STEP 2 (2026-08-26): BOTH GATES EXECUTED — VERDICT RED (flag stays OFF)
 - CANONICAL P30 PAIRED A/B: `tools/gate_ab_p30.py` (isolated subprocess per match,
