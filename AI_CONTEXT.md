@@ -596,6 +596,26 @@ NOT worse. All-time: 41 games, 21W/20L (53%), avg margin +$1,699.
   (BOOST -> PLANT_SLOT -> V18_PLUS -> C1). Code retained behind KAGG_SELF_WHEAT_SUPPLY
   (default OFF => shipped v18 path bit-identical). No upload (rule 9).
 
+### C2 (PEAK BATCH SELL) — BUILT UNDER FLAG, AWAITING REALITY GATE (2026-08-27)
+- MOTIVATION (leader forensics D3): Ryo batch-sells ~66 melons in ONE day at the
+  d10-d11 peak (~$13k), while we dribble 25/30/5/25/10 and ride MELON down to $4.
+  PHASE5B C2 proved the melon gate is non-binding (price sits >=30 in every measured
+  game) -> the leak is SELL TIMING, not the gate.
+- Implementation (src/economy.py only, 3 surgical blocks): KAGG_PEAK_BATCH_SELL default
+  OFF; track a running melon peak (self.c2_melon_peak, reset-per-episode); HOLD melon
+  while climbing; BATCH-DUMP the WHOLE shed tranche in ONE order on a >=15% retreat
+  (C2_PK_FRACTION=0.85) OR on/after C2_MELON_FORCE_DAY=12 (never ride a slow riser).
+- EXPLICIT GUARDS (learned from predecessors, all pinned):
+  * MILK / SENTINEL bull-hold path is NEVER touched -> unit test proves identical
+    MILK orders under both arms in a bull world.
+  * force_dump (shed pressure overflow) always wins -> the hold cannot clog the shed.
+  * default OFF => bit-identical v18 baseline (test_off_sells_melon_on_sight_like_v18).
+- TESTS: tests/test_peak_batch_sell.py (6 direct `_sell` tests). FULL SUITE **69 passed
+  in 6.74s** (63 prior + 6 new; zero regression).
+- NEXT GATE: reality_gate_hard on the hostile cluster {8,12,13,14,20,23} against
+  KAWASHIGI + Ryo_Hasegawa real clones, paired KAGG_PEAK_BATCH_SELL ON/OFF, before any
+  promotion talk. NO upload until owner approval (rule 9).
+
 ### V19 STEP 2 (2026-08-26): BOTH GATES EXECUTED — VERDICT RED (flag stays OFF)
 - CANONICAL P30 PAIRED A/B: `tools/gate_ab_p30.py` (isolated subprocess per match,
   STOCK local engine curves, STARTER opponent, seeds 1..30 x arms BASE/BOOST;

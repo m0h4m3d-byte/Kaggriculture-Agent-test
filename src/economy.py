@@ -184,6 +184,30 @@ MILK_BAIL_FACTOR = 0.85
 V18_PLUS = os.environ.get("KAGG_V18_PLUS", "").strip().lower() in ("1", "true", "on")
 V18_PK_FRACTION = 0.80
 
+# ================================================================
+# C2 - PEAK BATCH SELL (default OFF) - how we beat the D3 leader leak
+# ================================================================
+# Leader forensics (KG_LEADER_FORENSICS D3): Ryo batch-sells ~66 melons in
+# ONE day at the d10-d11 peak (~$13k), while we dribble smaller harvests
+# (25/30/5/25/10) and ride MELON down to $4. Because melon price sits >=30
+# in every measured game (PHASE5B C2), the baseline rule ALREADY sells on
+# sight - so the leak is SELL TIMING, not the gate.
+# Design (explicitly NOT the rejected V18_PLUS req1):
+#   * HOLD melon while the price is still at/above the running peak.
+#   * BATCH-DUMP in ONE tranche when the price retreats >=15% below the
+#     running peak, OR on/after C2_MELON_FORCE_DAY (never ride a slow
+#     riser to the end - the peak-timing variant of P9's future-price idea
+#     with a hard wall so a climbing market can never be missed).
+#   * MILK / BULL-HOLD path is NEVER touched -> the v18 SENTINEL milk-bull
+#     hold (d12-d20) and its bail logic stay 100% intact (the guard that
+#     killed V18_PLUS req1 the first time).
+#   * force_dump (shed-pressure overflow) ALWAYS wins -> the hold can never
+#     clog the shed; capacity trumps the batch (the P5 wool-hold lesson).
+#   * default OFF => bit-identical v18 baseline path.
+C2_PEAK_BATCH_SELL = os.environ.get("KAGG_PEAK_BATCH_SELL", "").strip().lower() in ("1", "true", "on")
+C2_PK_FRACTION = 0.85       # release when price <= 85% of the running peak (>=15% retreat)
+C2_MELON_FORCE_DAY = 12     # force the batch dump from this day (baseline day-12 gate kept)
+
 ANIMALS = {
     "COW": {"cost": 400, "struct": "PASTURE", "product": "MILK"},
     "SHEEP": {"cost": 500, "struct": "PASTURE", "product": "WOOL"},
@@ -486,6 +510,7 @@ class MarketEngine:
         self.boost_latched = False
         self.boost_day_seen = None
         self.peak_track = {}
+        self.c2_melon_peak = 0   # C2 peak anchor (inert while C2 flag off)
 
     def _on_day(self, day: int):
         """Roll over day-trackers; a fresh game looks like a day reset."""
@@ -861,7 +886,22 @@ class MarketEngine:
             sell_capped("FERTILIZER", fert - fert_reserve, 80)
 
         melon = shed.get("MELON", 0)
-        if melon > 0 and (force_dump or prices.get("MELON", 250) >= 30 or day >= 12):
+        if C2_PEAK_BATCH_SELL and not force_dump:
+            # Track the running peak (day-constant price -> one update/day).
+            _mpv = prices.get("MELON", 250)
+            if _mpv > self.c2_melon_peak:
+                self.c2_melon_peak = _mpv
+            _retreat = (self.c2_melon_peak > 0
+                        and _mpv <= C2_PK_FRACTION * self.c2_melon_peak)
+            # BATCH-DUMP the whole inventory in ONE tranche on a >=15%
+            # retreat from the running peak, or on/after the force day.
+            # While climbing we HOLD (no sell): melon piles up in the shed
+            # so the single dump realizes the highest batch revenues
+            # (the D3 leader signature: ~66 melons sold in one day at the
+            # peak). force_dump above always wins - the hold can never clog.
+            if melon > 0 and (_retreat or day >= C2_MELON_FORCE_DAY):
+                sell_capped("MELON", melon, 80)
+        elif melon > 0 and (force_dump or prices.get("MELON", 250) >= 30 or day >= 12):
             sell_capped("MELON", melon, 80)
 
         strawberry = shed.get("STRAWBERRY", 0)
