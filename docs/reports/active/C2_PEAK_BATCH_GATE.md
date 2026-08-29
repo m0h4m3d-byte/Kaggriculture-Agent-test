@@ -49,7 +49,13 @@ Raw CSV: `tools/out/reality_peak_batch_sell_hard.csv` (gitignored artifacts dir)
 - The melon sell-timing leak remains REAL (leader forensics D3) but this mechanism is
   not the answer; any successor must beat the pooled bar without importing seed
   variance (candidate idea: day-anchored staged exits, not peak-retreat dumps).
-- C3 (KAGG_LATE_TOMATO_SPRINT) is the only live candidate line remaining.
+- UPDATE (2026-08-29, owner DOCS-ONLY round): the "only live candidate" note
+  above predates the next-round priority ladder — the live menu is now the
+  7-line ladder (AI_CONTEXT.md "NEXT-ROUND PRIORITY LADDER" /
+  KG_LEADER_FORENSICS.md §7). C3 sits at rung 6 as a CONDITIONAL re-spec
+  (tomato d14-19 OR carrot d25-26 only when labor idles); the closest-to-ready
+  line is the KAGG_SENTINEL_MELON_FLOOR promotion (rung 1, already implemented
+  flag-OFF in src/economy.py).
 
 ## Gate-infrastructure note (same day)
 
