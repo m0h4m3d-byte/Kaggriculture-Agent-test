@@ -578,6 +578,24 @@ NOT worse. All-time: 41 games, 21W/20L (53%), avg margin +$1,699.
   package archived DO-NOT-SUBMIT in its SHA256SUMS file. Chapter closed; no further gating scheduled
   unless the owner re-specs req1 (peak-sell that never breaks the bull hold).
 
+### C1 (SELF-WHEAT SUPPLY) — VERDICT RED (2026-08-27): 5th documented rejection (flag stays OFF)
+- Owner re-spec of the wheat/fert leak (D1: ~310 sheaf-wheat BUY vs leader ~69 self-grown):
+  grow wheat ONLY within Chebyshev-1 of the shed + strict Time Guard that never lets the
+  planting clash with pending strawberry care (KAGG_SELF_WHEAT_BERRY_LOAD=1 default "safety zone").
+- Implementation: src/planner.py (only file) + 8 unit tests (tests/test_self_wheat_supply.py);
+  suite 63 passed. commit e43b1af.
+- HARD REALITY GATE (against KAWASHIGI + Ryo_Hasegawa real clones, server-hinge ON,
+  hostile cluster {8,12,13,14,20,23}, 24/24 matches, log tools/out/_c1_hard_full.txt):
+  * KAWASHIGI pool mean **-$9,538** | median -$9,420 | worst **-$29,169 (s14)** | best +$3,237.
+    (NOTE: KAWASHIGI self-bankrupts to ~$7-9 here -> quasi-solo worlds; NOT a real competitor bar.)
+  * Ryo_Hasegawa mean **-$837** (unstable: +18,478 / +23,385 wins vs -20,344 / -21,162 losses).
+  * Pooled 12-pair mean **-$5,187** -> mean bar FAIL AND worst-pair FAIL -> **VERDICT RED**.
+- Root pattern (3rd time across gates, now s14): the adversarial seed cluster repeatedly
+  punishes any early-plant/early-buy mechanic. s14 kills every flag so far.
+- DECISION (owner, option 2): C1 **REJECTED** and documented as the 5th closed line
+  (BOOST -> PLANT_SLOT -> V18_PLUS -> C1). Code retained behind KAGG_SELF_WHEAT_SUPPLY
+  (default OFF => shipped v18 path bit-identical). No upload (rule 9).
+
 ### V19 STEP 2 (2026-08-26): BOTH GATES EXECUTED — VERDICT RED (flag stays OFF)
 - CANONICAL P30 PAIRED A/B: `tools/gate_ab_p30.py` (isolated subprocess per match,
   STOCK local engine curves, STARTER opponent, seeds 1..30 x arms BASE/BOOST;
