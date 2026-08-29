@@ -58,12 +58,12 @@ for p in (ROOT, TOOLS):
 import engine_server_patch as esp
 esp.activate()
 
+{clone_import}
 try:
     from src.main import agent_function as our_fn
     import src.main as _mm
     _ag = getattr(_mm, "agent", None)
     hasattr(_ag, "reset") and _ag.reset()
-    {clone_import}
     from kaggle_environments import make
     env = make("kaggriculture",
                configuration={{"episodeSteps": {turns}, "seed": {seed}}},
@@ -115,6 +115,12 @@ def run_match(opp, seed, arm_val, turns, timeout_s):
                 us, them = payload["us"], payload["them"]
             else:
                 err = payload.get("err", "?")
+    # 2026-08-29: never go blind again - if the child died before printing
+    # any @@@ (e.g. a compile-time IndentationError in the generated tmp),
+    # surface its returncode + stderr tail instead of an empty error field.
+    if us is None and not err:
+        tail = ((r.stderr or "").strip() or "no stderr")[-300:]
+        err = "child-died(no @@@): rc=%s | %s" % (r.returncode, tail)
     margin = (us - them) if (us is not None and them is not None) else None
     return {"opponent": opp, "_arm": "flagon" if arm_val == "1" else "flagoff",
             "seed": seed, "ours": us, "foe": them, "margin": margin,

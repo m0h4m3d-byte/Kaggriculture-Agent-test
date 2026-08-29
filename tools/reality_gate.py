@@ -88,6 +88,7 @@ if {server_curve}:
     import engine_server_patch as esp
     esp.activate()
 
+{clone_import}
 try:
     from src.main import agent_function as our_fn
     try:
@@ -96,7 +97,6 @@ try:
         hasattr(_ag, "reset") and _ag.reset()
     except Exception:
         pass
-    {clone_import}
     from kaggle_environments import make
     env = make("kaggriculture",
                configuration={{"episodeSteps": {turns}, "seed": {seed}}},
