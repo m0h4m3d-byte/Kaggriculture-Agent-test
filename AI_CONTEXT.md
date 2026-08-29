@@ -826,14 +826,57 @@ MEASURED DELTAS (leader vs ours, this pair):
   planner maturity gate (max_yield_day 8).
 - Bar: same p30 + hard-reality; watch the planner maturity gate interaction.
 
-### OWNER DECISION REQUIRED (option 1..n)
-- Opt A: pursue C1 only (lowest risk, biggest measured leak).
-- Opt B: C1 + C2 (two independent flags, no confounds, gated separately).
+### OWNER DECISION MENU (2026-08-29, morning) — SUPERSEDED, record below
+- Opt A: pursue C1 only (lowest risk, biggest measured leak).  -> C1 gated RED
+- Opt B: C1 + C2.  -> both gated RED
 - Opt C: all three C1+C2+C3.
-- Opt D: none — park forensics; no src/ work scheduled (revert to harvest/ladder).
-Rule 9 holds: no src/ touch, no packaging, no upload until the owner picks a
-direction and the standard gates pass. All three proposed flags ship default-OFF
-behind the proven entrypoint/env pattern (KAGG_V18_PLUS precedent: no setdefault
-in main.py = unreachable on Kaggle until promoted deliberately).
+- Opt D: none — park forensics; no src/ work scheduled.
+(The menu predates the C1/C2 gates: C1 came back RED - 5th closed line -
+and C2 came back RED - 6th closed line, pooled mean -$1,268, worst -$8,910.)
+
+### OWNER DECISION — RESOLVED (2026-08-29, after the ep-102161315 refresh)
+**DOCS-ONLY round: no src/ work, no packaging, no upload (rule 9).**
+Deliverable = concept corrections + the next-round priority ladder. Flags
+below ship default-OFF behind the proven entrypoint/env pattern when work
+re-opens (KAGG_V18_PLUS precedent: no setdefault in main.py = unreachable
+on Kaggle until promoted deliberately).
+
+### NEXT-ROUND PRIORITY LADDER (cheapest first; both-pair forensic evidence)
+Bars unchanged: p30 paired A/B (mean >= +$500, worst >= -$2k) then
+tools/reality_gate_hard.py on hostile cluster {8,12,13,14,20,23}, server-hinge
+curves ON, ONE flag per gate, no confounds. Full detail:
+docs/reports/active/KG_LEADER_FORENSICS.md section 7.
+1. PROMOTE `KAGG_SENTINEL_MELON_FLOOR` — already implemented flag-OFF in
+   src/economy.py, backtested on recorded ladders; leader constant 4 matches
+   it exactly (zero melon buys after the d12 crash, both pairs). Closest to
+   ready: needs only the p30 + hard-reality pass.
+2. `KAGG_D29_LIQUIDATE` (not built) — hard d29 sell-everything (no planting/
+   hiring, dump herd+inventory). Constant 6 in BOTH seats; we historically
+   hold to the whistle. Cheapest behavioral copy.
+3. `KAGG_CAPEX_STOP_D8` (not built) — forbid the 3rd land purchase. Leaders:
+   BUY_LAND=2 (d5, d8) then capex stops forever; we buy quadrant-4 at d12 for
+   $4k and never farm it. Knob, not strategy.
+4. MEASURE-ONLY: hiring-model gap — leaders issue 276-294 HIRE orders
+   (~9-12/day sustained) vs our 12-13 stock by d10 that just holds. Whether
+   the live env consumes/refreshes workers is UNMEASURED; extract from replay
+   JSONs before any hiring flag is designed.
+5. `KAGG_WHEAT_THROUGHPUT` (D1-revised re-spec of closed C1) — extend wheat
+   replant to ~d26 (we stall ~d15; leaders sell 965/382 units) and allow
+   BUY_PRODUCT:WHEAT only when conversion exists (animals/shops). C1 treated
+   ready-wheat as the leak; the new pair proves it is a conversion lever.
+6. C3 `KAGG_LATE_TOMATO_SPRINT` RE-SPEC (unimplemented) — downgrade from
+   mandatory wave to CONDITIONAL end-game crop (tomato d14-19 or carrot
+   d25-26) only when land/labor idle; new pair planted ZERO tomato, old
+   pair's leader profited, new pair used carrot instead. Opportunity, never
+   a calendar obligation.
+7. C2 SUCCESSOR (last resort, parked) — day-anchored staged exits, NOT
+   peak-retreat dumps: the principle (sell at the day peak inside a commodity
+   window) was validated by rules 3+4, the retreat mechanism was the seed-
+   variance coin-flip that went RED (s13/s14 wins vs s12/s20 losses).
+Standing caveats: herd/wool flags stay permanently RED (financing lever, not
+herd); post-clone-deletion hard gates run scripted fallbacks (paired same-seed
+deltas remain internally valid, absolute ladder realism weaker). Repo state at
+decision time: 69 tests green, main ahead of origin by 2 (C2 verdict + gate
+fix), nothing uploaded.
 
 ---

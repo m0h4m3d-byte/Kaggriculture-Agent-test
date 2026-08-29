@@ -181,3 +181,43 @@ Shops: BRUNCH_SPOT+BAKERY (d6) → +PIZZA_SHOP (d12) → +SMOOTHIE_SHOP (d18).
 
 Artifact note: `tools/out/_forensic_leader2.txt` is UTF-8 (regenerated with
 `python tools/kg_replay_forensic.py <replay.json> | Out-File ... -Encoding utf8`).
+## 7. 2026-08-29 OWNER DECISION — DOCS-ONLY ROUND + NEXT-ROUND PRIORITIES
+
+Decision (owner, after sections 5-6): **no src/ work, no packaging, no upload
+(rule 9)** — this round is documentation and priority-setting only. The
+corrections below and the ladder are the round's deliverable.
+
+### Concept corrections forced by the two-pair evidence
+1. **D1 revised** — ready-wheat BUY is a conversion/trading lever (CD 456,
+   Milan 124, both profitable), not the leak C1 assumed. Our real wheat gap is
+   volume + replant horizon (leaders: 965/382 sold, replant to d26 vs our
+   ~d15 stall).
+2. **C2 split** — the principle (sell at the day peak inside a commodity
+   window) is validated by both seats; the peak-retreat DUMP mechanism was the
+   failure (seed-variance coin-flip: pooled mean -$1,268, worst -$8,910). Any
+   successor must be day-anchored staged exits.
+3. **C3 downgraded** — the new pair planted ZERO tomato (60→137 rise ignored;
+   wheat engine outcompeted it for labor) while the old pair's leader ran a
+   profitable tomato wave and the new pair used CARROT d25-26 instead. Late
+   crops are CONDITIONAL on idle labor, never a calendar obligation.
+
+### Next-round priority ladder (cheapest first; one flag per gate)
+Bars: p30 paired A/B (mean >= +$500, worst >= -$2k) then
+`tools/reality_gate_hard.py` on hostile cluster {8,12,13,14,20,23},
+server-hinge ON. Full text: AI_CONTEXT.md "NEXT-ROUND PRIORITY LADDER".
+
+| # | line | status | evidence anchor |
+|---|---|---|---|
+| 1 | promote `KAGG_SENTINEL_MELON_FLOOR` | implemented flag-OFF, ladder-backtested | constant 4: zero melon buys after the d12 crash, both pairs |
+| 2 | `KAGG_D29_LIQUIDATE` | not built | constant 6: total d29 liquidation, both seats (we hold to the whistle) |
+| 3 | `KAGG_CAPEX_STOP_D8` | not built | constant 1: BUY_LAND=2, capex stops after d8 (we buy Q4 for $4k, never farm it) |
+| 4 | hiring-model measurement | measure-only, no code | 276-294 HIRE orders (~9-12/day) vs our 12-13 stock by d10 — live-env worker mechanics unmeasured |
+| 5 | `KAGG_WHEAT_THROUGHPUT` (D1-revised) | re-spec of closed C1 | constant 2: volume + replant to d26; ready-buy gated on conversion |
+| 6 | C3 re-spec (conditional late crop) | not built | old pair tomato / new pair carrot — both conditional on idle labor |
+| 7 | C2 successor (staged exits) | parked, last resort | rules 3+4 validated; mechanism must not be a retreat dump |
+
+Standing caveats: herd/wool flags permanently RED (financing lever, not herd);
+post-clone-deletion hard gates run scripted fallbacks (paired same-seed deltas
+remain internally valid, absolute ladder realism weaker). Repo state at
+decision time: 69 tests green, main ahead of origin by 2 (C2 verdict + gate
+fix), nothing uploaded.
