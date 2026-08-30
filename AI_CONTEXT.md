@@ -1,7 +1,7 @@
 ﻿# AI_CONTEXT.md â€” Kaggriculture Agent Operation Context
 
 > **Read this file FIRST before any work in this project.**
-> **Also read `docs/overview.txt` â€” mandatory reference for game rules and specs.**
+> **Also read `docs/overview/overview.txt` — mandatory reference for game rules and specs.**
 > Purpose: prevent repeated investigations, prevent regression, transfer exact state losslessly.
 
 ---
@@ -143,9 +143,13 @@ src/
   navigation.py            <- unused by runtime path (kept: parity-suite oracle target)
   gamestate.py             <- Tile/GameState helpers (parity-suite oracle target)
 docs/
-  overview.txt             <- game specification (MANDATORY READ)
-  reference/               <- competition rules, agent-doc pointer
-  reports/active/          <- current reference reports
+  overview/                 <- game docs folder (restructured 2026-08-30)
+    overview.txt            <- game specification (MANDATORY READ)
+    README.md               <- full game rules: crops/animals/actions/price fn/turn order
+    AGENTS.md               <- agent I/O contract + local testing + Kaggle CLI workflow
+    Competition Rules.txt   <- official competition rules (copy; original in reference/)
+  reference/                <- competition rules (original)
+  reports/active/           <- current reference reports
   reports/history/         <- closed-phase reports incl. GOLDEN_BASELINE batches (P0-P7)
 tests/
   test_*_parity.py         <- baseline parity suites
@@ -462,7 +466,7 @@ NOT worse. All-time: 41 games, 21W/20L (53%), avg margin +$1,699.
   this pilot validated the INSTRUMENT, not agent ranking.
 
 ### V19 STEP 3 (2026-08-26): DECISION ENGINE — self-governing sign-off layer SHIPPED DEFAULT-OFF
-- WHY (philosophy session outcome): the simulator grades ONLY the end-of-season bank number (docs/overview.txt:48)
+- WHY (philosophy session outcome): the simulator grades ONLY the end-of-season bank number (docs/overview/overview.txt:48)
   and Kaggle has NO human in the loop during an episode; continuous/dynamic governance must therefore live INSIDE
   the agent as a closed loop PLAN->ACT->OBSERVE(realized money)->RECONCILE->REWEIGHT. User mandate honored:
   the engine SIGNS the episode output - when enabled, nothing can bypass it (wired at the LAST line of __call__).
@@ -921,8 +925,89 @@ fix), nothing uploaded.
   MELON_FLOOR promotion is NOT gate-verified — rerun
   `tools/gate_ab_p30.py --flag KAGG_SENTINEL_MELON_FLOOR --onval 100` + the
   hard gate before any flip; ship default stays OFF until then.
-- Ladder rung-2 correction (owner-verified vs docs/Competition Rules.txt +
-  docs/overview.txt): ANIMALS CANNOT BE SOLD, live or meat. Any
+- Ladder rung-2 correction (owner-verified vs docs/overview/Competition Rules.txt +
+  docs/overview/overview.txt): ANIMALS CANNOT BE SOLD, live or meat. Any
   `KAGG_D29_LIQUIDATE` design must liquidate INVENTORY ONLY and keep the herd
   (capital asset: wool/milk/eggs income only).
 - No Kaggle upload (rule 9). Next rung: 2 — KAGG_D29_LIQUIDATE (inventory-only).
+
+---
+
+# 12. SESSION 2026-08-30 (evening): DOCS RESTRUCTURE + FULL MOVEMENT AUDIT + LADDER RUNG 2
+
+## 12.1 DOCS RESTRUCTURE (owner-made; keep as-is)
+- `docs/overview.txt` -> `docs/overview/overview.txt`; `docs/reference/AGENTS.md` ->
+  `docs/overview/AGENTS.md`; NEW `docs/overview/README.md` = authoritative FULL game
+  rules (object tables, actions, price function, turn order, obs format); copy of
+  `docs/overview/Competition Rules.txt` added (original stays in `docs/reference/`).
+- ALL path references updated: AI_CONTEXT (header + tree + 2 step records),
+  src/decision_engine.py (x2), tools/exp_local_aware.py, main.py + src/main.py
+  (AGENTS pointer), docs/reports/active/KG_LEADER_FORENSICS.md.
+- For any rules question READ FIRST: docs/overview/README.md (full spec),
+  docs/overview/AGENTS.md (obs/action contract + Kaggle CLI workflow).
+
+## 12.2 FULL-COVERAGE MOVEMENT AUDIT (user-ordered; closes the NAV_ASSESSMENT gap)
+- TOOL: `tools/move_audit.py` (NEW). The 2026-08-24 NAV_ASSESSMENT pinned its
+  per-worker metrics to the FIRST observation (farmer only at t0) - hired hands were
+  never measured. The new probe wraps FarmPlanner.unit_action/_step/
+  _go_to_shed_and_pickup in-memory and audits EVERY unit EVERY turn + replays
+  positions from env.steps.
+- CALIBRATION LAW (tools/out/_calib_probe.py, 11/11 turns): kaggle stores
+  `steps[k].action` = the action chosen by agent-call k-1; its effect is the movement
+  obs[k-1] -> obs[k]. Validated on every audited seed: align move_violations=0,
+  frame_pos_mismatch=0 (built-in self-check counters).
+- RESULTS (seeds 1/8/13 vs starter; scores match the shipped refs EXACTLY
+  [96253, 75886, 63051] -> instrument is pass-through):
+  | metric / game | s1 | s8 | s13 |
+  |---|---|---|---|
+  | actions | 6623 | 6706 | 6690 |
+  | moves | 3832 (57.9%) | 3901 (58.2%) | 3871 (57.9%) |
+  | stuck / illegal moves | 0 | 0 | 0 |
+  | arrive-no-act (stood on target, no op) | 0 | 0 | 0 |
+  | pure reversals (aimless back-and-forth) | 76 | 77 | 66 |
+  | target switches (abandoned steps) | 749 (1062) | 745 (1124) | 680 (888) |
+  | shed-trip phantom arrivals | 318 | 288 | 287 |
+  | shed ping-pong | 312 | 346 | 316 |
+  | PASS-with-jobs (wheat-wait) | 212 | 251 | 248 |
+  | convoy groups / waste steps (upper bound) | 491/3261 | 469/3288 | 494/3130 |
+- VERDICT: movement PRIMITIVES are clean (zero illegal moves; the x-first stepper
+  never dithers by itself). True aimless back-and-forth = 66-77/game (~1.8% of moves)
+  - the same tie-dithering NAV_ASSESSMENT §5 shelved as a micro-optimization; still
+  SHELVED (trajectory-changing; full gates for ~2% of moves is not worth it now).
+  The 58% move mass is structural commute (pens/shed/field geography). Churn pockets
+  are NOT pathing bugs:
+  (a) wheat-pipeline waits (~250 PASS-with-jobs + ~300 shed trips that find no wheat):
+      units wait for BUY_PRODUCT WHEAT to land - market timing, not movement;
+  (b) shed-tile convergence: structural and harmless (units cannot block each other).
+- FIX SHIPPED (audit-found defect, flag-OFF): DEPOSIT picked the shed tile by distance
+  FROM THE ORIGIN (abs(sx)+abs(sy), no pos term) - every depositor in every quadrant
+  walks to (4,4), up to +2 tiles from SE/SW. `KAGG_DEPOSIT_NEAREST=1` retargets the
+  deposit to the unit's OWN nearest shed tile at dispatch. OFF = bit-identical.
+  Tests: tests/test_deposit_nearest.py (3 pins). Needs p30 + hard gate before flip.
+
+## 12.3 LADDER RUNG 2: KAGG_D29_LIQUIDATE (implemented flag-OFF)
+- Constant 6 (KG_LEADER_FORENSICS §7): total d29 liquidation, both seats; we held to
+  the whistle. Owner-verified rule: ANIMALS CANNOT BE SOLD - inventory only, herd kept.
+- IMPLEMENTED (src/economy.py + src/planner.py, default OFF):
+  * d29 feed-wheat BUY_PRODUCT stops (d30+ production can never exist = pure burn);
+  * d29 BUY_LAND stops (a d29 quadrant cannot yield a single unit);
+  * planner d29 job set = HARVEST + DEPOSIT + COLLECT_FERTILIZER only (FEED/CARE bank
+    d30+ value; WATER/PLANT grow d30+ yield); hiring STAYS (d29 harvest labor pays
+    back same-day);
+  * selling is already covered every turn by the day>=27 shed-dump loop (all shed
+    contents incl. the wheat reserve; animals excluded everywhere).
+- Tests: tests/test_d29_liquidate.py (5 pins incl. day<29-untouched + never-sell-animals).
+- GATES LAUNCHED: `tools/gate_ab_p30.py --flag KAGG_D29_LIQUIDATE --onval 1` +
+  `tools/reality_gate_hard.py --flag KAGG_D29_LIQUIDATE --onval 1` (results:
+  tools/out/_d29_p30.txt / _d29_hard.txt). Default stays OFF until both are GREEN.
+
+## 12.4 GATE-TOOL FIX
+- tools/reality_gate.py: the child subprocess had the flag name HARD-CODED
+  (KAGG_SENTINEL_MELON_FLOOR) so --flag never reached it; run_match now takes the
+  flag name and sets child_env[flag]. gate_ab_p30.py verified correctly wired.
+
+## 12.5 VERIFICATION
+- pytest **59 passed, 0 failed** (51 legacy + 5 D29 + 3 DEPOSIT).
+- Movement-audit scores identical to the shipped references after all of today's src
+  edits -> default path untouched (every change is flag-OFF).
+- No Kaggle upload (rule 9).

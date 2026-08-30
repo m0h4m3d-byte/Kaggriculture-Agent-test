@@ -414,6 +414,25 @@ P7_WOOL_HOLD_DAY = 22            # YARN world: hold-all until the late premium
 P7_WOOL_EARLY_DAY = SELL_HOLD_DAY["WOOL"]  # 6; no-YARN world: early liquidation
 P7_WOOL_SELL_CAP = 80            # full-shed dump (matches the existing sell_capped cap)
 
+# ============================================================
+# BATCH-D29 (ladder rung 2, 2026-08-30): total d29 liquidation.
+# KG_LEADER_FORENSICS.md §7 constant 6: the leader liquidates EVERYTHING
+# on d29 in both observed seats; we historically held to the whistle
+# (the d27 shed-dump only converts what units have already deposited).
+# ON (flag KAGG_D29_LIQUIDATE=1):
+#   * d29 feed-wheat BUY_PRODUCT stops - feeding on the season's last
+#     day buys d30+ production that can never exist (pure cash burn);
+#   * d29 BUY_LAND stops - a d29 quadrant cannot yield a single unit.
+# Selling is ALREADY covered every turn by the day>=27 shed-dump loop
+# (all shed contents incl. the wheat reserve), so late d29 deposits
+# still convert to cash; planting already stops (maturity gate).
+# ANIMALS are excluded everywhere by design - unsellable per the rules
+# docs (owner-verified 2026-08-30); the herd stays a capital asset.
+# OFF (default) = bit-identical behaviour. Gates: gate_ab_p30 + hard.
+# ============================================================
+D29_LIQUIDATE = os.environ.get("KAGG_D29_LIQUIDATE", "").strip().lower() in ("1", "true", "on")
+D29_LIQUIDATE_DAY = 29   # 0-based day index == the season's last day
+
 LAND_COSTS = [1000, 2000, 4000]
 LAND_DAYS = [6, 9, 12]
 
@@ -541,13 +560,16 @@ class MarketEngine:
         # gate and is REMOVED; docs/reports/active/V18_PLUS_GATE.md).
         unlocked = len(me.get("unlocked_quadrants", []))
         if (0 < unlocked < len(LAND_COSTS) + 1
-                and day >= LAND_DAYS[unlocked - 1]):
+                and day >= LAND_DAYS[unlocked - 1]
+                and not (D29_LIQUIDATE and day >= D29_LIQUIDATE_DAY)):
             buy("land", 1, LAND_COSTS[unlocked - 1], ["BUY_LAND"])
 
         wheat_price = prices.get("WHEAT", 25)
         need_reserve = 4 if wheat_price <= 35 else 0
         feed_need = animals_now + need_reserve
-        if shed.get("WHEAT", 0) < feed_need and wheat_price <= 70:
+        # BATCH-D29: no last-day feed purchases (OFF keeps the exact gate).
+        if (not (D29_LIQUIDATE and day >= D29_LIQUIDATE_DAY)
+                and shed.get("WHEAT", 0) < feed_need and wheat_price <= 70):
             q = min(feed_need - shed.get("WHEAT", 0), 6)
             if q > 0 and q * wheat_price <= money - pending:
                 feed_cap = 4 if animals_now <= 2 else 2 if animals_now < 8 else 3

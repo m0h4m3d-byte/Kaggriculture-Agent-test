@@ -11,7 +11,7 @@ return trip. Gated hard to avoid the 6 documented revert causes:
   * Eligible priorities <= OPP_PRIO_MAX (default 2).
   * Only when remaining commute > MIN_TARGET_DIST steps (no close-range churn).
 
-Game-rule note (docs/overview.txt): plant/crop/animal ops apply to the tile the
+Game-rule note (docs/overview/overview.txt): plant/crop/animal ops apply to the tile the
 unit STANDS ON - so interception is only valid here, never on adjacent tiles.
 
 Run:  python tools/exp_local_aware.py [n_seeds]

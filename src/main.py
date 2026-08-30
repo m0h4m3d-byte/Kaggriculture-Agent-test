@@ -13,7 +13,7 @@ parity suites in tests/ (frozen oracle: tests/monolith_ref.py):
 Any drift of the modules vs the oracle fails those tests loudly.
 
 Kaggle packaging: a single-file submission needs this module's logic
-bundled with its src/ package (see docs/AGENTS.md).
+bundled with its src/ package (see docs/overview/AGENTS.md).
 """
 
 import os

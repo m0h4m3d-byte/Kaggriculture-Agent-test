@@ -20,15 +20,17 @@ LOCAL simulation honestly can:
   * Isolation : one subprocess per match (leader_clone_sim pattern) so the
                 production modules and clone modules cannot contaminate.
 
-The candidate arm is selected purely via KAGG_SENTINEL_MELON_FLOOR (production
-flag; default OFF = bit-identical behaviour). 2026-08-30 audit note: the former
-default KAGG_WOOL_HERD_BOOST was archived (gate RED) and removed from source —
-SWITCHED here so the tool gates a LIVE flag, not a no-op.
+The candidate arm is selected via --flag (default KAGG_SENTINEL_MELON_FLOOR,
+production flag; OFF arm = bit-identical behaviour). 2026-08-30 audit note:
+the former default KAGG_WOOL_HERD_BOOST was archived (gate RED) and removed
+from source; the same audit fixed the --flag wiring - the child subprocess
+previously had the flag name HARD-CODED, so --flag never reached it.
 
 Usage:
     python tools/reality_gate.py                      # 6 seeds x all opponents x 2 arms
     python tools/reality_gate.py --seeds 2            # quick pilot
     python tools/reality_gate.py --opponents KAWASHIGI
+    python tools/reality_gate.py --flag KAGG_D29_LIQUIDATE --onval 1
     python tools/reality_gate.py --stock-engine       # old local pricing curves
 
 Local-only: NO push / NO Kaggle upload without owner approval (rule 9).
@@ -115,10 +117,11 @@ except Exception:
 '''
 
 
-def run_match(opponent, seed, arm_value, turns, server_curve, timeout_s):
+def run_match(opponent, seed, arm_value, turns, server_curve, timeout_s,
+              flag_name="KAGG_SENTINEL_MELON_FLOOR"):
     """Play ONE match in an isolated subprocess; return a row dict."""
     child_env = {**os.environ,
-                 "KAGG_SENTINEL_MELON_FLOOR": arm_value,
+                 flag_name: arm_value,          # 2026-08-30: --flag wired through
                  "PYTHONIOENCODING": "utf-8"}
     code = CHILD_TEMPLATE.format(
         root=ROOT,
@@ -237,6 +240,11 @@ def main():
     ap.add_argument("--timeout", type=int, default=600,
                     help="per-match subprocess timeout seconds")
     ap.add_argument("--csv", default="", help="optional CSV output path")
+    ap.add_argument("--flag", default="KAGG_SENTINEL_MELON_FLOOR",
+                    help="KAGG_* env flag to gate (paired A/B)")
+    ap.add_argument("--onval", default="100",
+                    help="flag-ON arm value; float flags need a real "
+                         "threshold (e.g. 100 for KAGG_SENTINEL_MELON_FLOOR)")
     args = ap.parse_args()
 
     server_curve = not args.stock_engine
@@ -251,20 +259,21 @@ def main():
     print("=" * 74, flush=True)
     print("REALITY GATE | seeds %d..%d | engine=%s"
           % (args.start, args.start + args.seeds - 1, engine_tag), flush=True)
-    print("arms: BASE(KAGG_SENTINEL_MELON_FLOOR=0) vs ON(=100)", flush=True)
+    print("arms: BASE(%s=0) vs ON(=%s)" % (args.flag, args.onval), flush=True)
     print("=" * 74, flush=True)
 
+    arms = [("base", "0"), ("boost", args.onval)]
     rows = []
     for opp in names:
         print("\n### opponent: %s  [%s]" % (opp, OPPONENTS[opp][1]), flush=True)
-        for arm_name, arm_val in ARMS:
+        for arm_name, arm_val in arms:
             print("-- arm %s (%s)"
                   % (arm_name.upper(),
-                     "boost flag ON" if arm_val == "1" else "flag OFF"),
+                     "flag ON" if arm_val != "0" else "flag OFF"),
                   flush=True)
             for seed in seeds:
                 r = run_match(opp, seed, arm_val, args.turns,
-                              server_curve, args.timeout)
+                              server_curve, args.timeout, flag_name=args.flag)
                 r["_arm"] = arm_name
                 rows.append(r)
         paired_block(rows, opp, seeds)

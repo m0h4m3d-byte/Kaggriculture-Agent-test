@@ -54,7 +54,8 @@ from typing import Dict, List, Optional, Set, Tuple
 from src.constants import (
     CROP_CONFIG, SHED_TILES, PASTURE_POS, COOP_POS,
 )
-from src.economy import PLAN, PASTURE_BUFFER, MarketEngine
+from src.economy import (PLAN, PASTURE_BUFFER, MarketEngine,
+                         D29_LIQUIDATE, D29_LIQUIDATE_DAY)
 from src.strategy import strategy
 
 # ============================================================
@@ -90,6 +91,19 @@ SELF_WHEAT_SUPPLY = os.environ.get("KAGG_SELF_WHEAT_SUPPLY", "").strip().lower()
 SELF_WHEAT_MAX_TILES = int(os.environ.get("KAGG_SELF_WHEAT_MAX_TILES", "8") or 8)
 SELF_WHEAT_LAST_DAY = int(os.environ.get("KAGG_SELF_WHEAT_LAST_DAY", "10") or 10)
 SELF_WHEAT_BERRY_LOAD_CAP = int(os.environ.get("KAGG_SELF_WHEAT_BERRY_LOAD", "1") or 1)
+
+# ============================================================
+# BATCH-D-DEP (2026-08-30, full-coverage movement audit): DEPOSIT
+# shed-tile choice. The monolith picked the deposit tile by distance
+# FROM THE ORIGIN (abs(sx)+abs(sy) - no pos term), so every depositor
+# in every quadrant aims at (4,4), over-walking up to 2 tiles from the
+# SE/SW corners and funneling all shed traffic onto one tile.
+# KAGG_DEPOSIT_NEAREST=1 retargets the deposit to the unit's OWN nearest
+# shed tile at dispatch time (unit_action). OFF = bit-identical legacy.
+# Gate before promotion: gate_ab_p30 + reality_gate_hard.
+# ============================================================
+DEPOSIT_NEAREST = os.environ.get("KAGG_DEPOSIT_NEAREST", "").strip().lower() \
+    in ("1", "true", "on")
 
 
 def expected_ready_day(crop: str, planted_day: int) -> int:
@@ -304,6 +318,15 @@ class FarmPlanner:
         # its planner branch is deleted so no dead flag can influence runs.
         # (BUILD_PASTURE/PLACE/COLLECT_FERTILIZER/WATER stays baseline allowed.)
 
+        # BATCH-D29 (flag-OFF): on the season's last day only same-day
+        # convertible work remains - HARVEST (sellable yield), DEPOSIT
+        # (shed -> market via the d27+ dump loop) and COLLECT_FERTILIZER
+        # (1/animal/day, sells). FEED/CARE bank d30+ value that can never
+        # exist; WATER/PLANT grow d30+ yield; BUILD/PLACE/DIG spend labor
+        # on dead capital. OFF path untouched.
+        if D29_LIQUIDATE and day >= D29_LIQUIDATE_DAY:
+            jobs = [j for j in jobs if j[1] in ("HARVEST", "DEPOSIT",
+                                                "COLLECT_FERTILIZER")]
         jobs.sort(key=lambda j: j[2])
         return jobs
 
@@ -339,6 +362,11 @@ class FarmPlanner:
             return ["PASS"]
         target, op = pick[0], pick[1]
         if op == "DEPOSIT":
+            # BATCH-D-DEP: walk to the unit's OWN nearest shed tile (the
+            # legacy job tile is origin-nearest (4,4) for everyone).
+            if DEPOSIT_NEAREST:
+                target = min(SHED_TILES,
+                             key=lambda s: abs(s[0] - pos[0]) + abs(s[1] - pos[1]))
             if pos == list(target) and inv.get(pick[3], 0) > 0:
                 self.unit_task.pop(u_idx, None)
                 return ["PLACE", pick[3], inv[pick[3]]]

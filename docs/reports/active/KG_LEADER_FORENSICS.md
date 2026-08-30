@@ -59,7 +59,7 @@ directionally informative, not a proof of a 4.6x money gap.
   seeds = $3,680 spent for near-zero late yield).
 - Leader also batch-sells STRAWBERRY (281 units) during its 159-223 price band
   and liquidates WHEAT 328 + TOMATO at the end (d28-29, see D4).
-- Market laws (docs/overview.txt): premium goods (base>100: MELON/STRAWBERRY/
+- Market laws (docs/overview/overview.txt): premium goods (base>100: MELON/STRAWBERRY/
   MILK/WOOL) have above_target>1 → gluts drive them to the $1 floor hard.
   Batching at the day-peak is exactly the anti-dribble the price physics reward.
 - This is the re-spec of V18_PLUS req1 (peak-sell). The V18_PLUS precedent

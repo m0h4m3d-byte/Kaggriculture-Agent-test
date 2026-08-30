@@ -3,7 +3,7 @@ decision_engine.py - Self-governing sign-off layer (BATCH-V19 STEP 3).
 
 PHILOSOPHY (design session 2026-08-26):
 The simulator's declared purpose is one DEFERRED number - bank coins at
-turn 720 vs the opponent (docs/overview.txt:48). It never grades a
+turn 720 vs the opponent (docs/overview/overview.txt:48). It never grades a
 decision when it is made, and Kaggle has NO human in the loop during an
 episode (the submission tarball is frozen at upload). Continuous dynamic
 governance therefore must live INSIDE the agent as a closed loop:
@@ -48,7 +48,7 @@ ENGINE_ENABLED = MODE != "off"
 PASSIVE_ONLY = MODE == "passive"
 SOVEREIGN_LABEL = MODE == "sovereign"   # telemetry distinction only
 
-SEASON_DAYS = 30                        # docs/overview.txt: 30-day season
+SEASON_DAYS = 30                        # docs/overview/overview.txt: 30-day season
 LIQUIDATE_DAY = 27                      # strategy.LIQUIDATE_DAY mirror
 
 # Governor policy constants (observed-data thresholds, NOT approvals)
