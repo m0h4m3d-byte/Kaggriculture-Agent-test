@@ -851,8 +851,10 @@ docs/reports/active/KG_LEADER_FORENSICS.md section 7.
    it exactly (zero melon buys after the d12 crash, both pairs). Closest to
    ready: needs only the p30 + hard-reality pass.
 2. `KAGG_D29_LIQUIDATE` (not built) — hard d29 sell-everything (no planting/
-   hiring, dump herd+inventory). Constant 6 in BOTH seats; we historically
-   hold to the whistle. Cheapest behavioral copy.
+   hiring). 2026-08-30 owner verification: animals CANNOT be sold (rules docs),
+   so scope = INVENTORY ONLY, herd stays as a capital asset (wool/milk/eggs).
+   Constant 6 in BOTH seats; we historically hold to the whistle. Cheapest
+   behavioral copy within the no-animal-sale rule.
 3. `KAGG_CAPEX_STOP_D8` (not built) — forbid the 3rd land purchase. Leaders:
    BUY_LAND=2 (d5, d8) then capex stops forever; we buy quadrant-4 at d12 for
    $4k and never farm it. Knob, not strategy.
@@ -880,3 +882,47 @@ decision time: 69 tests green, main ahead of origin by 2 (C2 verdict + gate
 fix), nothing uploaded.
 
 ---
+
+### DEAD-FLAG CLEANUP (2026-08-30, owner-ordered) — economy.py conflict audit
+- REMOVED from `src/economy.py` (all gate-RED, default-OFF dead code):
+  `KAGG_WOOL_HERD_BOOST`, `KAGG_C2_PEAK_BATCH_SELL`, `KAGG_V18_PLUS` blocks +
+  helper state (`_wool_boost_tick`, `boost_*`, `peak_track`, `c2_melon_peak`,
+  `_afloor`, day-15 land stop, C2 melon batch in `_sell`). Archival comments
+  point to the gate reports in docs/reports/active/.
+- RESIDUAL-SCAN CATCH: the `KAGG_V18_PLUS` final-5-days endgame filter was
+  STILL LIVE in `src/planner.py` (get_jobs tail) after the economy removal —
+  a dead flag that would have confounded any future un-gated A/B. Removed
+  with an archival comment. Lesson: flag removals need a repo-wide scan, not
+  just the file that owned the flag.
+- `tools/reality_gate_hard.py`: dead pins (WOOL_HERD_BOOST/PLANT_SLOT/V18_PLUS/
+  SELF_WHEAT) removed; default FLAG switched from the dead `KAGG_PLANT_SLOT_V1`
+  to `KAGG_SENTINEL_MELON_FLOOR` (ON arm defaults to 100 for the float flag,
+  "1" for boolean flags passed via --flag). `gate_ab_p30.py`/`reality_gate.py`
+  were generalized (--flag/--onval) in the prior session. Docstring pointer in
+  tests/test_decision_engine.py re-pointed to a live test file.
+- ORPHANS git rm: tests/test_wool_herd_boost.py, tests/test_peak_batch_sell.py,
+  tests/test_v18_plus_gates.py, tools/run_vs_wool_mock.py,
+  tools/forensic_v18_plus_s8s20.py (dead V18_PLUS forensics; recoverable from
+  git history; the V18_PLUS FORENSIC SESSION record above stays as history).
+- VERIFICATION: py_compile RC=0 on planner/economy + all 3 gate tools;
+  pytest **51 passed, 0 failed** (78 -> 51: the three orphaned flag-test files
+  removed); entrypoint twins main.py == src/main.py (MD5 c0a9fa028b); default
+  path A/B vs HEAD 23b72ae in a detached worktree: seeds 1/8/13 ->
+  [96253, 75886, 63051] IDENTICAL on both sides, and seeds 1+8 also match the
+  documented shipped-v18 references above. Default behavior byte-continuity
+  proven, not just claimed.
+- MELON_FLOOR VERDICT RECONCILIATION (blocked item, RESOLVED): the resumed
+  summary's "p30 mean +$1,013 / worst -$1,343 (commit ae9b4d9)" has NO artifact:
+  report `MELON_FLOOR_PROMOTION_GATE.md` sections 4/5 still say RUNNING and 6
+  says PENDING; the numbers appear nowhere in the repo nor in any commit
+  (`git log -S '1,013' --all` = empty); commit ae9b4d9 does not exist in this
+  history. Only real data: local smokes bit-identical +$0 (the guard cannot
+  fire on stock curves before d20) + partial first-run corroboration. STATUS:
+  MELON_FLOOR promotion is NOT gate-verified — rerun
+  `tools/gate_ab_p30.py --flag KAGG_SENTINEL_MELON_FLOOR --onval 100` + the
+  hard gate before any flip; ship default stays OFF until then.
+- Ladder rung-2 correction (owner-verified vs docs/Competition Rules.txt +
+  docs/overview.txt): ANIMALS CANNOT BE SOLD, live or meat. Any
+  `KAGG_D29_LIQUIDATE` design must liquidate INVENTORY ONLY and keep the herd
+  (capital asset: wool/milk/eggs income only).
+- No Kaggle upload (rule 9). Next rung: 2 — KAGG_D29_LIQUIDATE (inventory-only).

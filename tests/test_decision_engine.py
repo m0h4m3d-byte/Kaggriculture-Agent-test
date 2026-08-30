@@ -2,7 +2,7 @@
 test_decision_engine.py - BATCH-V19 STEP 3 unit suite for the self-governing
 sign-off layer (KAGG_ENGINE_MODE).
 
-Philosophy mirrors tests/test_wool_herd_boost.py: drive the module directly
+Philosophy mirrors tests/test_sentinel_milk_peak.py: drive the module directly
 with synthetic observations. Proves:
   1. default mode is OFF -> ENGINE_ENABLED False (shipped submission
      stays byte-exact; Agent wiring leaves self.engine == None).

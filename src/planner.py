@@ -299,22 +299,10 @@ class FarmPlanner:
                 near = min(SHED_TILES, key=lambda s: abs(s[0]) + abs(s[1]))
                 jobs.append((near, "DEPOSIT", 2, depositable[0], u_idx))
 
-        # PATCH v18_plus (req2): in the final 5 days (day>=25) the farm is
-        # winding down - only harvest, livestock care/feed, and moving goods
-        # to the shed (to be sold) are worth spending worker turns on.
-        # Gated on KAGG_V18_PLUS=1; OFF => bit-identical baseline.
-        # FORENSIC FIX 2026-08-27: BUILD_PASTURE + PLACE must stay allowed
-        # (animals are still bought up to d24 -> they need housing or the
-        # money burns), and COLLECT_FERTILIZER stays (1/animal/day, letting
-        # it rot clogs the shed into the force-dump cascade). WATER stays
-        # allowed: crops already in the ground must finish their yield.
-        # PLANT / FERTILIZE / DIG remain excluded (true wind-down).
-        if os.environ.get("KAGG_V18_PLUS", "").strip().lower() in ("1", "true", "on") and day > 24:
-            jobs = [
-                j for j in jobs
-                if j[1] in ("HARVEST", "FEED", "CARE", "DEPOSIT", "PLACE",
-                            "BUILD_PASTURE", "COLLECT_FERTILIZER", "WATER")
-            ]
+        # PATCH v18_plus (req2) REMOVED 2026-08-30: the final-5-days wind-down
+        # filter (HARVEST/FEED/CARE only) was a RED gate (V18_PLUS_GATE.md) and
+        # its planner branch is deleted so no dead flag can influence runs.
+        # (BUILD_PASTURE/PLACE/COLLECT_FERTILIZER/WATER stays baseline allowed.)
 
         jobs.sort(key=lambda j: j[2])
         return jobs

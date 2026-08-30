@@ -1,11 +1,15 @@
-"""HARD REALITY GATE (V19 STEP4) - KAGG_PLANT_SLOT_V1 under the WORST known
+"""HARD REALITY GATE (V19 STEP4) - a KAGG_* candidate flag under the WORST known
 conditions, per owner directive: REAL ladder-leader clones ONLY
 (KAWASHIGI + Ryo_Hasegawa behavioural clones), server hinge-curves patched
 ON, and the documented hostile seed cluster {8,12,13,14,20,23} (the s14/s8
 BOOST-wipeout family, -$11.5k worst).
+2026-08-30 audit: the original default flag KAGG_PLANT_SLOT_V1 was archived
+(gate RED) and REMOVED from src/. Default switched to the only remaining
+promoted-but-unpromoted flag KAGG_SENTINEL_MELON_FLOOR (ON arm = 100, not 1:
+float price-floor flags never fire on "1").
 
-Paired A/B per seed x opponent: arm SLOTOFF (KAGG_PLANT_SLOT_V1=0) vs
-SLOTON (=1). Canonical thresholds echoed as ADVISORY context only -
+Paired A/B per seed x opponent: arm FLAGOFF (=0) vs FLAGON (--onval value).
+Canonical thresholds echoed as ADVISORY context only -
 promotion needs this hard layer + p30 pass + owner approval (rule 9).
 Local-only: NO push, NO Kaggle upload without owner consent.
 """
@@ -22,7 +26,7 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "tools", "out")
 
-FLAG = "KAGG_PLANT_SLOT_V1"          # overridable via --flag (argv)
+FLAG = "KAGG_SENTINEL_MELON_FLOOR"   # overridable via --flag (argv)
 ARMS = [("flagoff", "0"), ("flagon", "1")]
 HARD_SEEDS = [8, 12, 13, 14, 20, 23]
 # 2026-08-29: leader_behavioral_clones/ was DELETED by owner decision.
@@ -83,13 +87,9 @@ except Exception:
 def run_match(opp, seed, arm_val, turns, timeout_s):
     child_env = {**os.environ,
                  FLAG: arm_val,                   # the gate flag itself (generic)
-                 "KAGG_WOOL_HERD_BOOST": "0",     # unrelated lever pinned OFF
-                 "KAGG_PLANT_SLOT_V1": ("0" if FLAG != "KAGG_PLANT_SLOT_V1"
-                                        else arm_val),
-                 "KAGG_V18_PLUS": ("0" if FLAG != "KAGG_V18_PLUS"
-                                   else arm_val),
-                 "KAGG_SELF_WHEAT_SUPPLY": ("0" if FLAG != "KAGG_SELF_WHEAT_SUPPLY"
-                                            else arm_val),
+                 # 2026-08-30 audit: WOOL_HERD_BOOST / PLANT_SLOT / V18_PLUS /
+                 # SELF_WHEAT pins REMOVED — all four flags were archived (gate
+                 # RED) and deleted from src/. Pins of dead env vars are no-ops.
                  "KAGG_ENGINE_MODE": "off",
                  "PYTHONIOENCODING": "utf-8"}
     tmp = os.path.join(OUT, "_hard_match_tmp.py")
@@ -141,10 +141,19 @@ def main():
         seeds_arg = sys.argv[sys.argv.index("--seeds") + 1]
     seeds = ([int(s) for s in seeds_arg.split(",")]
              if seeds_arg else list(HARD_SEEDS))
+    # 2026-08-29: float-flag support (MELON_FLOOR promotion round). The ON
+    # arm value must be a real price threshold (e.g. 100), not "1", whenever
+    # the gated flag is a price floor instead of a boolean switch.
+    # 2026-08-30 audit: default flag is the float MELON_FLOOR -> its ON arm
+    # defaults to 100; boolean flags via --flag keep the "1" default.
+    onval = "100" if FLAG == "KAGG_SENTINEL_MELON_FLOOR" else "1"
+    if "--onval" in sys.argv:
+        onval = sys.argv[sys.argv.index("--onval") + 1]
+    ARMS[1] = ("flagon", onval)
     rows = []
     print("=" * 74, flush=True)
-    print("HARD REALITY GATE | %s | seeds=%s | server-hinge ON"
-          % (FLAG, seeds), flush=True)
+    print("HARD REALITY GATE | %s | arms=%s | seeds=%s | server-hinge ON"
+          % (FLAG, ARMS, seeds), flush=True)
     print("=" * 74, flush=True)
     for opp in OPPONENTS:
         deltas = []

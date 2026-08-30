@@ -20,8 +20,10 @@ LOCAL simulation honestly can:
   * Isolation : one subprocess per match (leader_clone_sim pattern) so the
                 production modules and clone modules cannot contaminate.
 
-The candidate arm is selected purely via KAGG_WOOL_HERD_BOOST=1 (production
-flag; default OFF = bit-identical behaviour).
+The candidate arm is selected purely via KAGG_SENTINEL_MELON_FLOOR (production
+flag; default OFF = bit-identical behaviour). 2026-08-30 audit note: the former
+default KAGG_WOOL_HERD_BOOST was archived (gate RED) and removed from source —
+SWITCHED here so the tool gates a LIVE flag, not a no-op.
 
 Usage:
     python tools/reality_gate.py                      # 6 seeds x all opponents x 2 arms
@@ -74,7 +76,7 @@ OPPONENTS = {
     ),
 }
 
-ARMS = [("base", "0"), ("boost", "1")]
+ARMS = [("base", "0"), ("boost", "100")]
 
 CHILD_TEMPLATE = r'''
 import os, sys, json, traceback
@@ -116,7 +118,7 @@ except Exception:
 def run_match(opponent, seed, arm_value, turns, server_curve, timeout_s):
     """Play ONE match in an isolated subprocess; return a row dict."""
     child_env = {**os.environ,
-                 "KAGG_WOOL_HERD_BOOST": arm_value,
+                 "KAGG_SENTINEL_MELON_FLOOR": arm_value,
                  "PYTHONIOENCODING": "utf-8"}
     code = CHILD_TEMPLATE.format(
         root=ROOT,
@@ -249,7 +251,7 @@ def main():
     print("=" * 74, flush=True)
     print("REALITY GATE | seeds %d..%d | engine=%s"
           % (args.start, args.start + args.seeds - 1, engine_tag), flush=True)
-    print("arms: BASE(KAGG_WOOL_HERD_BOOST=0) vs BOOST(=1)", flush=True)
+    print("arms: BASE(KAGG_SENTINEL_MELON_FLOOR=0) vs ON(=100)", flush=True)
     print("=" * 74, flush=True)
 
     rows = []

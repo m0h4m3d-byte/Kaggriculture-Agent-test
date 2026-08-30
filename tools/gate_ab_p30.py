@@ -1,12 +1,18 @@
-"""CANONICAL P30 PAIRED A/B GATE for the BATCH-V19 candidate KAGG_WOOL_HERD_BOOST.
+"""CANONICAL P30 PAIRED A/B GATE (generic KAGG_* flag).
 
-This is the REQUIRED promotion bar from AI_CONTEXT V19 STEP 1, executed exactly
-in the repo-proven p12_full_30seed.py world (stock LOCAL engine curves, starter
-bot opponent, seeds 1..30) but made PAIRED: every seed plays twice - BASE
-(KAGG_WOOL_HERD_BOOST=0) and BOOST (=1) - each in an isolated subprocess.
+2026-08-30 audit cleanup: this gate was originally built for the BATCH-V19
+candidate KAGG_WOOL_HERD_BOOST, which was archived (gate RED) and REMOVED from
+src/economy.py. The harness survives as the GENERAL paired gate: pick any
+live KAGG_* flag via --flag (default: KAGG_SENTINEL_MELON_FLOOR, the only
+remaining promoted but still gated flag).
+
+Executed exactly in the repo-proven p12_full_30seed.py world (stock LOCAL
+engine curves, starter bot opponent, seeds 1..30) but made PAIRED: every seed
+plays twice - BASE (flag=0) and ON (flag=--onval) - each in an isolated
+subprocess.
 
 PASS conditions (both required):
-  * paired mean delta (BOOST-BASE) >= +$500
+  * paired mean delta (ON-BASE) >= +$500
   * paired worst-seed delta      >= -$2k
 
 Stock-engine rationale (measured, AI_CONTEXT server-curve section): the 30-seed
@@ -29,7 +35,16 @@ import traceback
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-ARMS = [("base", "0"), ("boost", "1")]
+# 2026-08-29: generalized flag injection (MELON_FLOOR promotion round).
+# FLAG_NAME lets any KAGG_* flag be gated via --flag; --onval carries the
+# ON-arm value because float flags (KAGG_SENTINEL_MELON_FLOOR) need a real
+# price threshold (documented value: 100), not the boolean "1".
+# 2026-08-30 audit: default switched from the archived WOOL_HERD_BOOST
+# (gate RED, removed from src/economy.py) to the only remaining promoted
+# flag we still gate: KAGG_SENTINEL_MELON_FLOOR (ON-arm value 100).
+FLAG_NAME = "KAGG_SENTINEL_MELON_FLOOR"
+
+ARMS = [("base", "0"), ("boost", "100")]
 
 CHILD = r'''
 import sys, json, traceback
@@ -58,7 +73,7 @@ except Exception:
 def run_one(seed, arm_value, turns, timeout_s):
     """One isolated subprocess match vs the starter bot."""
     env_child = {**os.environ,
-                 "KAGG_WOOL_HERD_BOOST": arm_value,
+                 FLAG_NAME: arm_value,
                  "PYTHONIOENCODING": "utf-8"}
     tmp = os.path.join(ROOT, "_p30_match_tmp.py")
     with open(tmp, "w", encoding="utf-8") as fh:
@@ -109,13 +124,21 @@ def main():
     ap.add_argument("--turns", type=int, default=720)
     ap.add_argument("--timeout", type=int, default=600)
     ap.add_argument("--csv", default="")
+    ap.add_argument("--flag", default="KAGG_SENTINEL_MELON_FLOOR",
+                    help="KAGG_* env flag to gate (paired A/B)")
+    ap.add_argument("--onval", default="1",
+                    help="flag-ON arm value; float flags need a real "
+                         "threshold (e.g. 100 for KAGG_SENTINEL_MELON_FLOOR)")
     args = ap.parse_args()
+    global FLAG_NAME
+    FLAG_NAME = args.flag
+    ARMS[1] = ("boost", args.onval)
     seeds = list(range(args.start, args.start + args.seeds))
 
     print("=" * 70, flush=True)
-    print("CANONICAL P30 PAIRED A/B | KAGG_WOOL_HERD_BOOST | "
+    print("CANONICAL P30 PAIRED A/B | %s | "
           "seeds %d..%d | stock engine | starter opponent"
-          % (args.start, args.start + args.seeds - 1), flush=True)
+          % (FLAG_NAME, args.start, args.start + args.seeds - 1), flush=True)
     print("=" * 70, flush=True)
 
     table = {"base": {}, "boost": {}}
