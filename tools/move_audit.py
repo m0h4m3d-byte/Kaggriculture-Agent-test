@@ -71,11 +71,11 @@ def run_seed(seed: int, out_dir: str) -> dict:
             LOG[i]["target"] = [int(target[0]), int(target[1])]
         return orig_step(self, pos, target)
 
-    def gts(self, pos, item, n):
+    def gts(self, pos, item, n, used_jobs=None, u_idx=None):
         i = cur["i"]
         if 0 <= i < len(LOG):
             LOG[i]["intent"] = "SHED_PICKUP"
-        return orig_gts(self, pos, item, n)
+        return orig_gts(self, pos, item, n, used_jobs, u_idx)
 
     FarmPlanner.unit_action = ua
     FarmPlanner._step = stp

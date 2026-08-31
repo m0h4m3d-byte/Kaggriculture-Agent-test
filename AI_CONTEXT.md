@@ -1000,6 +1000,7 @@ fix), nothing uploaded.
 - GATES LAUNCHED: `tools/gate_ab_p30.py --flag KAGG_D29_LIQUIDATE --onval 1` +
   `tools/reality_gate_hard.py --flag KAGG_D29_LIQUIDATE --onval 1` (results:
   tools/out/_d29_p30.txt / _d29_hard.txt). Default stays OFF until both are GREEN.
+  OUTCOME (2026-08-31): BOTH GREEN -> PROMOTED to shipped default (see §13.2).
 
 ## 12.4 GATE-TOOL FIX
 - tools/reality_gate.py: the child subprocess had the flag name HARD-CODED
@@ -1011,3 +1012,257 @@ fix), nothing uploaded.
 - Movement-audit scores identical to the shipped references after all of today's src
   edits -> default path untouched (every change is flag-OFF).
 - No Kaggle upload (rule 9).
+
+# 13. SESSION 2026-08-31: MOVEMENT-PATCH REPAIR + D29 PROMOTION
+
+## 13.1 REPAIR: the 2026-08-30 movement patch was BROKEN; rebuilt as KAGG_SHED_FLOW
+- The uncommitted 2026-08-30 `unit_action` rewrite (never benchmarked, never
+  committed) carried three fatal defects: (a) it returned a NESTED action format
+  (`[["MOVE",[x,y]]]`) that the entrypoint contract (`docs/overview/AGENTS.md`)
+  never emits - the referee would reject every action; (b) the legacy dispatch body
+  below it was dead code; (c) its `_shed_claim` blocked the CLAIMANT ITSELF from
+  its own pickup and was never released (shed pipeline starvation), and its
+  `_free_step_target` returned step targets WITHOUT committing them (ghost walks
+  bypassing unit_task/used_jobs).
+- REBUILT as **KAGG_SHED_FLOW** (src/planner.py, default OFF = bit-identical):
+  * one claimant per shed item (WHEAT/FERTILIZER/animal) per dispatch tick; the
+    claimant passes its OWN claim (first-cut bug fixed);
+  * the claim releases at PICKUP (_go_to_shed_and_pickup) and on day rollover
+    (first-cut never-release bug fixed);
+  * a blocked unit takes a PRODUCTIVE detour: nearest free EXECUTABLE non-shed job,
+    committed via unit_task + used_jobs exactly like the legacy body (ghost-walk
+    bug fixed); non-executable FEED/FERTILIZE/PLACE/DEPOSIT and shed-tile jobs are
+    never detours; with no detour it holds ground - it never re-floods the
+    contested shed tile (the §12.2 phantom-arrival/ping-pong source).
+- DEAD speculative guards REMOVED before ever running (they fought the empirically
+  best global-priority allocator; Phase-4/5/6.4 verdicts stand): _TILE_COOLDOWN,
+  _TICKS_PER_WALK, _TICKS_PER_WORK, _COOLDOWN_MAX, _GHOST_IDLE, _WORKER_IDLE_TURNS.
+- Tests: tests/test_shed_flow.py (12 pins: OFF-parity x2, claim lifecycle x3,
+  blocked-unit detour/hold x4, hygiene x2, default tripwire).
+- REAL-HARNESS CHECK (tools/move_audit.py --seeds 1; D29 default ON, SHED_FLOW OFF):
+  SEED 1 score=$99,479, actions=6623, moves=3789 (57.2%), tile_ops=2542,
+  move_violations=0, frame_pos_mismatch=0, stuck=0, arrive_noact=0 -> action
+  format and engine sync fully restored after removing the broken selector; waste
+  profile matches the §12.2 audit baseline (phantom=311, pingpong=290) as expected
+  with the flag OFF (report: tools/out/_move_audit_repair.txt).
+- KAGG_SHED_FLOW still needs the canonical gates (gate_ab_p30 + reality_gate_hard)
+  before any default flip - NOT run yet (this session's budget went to the repair
+  + the D29 promotion below).
+- SHED_FLOW=ON READ-ONLY MEASUREMENT (3 seeds vs starter, tools/out/_wa_off.txt
+  vs _wa_on.txt, 2026-08-31): the dedup WORKS on its target - shed ping-pong
+  290/328/312 -> 117/105/106 (-63%) - but serialized shed runs trade congestion
+  for idling: idle_pass_with_jobs 292/336/330 -> 569/541/516, tile_ops
+  2542/2506/2509 -> 2336/2317/2357, scores s1 $99,479->$85,819 (-$13.7k),
+  s8 $76,924->$58,333 (-$18.6k), s13 $63,407->$78,963 (+$15.6k). Root cause:
+  the blocked unit's detour commitment is only sticky for the 4 affinity ops
+  (FEED/CARE/COLLECT_FERTILIZER/HARVEST); WATER/PLANT detours drop unit_task,
+  so next tick the pick re-evaluates to FEED -> blocked again -> churn.
+  FLAG STAYS OFF; any gate round is unjustified until the detour commitment is
+  made sticky (persist unit_task for detour ops too, or park the FEED
+  interception while a detour is in flight).
+- SHED_FLOW v2 (STICKY DETOUR, same session): implemented the documented fix -
+  _shed_flow_detour now persists unit_task for EVERY detour op (the first cut
+  popped it for WATER/PLANT). Re-measured 3 seeds (tools/out/_wa_v2_off.txt vs
+  _wa_v2_on.txt): the sticky fix FLIPPED s8 (+$5,182 vs v1's -$18,591) and
+  improved s13 (+$19,224, pingpong 312->112, idle_pass 488 vs v1's 516) but s1
+  still bleeds (-$13,150, tile_ops 2542->2308): pooled mean +$3,752 on 3 seeds
+  is above the p30 mean bar, but the worst-seed bar (>= -$2k) FAILS on s1.
+  VERDICT: SHED_FLOW stays default OFF (tail risk); the dedup concept is now
+  proven directionally - the residual s1 loss is the serialized wheat-run
+  starving the FEED pipeline in dense-shed worlds. Next lever if reopened:
+  allow floor(stock/per_pickup) concurrent claimants instead of 1.
+
+
+## 13.2 LADDER RUNG 2 PROMOTED: KAGG_D29_LIQUIDATE default OFF -> ON
+- BOTH canonical gates GREEN (tools/out/_d29_p30.txt / _d29_hard.txt):
+  * p30 paired (seeds 1-30 vs starter, stock engine): mean +$1,945 (bar >= +$500),
+    median +$1,808, worst -$671 (bar >= -$2k), seeds moved 30/30 -> VERDICT GREEN;
+  * reality_gate_hard (adversarial clones): KAWASHIGI mean +$2,381 / worst +$982;
+    Ryo_Hasegawa mean +$1,601 / worst +$661.
+- src/economy.py: `KAGG_D29_LIQUIDATE` default flipped to "1"; opt-out
+  `KAGG_D29_LIQUIDATE=0` kept for parity/replay harnesses; day<29 behaviour
+  untouched (pinned). tests/test_d29_liquidate.py tripwire updated
+  (test_default_is_on).
+- NOTE: the §12.2 local smoke references [96253, 75886, 63051] predate this
+  promotion; any new parity replay must set KAGG_D29_LIQUIDATE=0 to reproduce them.
+
+## 13.3 VERIFICATION
+- pytest **71 passed, 0 failed** (59 prior + 12 SHED_FLOW; D29 tripwire updated).
+- Real-harness move-audit seed 1 clean (see §13.1) - no wasted-motion regression.
+- No Kaggle upload (rule 9).
+
+## 13.4 LEADERBOARD REFRESH 2026-08-31: NEW #1 FORENSICS + MOVEMENT GAP QUANTIFIED
+- Board now (tools/out/_lb_now.txt): #1 **A Poor Vul 2914.9** (sub 55895152,
+  2026-08-30), #2 tiki tiki tiki 2892.1, #3 Yusuke Hayashi 2888.7; the 08-29
+  #1 Crop Dusta (3021.4) decayed off the top - scores decay, ratings drift daily.
+- Discovery chain: `team-submissions 16656514` -> `episodes 55895152` ->
+  replays 103770498 + 103743661 (both 2026-08-31). Forensics:
+  tools/out/_forensic_vul_1.txt / _forensic_vul_2.txt; NEW movement extractor
+  tools/kg_move_stats.py -> tools/out/_kg_move_stats.txt (moves/tile_ops/PASS/
+  orders per seat; complements kg_replay_forensic.py which had no movement).
+- RESULTS: ep103770498 Vul $127,865 vs Yusuke $99,938 (hot end-world: MILK 253,
+  WOOL 236, TOMATO 278 d29); ep103743661 Vul $66,964 vs tiki $64,126 (hostile
+  world: FERTILIZER $1, MILK $19, STRAWBERRY $9 d24-29).
+- **TOP-3 CONVERGENCE**: #1/#2/#3 run the SAME playbook - Vul vs tiki totals are
+  near-identical (seeds 187W/12M/44S, COW9+SHEEP5, sells FERT 326/MILK 270/
+  MELON 72/STRAW 269, HIRE 290) and Yusuke matches the shape. The board top is
+  ONE meta; per-day schedules coincide (12 MELON d0, SELL:MELON:60 d10 + 12 d11,
+  care 14/day + collect_fert 14/day cadence, d29 WHEAT dump 88-112).
+- Playbook constants reconfirmed on the NEW #1 (matches 08-29 forensics):
+  HIRE ~273-294; BUY_LAND=2 (d6+d11, then capex stops); melon 12-seeds-d0
+  single batch dumped d10-11 then ZERO melon buys; wheat engine 187-192 seeds +
+  BUY_PRODUCT:WHEAT 124-142 + sells 369-437 (replant to d27+); fertilizer
+  industrial: collect 299-338 + SELL 284-326 + BUY 38-62 (buy-side arbitrage);
+  herd 12-14 financed by the engine; water 1,145-1,173/game; dig 41-48; d29
+  total liquidation.
+- **MOVEMENT GAP vs our v20 (ep101133799, $67,675)**: elite moves 2,963-3,474
+  with tile_ops 3,026-3,278 (ops/move 0.79-1.04, move_share 42.9-53.8%); OURS:
+  moves 4,060 (worst in the 8-seat sample), tile_ops 2,616, ops/move **0.64**,
+  move_share **58.4%**, pickup=343 vs elite 114-184 - our shed-trip churn is the
+  movement-inefficiency fingerprint (matches local move_audit ping-pong/phantom).
+  Matching Vul's 0.94 ops/move at our op count would free ~1,277 moves/game
+  (~+46% productive capacity at 1 op/turn).
+- Gaps CLOSED since v20 forensics: HIRE (311 vs 273-294 - we hire MORE now),
+  water (1,043 vs 1,145-1,173). Gaps REMAINING (ranked): melon discipline
+## 13.5 GATE ROUND 2026-08-31: SHED_FLOW v2 + MELON/T1 GATES — VERDICTS
+- SHED_FLOW v2 sticky-detour measured (tools/out/_wa_v2_off.txt / _wa_v2_on.txt):
+  s1 $99,479->$86,329 (-$13,150), s8 $76,924->$82,106 (**+$5,182**, v1 was
+  -$18,591), s13 $63,407->$82,631 (**+$19,224**, pingpong 312->112).
+  Pooled +$3,752/3 seeds beats the mean bar but the s1 tail FAILS the
+  worst-seed bar (>= -$2k). VERDICT: SHED_FLOW stays default OFF (tail risk);
+  dedup is directionally proven - residual s1 loss = serialized wheat-run
+  starving the FEED pipeline in dense-shed worlds. Next lever if reopened:
+  allow floor(stock/per_pickup) concurrent claimants.
+- KAGG_SENTINEL_MELON_FLOOR=100 p30 gate: **VERDICT RED** - paired mean
+  +$1,838 (> +$500, PASS) BUT paired median/worst $0 with only **3/29 seeds
+  moved** (the price floor fires only in the handful of crash worlds; the
+  harness judges a 3-seed effect underpowered). Flag stays default OFF;
+  the D12-crash defense remains unimplemented but the buy-side window itself
+  (last_day=13) is tiny.
+- KAGG_T1_MELON_D0=1 p30 gate: **VERDICT RED HARD** - paired mean **-$9,188**,
+  median -$8,714, worst -$37,483 (bar >= -$2k), 30/30 seeds moved. Melon
+  day-0-only starves the cash flow on average; the single-batch bloom idea is
+  CLOSED as a default (do NOT revisit without a staged-exit sell redesign).
+- Net: melon buy-side lines all RED (T1, MELON_FLOOR, prior C2). No melon flag
+  promoted. The remaining melon leak is SELL-side (dribble into crash) and is
+  parked as the C2 successor note in KG_LEADER_FORENSICS §7 (day-anchored
+  staged exits, last resort).
+
+### 13.6 GATE ROUND 2026-08-31 (COMPLETED, all 5 gates RED — nothing promoted)
+- **FERT_BUY_V1=1: RED HARD** — paired mean **-$31,132** (best -$7,659), median
+  -$32,321, worst -$55,365; BOOST mean $60,225. Buying fertilizer to apply
+  starves the seed/animal engine badly on the local starter benchmark. The
+  fertilizer EXPORT side (elite signature) stays what we already do; only the
+  buy-to-apply arm is rejected. Field-fert remains OFF by default.
+- **CAPEX_STOP_D8=1: RED** — mean +$414 (under +$500), median +$858 (slightly
+  positive), worst -$17,450 (under -$2k): the $4k Q4 buy is, on average, NOT
+  dead weight on the starter benchmark (unlike the leader worlds); capping it
+  risks a big tail. Knob stays OFF; leader constant remains a ladder-specific
+  insight, not a local promotion.
+- **WHEAT_THROUGHPUT=1: RED** — mean -$652, worst -$2,153: restoring the full
+  140-wheat pocket starves the cash flow (the T5C 0.5 squeeze was correctly
+  promoted for a reason). Continuity lever stays OFF locally.
+- NET GATE ROUND: zero promotions; every new or existing OFF flag stays OFF.
+  The promoted defaults (D29_LIQUIDATE, T5C/T5B, P4_V2A, adaptive milk hold)
+  remain the current best-known behavior; the ladder gaps that survived this
+  round are real but their local gates say the starter benchmark does not
+  reward copying them (the standing D8 caveat). No src/ flip, no upload (rule 9).
+  (46 seeds + dribble-sells vs 12 seeds + d10 batch), wheat replant continuity
+  (96 seeds / harvest 268 vs 192 seeds / harvest 458-467), fertilizer buy-side
+  arbitrage (0 vs 38-62), herd 9 vs 12-14 (financing lever, NOT a cap flag),
+  movement efficiency (0.64 vs ~1.0 ops/move).
+- Board math honesty: in the hostile-world episode Vul scored $66,964 ~= our
+  ladder $67,675; per-op value comparable ($20.4 vs $25.9/op). The 4.3x rating
+  gap is accumulated hot-world blowouts ($100-128k) from the melon batch + engine
+  volume, not per-op magic.
+- Priority ladder CONFIRMED (KG_LEADER_FORENSICS §7): MELON_FLOOR promotion is
+  the next cheapest step (constant 4 reconfirmed 3/3 top agents); D29_LIQUIDATE
+  DONE (§13.2); capex-stop-d8 reconfirmed (BUY_LAND=2, d6+d11); wheat throughput
+  next; movement-efficiency (sticky-detour redesign, §13.1) is the volume lever.
+### 13.7 REALITY-HARD GATE 2026-08-31 (4 ladder candidates under real leader
+### worlds, ~25 min wall — CAPEX_STOP_D8 FLIPS to reality-endorsed; others closed)
+- Producer `python tools/reality_gate_hard.py --flag <F> --onval <V>`; hostile
+  cluster {8,12,13,14,20,23} x KAWASHIGI + Ryo_Hasegawa (scripted policy
+  fallbacks, tests/opponents.py — leader_behavioral_clones/ deleted 08-29);
+  server-hinge curves ON; isolated subprocess; paired flag-OFF vs flag-ON on the
+  same world (48 paired matches + 2 smoke).
+- **KAGG_CAPEX_STOP_D8=1: reality mean +$3,003** (median +$2,609, worst -$5,505,
+  8/12 positive, best +$17,171). The ONLY candidate that FLIPS vs its p30 verdict
+  (+$414 RED): skipping the Q4 $4k land IS rewarded exactly on the hostile leader
+  worlds — corroborates leader constant BUY_LAND=2. Still not a clean GREEN (worst
+  -$5,505 < -$2k bar) so stays OFF by rule; status upgraded "reality-endorsed
+  conditional" — promote only on hostile/mid ladder worlds (where Q4 is dead
+  weight), retreat on worlds where Q4 is farmable. Best remaining gap-closer.
+- **KAGG_WHEAT_THROUGHPUT=1: reality mean -$639** (0/12, worst -$700) — RED BOTH
+  layers; full 140-wheat pocket costs ~$600 in EVERY world regardless of
+  opponent. Line CLOSED as a default; wheat-volume gap is a design problem, not
+  a knob.
+- **KAGG_SHED_FLOW=1: reality mean -$5,294** (worst -$19,211 s12 KAWASHIGI,
+  median -$5,238, best +$9,427) — RED hard BOTH layers; the sticky-detour is
+  decisively harmful under hostile conditions (mirrors local s1 tail). Keep OFF;
+  do NOT pursue the current detour design further.
+- **KAGG_SENTINEL_MELON_FLOOR=100: $0 pairwise** — inert on the hostile cluster
+  (contains NO melon-crash world; floor only fires in crash worlds). Neutral on
+  this layer; p30 RED (3/29 underpowered). Dormant.
+- Absolute BASE (all flags OFF) on hostile worlds: KAWASHIGI mean $81,854 /
+  Ryo_Hasegawa $81,987 / combined ≈ $81,920 vs starter p30 mean $91,357 →
+  hostile worlds cost ~$9.4k avg (up to ~$30k on s20).
+- Honest caveat: scripted policy foes score $0..$969 on the hostile cluster (NOT
+  a solvent proxy for the real #1) — "margin vs clone" is NOT meaningful; the
+  valid signal is the exact paired delta. Full table + deltas:
+  docs/reports/active/REALITY_HARD_GATE_2026-08-31.md. No src/ flip, no upload
+  (rule 9).
+
+### 13.8 MOVE-DISCIPLINE (owner-requested worker-movement repair): CODE + 2 FULL MEASUREMENTS — STAYS OFF
+
+Owner directive (2026-08-31): "fix worker movement for real - no aimless
+moves, no idle standing, no wasted round trips." Implemented as a single
+opt-in package **KAGG_MOVE_DISCIPLINE** (src/planner.py, default OFF =
+bit-identical legacy; +14 pins tests/test_move_discipline.py; suite 98
+passed). Three levers were built and measured on the FULL-COVERAGE audit
+(tools/move_audit.py, real engine, seeds 1/8/13; tools/out/md_off,
+md_on, md_on2):
+
+  L1 STICKY COMMITMENT ALL-OPS  : legacy persists unit_task only for
+    FEED/CARE/COLLECT_FERTILIZER/HARVEST, so an en-route WATER/PLANT/DIG/
+    BUILD unit re-picks the freshest job every tick (ghost switches).
+    ON = persist every op; the stale (tile,op) auto-ignores once the job
+    stops emitting (no ghost lock).
+  L2 SHED-TILE SCATTER          : a shed trip targets the nearest shed
+    tile not already claimed this tick (used_jobs) - spreads the 4 centre
+    tiles instead of funneling everyone onto (4,4). A unit ALREADY on a
+    shed tile always picks up in place (never walks AWAY from the shed).
+  L3 SHED CAPACITY (stock//qty) : tried first, DROPPED after v1.
+
+  OFF baseline (md_off): s1 $99,479 / s8 $76,924 / s13 $63,407 = $239,810
+  v1 (L1+L2+L3):         s1 $77,633 / s8 $53,869 / s13 $83,618 = $215,120
+                          net -$24,690/3 (-10.3%). Capacity (L3) serialized
+                          the FEED/wheat pipeline -> herd starvation:
+                          tile_ops -1,031 total, idle_pass +575, and while
+                          pingpong won (-257) and phantom won (-98), moves
+                          ROSE +367 and reversals +71. L3 removed.
+  v2 (L1+L2, 2026-08-31):      s1 $87,255 / s8 $76,296 / s13 $76,535 =
+                          $240,086 -> net +$276/3 (break-even, s13 +$13.1k
+                          vs s1 -$12.2k). Movement metrics vs OFF:
+                          reversals 76/81/71 -> 127/126/102 (WORSE);
+                          switches 721/744/714 -> 997/887/957 (WORSE);
+                          phantom 311/286/282 -> 304/251/300 (flat/minor);
+                          pingpong 290/328/312 -> 276/311/270 (mild win);
+                          tile_ops 2542/2506/2509 -> 2099/2123/2094 (BIG
+                          DROP -1,241); idle_pass 292/336/330 -> 552/629/515
+                          (BIG RISE +738).
+
+  VERDICT (matches the whole experimental history - SHED_FLOW v1/v2, JIT
+  pastures, dead-end task clear, worker specialization, center-out plant -
+  all measured negative and reverted): ANY dispatch-layer interference
+  costs more farm economics than it saves in walking. The "wasted"
+  movement the audit flags is largely PRODUCTION-STRUCTURAL commute
+  (pens <-> shed <-> fields: the leader's own pickup counts are only
+  2-3x lower, and they too carry 40-48% of actions as walks); the ONLY
+  non-structural buckets (pingpong/phantom ~600/game) also partially
+  serve throughput (extra runners = faster refill). Flag stays OFF by the
+  measured-truth rule; the code, 14 pins and both dumps are retained as
+  ammunition for a SHED-BATCHING redesign (multi-purpose shed runs: on one
+  trip deposit + wheat + fertilizer instead of one item per trip) - the
+  ONE untried lever with real theory support (directly attacks the 2-3x
+  pickup gap, not the walk quality).

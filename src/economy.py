@@ -428,11 +428,52 @@ P7_WOOL_SELL_CAP = 80            # full-shed dump (matches the existing sell_cap
 # still convert to cash; planting already stops (maturity gate).
 # ANIMALS are excluded everywhere by design - unsellable per the rules
 # docs (owner-verified 2026-08-30); the herd stays a capital asset.
-# OFF (default) = bit-identical behaviour. Gates: gate_ab_p30 + hard.
+# PROMOTED to shipped default (2026-08-31): BOTH canonical gates GREEN -
+# p30 paired mean +$1,945 (bar >= +$500), median +$1,808, worst -$671
+# (bar >= -$2k), seeds moved 30/30; reality_gate_hard vs the adversarial
+# clones: KAWASHIGI mean +$2,381 / worst +$982, Ryo_Hasegawa mean
+# +$1,601 / worst +$661 (results: tools/out/_d29_p30.txt / _d29_hard.txt).
+# Opt-out KAGG_D29_LIQUIDATE=0 restores the legacy hold-to-the-whistle
+# behaviour for parity/replay harnesses.
 # ============================================================
-D29_LIQUIDATE = os.environ.get("KAGG_D29_LIQUIDATE", "").strip().lower() in ("1", "true", "on")
+D29_LIQUIDATE = os.environ.get("KAGG_D29_LIQUIDATE", "1").strip().lower() in ("1", "true", "on")
 D29_LIQUIDATE_DAY = 29   # 0-based day index == the season's last day
 
+D29_LIQUIDATE = os.environ.get("KAGG_D29_LIQUIDATE", "1").strip().lower() in ("1", "true", "on")
+D29_LIQUIDATE_DAY = 29   # 0-based day index == the season's last day
+
+# ============================================================
+# LEADER-RUNG 3: KAGG_CAPEX_STOP_D8 (2026-08-31, default OFF)
+# ============================================================
+# Leader constant 1 (both 08-29 pairs AND the 2026-08-31 #1 refresh):
+# BUY_LAND=2 total (Q2 + Q3) and capex stops forever - the Q4 $4k
+# quadrant is never bought. We historically buy all three ($7k) and
+# leave quadrant 4 unfarmed ("we buy Q4 for $4k, never farm it" -
+# KG_LEADER_FORENSICS constant 1; our v20 pair: BUY_LAND=3, unlock 100).
+# ON forbids ONLY the third purchase (unlocked >= 3); the d6/d9 due-buys
+# stay untouched and the D29 last-day stop keeps precedence.
+# TOGGLE: default OFF = bit-exact GB; arms flip via KAGG_CAPEX_STOP_D8=1.
+# Gate before promotion: gate_ab_p30 + reality_gate_hard.
+CAPEX_STOP_Q4 = os.environ.get("KAGG_CAPEX_STOP_D8", "").strip().lower() in ("1", "true", "on")
+
+# ============================================================
+# LEADER-RUNG 5: KAGG_WHEAT_THROUGHPUT (2026-08-31, default OFF)
+# ============================================================
+# Leader constant 2: the wheat engine replants CONTINUOUSLY - 187-192
+# seed buys/season (harvest 458-467) vs our measured 96 seeds / harvest
+# 268 (v20 pair). Our effective pocket target is 70 (T5C_BUFFER_FRAC=0.5
+# halves PLAN["WHEAT"]=140). ON restores the FULL wheat seed target by
+# exempting WHEAT from the T5C pocket squeeze; strawberry keeps the
+# promoted 0.5 behaviour and the T5B d24 last-buy stop stays (d25+
+# wheat can never be harvested pre-liquidation). Scope note: C1
+# SELF_WHEAT (gate RED) RESTRICTED where wheat may be planted; this
+# flag only un-squeezes the existing plan's volume.
+# TOGGLE: default OFF = bit-exact GB; arms flip via KAGG_WHEAT_THROUGHPUT=1.
+# Gate before promotion: gate_ab_p30 + reality_gate_hard.
+WHEAT_THROUGHPUT = os.environ.get("KAGG_WHEAT_THROUGHPUT", "").strip().lower() in ("1", "true", "on")
+
+LAND_COSTS = [1000, 2000, 4000]
+LAND_DAYS = [6, 9, 12]
 LAND_COSTS = [1000, 2000, 4000]
 LAND_DAYS = [6, 9, 12]
 
@@ -559,9 +600,12 @@ class MarketEngine:
         # (baseline shipped behaviour — the V18_PLUS day-15 land stop was a RED
         # gate and is REMOVED; docs/reports/active/V18_PLUS_GATE.md).
         unlocked = len(me.get("unlocked_quadrants", []))
+        # LEADER-RUNG 3: CAPEX_STOP_Q4 forbids ONLY the third purchase
+        # (unlocked >= 3 -> the $4k quadrant the leaders never buy).
         if (0 < unlocked < len(LAND_COSTS) + 1
                 and day >= LAND_DAYS[unlocked - 1]
-                and not (D29_LIQUIDATE and day >= D29_LIQUIDATE_DAY)):
+                and not (D29_LIQUIDATE and day >= D29_LIQUIDATE_DAY)
+                and not (CAPEX_STOP_Q4 and unlocked >= 3)):
             buy("land", 1, LAND_COSTS[unlocked - 1], ["BUY_LAND"])
 
         wheat_price = prices.get("WHEAT", 25)
@@ -601,7 +645,11 @@ class MarketEngine:
             if T5B_BERRY_TAPER and crop == "STRAWBERRY" and day > 20:
                 target = min(target, T5B_BERRY_LATE_TARGET)
             if T5C_BUFFER_FRAC > 0 and crop in ("WHEAT", "STRAWBERRY"):
-                target = max(1, int(round(target * T5C_BUFFER_FRAC)))
+                # LEADER-RUNG 5: WHEAT_THROUGHPUT exempts WHEAT from the
+                # T5C pocket squeeze (leaders run the full 140-target
+                # wheat engine); strawberry keeps the promoted 0.5 frac.
+                if not (WHEAT_THROUGHPUT and crop == "WHEAT"):
+                    target = max(1, int(round(target * T5C_BUFFER_FRAC)))
             have = seeds.get(crop, 0)
             if T5_FIELD_SEED_TARGETING:
                 if crop == "WHEAT" and day > 24:

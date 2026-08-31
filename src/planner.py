@@ -59,6 +59,69 @@ from src.economy import (PLAN, PASTURE_BUFFER, MarketEngine,
 from src.strategy import strategy
 
 # ============================================================
+# SHED-FLOW DEDUP (2026-08-31, KAGG_SHED_FLOW - default OFF)
+# ============================================================
+# The 2026-08-30 full-coverage movement audit (tools/move_audit.py)
+# isolated the movement waste that IS dispatch-driven (the rest is
+# structural commute between pens/shed/field): several units race the
+# SAME shed item in one tick (FEED wheat / FERTILIZE / PLACE animals),
+# re-approach the contested shed tile and ping-pong around it
+# (audit: ~300 shed-trip phantom arrivals + ~320 shed ping-pongs per
+# game). First cut of this fix (2026-08-30 session, uncommitted) was
+# broken: the claim was never released and blocked the CLAIMANT itself
+# from its own pickup, and the blocked-unit stepper returned targets
+# without committing them (ghost walks). Rebuilt properly below.
+#
+# ON (KAGG_SHED_FLOW=1):
+#   * one unit at a time claims a shed item per dispatch tick; the
+#     claimant passes its OWN claim and the claim releases at PICKUP;
+#   * a blocked unit takes a PRODUCTIVE detour: it commits (unit_task +
+#     used_jobs) to the nearest free, executable, non-shed job, so the
+#     waiting turn waters/harvests instead of orbiting the shed;
+#   * with no executable detour it holds position - it never re-floods
+#     the shed tile another unit owns.
+# OFF (default): bit-identical legacy behaviour until the canonical
+# gates (gate_ab_p30 + reality_gate_hard) decide promotion.
+#
+# NOT implemented on purpose (each benchmarked REVERTED, see class
+# docstring; audit verdict: aimless dither is only ~1.8% of moves and
+# the owner shelved it): mid-approach redirection / stale-task clearing,
+# center-outward emission, worker specialization, and the speculative
+# tile-cooldown + ghost-idle registry sketched in the 2026-08-30
+# session - that registry fought the empirically best global-priority
+# allocator and was dropped before ever running (dead constants
+# removed 2026-08-31).
+SHED_FLOW = os.environ.get("KAGG_SHED_FLOW", "").strip().lower() \
+    in ("1", "true", "on")
+
+# ============================================================
+# MOVE-DISCIPLINE (2026-08-31, KAGG_MOVE_DISCIPLINE - default OFF)
+# ============================================================
+# The user-facing goal behind the leader-gap round: worker movement must
+# have a purpose (no aimless moves, no idle standing, no wasted round
+# trips). The audit's confirmed wins live in the DISPATCH layer and are
+# collected here under one flag:
+#   1) STICKY COMMITMENT for EVERY op (legacy persists unit_task only for
+#      FEED/CARE/COLLECT_FERTILIZER/HARVEST; WATER/PLANT/DIG/BUILD tasks are
+#      popped each tick so the unit re-picks the freshest job -> the audit's
+#      mid-approach target flips / ghost approaches). With the flag ON a
+#      committed walk KEEPS its -100/-30 task affinity until the (tile, op)
+#      stops emitting, so an en-route waterer/harvester/planter actually
+#      arrives instead of mirroring to the newest job.
+#   2) SHED-TILE SCATTER: each shed trip targets the nearest shed tile NOT
+#      already claimed by another unit this tick (used_jobs), spreading the
+#      4 shed tiles instead of funnelling everyone onto (4,4).
+# measured 2026-08-31 (tools/out/md_*): a third lever (per-item shed CAPACITY
+# = stock//qty) was tried and DROPPED after the full-coverage audit showed it
+# serializing the FEED/wheat pipeline - tile_ops -1,031, idle_pass +575, net
+# -$24.7k/3-seeds despite winning pingpong (-257) and phantom (-98). WHEAT
+# runs stay legacy free-for-all: feed throughput is sacred.
+# OFF (default) = bit-identical legacy. Gate: gate_ab_p30 + reality_gate_hard.
+# ============================================================
+MOVE_DISCIPLINE = os.environ.get("KAGG_MOVE_DISCIPLINE", "").strip().lower() \
+    in ("1", "true", "on")
+
+# ============================================================
 # Phase 3: Maturity Tracker
 # ============================================================
 # The season is 30 days (obs day 0..29). A crop planted on day d can first
@@ -125,12 +188,22 @@ class FarmPlanner:
     def reset(self):
         self.day = 0
         self.unit_task = {}
+        # KAGG_SHED_FLOW: shed item -> u_idx currently running its pickup.
+        # One claimant per item per dispatch tick; the claim passes the
+        # owner and releases at PICKUP (_go_to_shed_and_pickup). Unused
+        # (always empty) while the flag is OFF.
+        self._shed_claim = {}
+        # KAGG_MOVE_DISCIPLINE: shed item -> list of unit indexes currently
+        # granted a pickup slot (capacity = stock // qty). Unused while OFF.
+        self._shed_slots = {}
 
     def on_day(self, day: int):
         """Roll over the day; a fresh game (day 0) resets everything."""
         if day != self.day:
             self.day = day
             self.unit_task = {}
+            self._shed_claim = {}
+            self._shed_slots = {}
 
     @staticmethod
     def _count_structs(tiles, kind: str) -> int:
@@ -332,7 +405,16 @@ class FarmPlanner:
 
     def unit_action(self, pos, u_idx: int, jobs, used_jobs: Set, inv, shed) -> List[str]:
         """Pick a job for one unit and return its action list. Mirrors
-        Agent._unit_action, including unit_task bookkeeping."""
+        Agent._unit_action, including unit_task bookkeeping.
+
+        2026-08-31 repair note: the 2026-08-30 session inserted an
+        alternative "best job" selector here that returned a nested
+        action format ([["MOVE", [x, y]]]) the entrypoint never emits,
+        with the real dispatch body stranded below it as dead code and
+        a never-cleared claim set that would have idled every unit
+        within days. The selector is removed; the legacy dispatch body
+        below is again the live path, plus the KAGG_SHED_FLOW-gated
+        shed-run dedup (see module header)."""
         # Phase 5 verdict: clearing stale unit_task the moment its tile
         # stops emitting was benchmarked and REVERTED with the strict JIT
         # run (avg $78,272 vs the $81,479 Phase-4 baseline): redirecting a
@@ -364,9 +446,17 @@ class FarmPlanner:
         if op == "DEPOSIT":
             # BATCH-D-DEP: walk to the unit's OWN nearest shed tile (the
             # legacy job tile is origin-nearest (4,4) for everyone).
-            if DEPOSIT_NEAREST:
+            if DEPOSIT_NEAREST or MOVE_DISCIPLINE:
                 target = min(SHED_TILES,
                              key=lambda s: abs(s[0] - pos[0]) + abs(s[1] - pos[1]))
+                if MOVE_DISCIPLINE:
+                    # shed-tile scatter: nearest free shed tile this tick
+                    for s in sorted(SHED_TILES, key=lambda s:
+                                    abs(s[0] - pos[0]) + abs(s[1] - pos[1])):
+                        if tuple(s) not in used_jobs:
+                            target = s
+                            used_jobs.add(tuple(s))
+                            break
             if pos == list(target) and inv.get(pick[3], 0) > 0:
                 self.unit_task.pop(u_idx, None)
                 return ["PLACE", pick[3], inv[pick[3]]]
@@ -376,24 +466,41 @@ class FarmPlanner:
             return self._step(pos, target)
         if op == "FEED" and inv.get("WHEAT", 0) <= 0:
             if shed.get("WHEAT", 0) > 0:
-                return self._go_to_shed_and_pickup(pos, "WHEAT", min(6, shed.get("WHEAT", 0)))
+                if self._shed_grant("WHEAT", min(6, shed.get("WHEAT", 0)),
+                                    u_idx, shed.get("WHEAT", 0)):
+                    return self._go_to_shed_and_pickup(
+                        pos, "WHEAT", min(6, shed.get("WHEAT", 0)), used_jobs, u_idx)
+                # another unit owns the shed-run capacity this tick: take a
+                # productive detour instead of re-approaching the shed tile
+                # (the shed_pingpong / phantom-arrival source).
+                return self._shed_flow_detour(pos, u_idx, jobs, used_jobs, inv)
             return ["PASS"]
         if op == "FERTILIZE" and inv.get("FERTILIZER", 0) <= 0:
             if shed.get("FERTILIZER", 0) > 0:
-                return self._go_to_shed_and_pickup(pos, "FERTILIZER", min(6, shed.get("FERTILIZER", 0)))
+                if self._shed_grant("FERTILIZER", min(6, shed.get("FERTILIZER", 0)),
+                                    u_idx, shed.get("FERTILIZER", 0)):
+                    return self._go_to_shed_and_pickup(
+                        pos, "FERTILIZER", min(6, shed.get("FERTILIZER", 0)),
+                        used_jobs, u_idx)
+                return self._shed_flow_detour(pos, u_idx, jobs, used_jobs, inv)
             return ["PASS"]
         if op == "PLACE" and inv.get(pick[3], 0) <= 0:
-            if shed.get(pick[3], 0) > 0:
-                return self._go_to_shed_and_pickup(pos, pick[3], 1)
+            item = pick[3]
+            if shed.get(item, 0) > 0:
+                if self._shed_grant(item, 1, u_idx, shed.get(item, 0)):
+                    return self._go_to_shed_and_pickup(pos, item, 1, used_jobs, u_idx)
+                return self._shed_flow_detour(pos, u_idx, jobs, used_jobs, inv)
             return ["PASS"]
         if pos != list(target):
-            if op in ("FEED", "CARE", "COLLECT_FERTILIZER", "HARVEST"):
+            if MOVE_DISCIPLINE or op in ("FEED", "CARE", "COLLECT_FERTILIZER",
+                                         "HARVEST"):
                 self.unit_task[u_idx] = tuple(target) + (op,)
             else:
                 self.unit_task.pop(u_idx, None)
             used_jobs.add(pick[0])
             return self._step(pos, target)
-        if op in ("FEED", "CARE", "COLLECT_FERTILIZER", "HARVEST"):
+        if MOVE_DISCIPLINE or op in ("FEED", "CARE", "COLLECT_FERTILIZER",
+                                     "HARVEST"):
             self.unit_task[u_idx] = tuple(target) + (op,)
         else:
             self.unit_task.pop(u_idx, None)
@@ -409,11 +516,129 @@ class FarmPlanner:
         return (abs(j[0][0] - pos[0]) + abs(j[0][1] - pos[1]) <
                 abs(pick[0][0] - pos[0]) + abs(pick[0][1] - pos[1]))
 
-    def _go_to_shed_and_pickup(self, pos, item: str, n: int) -> List[str]:
+    def _shed_grant(self, item: str, qty: int, u_idx: int, shed_stock: int) -> bool:
+        """KAGG_SHED_FLOW / KAGG_MOVE_DISCIPLINE: may this unit START a shed
+        run for <item> this tick?
+          * both flags OFF (legacy): always True - every unit walks its own
+            run, exactly like the monolith;
+          * SHED_FLOW: one claimant per item; the OWNER passes its own claim;
+          * MOVE_DISCIPLINE: capacity = max(1, stock // qty) concurrent
+            runners per item. Dense sheds run in parallel, thin sheds
+            serialize - nobody walks a phantom pickup and no 4-wide
+            stampede forms on a single 6-unit stock."""
+        if not (MOVE_DISCIPLINE or SHED_FLOW):
+            return True
+        if MOVE_DISCIPLINE:
+            # v2 (2026-08-31 measurement): the capacity gate (stock//qty)
+            # silently serialized the FEED/wheat pipeline -> herd starvation:
+            # tile_ops -1,031, idle_pass +575, net -$24.7k/3-seeds on the
+            # full-coverage audit, even though pingpong -257 and phantom -98.
+            # WHEAT runs stay legacy free-for-all (feed throughput is sacred);
+            # the win in this leverset comes from STICKY COMMITMENT + SHED
+            # TILE SCATTER, not from throttling who may enter the shed.
+            return True
+        owner = self._shed_claim.get(item)
+        if owner is None or owner == u_idx:
+            self._shed_claim[item] = u_idx
+            return True
+        return False
+
+    def _shed_release(self, item: str, u_idx: int):
+        """Release a shed-run slot/claim when the unit arrives on the shed
+        tile (PICKUP completes the run). NO-OP while both flags are OFF."""
+        if MOVE_DISCIPLINE:
+            active = self._shed_slots.get(item)
+            if active and u_idx in active:
+                active.remove(u_idx)
+            if active is not None and not active:
+                self._shed_slots.pop(item, None)
+        elif SHED_FLOW:
+            if self._shed_claim.get(item) == u_idx:
+                self._shed_claim.pop(item, None)
+
+    def _go_to_shed_and_pickup(self, pos, item: str, n: int,
+                               used_jobs: Optional[Set] = None,
+                               u_idx: int = None) -> List[str]:
         near = min(SHED_TILES, key=lambda s: abs(s[0] - pos[0]) + abs(s[1] - pos[1]))
+        if MOVE_DISCIPLINE and used_jobs is not None:
+            # shed-tile scatter: a unit ALREADY ON a shed tile picks up on
+            # the spot (never walk AWAY from the shed to a "free" tile - that
+            # is exactly the wasted movement this package is supposed to kill);
+            # otherwise take the nearest shed tile not already targeted by
+            # another unit THIS tick, marked so the next unit skips it.
+            if not any(pos == list(s) for s in SHED_TILES):
+                for s in sorted(SHED_TILES,
+                                key=lambda s: abs(s[0] - pos[0]) + abs(s[1] - pos[1])):
+                    if tuple(s) not in used_jobs:
+                        near = s
+                        used_jobs.add(tuple(s))
+                        break
         if pos == list(near):
+            # run complete -> release the slot/claim so the next waiting
+            # unit can start its own (2026-08-31 fix: the first cut never
+            # released, starving the whole pipeline).
+            if MOVE_DISCIPLINE or SHED_FLOW:
+                self._shed_release(item, u_idx)
             return ["PICKUP", item, n]
         return self._step(pos, near)
+
+    def _shed_flow_detour(self, pos, u_idx: int, jobs, used_jobs: Set,
+                          inv) -> List[str]:
+        """KAGG_SHED_FLOW: productive detour for a unit blocked from a
+        shed run another unit already owns this tick.
+
+        Instead of orbiting the contested shed tile (the audit's
+        shed_pingpong + phantom-arrival source), the blocked unit commits
+        (unit_task + used_jobs, exactly like the legacy dispatch body) to
+        the nearest free, EXECUTABLE, non-shed job and works it until the
+        claim releases at the owner's PICKUP. Only jobs executable RIGHT
+        NOW qualify - a detour to a job the unit cannot perform (FEED
+        without wheat in hand, PLACE without the animal, FERTILIZE
+        without fertilizer, DEPOSIT, anything on a shed tile) would just
+        relocate the idling. With no such job the unit holds ground.
+        """
+        shed_tiles = set(SHED_TILES)
+        best = None
+        best_key = None
+        for j in jobs:
+            if j[0] in used_jobs:
+                continue
+            op = j[1]
+            if op == "DEPOSIT" or tuple(j[0]) in shed_tiles:
+                continue   # shed trips are the contested zone, never a detour
+            if op == "FEED" and inv.get("WHEAT", 0) <= 0:
+                continue   # unexecutable without wheat in hand
+            if op == "FERTILIZE" and inv.get("FERTILIZER", 0) <= 0:
+                continue
+            if op == "PLACE" and inv.get(j[3], 0) <= 0:
+                continue
+            key = (j[2], abs(j[0][0] - pos[0]) + abs(j[0][1] - pos[1]))
+            if best is None or key < best_key:
+                best = j
+                best_key = key
+        if best is None:
+            # nothing executable to progress toward: hold ground instead
+            # of re-approaching the shed tile another unit owns.
+            return ["PASS"]
+        target, op = best[0], best[1]
+        used_jobs.add(target)
+        # v2 (2026-08-31): the detour commitment is STICKY for EVERY op.
+        # The first cut persisted unit_task only for the 4 affinity ops
+        # and popped it for WATER/PLANT - the 3-seed measurement then
+        # showed the blocked unit re-rolling to FEED every tick (shed
+        # block -> new detour -> churn: idle_pass 292->569, tile_ops
+        # -206, -$13.7k on s1). A persisted task feeds the -100/-30
+        # affinity discounts in the NEXT dispatch, so the unit FINISHES
+        # its detour before re-joining the shed queue (the task clears
+        # naturally at the day rollover / when the job stops emitting).
+        self.unit_task[u_idx] = tuple(target) + (op,)
+        if pos == list(target):
+            if op == "PLACE":
+                return ["PLACE", best[3]]
+            if op == "PLANT":
+                return ["PLANT", best[3]]
+            return [op]
+        return self._step(pos, target)
 
     def _step(self, pos, target) -> List[str]:
         tx, ty = target

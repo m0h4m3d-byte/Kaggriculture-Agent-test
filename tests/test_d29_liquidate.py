@@ -70,10 +70,12 @@ def _jobs(day, flag_on, tiles):
         pl.D29_LIQUIDATE = old_p
 
 
-def test_default_is_off():
-    """Ship default: flag OFF -> bit-identical production path."""
-    assert econ.D29_LIQUIDATE is False
-    assert pl.D29_LIQUIDATE is False
+def test_default_is_on():
+    """Shipped default after the 2026-08-31 promotion: BOTH canonical
+    gates GREEN (p30 mean +$1,945 / worst -$671; hard vs KAWASHIGI
+    +$2,381 / Ryo +$1,601). Opt-out KAGG_D29_LIQUIDATE=0 stays legal."""
+    assert econ.D29_LIQUIDATE is True
+    assert pl.D29_LIQUIDATE is True
 
 
 def test_feed_buy_stops_only_on_d29_when_on():

@@ -208,11 +208,11 @@ server-hinge ON. Full text: AI_CONTEXT.md "NEXT-ROUND PRIORITY LADDER".
 
 | # | line | status | evidence anchor |
 |---|---|---|---|
-| 1 | promote `KAGG_SENTINEL_MELON_FLOOR` | implemented flag-OFF, ladder-backtested | constant 4: zero melon buys after the d12 crash, both pairs |
-| 2 | `KAGG_D29_LIQUIDATE` | not built | constant 6: total d29 liquidation, both seats (we hold to the whistle) |
-| 3 | `KAGG_CAPEX_STOP_D8` | not built | constant 1: BUY_LAND=2, capex stops after d8 (we buy Q4 for $4k, never farm it) |
+| 1 | `KAGG_CAPEX_STOP_D8` | built flag-OFF; p30 RED (+$414) BUT **reality-hard +$3,003 (8/12, worst -$5,505)** → **reality-endorsed conditional** | const 1: BUY_LAND=2, capex stops after d8 — the ONLY candidate whose leader constant the hostile layer rewards (REALITY_HARD_GATE 2026-08-31) |
+| 2 | `KAGG_D29_LIQUIDATE` | **PROMOTED** (§13.2, default ON) | const 6: total d29 liquidation; p30 +$1,945 / hard KAWASHIGI +$2,381 / Ryo +$1,601 |
+| 3 | promote `KAGG_SENTINEL_MELON_FLOOR` | built flag-OFF; p30 RED (3/29, +$1,838); reality-hard $0/12 **inert** (no melon-crash world in cluster) — dormant | const 4: zero melon buys after the d12 crash |
 | 4 | hiring-model measurement | measure-only, no code | 276-294 HIRE orders (~9-12/day) vs our 12-13 stock by d10 — live-env worker mechanics unmeasured |
-| 5 | `KAGG_WHEAT_THROUGHPUT` (D1-revised) | re-spec of closed C1 | constant 2: volume + replant to d26; ready-buy gated on conversion |
+| 5 | `KAGG_WHEAT_THROUGHPUT` (D1-revised) | built flag-OFF; **RED BOTH layers** (-$652 p30 / -$639 reality, 0/12) — CLOSED as default | const 2: volume + replant to d26; the gap is a design problem, not a knob |
 | 6 | C3 re-spec (conditional late crop) | not built | old pair tomato / new pair carrot — both conditional on idle labor |
 | 7 | C2 successor (staged exits) | parked, last resort | rules 3+4 validated; mechanism must not be a retreat dump |
 
@@ -221,3 +221,34 @@ post-clone-deletion hard gates run scripted fallbacks (paired same-seed deltas
 remain internally valid, absolute ladder realism weaker). Repo state at
 decision time: 69 tests green, main ahead of origin by 2 (C2 verdict + gate
 fix), nothing uploaded.
+
+## 8. 2026-08-31 REFRESH — NEW #1 "A Poor Vul" (2914.9), TOP-3 CONVERGENCE
+
+Pulled live: `team-submissions 16656514` → `episodes 55895152` → replays
+**103770498** (Vul $127,865 vs Yusuke Hayashi $99,938; hot end-world) and
+**103743661** (tiki tiki tiki $64,126 vs Vul $66,964; hostile world —
+FERTILIZER $1 / MILK $19 / STRAWBERRY $9 late). Extractors:
+`tools/kg_replay_forensic.py` (+ per-day ledgers `tools/out/_forensic_vul_1/2.txt`)
+and NEW `tools/kg_move_stats.py` (`tools/out/_kg_move_stats.txt`).
+
+### The meta is now ONE playbook
+#1 (A Poor Vul) and #2 (tiki tiki tiki) are behaviorally the same bot — per-day
+schedules and season totals nearly identical (seeds 187W/12M/44S; COW9+SHEEP5;
+sells FERT 326 / MILK 270 / MELON 72 / STRAW 269; HIRE 290; BUY_LAND 2 at d6+d11);
+#3 Yusuke matches the shape. All V19-STEP-4 measured constants (§3/§6) survive on
+the new #1, including the melon single-batch dump (60 units d10 + 12 d11, zero
+melon buys after) and the d29 wheat dump (88-112 units).
+
+### Movement gap quantified (vs our v20 pair, ep101133799)
+| seat | moves | tile_ops | ops/move | move% | money |
+|---|---|---|---|---|---|
+| A Poor Vul | 3,465 / 3,474 | 3,278 / 3,276 | 0.95 / 0.94 | 47.7% / 47.8% | $127,865 / $66,964 |
+| Yusuke / tiki / Milan | 2,963 / 3,145 / 2,988 | 3,084 / 3,230 / 3,026 | 1.04 / 1.03 / 1.01 | 43-43% | $99.9k / $64.1k / $93.4k |
+| Crop Dusta | 3,953 | 3,136 | 0.79 | 53.8% | $86,431 |
+| **WE (v20)** | **4,060** | **2,616** | **0.64** | **58.4%** | **$67,675** |
+
+We make the MOST moves and the FEWEST productive ops; our pickup count (343 vs
+elite 114-184) is the shed-logistics churn fingerprint, matching the local
+move_audit ping-pong/phantom findings. HIRE and WATER gaps are CLOSED (311 vs
+~290; 1,043 vs ~1,150); the remaining ladder is unchanged from §7 with
+MELON_FLOOR promotion as the cheapest next step.
