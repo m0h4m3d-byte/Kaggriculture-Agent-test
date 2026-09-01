@@ -1,2 +1,0 @@
-# REJECTED by owner 2026-08-27 (hard-gate v2 RED, option 1) - DO NOT SUBMIT
-c90a794a4d2d05ca67912dbc7d408e48444d89b39ec24a1f1dc625dac9d7525f  v18_plus_test.tar.gz
