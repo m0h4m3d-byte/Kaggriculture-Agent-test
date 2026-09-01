@@ -95,6 +95,28 @@ SHED_FLOW = os.environ.get("KAGG_SHED_FLOW", "").strip().lower() \
     in ("1", "true", "on")
 
 # ============================================================
+# SHED BATCHING (2026-08-31, KAGG_SHED_BATCH - default OFF)
+# ============================================================
+# The 2026-08-30 movement audit showed pickup=343 vs the leader's
+# 114-184 — a shed-trip churn of ~210 excess round-trips per game.
+# Most of that gap is structural (the leader buys wheat from market
+# instead of the shed), but a measurable slice is pure trip multiplicity:
+# a unit walks to the shed for WHEAT, walks back, then later walks to
+# the shed again for FERTILIZER / an animal — all within the same hour.
+#
+# KAGG_SHED_BATCH=1: when a unit commits to a shed run for any item
+# (WHEAT / FERTILIZER / COW / SHEEP / GOOSE), pre-scan the live job
+# pool for OTHER shed-source items the same unit will plausibly need,
+# queue them, and — while the unit is still standing on a shed tile
+# after the primary PICKUP — drain that queue one item per turn.
+#
+# Safety: only items the shed actually holds are queued; claims are
+# granted/released per-item via the existing _shed_grant/_shed_release;
+# the primary item is handled first so feed throughput is never delayed.
+SHED_BATCH = os.environ.get("KAGG_SHED_BATCH", "").strip().lower() \
+    in ("1", "true", "on")
+
+# ============================================================
 # MOVE-DISCIPLINE (2026-08-31, KAGG_MOVE_DISCIPLINE - default OFF)
 # ============================================================
 # The user-facing goal behind the leader-gap round: worker movement must
@@ -196,6 +218,11 @@ class FarmPlanner:
         # KAGG_MOVE_DISCIPLINE: shed item -> list of unit indexes currently
         # granted a pickup slot (capacity = stock // qty). Unused while OFF.
         self._shed_slots = {}
+        # KAGG_SHED_BATCH: per-unit queue of (item, qty) tuples representing
+        # additional shed pickups to perform during the current shed visit.
+        # Populated when a primary shed run is dispatched, drained turn-by-turn
+        # while the unit stands on a shed tile after the primary PICKUP.
+        self._shed_batch_queue = {}
 
     def on_day(self, day: int):
         """Roll over the day; a fresh game (day 0) resets everything."""
@@ -204,6 +231,7 @@ class FarmPlanner:
             self.unit_task = {}
             self._shed_claim = {}
             self._shed_slots = {}
+            self._shed_batch_queue = {}
 
     @staticmethod
     def _count_structs(tiles, kind: str) -> int:
@@ -420,6 +448,16 @@ class FarmPlanner:
         # run (avg $78,272 vs the $81,479 Phase-4 baseline): redirecting a
         # worker mid-approach costs more trips than it saves (it abandons
         # near-complete walks for far jobs). baseline's approach affinity stays.
+        #
+        # SHED BATCHING: if this unit is standing on a shed tile with pending
+        # batch pickups (queued when its primary shed run was dispatched),
+        # drain the next one BEFORE normal dispatch.  This lets a single
+        # shed visit satisfy multiple item needs (e.g. grab FERTILIZER while
+        # already at the shed for WHEAT) instead of forcing a second trip.
+        if SHED_BATCH and self._shed_batch_queue.get(u_idx):
+            batch_action = self._drain_shed_batch(pos, u_idx, shed)
+            if batch_action is not None:
+                return batch_action
         task = self.unit_task.get(u_idx)
         task_tile = (task[0], task[1]) if task else None
         task_op = task[2] if task else None
@@ -468,6 +506,13 @@ class FarmPlanner:
             if shed.get("WHEAT", 0) > 0:
                 if self._shed_grant("WHEAT", min(6, shed.get("WHEAT", 0)),
                                     u_idx, shed.get("WHEAT", 0)):
+                    # SHED BATCHING: queue other shed-source items this unit
+                    # also needs so they can be picked up during this visit.
+                    if SHED_BATCH and u_idx not in self._shed_batch_queue:
+                        batch = self._scan_for_batch_pickups(
+                            "WHEAT", jobs, inv, shed)
+                        if batch:
+                            self._shed_batch_queue[u_idx] = batch
                     return self._go_to_shed_and_pickup(
                         pos, "WHEAT", min(6, shed.get("WHEAT", 0)), used_jobs, u_idx)
                 # another unit owns the shed-run capacity this tick: take a
@@ -479,6 +524,12 @@ class FarmPlanner:
             if shed.get("FERTILIZER", 0) > 0:
                 if self._shed_grant("FERTILIZER", min(6, shed.get("FERTILIZER", 0)),
                                     u_idx, shed.get("FERTILIZER", 0)):
+                    # SHED BATCHING: queue other shed-source items.
+                    if SHED_BATCH and u_idx not in self._shed_batch_queue:
+                        batch = self._scan_for_batch_pickups(
+                            "FERTILIZER", jobs, inv, shed)
+                        if batch:
+                            self._shed_batch_queue[u_idx] = batch
                     return self._go_to_shed_and_pickup(
                         pos, "FERTILIZER", min(6, shed.get("FERTILIZER", 0)),
                         used_jobs, u_idx)
@@ -488,6 +539,12 @@ class FarmPlanner:
             item = pick[3]
             if shed.get(item, 0) > 0:
                 if self._shed_grant(item, 1, u_idx, shed.get(item, 0)):
+                    # SHED BATCHING: queue other shed-source items.
+                    if SHED_BATCH and u_idx not in self._shed_batch_queue:
+                        batch = self._scan_for_batch_pickups(
+                            item, jobs, inv, shed)
+                        if batch:
+                            self._shed_batch_queue[u_idx] = batch
                     return self._go_to_shed_and_pickup(pos, item, 1, used_jobs, u_idx)
                 return self._shed_flow_detour(pos, u_idx, jobs, used_jobs, inv)
             return ["PASS"]
@@ -515,6 +572,77 @@ class FarmPlanner:
         """baseline tie-break between two equal-priority jobs: nearest distance."""
         return (abs(j[0][0] - pos[0]) + abs(j[0][1] - pos[1]) <
                 abs(pick[0][0] - pos[0]) + abs(pick[0][1] - pos[1]))
+
+    # ---------------------------------------------------------------
+    # SHED BATCHING helpers (KAGG_SHED_BATCH)
+    # ---------------------------------------------------------------
+    def _scan_for_batch_pickups(self, primary_item: str, jobs,
+                                inv, shed) -> List[Tuple[str, int]]:
+        """Scan the live job pool for shed-source items the unit also needs
+        so they can be picked up during the *same* shed visit as <primary_item>.
+
+        Only items the unit lacks (``inv.get(item, 0) <= 0``) AND the shed
+        holds (``shed.get(item, 0) > 0``) are queued.  The primary item is
+        never re-added.  At most 2 bonus items are queued to keep carry-weight
+        reasonable (matching the 4×4 inventory grid).
+
+        Returns a list of ``(item, qty)`` tuples.
+        """
+        if not SHED_BATCH:
+            return []
+        batch = []
+        shed_items_needed = set()
+        for job in jobs:
+            op = job[1]
+            if op == "FEED" and inv.get("WHEAT", 0) <= 0:
+                shed_items_needed.add("WHEAT")
+            elif op == "FERTILIZE" and inv.get("FERTILIZER", 0) <= 0:
+                shed_items_needed.add("FERTILIZER")
+            elif op == "PLACE" and len(job) > 3 and inv.get(job[3], 0) <= 0:
+                shed_items_needed.add(job[3])
+        shed_items_needed.discard(primary_item)
+        for item in shed_items_needed:
+            if len(batch) >= 2:
+                break
+            stock = shed.get(item, 0)
+            if stock <= 0:
+                continue
+            if item in ("COW", "SHEEP", "GOOSE"):
+                batch.append((item, min(1, stock)))
+            else:
+                batch.append((item, min(6, stock)))
+        return batch
+
+    def _drain_shed_batch(self, pos, u_idx: int, shed) -> Optional[List[str]]:
+        """If the unit is standing on a shed tile with pending batch pickups,
+        process the next one.  Returns the action list if a batch pickup was
+        performed, or ``None`` to fall through to normal dispatch.
+
+        Each batch item is granted via ``_shed_grant`` and released via
+        ``_shed_release`` so it interoperates with SHED_FLOW /
+        MOVE_DISCIPLINE.  If a claim is denied the item is silently dropped
+        from the queue and the next one is tried.
+        """
+        queue = self._shed_batch_queue.get(u_idx)
+        if not queue:
+            return None
+        # Must be on a shed tile to perform a batch pickup.
+        on_shed = any(tuple(pos) == tuple(s) for s in SHED_TILES)
+        if not on_shed:
+            return None
+        while queue:
+            item, qty = queue.pop(0)
+            stock = shed.get(item, 0)
+            if stock <= 0:
+                continue
+            actual_qty = min(qty, stock)
+            if self._shed_grant(item, actual_qty, u_idx, stock):
+                self._shed_release(item, u_idx)
+                return ["PICKUP", item, actual_qty]
+        # Queue exhausted (or all claims denied) — clean up.
+        if u_idx in self._shed_batch_queue:
+            del self._shed_batch_queue[u_idx]
+        return None
 
     def _shed_grant(self, item: str, qty: int, u_idx: int, shed_stock: int) -> bool:
         """KAGG_SHED_FLOW / KAGG_MOVE_DISCIPLINE: may this unit START a shed
